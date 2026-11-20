@@ -243,9 +243,7 @@ export function ContactFoot() {
 
         <footer className="mt-20 flex flex-col justify-between gap-3 border-t border-border pt-6 pb-2 meta-mono text-muted-foreground md:flex-row">
           <span>© 2026 Stephen Howe · Norwich, UK - remote worldwide</span>
-          <a href="#work" className="-my-3 flex min-h-11 items-center transition-colors hover:text-accent">
-            I designed and built this site with AI-assisted tools - read the case study ↑
-          </a>
+          <span>Designed and built with AI-assisted tools</span>
         </footer>
       </div>
     </section>

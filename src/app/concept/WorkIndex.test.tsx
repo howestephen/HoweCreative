@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 
@@ -22,8 +22,10 @@ describe("WorkIndex", () => {
     renderAt("/");
     expect(cards()).toHaveLength(portfolioProjects.length);
     expect(cards()[0]).toHaveTextContent("Quiver");
-    // Quiver is the featured, full-width card.
-    expect(cards()[0].closest("li")).toHaveClass("lg:col-span-3");
+    // Every card is the same size, and the studies fill whole rows of three.
+    for (const card of cards()) expect(card.closest("li")!.className).not.toMatch(/lg:col-span-[23]/);
+    expect(portfolioProjects.length % 3).toBe(0);
+    expect(portfolioProjects.some((p) => p.slug === "ai-portfolio-system")).toBe(false);
     // Every card invites the reader in the same way and shows its whole teaser.
     expect(screen.getAllByText("Read more")).toHaveLength(portfolioProjects.length);
     expect(screen.queryByText("Watch the film")).not.toBeInTheDocument();
@@ -34,15 +36,16 @@ describe("WorkIndex", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("opens a study in a dialog and records it in the URL", () => {
+  it("opens a study in a dialog and records it in the URL", async () => {
     const router = renderAt("/");
     fireEvent.click(cards()[0]);
 
     const dialog = screen.getByRole("dialog", { name: "Quiver" });
     expect(router.state.location.search).toBe("?study=quiver");
-    expect(document.body.style.overflow).toBe("hidden");
-    expect(document.documentElement.style.overflow).toBe("hidden");
-    expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus();
+    // base-ui's Dialog locks the page behind the study and focuses Close.
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("data-base-ui-scroll-locked"));
+    expect(document.documentElement.style.overflowY).toBe("hidden");
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus());
   });
 
   it("features the Quiver advanced film with the phone at the top of its study", () => {
@@ -68,15 +71,15 @@ describe("WorkIndex", () => {
     fireEvent.click(cards()[2]);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
 
+    // A real key press starts at the focused element and bubbles up.
     await act(async () => {
-      fireEvent.keyDown(window, { key: "Escape" });
+      fireEvent.keyDown(document.activeElement!, { key: "Escape" });
     });
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(router.state.location.search).toBe("");
     expect(router.state.historyAction).toBe("POP");
-    expect(document.body.style.overflow).toBe("");
-    expect(document.documentElement.style.overflow).toBe("");
+    await waitFor(() => expect(document.documentElement).not.toHaveAttribute("data-base-ui-scroll-locked"));
     expect(cards()[2]).toHaveFocus();
   });
 
@@ -126,16 +129,17 @@ describe("WorkIndex", () => {
     }
   });
 
-  it("keeps the study open when Escape closes the image lightbox above it", () => {
+  it("keeps the study open when Escape closes the image lightbox above it", async () => {
     renderAt("/?study=quiver");
     fireEvent.click(screen.getAllByRole("button", { name: /view larger/i })[0]);
     expect(screen.getByRole("dialog", { name: "Quiver gallery" })).toBeInTheDocument();
 
-    fireEvent.keyDown(window, { key: "Escape" });
+    // From the focused lightbox control, so the study dialog hears it too.
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
 
     expect(screen.queryByRole("dialog", { name: "Quiver gallery" })).not.toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "Quiver" })).toBeInTheDocument();
-    expect(document.body.style.overflow).toBe("hidden");
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("data-base-ui-scroll-locked"));
   });
 
   it("zooms the lightbox image with a pinch instead of zooming the page", () => {
@@ -173,8 +177,9 @@ describe("WorkIndex", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /view larger/i })[0]);
     const lightbox = screen.getByRole("dialog", { name: "Quiver gallery" });
     // Park focus on a control of the study underneath, as native Tab could.
+    // The study's own Close is the first; the lightbox's sits inside the study.
     within(screen.getByRole("dialog", { name: "Quiver" }))
-      .getByRole("button", { name: "Close" })
+      .getAllByRole("button", { name: "Close" })[0]
       .focus();
 
     fireEvent.keyDown(window, { key: "Tab" });
@@ -228,15 +233,19 @@ describe("WorkIndex", () => {
     expect(cards()).toHaveLength(portfolioProjects.length);
   });
 
-  it("wraps Tab focus inside the open study", () => {
+  it("traps Tab focus inside the open study with base-ui's focus guards", async () => {
     renderAt("/?study=solana-diary");
     const dialog = screen.getByRole("dialog");
-    const close = within(dialog).getByRole("button", { name: "Close" });
-    close.focus();
-
-    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
-    expect(dialog.contains(document.activeElement)).toBe(true);
-    expect(document.activeElement).not.toBe(close);
+    // Focus guards sit either side of the popup: Tab past the last control or
+    // Shift+Tab past the first lands on a guard, which sends focus back in.
+    // jsdom cannot move focus on Tab, so the guards themselves are checked.
+    const guards = [...document.querySelectorAll("[data-base-ui-focus-guard]")];
+    expect(guards.length).toBeGreaterThanOrEqual(2);
+    const before = guards.filter((g) => g.compareDocumentPosition(dialog) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const after = guards.filter((g) => g.compareDocumentPosition(dialog) & Node.DOCUMENT_POSITION_PRECEDING);
+    expect(before.length).toBeGreaterThan(0);
+    expect(after.length).toBeGreaterThan(0);
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus());
   });
 });
 

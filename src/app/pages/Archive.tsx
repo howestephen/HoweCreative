@@ -7,6 +7,8 @@ import { portfolioProjects, type ProjectMediaItem } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Lightbox } from "../concept/WorkIndex";
 import { ContactFoot } from "../concept/ContactFoot";
+import { posterUrl } from "../lib/responsive-image";
+import { imageRatio } from "../concept/StudyStory";
 import { usePageMeta } from "../lib/usePageMeta";
 
 // A discipline line per study, so the index reads across practices.
@@ -20,7 +22,9 @@ const DISCIPLINES: Record<string, string> = {
   "uncx-academy": "Product design / Film and motion",
   "noticia-lingo": "Product design / Code and systems",
   "uncx-app-concepts": "Product design / Prototyping",
-  "ai-portfolio-system": "Creative direction / AI production",
+  sapien: "Creative direction / Film and motion / AI production",
+  tombland: "Creative direction / Film and motion",
+  "switch-studios": "Film and motion / Brand systems",
 };
 
 const PROFILE = [
@@ -34,28 +38,156 @@ type Viewer = { title: string; images: ProjectMediaItem[]; index: number } | nul
 
 const eyebrow = "label-mono";
 
-function Thumbs({ title, images, onOpen }: { title: string; images: ProjectMediaItem[]; onOpen: (index: number) => void }) {
+/** An earlier-work entry as stored. An image marked `aside` sits in the side
+ *  column; `density: "dense"` sets a long run of stills smaller. */
+type EarlierMedia = ProjectMediaItem & { aside?: boolean };
+type EarlierEntry = {
+  slug: string;
+  title: string;
+  era: string;
+  disciplines: string;
+  summary: string;
+  credit: string;
+  density?: "dense";
+  media: EarlierMedia[];
+};
+
+function Film({ video, title, className = "" }: { video: ProjectMediaItem; title: string; className?: string }) {
   return (
-    <div className="grid grid-cols-3 content-start items-start gap-1.5 self-start sm:grid-cols-4 lg:grid-cols-6">
-      {images.map((media, index) => (
-        <button
-          key={media.src}
-          type="button"
-          onClick={() => onOpen(index)}
-          aria-label={`View larger: ${media.alt ?? title}`}
-          className="group/thumb block border border-border bg-card transition-colors hover:border-accent"
+    <video
+      src={video.src}
+      poster={posterUrl(video.poster, 480)}
+      controls
+      playsInline
+      preload="none"
+      aria-label={video.alt ?? title}
+      className={`aspect-video w-full border border-border bg-black object-contain ${className}`}
+    />
+  );
+}
+
+function Still({
+  media,
+  title,
+  onOpen,
+  className = "",
+}: {
+  media: ProjectMediaItem;
+  title: string;
+  onOpen: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`View larger: ${media.alt ?? title}`}
+      style={{ aspectRatio: String(Math.max(0.5, imageRatio(media.src))) }}
+      className={`group/thumb mb-2 block w-full break-inside-avoid overflow-hidden border border-border bg-foreground transition-colors hover:border-accent ${className}`}
+    >
+      <ImageWithFallback
+        src={media.src}
+        alt={media.alt ?? title}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top transition-opacity group-hover/thumb:opacity-85"
+      />
+    </button>
+  );
+}
+
+/**
+ * A row's media, organised rather than poured in. Films and stills sit side
+ * by side: the films in a grid on the left, the stills in a column on the
+ * right. An entry of stills alone keeps them in columns at their own shapes,
+ * with any `aside` pieces (a brand's flat logos beside its 3D renders) in the
+ * side column. A long run of stills can be set dense, five or six to a row.
+ */
+function MediaGrid({
+  title,
+  videos = [],
+  images,
+  dense = false,
+  onOpen,
+}: {
+  title: string;
+  videos?: ProjectMediaItem[];
+  images: EarlierMedia[];
+  dense?: boolean;
+  onOpen: (index: number) => void;
+}) {
+  // Films and stills sit side by side only when the films can fill their
+  // side: three or more films. With fewer, the films lead and the stills
+  // follow across the full width, so neither side is left half empty.
+  const filmSplit = videos.length >= 3 && images.length > 0;
+  const aside = filmSplit ? images : videos.length > 0 ? [] : images.filter((m) => m.aside);
+  const main = filmSplit ? [] : images.filter((m) => videos.length > 0 || !m.aside);
+  const openOf = (media: ProjectMediaItem) => () => onOpen(images.indexOf(media));
+  const split = aside.length > 0 && (videos.length > 0 || main.length > 0);
+  // A brand's flat logos beside its renders take a quarter; stills beside
+  // films take a third.
+  const columns = filmSplit ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]";
+
+  return (
+    <div
+      data-testid="media-grid"
+      className={split ? `grid gap-2 lg:items-start ${columns}` : "space-y-2"}
+    >
+      {images.length === 0 && (
+        // Films alone keep a steady size: three to a row.
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {videos.map((video) => (
+            <Film key={video.src} video={video} title={title} />
+          ))}
+        </div>
+      )}
+      {filmSplit && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {videos.map((video) => (
+            <Film key={video.src} video={video} title={title} />
+          ))}
+        </div>
+      )}
+      {(main.length > 0 || (!filmSplit && videos.length > 0 && images.length > 0)) && (
+        // One or two films join the stills in the same columns, so a lone
+        // film never sits in a row of its own beside empty space.
+        <div
+          className={
+            dense
+              ? "columns-3 gap-2 sm:columns-5 lg:columns-6"
+              : `columns-2 gap-2 sm:columns-3 ${split ? "" : "lg:columns-4"}`
+          }
         >
-          <ImageWithFallback
-            src={media.src}
-            alt={media.alt ?? title}
-            loading="lazy"
-            decoding="async"
-            className="aspect-square w-full object-cover transition-opacity group-hover/thumb:opacity-85"
-          />
-        </button>
-      ))}
+          {!filmSplit &&
+            videos.map((video) => <Film key={video.src} video={video} title={title} className="mb-2 break-inside-avoid" />)}
+          {main.map((media) => (
+            <Still key={media.src} media={media} title={title} onOpen={openOf(media)} />
+          ))}
+        </div>
+      )}
+      {aside.length > 0 && (
+        // One column: wide banners and logos read better stacked at full width.
+        <div>
+          {aside.map((media) => (
+            <Still key={media.src} media={media} title={title} onOpen={openOf(media)} />
+          ))}
+        </div>
+      )}
     </div>
   );
+}
+
+/** Newest first: by the year a study ended, then the year it began. */
+export function byDate<T extends { year: string }>(items: readonly T[]): T[] {
+  const span = (year: string) => {
+    const found = year.match(/\d{4}/g)?.map(Number) ?? [0];
+    return { end: Math.max(...found), start: Math.min(...found) };
+  };
+  return [...items].sort((a, b) => {
+    const x = span(a.year);
+    const y = span(b.year);
+    return y.end - x.end || y.start - x.start;
+  });
 }
 
 function Row({ year, title, disciplines, children }: { year: string; title: string; disciplines: string; children: React.ReactNode }) {
@@ -70,7 +202,8 @@ function Row({ year, title, disciplines, children }: { year: string; title: stri
           className="col-start-3 row-start-1 h-4 w-4 text-muted-foreground transition-transform group-open/row:rotate-45 sm:col-start-4"
         />
       </summary>
-      <div className="grid gap-6 pb-8 sm:pl-[7rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">{children}</div>
+      {/* The words run along the top; everything to look at sits beneath them. */}
+      <div className="grid gap-6 pb-8 sm:pl-[7rem]">{children}</div>
     </details>
   );
 }
@@ -143,14 +276,14 @@ export function Archive() {
             <h2 id="current-title" className="text-3xl md:text-4xl">
               Current work
             </h2>
-            <span className={`${eyebrow} text-muted-foreground`}>2021 to now · {portfolioProjects.length} projects</span>
+            <span className={`${eyebrow} text-muted-foreground`}>2018 to now · {portfolioProjects.length} projects</span>
           </div>
-          {portfolioProjects.map((project) => {
+          {byDate(portfolioProjects).map((project) => {
             // Stills only: the films belong in the case study.
             const stills = (project.media ?? []).filter((m) => m.type === "image").slice(0, 6);
             return (
               <Row key={project.slug} year={project.year} title={project.title} disciplines={DISCIPLINES[project.slug] ?? ""}>
-                <div className="space-y-3">
+                <div className="max-w-2xl space-y-3">
                   <p className="text-sm leading-relaxed text-foreground/90">{project.fullDescription}</p>
                   <p className={`${eyebrow} text-muted-foreground`}>
                     {project.role} / {project.client} / {project.status}
@@ -165,7 +298,7 @@ export function Archive() {
                   </Link>
                 </div>
                 {stills.length > 0 && (
-                  <Thumbs
+                  <MediaGrid
                     title={project.title}
                     images={stills}
                     onOpen={(index) => open(project.title, stills, index)}
@@ -200,42 +333,29 @@ export function Archive() {
             <h2 id="earlier-title" className="text-3xl md:text-4xl">
               Earlier work
             </h2>
-            <span className={`${eyebrow} text-muted-foreground`}>2009 to 2018</span>
+            <span className={`${eyebrow} text-muted-foreground`}>2009 to 2024</span>
           </div>
           <p className="mb-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Music, culture, hospitality and the early web, shown with its original context and credits.
+            Earlier brand stages, freelance films, music, culture, hospitality and the early web, each shown with its
+            period and credits.
           </p>
-          {earlierWork.map((entry) => {
-            const media = entry.media as ProjectMediaItem[];
+          {(earlierWork as EarlierEntry[]).map((entry) => {
+            const media = entry.media;
             const images = media.filter((m) => m.type === "image");
             const videos = media.filter((m) => m.type === "video");
             return (
               <Row key={entry.slug} year={entry.era} title={entry.title} disciplines={entry.disciplines}>
-                <div className="space-y-3">
+                <div className="max-w-2xl space-y-3">
                   <p className="text-sm leading-relaxed text-foreground/90">{entry.summary}</p>
                   <p className={`${eyebrow} text-muted-foreground`}>{entry.credit}</p>
                 </div>
-                <div className="space-y-3 self-start">
-                  {videos.map((video) => (
-                    <video
-                      key={video.src}
-                      src={video.src}
-                      poster={video.poster}
-                      controls
-                      playsInline
-                      preload="none"
-                      aria-label={video.alt ?? entry.title}
-                      className="aspect-video w-full border border-border bg-black"
-                    />
-                  ))}
-                  {images.length > 0 && (
-                    <Thumbs
-                      title={entry.title}
-                      images={images}
-                      onOpen={(index) => open(entry.title, images, index)}
-                    />
-                  )}
-                </div>
+                <MediaGrid
+                  title={entry.title}
+                  videos={videos}
+                  images={images}
+                  dense={entry.density === "dense"}
+                  onOpen={(index) => open(entry.title, images, index)}
+                />
               </Row>
             );
           })}

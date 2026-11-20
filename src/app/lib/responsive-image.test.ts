@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { imageVariants, neededWidth, srcSetFor, variantUrl } from "./responsive-image";
+import { imageVariants, neededWidth, posterUrl, srcSetFor, variantUrl } from "./responsive-image";
 
 describe("responsive images", () => {
   it("lists every copy in the srcset with the original as the widest", () => {
@@ -40,6 +40,18 @@ describe("responsive images", () => {
       "/case-studies/uncx-rebrand/thumbs/card-960.webp?v=7838be0d 960w",
       `${src} 1600w`,
     ].join(", "));
+  });
+
+  it("serves a film poster as the smallest copy that fills its box", () => {
+    const poster = "/case-studies/quiver/advanced.poster.jpg";
+    expect(posterUrl(poster, 480)).toBe("/case-studies/quiver/thumbs/advanced.poster-480.webp");
+    expect(posterUrl(poster, 700)).toBe("/case-studies/quiver/thumbs/advanced.poster-960.webp");
+    expect(posterUrl(poster, 4000)).toBe(poster);
+  });
+
+  it("leaves a poster without copies, or no poster, as it is", () => {
+    expect(posterUrl("/case-studies/none/missing.poster.jpg", 480)).toBe("/case-studies/none/missing.poster.jpg");
+    expect(posterUrl(undefined, 480)).toBeUndefined();
   });
 
   it("asks for the cropped width when a wide image covers a square", () => {

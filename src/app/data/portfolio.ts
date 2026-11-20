@@ -31,6 +31,28 @@ export type PortfolioProject = {
   overlaySections: PortfolioSection[];
   /** Optional media gallery. Falls back to { type:"image", src: image } if omitted. */
   media?: ProjectMediaItem[];
+  /** How the study page tells the story: its headline and, per chapter, the
+   *  images placed beside the writing. Every src is one of `media`. */
+  story?: StudyStory;
+};
+
+/** Images chosen for one chapter, shown in a row at their own shapes. */
+export type StoryChapter = {
+  images?: string[];
+  /** One image set beside the chapter's last section (approach and result). */
+  feature?: string;
+  /** A line under the row of images. */
+  caption?: string;
+};
+
+export type StudyStory = {
+  /** The study's one-line idea, set large under the facts. */
+  headline: string;
+  /** The closing words of the headline to set in red, if any. */
+  accent?: string;
+  brief?: StoryChapter;
+  approach?: StoryChapter;
+  result?: StoryChapter;
 };
 
 const content = rawContent as {

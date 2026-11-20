@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, type RouteObject } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -11,7 +11,6 @@ import { Masthead } from "./concept/Masthead";
 import { Method } from "./concept/Method";
 import { WorkIndex } from "./concept/WorkIndex";
 import { portfolioProjects } from "./data/portfolio";
-import { imageVariants } from "./lib/responsive-image";
 import { CV } from "./pages/CV";
 
 // jsdom has no layout, so these assert the classes and rules that produce it.
@@ -144,7 +143,7 @@ describe("tablet layout", () => {
     expect(cards).toHaveLength(portfolioProjects.length);
     const last = cards[cards.length - 1]!;
     const spanning = cards.filter((li) => has("lg:col-span-1").test(li.className));
-    const oddTail = (portfolioProjects.length - 1) % 2 === 1;
+    const oddTail = portfolioProjects.length % 2 === 1;
     expect(spanning).toEqual(oddTail ? [last] : []);
     if (oddTail) {
       expect(last.className).toMatch(has("sm:col-span-2"));
@@ -157,7 +156,7 @@ describe("tablet layout", () => {
       expect(image!.className).toMatch(has("sm:col-span-3"));
       expect(text!.className).toMatch(has("sm:col-span-2"));
     }
-    for (const li of cards.slice(1, -1)) {
+    for (const li of cards.slice(0, -1)) {
       expect(li.querySelector("button")!.className).not.toMatch(/(^|\s)sm:grid/);
     }
   });
@@ -205,23 +204,42 @@ describe("refinements", () => {
     expect(parent.querySelector('a[href="/cv"]')).toBeNull();
   });
 
-  it("R7: sizes the study banner to the card image's own ratio", () => {
-    const project = portfolioProjects.find((p) => p.slug === "uncx-rebrand")!;
-    const meta = imageVariants(project.image)!;
-    expect(meta).toBeDefined();
-    renderRoutes("/?study=uncx-rebrand", [{ path: "/", Component: WorkIndex }]);
-    const banner = screen.getByTestId("study-banner");
-    expect(banner.style.aspectRatio).toBe(`${meta.w} / ${meta.h}`);
-    expect(banner.style.getPropertyValue("--banner-ratio")).toBe(String(meta.w / meta.h));
-    expect(banner.className).not.toMatch(/aspect-\[/);
-    // Never taller than the old banner: 16:10, 5:2 and 3:1 of the column.
-    for (const cls of [
-      "max-w-[calc(100%*var(--banner-ratio)/1.6)]",
-      "sm:max-w-[calc(100%*var(--banner-ratio)/2.5)]",
-      "lg:max-w-[calc(100%*var(--banner-ratio)/3)]",
-      "mx-auto",
-    ]) {
-      expect(banner.className, cls).toMatch(has(cls));
+  it("R7: gives every study the same full-width 16:9 header, captioned by its facts, above the text", () => {
+    for (const project of portfolioProjects) {
+      renderRoutes(`/?study=${project.slug}`, [{ path: "/", Component: WorkIndex }]);
+      const dialog = screen.getByRole("dialog", { name: project.title });
+      const header =
+        project.media?.[0]?.type === "video" ? dialog.querySelector("video")! : screen.getByTestId("study-banner");
+      expect(header.className, project.slug).toMatch(has("aspect-video"));
+      expect(header.className, project.slug).toMatch(has("w-full"));
+      const facts = within(dialog).getByTestId("study-facts");
+      for (const value of [project.role, project.client, project.year, project.status]) {
+        expect(within(facts).getAllByText(value).length, `${project.slug}: ${value}`).toBeGreaterThan(0);
+      }
+      // Header, then facts, then the written text, then the media rows.
+      const text = within(dialog).getByText(project.fullDescription);
+      expect(header.compareDocumentPosition(facts) & 4, project.slug).toBeTruthy();
+      expect(facts.compareDocumentPosition(text) & 4, project.slug).toBeTruthy();
+      cleanup();
+    }
+  });
+
+  it("R7b: tells every study in three chapters, the result inverted", () => {
+    for (const project of portfolioProjects) {
+      renderRoutes(`/?study=${project.slug}`, [{ path: "/", Component: WorkIndex }]);
+      const dialog = screen.getByRole("dialog", { name: project.title });
+      const chapters = within(dialog).getAllByRole("article");
+      expect(chapters.map((c) => c.getAttribute("aria-label")), project.slug).toEqual([
+        "The brief",
+        "The approach",
+        "The result",
+      ]);
+      expect(chapters[2].className, project.slug).toMatch(has("bg-foreground"));
+      // Each section sits in its chapter.
+      expect(within(chapters[0]).getByRole("region", { name: "Problem" })).toBeInTheDocument();
+      expect(within(chapters[1]).getByRole("region", { name: "Key decisions" })).toBeInTheDocument();
+      expect(within(chapters[2]).getByRole("region", { name: "Outcome" })).toBeInTheDocument();
+      cleanup();
     }
   });
 

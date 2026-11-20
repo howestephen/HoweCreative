@@ -42,6 +42,31 @@ export function srcSetFor(src: string): string | undefined {
 }
 
 /**
+ * A film's poster at the smallest pre-generated width that covers `width`
+ * pixels. A `poster` attribute takes one URL, not a `srcset`, so the caller
+ * names the widest the poster is drawn; the original is the fallback.
+ */
+export function posterUrl(poster: string | undefined, width: number): string | undefined {
+  if (!poster) return undefined;
+  const fit = imageVariants(poster)?.v.find((w) => w >= width);
+  return fit ? variantUrl(poster, fit) : poster;
+}
+
+/**
+ * How an image sits in the site's one tile shape (16:9). Landscape and square
+ * images are shown whole; one already close to 16:9 fills the tile, since the
+ * crop is a sliver; a tall page capture fills it from the top, so its header
+ * shows instead of a thin strip.
+ */
+export function tileFit(src: string): string {
+  const meta = imageVariants(src);
+  const ratio = meta ? meta.w / meta.h : 16 / 9;
+  if (ratio < 0.9) return "object-cover object-top";
+  if (ratio >= 1.55 && ratio <= 2.05) return "object-cover";
+  return "object-contain";
+}
+
+/**
  * CSS pixels of image width needed to fill a box, given how the image is
  * fitted. `cover` crops, so a wide image in a tall box needs more than the
  * box width; `contain` and the rest never need more than the box.

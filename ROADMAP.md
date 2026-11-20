@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-17
+updated: 2026-11-20
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -19,6 +19,18 @@ Milestone 3.0, the career-focused editorial redesign, shipped to `main` on
 work; it is not merged and, since 2 November 2026, not deployed.
 
 Open:
+
+- [ ] **Order of work agreed 20 November 2026.** First finish and sign off
+  the layout and asset work on `claude/case-study-chapters` and merge it to
+  main, together with anything else that belongs to the main design system
+  (for example `fix/video-captions` once proofread). Then retrofit this
+  project to the current house kit (its `scripts/selftest_code_quality.py`
+  still calls the retired `code_evidence_check.py`). After that only two
+  branches stay open, untouched until Stephen is happy with them:
+  `codex/creative-technologist-portfolio` (the creative technologist
+  redesign with the face animation) and the 3D design branch, taken to be
+  `claude/showreel-redesign` (confirm with Stephen). They are dealt with
+  after the retrofit.
 
 - [ ] **Next.** Retire the deferrals one by one; when none is left,
   `check-code-quality.mjs` can replace the project's `check` script. First: the `any` in
@@ -40,8 +52,78 @@ Open:
   the left, as they did before. Below the masthead the CV controls are out
   of view; they no longer follow the scroll, so they never cover the dates.
 
+## Asset pass from Portfolio Assets - 20 November 2026
+
+Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
+
+- [x] New studies: Sapien (a UNCX partner), Tombland (music videos from
+  licensed stock footage) and Switch Studios Blackjack (released films, led
+  by a silent six-up of different scenes).
+- [x] UNCX rebrand: the launch film is removed (kept in
+  `assets-archive/replaced-2026-11-20-asset-pass/`); eight films and twelve
+  marketing stills added; copy states who did what in each stage.
+- [x] Academy: ten more films. Video and 3D System: the WAGMI Games lock
+  announcement, the 67-film sheet, six renders and a twelve-loop wall.
+  Unified Menu: the phone view.
+- [x] Archive: earlier UNCX stages with period labels, StreAMM logos,
+  Kaleio, Mide, A Walk To Stoke Park and three early films. The Chalet
+  Chardons film now ends before its closing contact card, which showed two
+  personal email addresses.
+- [x] Films compressed for slow connections: the 58 new films re-encoded
+  from their originals at each film's own frame rate (motion graphics at
+  1080p, live action at 720p, capped bitrates, 96 kbps audio), 385 MB in
+  place of 651 MB. No film loads before play (`preload="none"`); posters are
+  served from the small WebP copies through `posterUrl`.
+- [x] Poster audit: all 82 film posters reviewed; 64 replaced with settled
+  title shots or, where a film has no title, a strong still.
+- The films stay on the site, not on YouTube or object storage (owner
+  decision, 20 November 2026). 30 of the new films are over 5 MB, so the
+  heavy-media item below still stands for a later decision.
+- [x] Layout, 20 November 2026: every study opens on a full-width 16:9
+  header (film or key image), captioned by a Role, Client, Year and Status
+  row and its tags; then the summary in the headline face, the seven
+  sections as blocks (set-up, outcome and reflection full width, the outcome
+  inverted; the working detail in pairs), then a pannable Images row and
+  Films row of one height. Tiles are 16:9 and show landscape and square
+  images whole. Archive rows put the words on top and the films and stills
+  beneath in one grid of three. Sapien, Tombland and Switch Studios cards are
+  now logo cards like the rest (old cards in `assets-archive/`). The home grid is twelve equal cards in four rows of
+  three: Quiver is no longer a wide card, and the "This Site: An Agentic
+  Build System" study is removed (card image kept in `assets-archive/`).
+- [x] Study page on libraries, 20 November 2026: the overlay is a base-ui
+  Dialog, the image and film rows are Embla carousels, and the blocks are
+  cva variants (DESIGN.md, "This project's layers"). Section blocks keep
+  their borders with the text centred both ways; list points are split by
+  short red rules. Copy trimmed to about two thirds on every study.
+- [ ] Case study chapters (branch `claude/case-study-chapters`, test work,
+  merged to main only when Stephen approves the design): each study opens on
+  a headline beside its summary, then The brief, The approach and The result
+  as blocks with the study's chosen images inside, then the remaining images
+  and the films. Study cards recoloured to the brand black (originals in
+  `assets-archive/`). Merge, then retire the branch.
+- [ ] Design pass, one stage at a time with Stephen's review after each:
+  interaction polish (`emil-design-eng`), accessibility audit
+  (`house-accessibility-review`), then copy (`copy-editing`).
+- [x] Book Your Wellness: four films added (animated logo, search bar
+  animation, booking walkthrough, host registration), all with test
+  accounts only. The full sign-up recording and the accommodation set-up
+  recording stay out. A Walk To Stoke Park now ends before its credits card.
+- The new films have not been watched through on the site.
+
 ## Stephen
 
+- [S] Review the 20 November asset pass on the preview and say what to
+  change, including the marketing stills chosen for the rebrand study.
+- [S] Set a Deployment Retention policy in the Vercel project settings
+  before the films are pushed, so old deployments are deleted automatically.
+- [S] Supply the Mide film's source file (it is not in Portfolio Assets) so
+  its ending can be trimmed and it can go on the site.
+- [S] Give the year for the Kaleio film, and confirm the periods shown on
+  the earlier UNCX films.
+- [S] Decide whether the two long university films (One Man's Work, 12
+  minutes; Portsmouth Power News, 8 minutes) go on the site whole, as
+  excerpts or not at all.
+- [S] Rule on the Switch Studios stills, piece by piece, before any is shown.
 - [S] Delete the old publication-scan token secret under Actions in the GitHub
   repository settings (the hosted publication scan no longer exists).
 - [x] Reconnect the Vercel project to this repository: done through the

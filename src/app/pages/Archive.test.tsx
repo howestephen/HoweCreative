@@ -29,6 +29,21 @@ describe("Archive", () => {
     for (const entry of earlierWork) expect(screen.getByRole("heading", { name: entry.title })).toBeInTheDocument();
   });
 
+  it("orders current work newest first, by end year then start year", () => {
+    renderAt("/archive");
+    const section = screen.getByRole("heading", { name: "Current work" }).closest("section")!;
+    const titles = within(section).getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    const years = titles.map((t) => portfolioProjects.find((p) => p.title === t)!.year);
+    const span = (y: string) => (y.match(/\d{4}/g) ?? ["0"]).map(Number);
+    for (let i = 1; i < years.length; i++) {
+      const [a, b] = [span(years[i - 1]), span(years[i])];
+      const later = Math.max(...a) > Math.max(...b) || (Math.max(...a) === Math.max(...b) && Math.min(...a) >= Math.min(...b));
+      expect(later, `${titles[i - 1]} (${years[i - 1]}) before ${titles[i]} (${years[i]})`).toBe(true);
+    }
+    // Switch Studios (2018 to 2021) comes after Tombland (2024).
+    expect(titles.indexOf("Tombland")).toBeLessThan(titles.indexOf("Switch Studios Blackjack"));
+  });
+
   it("links each study to its full case study on the home page", () => {
     const router = renderAt("/archive");
     const links = screen.getAllByRole("link", { name: /read the full case study/i });

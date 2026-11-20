@@ -28,13 +28,14 @@ describe("tap targets on phones (WP-4)", () => {
     for (const el of targets) expect(el.className, el.textContent ?? "").toMatch(MIN_44);
   });
 
-  it("gives the contact block links and the footer link a 44px minimum", () => {
+  it("gives the contact block links a 44px minimum, and the footer no link to the removed site study", () => {
     render(<ContactFoot />);
     for (const name of ["View CV", /LinkedIn/, /GitHub/, /Dribbble/]) {
       expect(screen.getByRole("link", { name }).className).toMatch(MIN_44);
     }
     const footer = screen.getByRole("contentinfo");
-    for (const link of within(footer).getAllByRole("link")) expect(link.className).toMatch(MIN_44);
+    for (const link of within(footer).queryAllByRole("link")) expect(link.className).toMatch(MIN_44);
+    expect(within(footer).queryByText(/read the case study/)).toBeNull();
   });
 
   it("gives the hero links, archive link, roles toggle and Redraw a 44px minimum", () => {

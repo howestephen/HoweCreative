@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion } from "motion/react";
+import { Dialog } from "@base-ui/react/dialog";
+import useEmblaCarousel from "embla-carousel-react";
+import { factCell, tagChip, type FactWidth } from "./study-styles";
+import { imageRatio, StudyChapters, storyImages } from "./StudyStory";
 
 import {
   portfolioProjects,
@@ -10,7 +14,7 @@ import {
   type ProjectMediaItem,
 } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { imageVariants } from "../lib/responsive-image";
+import { imageVariants, posterUrl, tileFit } from "../lib/responsive-image";
 import { usePageMeta } from "../lib/usePageMeta";
 
 /** Outcome-first teasers - the one line a hiring manager reads. */
@@ -20,286 +24,124 @@ const TEASERS: Record<string, string> = {
   "solana-diary":
     "Seven services that turned live Solana data and news into designed posts - every one approved from my phone before it hit X.",
   "uncx-rebrand":
-    "From Unicrypt to UNCX Network in two phases - one visual system across 10+ product pages.",
+    "From Unicrypt to UNCX Network in stages - one visual system across 10+ product pages.",
   "uncx-video-system":
     "The pipeline behind 200+ videos at UNCX - templated 3D and motion production at launch cadence.",
   "badger-club":
     "Personal project in development: a badge-tracking app I am designing and building with AI-assisted tools.",
-  "ai-portfolio-system": "This live portfolio: a self-initiated design and AI-assisted build, with my direction and review throughout.",
   "uncx-menu":
     "One navigation system for an entire product suite - researched, variable-driven, signed off and built.",
   "uncx-academy": "An education platform's brand and design system, fed by the video pipeline.",
   "uncx-app-concepts":
     "Product concepts and interactive prototypes at UNCX - helping the team decide what was worth building.",
   "noticia-lingo": "Personal project in development: a language-learning app that turns real news into interactive lessons.",
+  sapien:
+    "A launchpad's whole video voice for a UNCX partner - concept, every script and every film, with later shorts built in code.",
+  tombland:
+    "Two music videos for a musician, made entirely from licensed stock footage - chosen, cut to the music and styled to the artist's brand.",
+  "switch-studios":
+    "Release films and marketing packs for a suite of blackjack games - studio work from 2018 to 2021.",
 };
 
-/** A section body is prose, or a list when every line starts with "- ". */
-function SectionBody({ body, emphasis }: { body: string; emphasis: boolean }) {
-  const tone = emphasis ? "text-foreground/90" : "text-muted-foreground";
-  const lines = body.split("\n").map((line) => line.trim()).filter(Boolean);
-  if (lines.length > 0 && lines.every((line) => line.startsWith("- "))) {
-    return (
-      <ul className={`max-w-2xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed ${tone}`}>
-        {lines.map((line, index) => (
-          <li key={index}>{line.slice(2)}</li>
-        ))}
-      </ul>
-    );
-  }
-  return <p className={`max-w-2xl text-sm leading-relaxed ${tone}`}>{body}</p>;
-}
 
-/** A labelled horizontal scroller with arrow buttons and a visible scrollbar,
- *  shared by the image gallery and the video strip so both behave the same. */
+/** A labelled carousel row on Embla, shared by the images and the films so
+ *  both behave the same: drag or swipe freely, or step with the arrows,
+ *  which grey out at either end. Drags that start on a film are left to the
+ *  film's own controls, so scrubbing never pans the row. */
 function ScrollStrip({
   label,
   count,
   unit,
-  scrollable = true,
   children,
 }: {
   label: string;
   count: number;
   unit: string;
-  /** False when everything fits: the arrows and the scroll region are dropped. */
-  scrollable?: boolean;
+  /** The slides, laid out as a flex row. */
   children: ReactNode;
 }) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-
-  // Step the arrows by whole items rather than a fixed fraction of the width,
-  // so a video (or gallery column) always lands flush against the edge instead
-  // of sitting half off it. The stops are each item's left edge as a scrollLeft
-  // value relative to the first item; two-row galleries share a column edge, so
-  // we dedupe. Combined with scroll-snap on the container, both the arrows and a
-  // manual trackpad flick settle on a clean item boundary.
-  const scrollByPage = (direction: 1 | -1) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const wrapper = el.firstElementChild;
-    const items = wrapper ? Array.from(wrapper.children) : [];
-    if (items.length === 0) {
-      el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
-      return;
-    }
-    const containerLeft = el.getBoundingClientRect().left;
-    const stops = Array.from(
-      new Set(
-        items.map((it) =>
-          Math.round(it.getBoundingClientRect().left - containerLeft + el.scrollLeft),
-        ),
-      ),
-    ).sort((a, b) => a - b);
-    const step = stops.length > 1 ? stops[1] - stops[0] : el.clientWidth;
-    const perPage = Math.max(1, Math.floor(el.clientWidth / step));
-    const currentIndex = stops.reduce(
-      (best, stop, i) => (stop <= el.scrollLeft + 1 ? i : best),
-      0,
-    );
-    const targetIndex = Math.max(
-      0,
-      Math.min(stops.length - 1, currentIndex + direction * perPage),
-    );
-
-    // scroll-snap-type: mandatory cancels programmatic smooth scrolls in
-    // Chromium, so lift snapping for the animation and restore it once the
-    // scroll settles. The target is itself a snap point, so restoring causes no
-    // visible jump. Restore is idempotent; the timeout is a fallback for when
-    // "scrollend" never fires (e.g. the target equals the current position).
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.style.scrollSnapType = "none";
-    el.scrollTo({ left: stops[targetIndex], behavior: reduce ? "auto" : "smooth" });
-    const restore = () => {
-      el.style.scrollSnapType = "";
+  const [viewportRef, embla] = useEmblaCarousel({
+    align: "start",
+    dragFree: true,
+    containScroll: "trimSnaps",
+    watchDrag: (_api, event) => !(event.target instanceof HTMLVideoElement),
+  });
+  const [ends, setEnds] = useState({ prev: false, next: false });
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    if (!embla) return;
+    const update = () => {
+      setEnds({ prev: embla.canScrollPrev(), next: embla.canScrollNext() });
+      setProgress(Math.max(0, Math.min(1, embla.scrollProgress())));
     };
-    if ("onscrollend" in el) el.addEventListener("scrollend", restore, { once: true });
-    window.setTimeout(restore, reduce ? 0 : 700);
-  };
+    update();
+    embla.on("select", update).on("reInit", update).on("scroll", update);
+    return () => {
+      embla.off("select", update).off("reInit", update).off("scroll", update);
+    };
+  }, [embla]);
 
+  const arrow =
+    "border border-border bg-card p-2.5 text-foreground transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
   return (
     <div>
-      <div className="mb-2 flex h-9 items-center justify-between gap-3">
+      <div className="mb-3 flex h-9 items-center justify-between gap-3">
         <span className="label-mono text-accent">{label}</span>
         <div className="flex items-center gap-2">
           <span className="meta-mono text-muted-foreground">
             {count} {count === 1 ? unit : `${unit}s`}
           </span>
-          <div className={scrollable ? "flex gap-1" : "hidden"}>
+          <div className="flex gap-1">
             <button
               type="button"
-              onClick={() => scrollByPage(-1)}
+              onClick={() => embla?.scrollPrev()}
+              disabled={!ends.prev}
               aria-label={`Scroll ${label.toLowerCase()} left`}
-              className="border border-border bg-card p-2.5 text-foreground transition-colors hover:border-accent hover:text-accent"
+              className={arrow}
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
-              onClick={() => scrollByPage(1)}
+              onClick={() => embla?.scrollNext()}
+              disabled={!ends.next}
               aria-label={`Scroll ${label.toLowerCase()} right`}
-              className="border border-border bg-card p-2.5 text-foreground transition-colors hover:border-accent hover:text-accent"
+              className={arrow}
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
       </div>
-      {scrollable ? (
-        <div
-          ref={scrollerRef}
-          role="region"
-          tabIndex={0}
-          aria-label={label}
-          className="gallery-scroll -mx-1 snap-x snap-mandatory overflow-x-auto px-1 pb-2"
-        >
-          {children}
-        </div>
-      ) : (
-        <div aria-label={label} role="group">
-          {children}
+      {/* Focusable, so the row can be stepped with the arrow keys too. */}
+      <div
+        ref={viewportRef}
+        role="region"
+        tabIndex={0}
+        aria-label={label}
+        data-carousel=""
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.key === "ArrowRight") embla?.scrollNext();
+          if (e.key === "ArrowLeft") embla?.scrollPrev();
+        }}
+        className="overflow-hidden"
+      >
+        {children}
+      </div>
+      {/* Where the row is: a thin red bar that fills as it pans, shown only
+          when there is more than one screen of it. */}
+      {(ends.prev || ends.next) && (
+        <div aria-hidden="true" className="mt-3 h-0.5 bg-border">
+          <div className="h-full bg-accent" style={{ width: `${Math.max(8, progress * 100)}%` }} />
         </div>
       )}
     </div>
   );
 }
 
-/** Desktop gallery sizing: the smallest thumbnail worth stacking, the width
- *  scrolled thumbnails use, and the gap between them. */
-const THUMB_MIN = 104;
-const THUMB_TARGET = 140;
-const THUMB_GAP = 6;
-/** The strip header (h-9) and its margin (mb-2), plus the scroller's pb-2. */
-const STRIP_CHROME = 36 + 8 + 8;
-
-type Box = { width: number; height: number };
-
-/** The size of an element at desktop widths, or null on phones and where
- *  there is no layout (tests): callers then keep the swipe strip. */
-function useDesktopBox(ref: React.RefObject<HTMLElement | null>): Box | null {
-  const [box, setBox] = useState<Box | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const measure = () => {
-      const { width, height } = el.getBoundingClientRect();
-      setBox(desktop.matches && width > 0 && height > 0 ? { width, height } : null);
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    desktop.addEventListener("change", measure);
-    measure();
-    return () => {
-      observer.disconnect();
-      desktop.removeEventListener("change", measure);
-    };
-  }, [ref]);
-  return box;
-}
-
-/** Tile shapes the stacked gallery may use, as width over height. */
-const TILE_FLATTEST = 1.8;
-const TILE_TALLEST = 0.8;
-
-/** How the gallery fits its box. It stacks with the fewest columns (so the
- *  largest tiles) whose rows exactly fill the height the text gives it, with
- *  tiles no flatter or taller than the limits above; a short gallery stops at
- *  the tallest tile instead of stretching. Only when even the narrowest tiles
- *  would be too flat does it become a side scroller of square tiles, filling
- *  that height with as many rows as it can. */
-export function galleryLayout(count: number, box: Box) {
-  // Never below one small tile, so a squeezed box cannot yield a negative size.
-  const available = Math.max(THUMB_MIN, box.height - STRIP_CHROME);
-  const widthFor = (columns: number) => (box.width - (columns - 1) * THUMB_GAP) / columns;
-  for (let columns = 1; widthFor(columns) >= THUMB_MIN; columns++) {
-    const width = widthFor(columns);
-    const rows = Math.ceil(count / columns);
-    const fill = (available - (rows - 1) * THUMB_GAP) / rows;
-    if (fill <= 0 || width / fill > TILE_FLATTEST) continue;
-    return { mode: "stack" as const, columns, width, height: Math.min(fill, width / TILE_TALLEST) };
-  }
-  const columns = Math.max(2, Math.floor((box.width + THUMB_GAP) / (THUMB_TARGET + THUMB_GAP)));
-  const rows = Math.max(1, Math.floor((available + THUMB_GAP) / (widthFor(columns) + THUMB_GAP)));
-  // A single row shrinks its tiles to the height there is, rather than overflow it.
-  const size = rows === 1 ? Math.min(widthFor(columns), available) : widthFor(columns);
-  return { mode: "scroll" as const, rows, size };
-}
-
-function GalleryStrip({
-  project,
-  images,
-  onOpenImage,
-  box,
-}: {
-  project: PortfolioProject;
-  images: ProjectMediaItem[];
-  onOpenImage: (index: number) => void;
-  /** The space the text column leaves for the gallery on desktop. */
-  box: Box | null;
-}) {
-  const layout = box ? galleryLayout(images.length, box) : null;
-  const gridStyle =
-    layout?.mode === "stack"
-      ? {
-          gridTemplateColumns: `repeat(${layout.columns}, minmax(0, 1fr))`,
-          gridAutoRows: `${layout.height}px`,
-          gap: THUMB_GAP,
-        }
-      : layout?.mode === "scroll"
-        ? {
-            gridTemplateRows: `repeat(${layout.rows}, ${layout.size}px)`,
-            gridAutoColumns: `${layout.size}px`,
-            gap: THUMB_GAP,
-          }
-        : undefined;
-  const gridClass =
-    layout?.mode === "stack"
-      ? "grid"
-      : layout?.mode === "scroll"
-        ? "grid w-max grid-flow-col"
-        : // Phones: two rows scrolling sideways.
-          "grid w-max grid-flow-col grid-rows-2 gap-1.5";
-  return (
-    <ScrollStrip
-      label="Gallery"
-      count={images.length}
-      unit="image"
-      scrollable={layout?.mode !== "stack"}
-    >
-      <div className={gridClass} style={gridStyle}>
-        {images.map((media) => {
-          // The lightbox steps through image media only, so index within those.
-          const galleryIndex = (project.media ?? [])
-            .filter((m) => m.type === "image")
-            .indexOf(media);
-          return (
-            <button
-              key={media.src}
-              type="button"
-              onClick={() => onOpenImage(galleryIndex)}
-              aria-label={`View larger: ${media.alt ?? project.title}`}
-              className={`group/thumb block shrink-0 snap-start border border-border bg-card transition-colors hover:border-accent ${
-                layout ? "w-full" : "w-28 sm:w-32"
-              }`}
-            >
-              <ImageWithFallback
-                src={media.src}
-                alt={media.alt ?? project.title}
-                loading="lazy"
-                decoding="async"
-                // Top-anchored: tall page captures show their header, not their middle.
-                className={`w-full object-cover object-top transition-opacity group-hover/thumb:opacity-85 ${
-                  layout?.mode === "stack" ? "h-full" : "aspect-square"
-                }`}
-              />
-            </button>
-          );
-        })}
-      </div>
-    </ScrollStrip>
-  );
-}
+/** The films row height. */
+const ROW_HEIGHT = "h-36 sm:h-48";
 
 /** A video's width over height, read from its poster (posters are frames
  *  of the film, so they share its shape). Falls back to 16:9. */
@@ -310,18 +152,19 @@ export function videoRatio(media: ProjectMediaItem): number {
 
 function VideoStrip({ videos }: { videos: ProjectMediaItem[] }) {
   return (
-    <ScrollStrip label="Videos" count={videos.length} unit="video">
-      {/* One height for the row; each film keeps its own shape. */}
-      <div className="flex w-max items-start gap-2">
+    <ScrollStrip label="Films" count={videos.length} unit="film">
+      {/* The same height as the images; each film keeps its own shape. */}
+      <div className="flex items-start gap-2">
         {videos.map((media) => (
           <video
             key={media.src}
             src={media.src}
-            poster={media.poster}
+            poster={posterUrl(media.poster, 480)}
             controls
             preload="none"
+            aria-label={media.alt}
             style={{ aspectRatio: String(videoRatio(media)) }}
-            className="h-40 w-auto shrink-0 snap-start border border-border bg-black object-contain sm:h-44"
+            className={`w-auto shrink-0 border border-border bg-black object-contain ${ROW_HEIGHT}`}
           />
         ))}
       </div>
@@ -342,73 +185,119 @@ function StudyDetail({
   // width; the strip below keeps the supporting clips.
   const featured = media[0]?.type === "video" ? media[0] : undefined;
   const videos = media.filter((m) => m.type === "video" && m !== featured);
-  const galleryRef = useRef<HTMLDivElement>(null);
-  const galleryBox = useDesktopBox(galleryRef);
-
+  const facts: [string, string, FactWidth][] = [
+    ["Role", project.role, "role"],
+    ["Client", project.client, "client"],
+    ["Year", project.year, "short"],
+    ["Status", project.status, "short"],
+  ];
+  // The lightbox steps through every image of the study, in media order.
+  const openBySrc = (src: string) => onOpenImage(Math.max(0, images.findIndex((m) => m.src === src)));
+  const shown = storyImages(project);
+  const rest = images.filter((m) => !shown.has(m.src));
+  const headline = project.story?.headline;
+  const accent = project.story?.accent;
+  const plain = headline && accent && headline.endsWith(accent) ? headline.slice(0, -accent.length) : headline;
 
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-5">
-      {/* Every study opens on a header: the featured film where there is one,
-          otherwise the card's key image on its own dark ground. It comes
-          first at every width, so phones see it above the text. */}
-      {!featured && project.image && <StudyBanner src={project.image} />}
-      {featured && (
-        <video
-          src={featured.src}
-          poster={featured.poster}
-          controls
-          playsInline
-          preload="none"
-          aria-label={featured.alt ?? project.title}
-          className="aspect-video w-full border border-border bg-black lg:col-span-5"
-        />
+    <div className="min-w-0">
+      {/* One full-width 16:9 header for every study: the featured film where
+          there is one, otherwise the card's key image on its own dark ground.
+          The facts sit directly under it, as its caption. */}
+      <div>
+        {featured ? (
+          <video
+            src={featured.src}
+            poster={posterUrl(featured.poster, 1440)}
+            controls
+            playsInline
+            preload="none"
+            aria-label={featured.alt ?? project.title}
+            className="aspect-video w-full border border-border bg-black"
+          />
+        ) : (
+          project.image && <StudyBanner src={project.image} />
+        )}
+        {/* Each fact takes the width its content needs: Role the most, Year
+            and Status a fixed narrow cell. */}
+        <dl data-testid="study-facts" className="flex flex-wrap border-x border-b border-border bg-card">
+          {facts.map(([term, value, width]) => (
+            <div key={term} className={factCell({ width })}>
+              <dt className="label-mono text-accent">{term}</dt>
+              <dd className="mt-1.5 text-[15px] font-medium leading-snug text-foreground">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {project.tags.length > 0 && (
+          <ul aria-label="Tools and skills" className="mt-4 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <li key={tag} className={tagChip()}>
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* The opening: the study's one-line idea, large, with the summary
+          beside it behind a red rule. */}
+      <div className="mt-14 mb-12 grid items-end gap-8 sm:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+        {headline && (
+          <h3 className="text-balance text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            {plain}
+            {accent && headline.endsWith(accent) && <span className="text-accent">{accent}</span>}
+          </h3>
+        )}
+        <p
+          className={`border-l-[3px] border-accent pl-5 text-lg leading-relaxed text-foreground sm:text-[1.2rem] ${
+            headline ? "" : "lg:col-span-2 max-w-3xl"
+          }`}
+        >
+          {project.fullDescription}
+        </p>
+      </div>
+
+      <StudyChapters project={project} onOpenImage={openBySrc} />
+
+      {/* Films come before the remaining stills: the chapters have already
+          shown images, but most studies have shown no film yet. */}
+      {videos.length > 0 && (
+        <div className="mt-14">
+          <VideoStrip videos={videos} />
+        </div>
       )}
 
-      <div className="min-w-0 space-y-6 lg:col-span-3">
-        <p className="max-w-2xl leading-relaxed text-foreground/90">{project.fullDescription}</p>
-
-        {project.overlaySections.map((section) => {
-          const isOutcome = section.title === "Outcome";
-          return (
-            <div key={section.title} className={isOutcome ? "border-l-2 border-accent pl-4" : undefined}>
-              <div className="mb-2 label-mono text-accent">
-                {section.title}
-              </div>
-              <SectionBody body={section.body} emphasis={isOutcome} />
-            </div>
-          );
-        })}
-
-        <div className="flex flex-wrap gap-2 pt-1">
-          {[project.role, project.client, project.status].map((chip) => (
-            <span
-              key={chip}
-              className="border border-border bg-card px-2.5 py-1 meta-mono text-muted-foreground"
-            >
-              {chip}
+      {rest.length > 0 && (
+        <section aria-label="Inside the work" className="mt-14">
+          <div className="flex items-baseline justify-between border-b border-border pb-3">
+            <h3 className="text-2xl">Inside the work</h3>
+            <span className="meta-mono text-muted-foreground">
+              {rest.length} more {rest.length === 1 ? "image" : "images"}
             </span>
-          ))}
-        </div>
-      </div>
-
-      {/* On desktop the text sets the height: this column is laid over it
-          (absolute) so it never stretches the row. Videos sit at the foot,
-          level with the end of the text; the gallery fills the space above. */}
-      <div className="relative min-w-0 lg:col-span-2 lg:min-h-[28rem]">
-        <div className="space-y-6 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:gap-6 lg:space-y-0">
-          {images.length > 0 && (
-            <div ref={galleryRef} className="min-w-0 lg:min-h-0 lg:flex-1">
-              <GalleryStrip project={project} images={images} onOpenImage={onOpenImage} box={galleryBox} />
-            </div>
-          )}
-
-          {videos.length > 0 && (
-            <div className="min-w-0 lg:shrink-0">
-              <VideoStrip videos={videos} />
-            </div>
-          )}
-        </div>
-      </div>
+          </div>
+          {/* Columns that keep every image at its own shape. */}
+          <div className="mt-4 columns-2 gap-2 sm:columns-3 lg:columns-4">
+            {rest.map((item) => (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() => openBySrc(item.src)}
+                aria-label={`View larger: ${item.alt ?? project.title}`}
+                style={{ aspectRatio: String(Math.max(0.5, imageRatio(item.src))) }}
+                className="group/thumb mb-2 block w-full break-inside-avoid overflow-hidden border border-border bg-foreground transition-colors hover:border-accent"
+              >
+                <ImageWithFallback
+                  src={item.src}
+                  alt={item.alt ?? project.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top transition-opacity group-hover/thumb:opacity-85"
+                />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -528,12 +417,17 @@ export function Lightbox({
   index,
   onClose,
   onStep,
+  container,
 }: {
   title: string;
   images: ProjectMediaItem[];
   index: number;
   onClose: () => void;
   onStep: (delta: number) => void;
+  /** Where to portal the viewer. A study's lightbox renders inside the study
+   *  dialog, so the dialog's focus trap and outside-press handling treat it
+   *  as part of the study; elsewhere it goes to <body>. */
+  container?: HTMLElement | null;
 }) {
   const current = images[index];
   const containerRef = useRef<HTMLDivElement>(null);
@@ -548,8 +442,10 @@ export function Lightbox({
     };
     // Scroll locking belongs to whatever opened the lightbox (the study
     // overlay or the archive page), so the lightbox never touches it.
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Capture phase: the study dialog underneath consumes Escape on its way
+    // up, so the lightbox has to hear it first.
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [onClose, onStep]);
 
   if (!current) return null;
@@ -633,7 +529,7 @@ export function Lightbox({
         </p>
       )}
     </motion.div>,
-    document.body,
+    container ?? document.body,
   );
 }
 
@@ -648,7 +544,7 @@ function shortCategory(project: PortfolioProject) {
 /** Card image, served at the size each screen needs (see ResponsiveImage).
  *  Projects without an image get a quiet typographic panel so the grid
  *  rhythm holds. */
-function CardImage({ project, featured }: { project: PortfolioProject; featured: boolean }) {
+function CardImage({ project }: { project: PortfolioProject }) {
   if (!project.image) {
     return (
       <div className="flex h-full w-full items-end bg-neutral-900 p-4">
@@ -662,11 +558,11 @@ function CardImage({ project, featured }: { project: PortfolioProject; featured:
     <ImageWithFallback
       src={project.image}
       alt=""
-      loading={featured ? "eager" : "lazy"}
+      loading="lazy"
       decoding="async"
       // Card art is a logo or key image on its own dark ground, so it is
-      // contained and never cropped; the featured film still fills its frame.
-      className={`h-full w-full ${featured ? "object-cover" : "object-contain"} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+      // contained and never cropped.
+      className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
     />
   );
 }
@@ -674,14 +570,12 @@ function CardImage({ project, featured }: { project: PortfolioProject; featured:
 function StudyCard({
   project,
   index,
-  featured,
   spanTablet = false,
   onOpen,
   cardRef,
 }: {
   project: PortfolioProject;
   index: number;
-  featured: boolean;
   spanTablet?: boolean;
   onOpen: () => void;
   cardRef: (el: HTMLButtonElement | null) => void;
@@ -689,7 +583,7 @@ function StudyCard({
   const teaser = TEASERS[project.slug] ?? project.shortDescription;
 
   return (
-    <li className={featured ? "sm:col-span-2 lg:col-span-3" : spanTablet ? "sm:col-span-2 lg:col-span-1" : undefined}>
+    <li className={spanTablet ? "sm:col-span-2 lg:col-span-1" : undefined}>
       <button
         ref={cardRef}
         type="button"
@@ -700,34 +594,26 @@ function StudyCard({
         aria-label={`${project.title}, ${shortCategory(project)}, ${project.year}`}
         aria-describedby={`card-${project.slug}-teaser`}
         className={
-          featured
-            ? "group grid h-full w-full border border-border bg-card text-left transition-colors hover:border-accent lg:grid-cols-5"
-            : spanTablet
-              ? // Side by side like the featured card while it spans two
-                // columns, then stacked like the rest on desktop.
-                "group flex h-full w-full flex-col border border-border bg-card text-left transition-colors hover:border-accent sm:grid sm:grid-cols-5 lg:flex"
-              : // Every card stacks, image above text, like the featured one.
-                "group flex h-full w-full flex-col border border-border bg-card text-left transition-colors hover:border-accent"
+          spanTablet
+            ? // Side by side while it spans two tablet columns, then stacked
+              // like the rest on desktop.
+              "group flex h-full w-full flex-col border border-border bg-card text-left transition-colors hover:border-accent sm:grid sm:grid-cols-5 lg:flex"
+            : // Every card is the same size: image above text.
+              "group flex h-full w-full flex-col border border-border bg-card text-left transition-colors hover:border-accent"
         }
       >
         <div
           className={
-            featured
-              ? "aspect-video overflow-hidden bg-neutral-900 lg:col-span-3 lg:aspect-auto lg:min-h-[22rem]"
-              : // The card art is shown whole at its own 16:10 at every width,
-              // so the UNCX mark stays in its bottom-left corner.
-              `aspect-[16/10] w-full overflow-hidden bg-[#0a0c10]${spanTablet ? " sm:col-span-3 sm:self-center lg:self-auto" : ""}`
+            // The card art is shown whole at its own 16:10 at every width,
+            // so the UNCX mark stays in its bottom-left corner.
+            `aspect-[16/10] w-full overflow-hidden bg-foreground${spanTablet ? " sm:col-span-3 sm:self-center lg:self-auto" : ""}`
           }
         >
-          <CardImage project={project} featured={featured} />
+          <CardImage project={project} />
         </div>
 
         <div
-          className={
-            featured
-              ? "flex flex-col gap-1 px-4 py-3 sm:gap-3 sm:p-7 lg:col-span-2 lg:justify-center"
-              : `flex min-w-0 flex-1 flex-col gap-1 px-4 py-3 sm:gap-2 sm:p-5${spanTablet ? " sm:col-span-2 sm:justify-center lg:justify-start" : ""}`
-          }
+          className={`flex min-w-0 flex-1 flex-col gap-1 px-4 py-3 sm:gap-2 sm:p-5${spanTablet ? " sm:col-span-2 sm:justify-center lg:justify-start" : ""}`}
         >
           <div className="flex items-baseline justify-between gap-3 meta-mono">
             <span className="min-w-0 truncate text-accent">
@@ -735,23 +621,10 @@ function StudyCard({
             </span>
             <span className="shrink-0 text-muted-foreground">{project.year}</span>
           </div>
-          <h3
-            className={
-              featured
-                ? "text-lg leading-snug text-foreground transition-colors group-hover:text-accent sm:text-2xl md:text-3xl"
-                : "text-lg leading-snug text-foreground transition-colors group-hover:text-accent sm:text-xl"
-            }
-          >
+          <h3 className="text-lg leading-snug text-foreground transition-colors group-hover:text-accent sm:text-xl">
             {project.title}
           </h3>
-          <p
-            id={`card-${project.slug}-teaser`}
-            className={
-              featured
-                ? "text-sm leading-snug text-muted-foreground sm:leading-relaxed md:text-base"
-                : "text-sm leading-snug text-muted-foreground sm:leading-relaxed"
-            }
-          >
+          <p id={`card-${project.slug}-teaser`} className="text-sm leading-snug text-muted-foreground sm:leading-relaxed">
             {teaser}
           </p>
           <span
@@ -770,47 +643,39 @@ function StudyCard({
  * takes the image's own ratio, capped at the old banner height and centred,
  * so marks drawn into a corner of the art stay in the banner's corner. */
 function StudyBanner({ src }: { src: string }) {
-  const meta = imageVariants(src);
-  if (!meta) {
-    return (
-      <div className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-border bg-[#0a0c10] sm:aspect-[5/2] lg:col-span-5 lg:aspect-[3/1]">
-        <ImageWithFallback src={src} alt="" decoding="async" className="h-full w-full object-contain" />
-      </div>
-    );
-  }
-  const style: CSSProperties & { "--banner-ratio": number } = {
-    aspectRatio: `${meta.w} / ${meta.h}`,
-    "--banner-ratio": meta.w / meta.h,
-  };
   return (
-    <div className="lg:col-span-5">
-      <div
-        data-testid="study-banner"
-        style={style}
-        className="mx-auto w-full max-w-[calc(100%*var(--banner-ratio)/1.6)] overflow-hidden border border-border bg-[#0a0c10] sm:max-w-[calc(100%*var(--banner-ratio)/2.5)] lg:max-w-[calc(100%*var(--banner-ratio)/3)]"
-      >
-        <ImageWithFallback src={src} alt="" decoding="async" className="h-full w-full object-contain" />
-      </div>
+    <div
+      data-testid="study-banner"
+      className="aspect-video w-full overflow-hidden border border-border bg-foreground"
+    >
+      <ImageWithFallback src={src} alt="" decoding="async" className={`h-full w-full ${tileFit(src)}`} />
     </div>
   );
 }
 
+/** A study opens in a base-ui Dialog: it traps focus, locks the page behind
+ *  it, and closes on Escape or a press on the scrim. The URL owns whether it
+ *  is open, so the dialog is always rendered open and closing goes through
+ *  `onClose`, which steps the history back. */
 function StudyOverlay({
   project,
   index,
   lightboxOpen,
   onClose,
   onOpenImage,
+  renderLightbox,
 }: {
   project: PortfolioProject;
   index: number;
   lightboxOpen: boolean;
   onClose: () => void;
   onOpenImage: (index: number) => void;
+  /** The image viewer, portalled into the dialog so it counts as inside it. */
+  renderLightbox: (container: HTMLElement | null) => ReactNode;
 }) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const titleId = `study-${project.slug}-title`;
+  const [popup, setPopup] = useState<HTMLDivElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   usePageMeta({
     title: `${project.title} - Stephen Howe`,
@@ -818,105 +683,70 @@ function StudyOverlay({
     path: `/?study=${project.slug}`,
   });
 
-  // Hold the page still behind the overlay. Restore to the stylesheet default
-  // rather than a captured value so a re-run can never leave it locked.
-  // Locking <html> as well as <body> is what stops background scroll on iOS
-  // Safari, which ignores overflow on <body> alone.
-  useEffect(() => {
-    const roots = [document.documentElement, document.body];
-    for (const el of roots) el.style.overflow = "hidden";
-    return () => {
-      for (const el of roots) el.style.overflow = "";
-    };
-  }, []);
-
   // A new study always starts at its top.
   useEffect(() => {
-    if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
+    if (viewportRef.current) viewportRef.current.scrollTop = 0;
   }, [project.slug]);
 
+  // Chromium's native video controls stop keydown before it reaches the
+  // document, where the dialog listens for Escape, so Escape from a film is
+  // also heard on the popup in the capture phase.
   useEffect(() => {
-    const panel = panelRef.current;
-    const onKey = (e: KeyboardEvent) => {
-      // The lightbox sits above the overlay and handles its own keys.
-      if (lightboxOpen) return;
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      // Keep keyboard focus inside the dialog.
-      trapTab(e, panelRef.current);
+    if (!popup) return;
+    const onCapture = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !lightboxOpen && e.target instanceof HTMLVideoElement) onClose();
     };
-    // Chromium's native video controls stop keydown before it bubbles to the
-    // window, so Escape is also heard on the panel in the capture phase. The
-    // window listener skips Escape from inside the panel so it fires once.
-    const onPanelCapture = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !lightboxOpen) onClose();
-    };
-    const onWindow = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && e.target instanceof Node && panel?.contains(e.target)) return;
-      onKey(e);
-    };
-    panel?.addEventListener("keydown", onPanelCapture, true);
-    window.addEventListener("keydown", onWindow);
-    return () => {
-      panel?.removeEventListener("keydown", onPanelCapture, true);
-      window.removeEventListener("keydown", onWindow);
-    };
-  }, [lightboxOpen, onClose]);
+    popup.addEventListener("keydown", onCapture, true);
+    return () => popup.removeEventListener("keydown", onCapture, true);
+  }, [popup, lightboxOpen, onClose]);
 
-  // Portalled to <body> for the same reason as the lightbox: inside `main`
-  // (z-10) it would sit under the fixed site header (z-50).
-  return createPortal(
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.2 }}
-      ref={scrollerRef}
-      className="fixed inset-0 z-[150] overflow-y-auto overscroll-contain bg-neutral-900/70"
+  return (
+    <Dialog.Root
+      open
+      onOpenChange={(open) => {
+        // While the lightbox is up it handles its own Escape and clicks.
+        if (!open && !lightboxOpen) onClose();
+      }}
     >
-      <div
-        className="flex min-h-full items-start justify-center sm:p-6 lg:p-10"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) onClose();
-        }}
-      >
-        <motion.div
-          ref={panelRef}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={titleId}
-          initial={{ y: 16, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.28, ease: [0.25, 0.8, 0.3, 1] }}
-          className="relative min-h-screen w-full max-w-5xl border-border bg-background shadow-2xl sm:min-h-0 sm:border"
+      <Dialog.Portal>
+        <Dialog.Viewport
+          ref={viewportRef}
+          className="fixed inset-0 z-[150] overflow-y-auto overscroll-contain bg-neutral-900/70 transition-opacity duration-200 data-[starting-style]:opacity-0"
         >
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-background px-5 py-4 sm:px-8">
-            <div className="min-w-0">
-              <div className="meta-mono text-accent">
-                {indexLabel(index)} · {shortCategory(project)} · {project.year}
+          {/* The margin lives here, not on the scrolling viewport: padding on
+              the scroller would hold the sticky title bar that far down, with
+              the study showing through above it. */}
+          <div className="min-h-full sm:p-6 lg:p-10">
+          <Dialog.Popup
+            ref={setPopup}
+            initialFocus={closeRef}
+            finalFocus={false}
+            className="relative mx-auto min-h-screen w-full max-w-5xl border-border bg-background shadow-2xl transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.25,0.8,0.3,1)] data-[starting-style]:translate-y-4 data-[starting-style]:opacity-0 sm:min-h-0 sm:border"
+          >
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-background px-5 py-4 sm:px-8">
+              <div className="min-w-0">
+                <div className="meta-mono text-accent">
+                  {indexLabel(index)} · {shortCategory(project)}
+                </div>
+                <Dialog.Title className="mt-1 text-2xl md:text-3xl">{project.title}</Dialog.Title>
               </div>
-              <h2 id={titleId} className="mt-1 text-2xl md:text-3xl">
-                {project.title}
-              </h2>
+              <Dialog.Close
+                ref={closeRef}
+                className="inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+              >
+                <X className="h-4 w-4" />
+                Close
+              </Dialog.Close>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              autoFocus
-              className="inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-            >
-              <X className="h-4 w-4" />
-              Close
-            </button>
+            <div className="px-5 py-7 sm:px-8 sm:py-9">
+              <StudyDetail project={project} onOpenImage={onOpenImage} />
+            </div>
+            {renderLightbox(popup)}
+          </Dialog.Popup>
           </div>
-          <div className="px-5 py-7 sm:px-8 sm:py-9">
-            <StudyDetail project={project} onOpenImage={onOpenImage} />
-          </div>
-        </motion.div>
-      </div>
-    </motion.div>,
-    document.body,
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
@@ -1004,7 +834,7 @@ export function WorkIndex() {
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <h2 className="text-3xl md:text-4xl">Selected work</h2>
           <span className="label-mono text-muted-foreground">
-            2021-2026 · {portfolioProjects.length} projects
+            2018-2026 · {portfolioProjects.length} projects
           </span>
         </div>
         <p className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
@@ -1018,10 +848,9 @@ export function WorkIndex() {
               key={project.slug}
               project={project}
               index={index}
-              featured={index === 0}
-              // Between 640 and 1023 the grid has two columns under the
-              // full-width featured card; an odd card out spans both.
-              spanTablet={index > 0 && index === portfolioProjects.length - 1 && index % 2 === 1}
+              // Between 640 and 1023 the grid has two columns; an odd card
+              // out spans both.
+              spanTablet={index === portfolioProjects.length - 1 && index % 2 === 0}
               onOpen={() => openStudy(project.slug)}
               cardRef={(el) => {
                 cardRefs.current[project.slug] = el;
@@ -1050,20 +879,21 @@ export function WorkIndex() {
           lightboxOpen={lightbox !== null}
           onClose={closeStudy}
           onOpenImage={(imageIndex) => openLightbox(openProject.slug, imageIndex)}
-        />
-      )}
-
-      {/* Rendered outside any exit animation deliberately: an exit here could
-          leave a fully transparent, click-blocking overlay mounted if the exit
-          never completed. Mount/unmount is unconditional; only the entry is
-          animated. */}
-      {lightbox && lightboxProject && (
-        <Lightbox
-          title={lightboxProject.title}
-          images={(lightboxProject.media ?? []).filter((m) => m.type === "image")}
-          index={lightbox.index}
-          onClose={closeLightbox}
-          onStep={stepLightbox}
+          renderLightbox={(container) =>
+            // Mounted and unmounted outright, never left mid-exit: a stalled
+            // exit could leave a transparent, click-blocking layer behind.
+            lightbox &&
+            lightboxProject && (
+              <Lightbox
+                title={lightboxProject.title}
+                images={(lightboxProject.media ?? []).filter((m) => m.type === "image")}
+                index={lightbox.index}
+                onClose={closeLightbox}
+                onStep={stepLightbox}
+                container={container}
+              />
+            )
+          }
         />
       )}
     </section>

@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 project_kind: product
-updated: 2026-11-15
+updated: 2026-11-20
 ---
 
 # ONBOARDING
@@ -77,7 +77,6 @@ use the server-only variable in client mode.
 ## Active Content Areas
 
 - Solana Diary
-- AI Portfolio System
 - Noticia Lingo
 - Badger Club
 - UNCX Video & 3D System
@@ -85,6 +84,9 @@ use the server-only variable in client mode.
 - UNCX Academy
 - UNCX Unified Menu
 - UNCX App Prototyping
+- Sapien
+- Tombland
+- Switch Studios Blackjack
 
 ## Notes
 

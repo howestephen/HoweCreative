@@ -1,10 +1,334 @@
 [
   {
+    "slug": "uncx-before-the-rebrand",
+    "title": "Pre-rebrand UNCX",
+    "era": "2021 - 2024",
+    "disciplines": "Brand / 3D / Motion",
+    "summary": "The earlier stages of the UNCX brand, when I was its whole design department. Unicrypt became UNCX Network in late 2022 with a new logo on the existing brand; through 2023 and 2024 I updated the look myself, with glass and chrome 3D and heavier type, before the full rebrand that followed.",
+    "credit": "Brand, 3D, motion and edit by Stephen Howe as sole designer at Unicrypt, later UNCX Network. Each piece is labelled with its period.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/v3-promo.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg",
+        "alt": "Lockers v3 promo film, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.poster.jpg",
+        "alt": "Product spotlight film: liquidity lockers, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/staking-and-farming.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/staking-and-farming.poster.jpg",
+        "alt": "Product spotlight film: staking and farming, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/roadmap-timeline.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/roadmap-timeline.poster.jpg",
+        "alt": "Roadmap film with 3D product icons, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/v2-teaser.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/v2-teaser.poster.jpg",
+        "alt": "UNCX v2 teaser film, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/telos-integration.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/telos-integration.poster.jpg",
+        "alt": "Telos integration film, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/the-graph-partnership.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/the-graph-partnership.poster.jpg",
+        "alt": "The Graph partnership announcement film, square format, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/token-minter-announcement.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/token-minter-announcement.poster.jpg",
+        "alt": "Token minter launch announcement film, square format, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.poster.jpg",
+        "alt": "Stealth launch app announcement film, square format, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/glass-lock-ad.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/glass-lock-ad.poster.jpg",
+        "alt": "Glass lock advert, square format, UNCX Network brand update, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/ethcc-2024.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/ethcc-2024.poster.jpg",
+        "alt": "EthCC 2024 glitch animation, square format, UNCX Network brand update, 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/erc404.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/erc404.poster.jpg",
+        "alt": "ERC-404 chrome coin loop, square format, UNCX Network brand update, 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.poster.jpg",
+        "alt": "Time To Lock Liquidity: an early experiment in AI animation, made in ComfyUI"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/v2-migration-promo.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/v2-migration-promo.poster.jpg",
+        "alt": "Lockers v2 migration promo film, first UNCX Network brand, 2022 to 2023"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/token2049.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/token2049.poster.jpg",
+        "alt": "Token2049 event film, first UNCX Network brand, 2023"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/eoy-statistics.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/eoy-statistics.poster.jpg",
+        "alt": "2023 end of year statistics film, first UNCX Network brand, 2022 to 2023"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.poster.jpg",
+        "alt": "Avalanche launch announcement film, Unicrypt, 2022"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/staking-promo.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/staking-promo.poster.jpg",
+        "alt": "Staking launch teaser film, Unicrypt, 2021 to 2022"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.poster.jpg",
+        "alt": "Dogechain launch teaser film, Unicrypt, 2022"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/staking-walkthrough.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/staking-walkthrough.poster.jpg",
+        "alt": "How to stake UNCX: app walkthrough film, portrait format, Unicrypt, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-first-rebrand/nft-minter-3d.webp",
+        "alt": "3D NFT minter illustration, UNCX Network, 2023"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-first-rebrand/ethcc-paris-2023.webp",
+        "alt": "EthCC Paris event graphic, first UNCX Network brand, 2023"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-first-rebrand/consensus.webp",
+        "alt": "Consensus 2023 event graphic, first UNCX Network brand, 2023"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-first-rebrand/arbitrum-launch.webp",
+        "alt": "Arbitrum launch announcement graphic, first UNCX Network brand, 2022 to 2023"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-first-rebrand/goerli-testnet-uncx.webp",
+        "alt": "Goerli testnet integration graphic, first UNCX Network brand, 2022 to 2023"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/goerli-testnet-unicrypt.webp",
+        "alt": "Goerli testnet integration graphic, Unicrypt, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/staking-rewards-in-uncx.webp",
+        "alt": "Staking rewards announcement graphic, Unicrypt, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/the-graph-marketplace.webp",
+        "alt": "The Graph marketplace announcement graphic, Unicrypt, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/dogechain-presale.webp",
+        "alt": "Dogechain presale announcement graphic, Unicrypt, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/ama-cheesus.webp",
+        "alt": "AMA announcement graphic, Unicrypt, 2022"
+      }
+    ],
+    "cover": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg"
+  },
+  {
+    "slug": "streamm",
+    "title": "StreAMM",
+    "era": "2022",
+    "disciplines": "Logo design / 3D",
+    "summary": "Logo design and 3D logo renders for StreAMM, a brand UNCX worked with.",
+    "credit": "Logo and 3D renders by Stephen Howe. Final marks only.",
+    "media": [
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-3d-hexagon.webp",
+        "alt": "StreAMM logo as a 3D hexagon"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-3d-button.webp",
+        "alt": "StreAMM logo as a 3D button"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-3d-circle.webp",
+        "alt": "StreAMM logo cut into a 3D disc on a mesh backing"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-3d-s.webp",
+        "alt": "StreAMM S mark as a free-standing 3D form"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-3d-s-2.webp",
+        "alt": "StreAMM S mark as a free-standing 3D form, smoother finish"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-stacked.webp",
+        "alt": "StreAMM stacked logo",
+        "aside": true
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-horizontal.webp",
+        "alt": "StreAMM horizontal logo",
+        "aside": true
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/streamm/logo-icon.webp",
+        "alt": "StreAMM icon on its own",
+        "aside": true
+      }
+    ],
+    "cover": "/earlier-work/streamm/logo-3d-hexagon.webp"
+  },
+  {
+    "slug": "kaleio",
+    "title": "Kaleio",
+    "era": "Freelance",
+    "disciplines": "Motion / 3D / Video",
+    "summary": "A promotional film for Kaleio.",
+    "credit": "Film by Stephen Howe. The Kaleio logo and brand are the client's own.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/kaleio/kaleio-promo.mp4",
+        "poster": "/earlier-work/kaleio/kaleio-promo.poster.jpg",
+        "alt": "Kaleio promotional film"
+      }
+    ],
+    "cover": "/earlier-work/kaleio/kaleio-promo.poster.jpg"
+  },
+  {
+    "slug": "mide-video",
+    "title": "Míde Houlihan - Scarecrow video",
+    "era": "2019 - 2020",
+    "disciplines": "Filming / Editing / Music video",
+    "summary": "A video promoting Míde Houlihan, an artist I met in Ireland and liked, made at short notice on a whim.",
+    "credit": "Filmed and edited by Stephen Howe. Shown as frames from the finished film.",
+    "media": [
+      {
+        "type": "image",
+        "src": "/earlier-work/mide-video/frame-01.webp",
+        "alt": "Mide video frame, opening"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/mide-video/frame-05.webp",
+        "alt": "Mide video frame, second scene"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/mide-video/frame-03.webp",
+        "alt": "Mide video frame"
+      }
+    ],
+    "cover": "/earlier-work/mide-video/frame-03.webp"
+  },
+  {
+    "slug": "a-walk-to-stoke-park",
+    "title": "A Walk To Stoke Park",
+    "era": "2017",
+    "disciplines": "Filming / Editing",
+    "summary": "A short travel film, shot and edited as a personal project.",
+    "credit": "Filmed and edited by Stephen Howe.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/stoke-park/a-walk-to-stoke-park.mp4",
+        "poster": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg",
+        "alt": "A Walk To Stoke Park, travel film, 2017"
+      }
+    ],
+    "cover": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg"
+  },
+  {
+    "slug": "chalet-chardons-host-training",
+    "title": "Chalet Chardons host training",
+    "era": "2018",
+    "disciplines": "Video production / Digital training",
+    "summary": "A second project for the same chalet company: three training films for hosts on cleaning bedrooms and bathrooms, making beds and setting rooms up for guests. All three films are shown in full.",
+    "credit": "Made with a member of the Chalet Chardons host team, who demonstrates each task. Filming, editing and motion graphics by Stephen Howe.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.mp4",
+        "poster": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.poster.jpg",
+        "alt": "Host training film: the daily bedroom clean, from the cleaning kit to a finished room"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/chalet-chardons-host-training/daily-bathroom-clean.mp4",
+        "poster": "/earlier-work/chalet-chardons-host-training/daily-bathroom-clean.poster.jpg",
+        "alt": "Host training film: the daily bathroom clean, shower, basin, toilet and floor"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/chalet-chardons-host-training/how-to-make-a-bed.mp4",
+        "poster": "/earlier-work/chalet-chardons-host-training/how-to-make-a-bed.poster.jpg",
+        "alt": "Host training film: how to make a bed properly, finished with rolled towels"
+      }
+    ],
+    "cover": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.poster.jpg"
+  },
+  {
     "slug": "chalet-chardons",
-    "title": "Chalet Chardons",
+    "title": "Chalet Chardons chef training",
     "era": "2017",
     "disciplines": "Video production / Digital training",
-    "summary": "Turning a week of kitchen operations into a reusable digital training course. I filmed, edited and produced the video and web delivery, with a later expansion into housekeeping training.",
+    "summary": "Turning a week of kitchen operations into a reusable digital training course. I filmed, edited and produced the video and web delivery. The clips are short passages from the course films.",
     "credit": "Content and recipes by head chef Maciek 'Magic' Dolasinski. Filming, editing, motion graphics and website by Stephen Howe.",
     "media": [
       {
@@ -14,9 +338,52 @@
         "alt": "Chef training project retrospective, 2017"
       },
       {
+        "type": "video",
+        "src": "/earlier-work/chalet-chardons/clip-head-chef.mp4",
+        "poster": "/earlier-work/chalet-chardons/clip-head-chef.poster.jpg",
+        "alt": "Clip from the course introduction: head chef Maciek talking to the camera"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/chalet-chardons/clip-store-room.mp4",
+        "poster": "/earlier-work/chalet-chardons/clip-store-room.poster.jpg",
+        "alt": "Clip from the stores and fridges film: the store room shelves, with on-screen store room advice"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/chalet-chardons/clip-cake-mix.mp4",
+        "poster": "/earlier-work/chalet-chardons/clip-cake-mix.poster.jpg",
+        "alt": "Clip from the course: making the cake mix"
+      },
+      {
         "type": "image",
-        "src": "/earlier-work/chalet-chardons/website.webp",
-        "alt": "Archived Chalet Chardons website"
+        "src": "/earlier-work/chalet-chardons/christmas-banner.webp",
+        "alt": "Website carousel banner: a white Christmas at Chardons"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/chalet-chardons/late-season-bargains.webp",
+        "alt": "Website carousel banner: late season bargains"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/chalet-chardons/january-offer-banner.webp",
+        "alt": "Website carousel banner: January sale"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/chalet-chardons/summer-banner.webp",
+        "alt": "Website carousel banner: summer in Tignes"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/chalet-chardons/chalet-page-banner.webp",
+        "alt": "Website carousel banner: chalets from budget to luxury"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/chalet-chardons/tripadvisor-carousel.webp",
+        "alt": "Website carousel banner: TripAdvisor rankings"
       }
     ],
     "cover": "/earlier-work/chalet-chardons/chef-training-poster.jpg"
@@ -29,6 +396,18 @@
     "summary": "Interface and page-layout work for a wellness marketplace, alongside ongoing web management and user-experience improvements for international leisure clients.",
     "credit": "Freelance interface and graphic design. Shown as historical project material.",
     "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/book-your-wellness/animated-logo.mp4",
+        "poster": "/earlier-work/book-your-wellness/animated-logo.poster.jpg",
+        "alt": "Book Your Wellness animated logo"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/book-your-wellness/booking-walkthrough.mp4",
+        "poster": "/earlier-work/book-your-wellness/booking-walkthrough.poster.jpg",
+        "alt": "Book Your Wellness booking walkthrough, from search to a retreat page"
+      },
       {
         "type": "image",
         "src": "/earlier-work/book-your-wellness/signup-page.webp",
@@ -73,23 +452,8 @@
     "media": [
       {
         "type": "image",
-        "src": "/earlier-work/burger-theory/homepage.webp",
-        "alt": "Burger Theory website: home"
-      },
-      {
-        "type": "image",
         "src": "/earlier-work/burger-theory/about.webp",
         "alt": "Burger Theory website: about"
-      },
-      {
-        "type": "image",
-        "src": "/earlier-work/burger-theory/menu.webp",
-        "alt": "Burger Theory website: menu"
-      },
-      {
-        "type": "image",
-        "src": "/earlier-work/burger-theory/locations.webp",
-        "alt": "Burger Theory website: locations"
       },
       {
         "type": "image",
@@ -100,6 +464,21 @@
         "type": "image",
         "src": "/earlier-work/burger-theory/events.webp",
         "alt": "Burger Theory website: events"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/burger-theory/locations.webp",
+        "alt": "Burger Theory website: locations"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/burger-theory/menu.webp",
+        "alt": "Burger Theory website: menu"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/burger-theory/homepage.webp",
+        "alt": "Burger Theory website: home"
       },
       {
         "type": "image",
@@ -116,6 +495,7 @@
   },
   {
     "slug": "hot-biscuit",
+    "density": "dense",
     "title": "Hot Biscuit",
     "era": "2011 - 2012",
     "disciplines": "Graphic design / Music / Events",
@@ -129,11 +509,6 @@
       },
       {
         "type": "image",
-        "src": "/earlier-work/hot-biscuit/sidewinder-listings.webp",
-        "alt": "Sidewinder December event listings"
-      },
-      {
-        "type": "image",
         "src": "/earlier-work/hot-biscuit/xuma-listings.webp",
         "alt": "Xuma August event listings"
       },
@@ -141,6 +516,136 @@
         "type": "image",
         "src": "/earlier-work/hot-biscuit/sidewinder-flyer.webp",
         "alt": "Sidewinder promotional flyer"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-listings.webp",
+        "alt": "Sidewinder December event listings"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/hot-biscuit-fridays.webp",
+        "alt": "Hot Biscuit Fridays poster for Sidewinder, with a cartoon biscuit character"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-july-listings.webp",
+        "alt": "Sidewinder July listings in black and white"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/xuma-july-listings.webp",
+        "alt": "Xuma July event listings in a gilt frame on red wallpaper"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/jazzman.webp",
+        "alt": "Jazzman Gerald poster for The Fortune Of War, with a photo collage of records"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-september-listings.webp",
+        "alt": "Sidewinder September listings with ink drawings of birds"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/derriere.webp",
+        "alt": "Derriere live night poster for Sidewinder"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/fip-djs-from-paris.webp",
+        "alt": "FIP DJs from Paris poster for Sidewinder and The Fortune Of War"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/ice-cream-beats.webp",
+        "alt": "Ice Cream Beats launch night poster for Sidewinder"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-october-listings.webp",
+        "alt": "Sidewinder October listings with a fox drawing"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/halloween.webp",
+        "alt": "Halloween at the Sidewinder poster"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-november-listings.webp",
+        "alt": "Sidewinder November listings"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/stac-wah-wah-45s.webp",
+        "alt": "Wah Wah 45s label showcase poster featuring Stac"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/bbe-records-night.webp",
+        "alt": "BBE Records night poster for Sidewinder"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/turin-brakes-early-version.webp",
+        "alt": "Earlier version of the Turin Brakes concert poster"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-christmas-opening-times.webp",
+        "alt": "Sidewinder festive season opening times"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/new-years-eve.webp",
+        "alt": "Sidewinder New Year's Eve residents party poster"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-january-listings.webp",
+        "alt": "Sidewinder January listings"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/happy-mondays.webp",
+        "alt": "Happy Mondays drinks offer poster for Sidewinder"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/spotify-saturdays.webp",
+        "alt": "Spotify Saturdays playlist competition poster for Sidewinder"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/retro-games-night.webp",
+        "alt": "Old school games night poster for Sidewinder"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/weekly-events.webp",
+        "alt": "Sidewinder weekly events, four nights on one sheet"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/sidewinder-weekly-programme.webp",
+        "alt": "Sidewinder weekly programme, Monday to Sunday"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/mothers-day.webp",
+        "alt": "Mother's Day Sunday roast menu poster for Sidewinder"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/st-patricks-day.webp",
+        "alt": "Sidewinder St Patrick's Day poster"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/hot-biscuit/open-mic-nights.webp",
+        "alt": "Sidewinder open mic nights poster with a drawing of two guitarists"
       }
     ],
     "cover": "/earlier-work/hot-biscuit/turin-brakes.webp"
@@ -154,9 +659,10 @@
     "credit": "Design and editorial work by Stephen Howe as Brand Manager. This selection shows surviving print and promotional material.",
     "media": [
       {
-        "type": "image",
-        "src": "/earlier-work/412-promotions/play-and-display.webp",
-        "alt": "Play and Display promotional design"
+        "type": "video",
+        "src": "/earlier-work/412-promotions/amar-graffiti.mp4",
+        "poster": "/earlier-work/412-promotions/amar-graffiti.poster.jpg",
+        "alt": "Amar graffiti film for 412 Promotions"
       },
       {
         "type": "image",
@@ -172,8 +678,41 @@
         "type": "image",
         "src": "/earlier-work/412-promotions/kung-fu.webp",
         "alt": "Kung Fu vs 412 poster"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/412-promotions/play-and-display.webp",
+        "alt": "Play and Display promotional design"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/412-promotions/shop-flyer.webp",
+        "alt": "412 shop flyer: get fashion, get music, get art, with the online shop features"
       }
     ],
     "cover": "/earlier-work/412-promotions/play-and-display.webp"
+  },
+  {
+    "slug": "early-films",
+    "title": "Early films",
+    "era": "2005 - 2009",
+    "disciplines": "Filming / Editing / Documentary",
+    "summary": "Films from university, shown as they were made.",
+    "credit": "Group projects; each contribution is credited in the film.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/early-films/explosion-museum.mp4",
+        "poster": "/earlier-work/early-films/explosion-museum.poster.jpg",
+        "alt": "Explosion Museum, university film"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/early-films/portsmouth-library.mp4",
+        "poster": "/earlier-work/early-films/portsmouth-library.poster.jpg",
+        "alt": "New Portsmouth University Library, university film"
+      }
+    ],
+    "cover": "/earlier-work/early-films/explosion-museum.poster.jpg"
   }
 ]

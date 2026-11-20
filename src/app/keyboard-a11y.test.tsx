@@ -90,7 +90,7 @@ describe("keyboard and screen reader fixes (WP-11)", () => {
 
   it("makes each gallery scroller focusable and labelled (C-9)", () => {
     renderRoutes("/?study=quiver");
-    const scrollers = document.querySelectorAll(".gallery-scroll");
+    const scrollers = document.querySelectorAll("[data-carousel]");
     expect(scrollers.length).toBeGreaterThan(0);
     for (const el of scrollers) {
       expect(el).toHaveAttribute("tabindex", "0");

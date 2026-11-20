@@ -125,12 +125,31 @@ No state = no ship.
 
 - (2 to 3 bullet rules for writing  -  e.g. "second person", "no jargon", "sentence case")
 
+### This project's layers (20 November 2026, chosen with `pick-ui-library`)
+
+| Layer | Pick | Why | Alternative |
+| --- | --- | --- | --- |
+| Dialogs | `@base-ui/react` Dialog | Tested focus trap, scroll lock, Escape and outside-press for the study overlay | Radix Dialog |
+| Carousels | `embla-carousel-react` (off the curated list, which has none) | Drag, swipe and arrows for the study's image and film rows, unstyled | Keen Slider |
+| Variants | `class-variance-authority` + `clsx` | One typed definition per block type (`src/app/concept/study-styles.ts`) | Plain Tailwind strings |
+| Motion | `motion` (already installed) | Lightbox and page entries; the study dialog uses base-ui's starting-style transitions | CSS only |
+| Icons | `lucide-react` | Already installed | none |
+
+Visual rule: the site is hard-edged blocks. Bordered panels on the card
+ground, tags as bordered chips, one inverted block per study (the Outcome).
+Fix layout problems inside that system, never by removing the blocks.
+
 ### Component inventory
 
-Track components as they emerge. Keep this list minimal at L1.
+- Study opening  -  the study's headline in Fraunces, closing words in red, beside its summary behind a red rule
+- Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block
+- Fact cell (`factCell`)  -  Role (spare width), Client (medium), Year and Status (fixed narrow) under the header
+- Tag chip (`tagChip`)  -  a red-tinted chip for a tool or skill
+- Inside the work  -  every image the chapters do not show, in columns at its own shape
+- Film row (`ScrollStrip`)  -  an Embla carousel of films at one height, with arrows and a position bar
 
-- (name)  -  (one-line purpose)
-- (name)  -  (one-line purpose)
+Brand black: dark grounds (cards, banners, image wells, the result block) use
+the foreground colour `#191714`, not a separate near-black.
 
 ---
 
