@@ -133,6 +133,13 @@
           "--",
           "--maxWorkers=2"
         ],
+        "changed_command": [
+          "npm",
+          "run",
+          "ci:changed",
+          "--",
+          "{files}"
+        ],
         "covers": [
           "src/**",
           "api/**",
