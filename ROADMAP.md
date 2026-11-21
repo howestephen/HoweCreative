@@ -28,9 +28,9 @@ Open:
   still calls the retired `code_evidence_check.py`). After that only two
   branches stay open, untouched until Stephen is happy with them:
   `codex/creative-technologist-portfolio` (the creative technologist
-  redesign with the face animation) and the 3D design branch, taken to be
-  `claude/showreel-redesign` (confirm with Stephen). They are dealt with
-  after the retrofit.
+  redesign with the face animation) and `claude/showreel-redesign` (the 3D
+  design, confirmed 21 November 2026). They are dealt with after the
+  retrofit.
 
 - [ ] **Next.** Retire the deferrals one by one; when none is left,
   `check-code-quality.mjs` can replace the project's `check` script. First: the `any` in
