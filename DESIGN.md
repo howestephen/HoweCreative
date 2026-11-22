@@ -162,6 +162,9 @@ the foreground colour `#191714`, not a separate near-black.
   the introduction by 55 ms. The CV heading is static in print.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.
+- On phone widths, rows reveal over 340 ms and the study slides up 44 px
+  over 360 ms. Browsers without stylable disclosure content use the panel
+  opening animation.
 
 ---
 

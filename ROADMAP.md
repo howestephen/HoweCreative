@@ -123,8 +123,9 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [ ] Design pass, one stage at a time with Stephen's review after each:
   interaction polish is ready for review on the preview. Native archive rows
   expand and collapse smoothly, study dialogs ease in and out, and the home,
-  archive and CV have shorter entrances and button feedback. The CV actions
-  fit at 320 px. The accessibility audit and Stephen's full copy review follow.
+  archive and CV have entrances and button feedback. Phone widths use a
+  longer archive reveal and a larger study slide. The CV actions fit at
+  320 px. The accessibility audit and Stephen's full copy review follow.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
