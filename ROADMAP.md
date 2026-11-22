@@ -137,9 +137,13 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   change, including the marketing stills chosen for the rebrand study.
 - [S] Set a Deployment Retention policy in the Vercel project settings
   before the films are pushed, so old deployments are deleted automatically.
-- [S] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in
+- [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in
   Portfolio Assets: it is in the 17 November index (38 frames) but no longer
-  in the folder. Possibly deleted on purpose; confirm (raised 21 November).
+  in the folder. Settled 22 November 2026: Stephen moved it to the Bin on
+  purpose. It held single preview frames of product renders (lock and logo
+  rotations, vesting-wallet scenes, xTrend logomark, token minter), not
+  finished work, and nothing on the site uses it. Re-index before relying
+  on the CSV.
 - [S] Supply the UNCX marketing graphic that uses the node-cubes transfer
   render (May 2024) with text: Portfolio Assets holds only the bare renders,
   and no Marketing, announcement or film file matches (searched 21 November).
