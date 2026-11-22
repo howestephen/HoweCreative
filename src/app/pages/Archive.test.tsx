@@ -64,6 +64,29 @@ describe("Archive", () => {
     expect(pause).toHaveBeenCalledOnce();
   });
 
+  it("releases a closing panel so the browser can reveal it again", () => {
+    vi.stubGlobal("CSS", { supports: () => true });
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    try {
+      renderAt("/archive");
+      const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
+      const summary = row.querySelector("summary")!;
+      const panel = row.querySelector<HTMLElement>(".archive-panel")!;
+      fireEvent.click(summary);
+      fireEvent.click(summary);
+      expect(row).toHaveAttribute("data-closing");
+      expect(panel.inert).toBe(true);
+
+      const finished = new Event("animationend", { bubbles: true });
+      Object.assign(finished, { animationName: "archive-collapse" });
+      fireEvent(panel, finished);
+      expect(row).not.toHaveAttribute("data-closing");
+      expect(panel.inert).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("puts beside the stills only the films they are tall enough for, the rest beneath", () => {
     renderAt("/archive");
     const row = screen.getByRole("heading", { name: "First UNCX rebrand" }).closest("details")!;

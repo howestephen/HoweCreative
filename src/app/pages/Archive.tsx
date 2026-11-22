@@ -333,6 +333,11 @@ function MediaGrid({
   );
 }
 
+const setRowClosing = (row: HTMLDetailsElement, closing: boolean) => {
+  row.toggleAttribute("data-closing", closing);
+  if (row.lastElementChild instanceof HTMLElement) row.lastElementChild.inert = closing;
+};
+
 function Row({
   year,
   title,
@@ -358,11 +363,6 @@ function Row({
         }
         onToggle();
       }}
-      onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget && event.animationName === "archive-collapse") {
-          event.currentTarget.removeAttribute("data-closing");
-        }
-      }}
     >
       <summary className="group/summary grid cursor-pointer list-none grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
         {/* On phones a two-line date spans both lines, so the disciplines sit tight under the title. */}
@@ -375,7 +375,7 @@ function Row({
         />
       </summary>
       {/* The words run along the top; everything to look at sits beneath them. */}
-      <div className="min-h-0">
+      <div className="archive-panel min-h-0">
         <div className="grid gap-6 pb-8 sm:pl-[7rem]">{children}</div>
       </div>
     </details>
@@ -433,14 +433,44 @@ export function Archive() {
   const entries = earlierWork as EarlierEntry[];
   const listRef = useRef<HTMLDivElement>(null);
   const [allOpen, setAllOpen] = useState(false);
-  const rows = () => [...(listRef.current?.querySelectorAll("details") ?? [])];
-  const syncOpen = useCallback(() => setAllOpen(rows().every((d) => d.open)), []);
+  const rows = useCallback(() => [...(listRef.current?.querySelectorAll("details") ?? [])], []);
+  const syncOpen = useCallback(() => setAllOpen(rows().every((row) => row.open)), [rows]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const finishOnReduction = () => {
+      if (!reducedMotion?.matches) return;
+      list.querySelectorAll<HTMLDetailsElement>("details[data-closing]").forEach((row) => setRowClosing(row, false));
+    };
+    const finishClosure = (event: AnimationEvent) => {
+      if (event.animationName !== "archive-collapse" || !(event.target instanceof HTMLElement)) return;
+      const panel = event.target;
+      const row = panel.parentElement;
+      if (!(row instanceof HTMLDetailsElement)) return;
+      // A rapid reopen and close may have replaced the cancelled animation.
+      if (event.type === "animationcancel" && panel.getAnimations().some(
+        (animation) => animation instanceof CSSAnimation && animation.animationName === event.animationName,
+      )) return;
+      setRowClosing(row, false);
+    };
+    list.addEventListener("animationend", finishClosure);
+    list.addEventListener("animationcancel", finishClosure);
+    reducedMotion?.addEventListener?.("change", finishOnReduction);
+    return () => {
+      list.removeEventListener("animationend", finishClosure);
+      list.removeEventListener("animationcancel", finishClosure);
+      reducedMotion?.removeEventListener?.("change", finishOnReduction);
+    };
+  }, []);
+
   const toggleAll = () => {
     const next = !allOpen;
     // Apply the bulk change without opening or closing every media grid in motion.
     listRef.current?.setAttribute("data-instant", "");
     for (const row of rows()) {
-      row.removeAttribute("data-closing");
+      setRowClosing(row, false);
       row.open = next;
     }
     setAllOpen(next);
@@ -482,7 +512,10 @@ export function Archive() {
             if (!(event.target instanceof Element)) return;
             const row = event.target.closest("summary")?.parentElement;
             if (!(row instanceof HTMLDetailsElement)) return;
-            row.toggleAttribute("data-closing", row.open);
+            const closing = row.open &&
+              (window.CSS?.supports?.("selector(details::details-content)") ?? false) &&
+              (window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? false);
+            setRowClosing(row, closing);
             event.currentTarget.removeAttribute("data-instant");
           }}
         >

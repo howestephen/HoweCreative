@@ -105,8 +105,7 @@
       content-visibility: visible;
     }
 
-    .archive-list:not([data-instant]) > .archive-row[data-closing]:not([open])::details-content {
-      interactivity: inert;
+    .archive-list:not([data-instant]) > .archive-row[data-closing]:not([open]) > .archive-panel {
       animation: archive-collapse var(--motion-disclosure);
     }
 
