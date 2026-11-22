@@ -155,7 +155,8 @@ the foreground colour `#191714`, not a separate near-black.
 
 - Archive rows travel at one CSS pixel per millisecond, using each row's
   measured content height. Bulk changes are immediate. Closing a row
-  pauses its films.
+  pauses its films. Opening an individual row on a phone scrolls its title
+  just below the fixed header, with instant alignment under reduced motion.
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.

@@ -127,6 +127,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   row height. Full-screen studies and galleries animate in, with chapter
   numbers and selected text revealing on scroll. The CV actions fit at
   320 px. The accessibility audit and Stephen's full copy review follow.
+  On phones, tapping to open an archive row scrolls its title below the
+  fixed header. Reduce Motion aligns the title immediately.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up

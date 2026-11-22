@@ -10,6 +10,7 @@ import { ContactFoot } from "../concept/ContactFoot";
 import { posterUrl } from "../lib/responsive-image";
 import { imageRatio } from "../concept/StudyStory";
 import { usePageMeta } from "../lib/usePageMeta";
+import { navigationScrollBehavior } from "../lib/navigation-scroll";
 
 type Viewer = { title: string; images: ProjectMediaItem[]; index: number } | null;
 
@@ -383,7 +384,7 @@ function Row({
         onToggle();
       }}
     >
-      <summary className="group/summary grid cursor-pointer list-none grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
+      <summary className="group/summary grid cursor-pointer list-none scroll-mt-[calc(3.5rem+1px)] grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
         {/* On phones a two-line date spans both lines, so the disciplines sit tight under the title. */}
         <span className={`${eyebrow} row-span-2 text-muted-foreground sm:row-span-1`}>{year}</span>
         <h3 className="text-lg leading-snug text-foreground transition-colors group-hover/summary:text-accent sm:text-xl">{title}</h3>
@@ -534,13 +535,23 @@ export function Archive() {
           className="archive-list [&>details:first-child]:border-t-0"
           onClickCapture={(event) => {
             if (!(event.target instanceof Element)) return;
-            const row = event.target.closest("summary")?.parentElement;
-            if (!(row instanceof HTMLDetailsElement)) return;
+            const summary = event.target.closest("summary");
+            const row = summary?.parentElement;
+            if (!summary || !(row instanceof HTMLDetailsElement)) return;
+            const list = event.currentTarget;
             const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? false;
             const canStyleDisclosure = window.CSS?.supports?.("selector(details::details-content)") ?? false;
             if (motion) setRowTravelDuration(row, canStyleDisclosure);
             setRowClosing(row, motion && canStyleDisclosure && row.open);
-            event.currentTarget.removeAttribute("data-instant");
+            list.removeAttribute("data-instant");
+            if (!row.open && window.matchMedia?.("(max-width: 639px)").matches) {
+              // Wait for the summary's native click action to open the row.
+              window.requestAnimationFrame(() => {
+                if (row.open && row.isConnected && !list.hasAttribute("data-instant")) {
+                  summary.scrollIntoView({ behavior: navigationScrollBehavior(), block: "start" });
+                }
+              });
+            }
           }}
         >
           {entries.map((entry) => {

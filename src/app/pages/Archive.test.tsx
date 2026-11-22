@@ -51,9 +51,49 @@ describe("Archive", () => {
     expect(row.parentElement).not.toHaveAttribute("data-instant");
   });
 
+  it("scrolls each newly opened phone row to the top and respects reduced motion", () => {
+    let phone = true;
+    let reduced = false;
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query === "(max-width: 639px)" ? phone : query === "(prefers-reduced-motion: reduce)" && reduced,
+    }));
+    const frames: FrameRequestCallback[] = [];
+    const requestFrame = vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => frames.push(callback));
+    try {
+      renderAt("/archive");
+      const first = screen.getByRole("heading", { name: "Kaleio" });
+      const second = screen.getByRole("heading", { name: "Early films" });
+      const firstScroll = vi.fn();
+      const secondScroll = vi.fn();
+      Object.assign(first.closest("summary")!, { scrollIntoView: firstScroll });
+      Object.assign(second.closest("summary")!, { scrollIntoView: secondScroll });
+
+      fireEvent.click(first);
+      frames.shift()?.(0);
+      expect(firstScroll).toHaveBeenCalledExactlyOnceWith({ behavior: "smooth", block: "start" });
+      expect(secondScroll).not.toHaveBeenCalled();
+      reduced = true;
+      fireEvent.click(second);
+      frames.shift()?.(0);
+      expect(secondScroll).toHaveBeenCalledExactlyOnceWith({ behavior: "instant", block: "start" });
+
+      fireEvent.click(second);
+      fireEvent.click(screen.getByRole("button", { name: "Open all" }));
+      fireEvent.click(screen.getByRole("button", { name: "Close all" }));
+      phone = false;
+      fireEvent.click(first);
+      expect(frames).toHaveLength(0);
+      expect(firstScroll).toHaveBeenCalledOnce();
+      expect(secondScroll).toHaveBeenCalledOnce();
+    } finally {
+      requestFrame.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("paces short and tall rows by their measured height in both directions", () => {
     vi.stubGlobal("CSS", { supports: () => true });
-    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(prefers-reduced-motion: no-preference)" }));
     try {
       renderAt("/archive");
       for (const [title, height] of [["Kaleio", 320], ["Early films", 720]] as const) {
@@ -89,7 +129,7 @@ describe("Archive", () => {
 
   it("releases a closing panel so the browser can reveal it again", () => {
     vi.stubGlobal("CSS", { supports: () => true });
-    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(prefers-reduced-motion: no-preference)" }));
     try {
       renderAt("/archive");
       const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
