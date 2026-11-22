@@ -104,22 +104,20 @@ describe("Archive", () => {
     expect(row.querySelector("video")!.className).toContain("lg:col-span-6");
   });
 
-  it("credits the director alongside the full documentary and attaches its English captions", () => {
-    renderAt("/archive");
-    const row = screen.getByRole("heading", { name: "One Man's Work, Another Man's Play" }).closest("details")!;
-    fireEvent.click(row.querySelector("summary")!);
-    expect(within(row).getByText(/Directed by Stephen Howe\./)).toBeVisible();
-    const film = row.querySelector("video")!;
-    expect(film).toHaveAttribute("preload", "none");
-    expect(film.querySelector("track[kind='captions']")).toHaveAttribute("srclang", "en");
-  });
-
-  it("credits Stephen's production roles alongside the two other early films", () => {
+  it("uses one production credit for all three university films and keeps the documentary caption track", () => {
     renderAt("/archive");
     const row = screen.getByRole("heading", { name: "Early films" }).closest("details")!;
     fireEvent.click(row.querySelector("summary")!);
-    expect(within(row).getByText("Stephen Howe worked across directing, audio and editing on these university films.")).toBeVisible();
-    expect(row.querySelectorAll("video")).toHaveLength(2);
+    expect(within(row).getByText("Stephen Howe worked across directing, audio and editing on all three university films.")).toBeVisible();
+    expect([...row.querySelectorAll("video")].map((film) => film.getAttribute("aria-label"))).toEqual([
+      "One Man's Work, Another Man's Play, university documentary",
+      "Explosion Museum, university film",
+      "New Portsmouth University Library, university film",
+    ]);
+    const documentary = row.querySelector('video[src$="/one-mans-work.mp4"]')!;
+    expect(documentary).toHaveAttribute("preload", "none");
+    expect(documentary.querySelector("track[kind='captions']")).toHaveAttribute("srclang", "en");
+    expect(screen.queryByRole("heading", { name: "One Man's Work, Another Man's Play" })).not.toBeInTheDocument();
   });
 
   it("opens the clicked earlier-work image in the viewer", () => {

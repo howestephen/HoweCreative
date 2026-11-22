@@ -130,12 +130,11 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   accounts only. The full sign-up recording and the accommodation set-up
   recording stay out. A Walk To Stoke Park now ends before its credits card.
 - [x] One Man's Work, Another Man's Play: the full 12 min 30 s university
-  documentary has its own Earlier work entry. The source's squeezed
+  documentary is part of Early films in Earlier work. The source's squeezed
   1440×1080 image is restored to 1920×1080 square-pixel 16:9 at 25 fps,
-  with original framing and credits. The page names Stephen Howe as
-  director above the player. English captions are in draft for review.
-  The two other university films list his contributions across directing,
-  audio and editing in their shared entry.
+  with original framing and credits. English captions are in draft for
+  review. One shared line describes Stephen Howe's work across directing,
+  audio and editing on all three university films.
 - The new films have not been watched through on the site.
 
 ## Stephen
