@@ -1,8 +1,10 @@
 import { useRef, useState, type FormEvent } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "motion/react";
 
 import { siteProfile } from "../data/portfolio";
+import { useScrollReveal } from "../lib/scroll-reveal";
 import {
   MAX_BRIEF_LENGTH,
   MAX_NAME_LENGTH,
@@ -20,6 +22,7 @@ const labelClasses =
   "mb-2 block label-mono text-muted-foreground";
 
 export function ContactFoot() {
+  const headingReveal = useScrollReveal();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState("");
@@ -92,13 +95,13 @@ export function ContactFoot() {
             <div className="mb-3 label-mono text-accent">
               Contact
             </div>
-            <h2 className="mb-6 text-4xl md:text-5xl">
+            <motion.h2 {...headingReveal} className="mb-6 text-4xl md:text-5xl">
               Let&rsquo;s talk<span className="text-accent">.</span>
-            </h2>
-            <p className="mb-8 max-w-md text-base leading-relaxed text-muted-foreground">
+            </motion.h2>
+            <motion.p {...headingReveal} className="mb-8 max-w-md text-base leading-relaxed text-muted-foreground">
               Open to creative technologist, AI designer, and design engineer roles -
               permanent or contract, remote from the UK with EU and US-East overlap.
-            </p>
+            </motion.p>
 
             <div className="flex flex-col items-start gap-3">
               <a

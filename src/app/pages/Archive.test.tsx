@@ -51,6 +51,29 @@ describe("Archive", () => {
     expect(row.parentElement).not.toHaveAttribute("data-instant");
   });
 
+  it("paces short and tall rows by their measured height in both directions", () => {
+    vi.stubGlobal("CSS", { supports: () => true });
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    try {
+      renderAt("/archive");
+      for (const [title, height] of [["Kaleio", 320], ["Early films", 720]] as const) {
+        const row = screen.getByRole("heading", { name: title }).closest("details")!;
+        const content = row.querySelector(".archive-panel > div")!;
+        vi.spyOn(content, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 360, height));
+        const summary = row.querySelector("summary")!;
+
+        fireEvent.click(summary);
+        expect(row.style.getPropertyValue("--archive-travel")).toBe(`${height}ms`);
+        expect(row.open).toBe(true);
+        fireEvent.click(summary);
+        expect(row.style.getPropertyValue("--archive-travel")).toBe(`${height}ms`);
+        expect(row.open).toBe(false);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("pauses an archive film when its row closes", () => {
     renderAt("/archive");
     const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
@@ -81,6 +104,7 @@ describe("Archive", () => {
       Object.assign(finished, { animationName: "archive-collapse" });
       fireEvent(panel, finished);
       expect(row).not.toHaveAttribute("data-closing");
+      expect(row).not.toHaveAttribute("data-paced");
       expect(panel.inert).toBe(false);
     } finally {
       vi.unstubAllGlobals();

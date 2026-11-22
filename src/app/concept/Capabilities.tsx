@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
+import { useScrollReveal } from "../lib/scroll-reveal";
 
 const PRACTICES = [
   {
@@ -35,20 +36,21 @@ const PRACTICES = [
 
 export function Capabilities() {
   const reduceMotion = useReducedMotion();
+  const headingReveal = useScrollReveal();
 
   return (
     <section id="capabilities" className="scroll-mt-24 border-t border-border bg-card/60">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <h2 className="text-3xl md:text-4xl">What I do</h2>
+          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">What I do</motion.h2>
           <span className="label-mono text-muted-foreground">
             three practices · one mindset
           </span>
         </div>
-        <p className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
+        <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
           Start with the brief, explore what could work, then make it tangible.
           Design, motion, 3D and code give me different ways to solve the problem.
-        </p>
+        </motion.p>
 
         <div className="grid gap-px border border-border bg-border lg:grid-cols-3">
           {PRACTICES.map((practice, i) => (

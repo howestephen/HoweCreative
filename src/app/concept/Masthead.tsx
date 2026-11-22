@@ -26,7 +26,7 @@ export function Masthead() {
     <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-16 pt-28 md:pb-24 md:pt-36">
       <div className="grid items-stretch gap-12 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-8 lg:col-span-7">
-          <div className="page-intro flex flex-col gap-7">
+          <div className="masthead-intro flex flex-col gap-7">
             <div>
               <span className="inline-flex items-center gap-2 border border-border bg-card px-3 py-1.5 label-mono text-muted-foreground">
                 <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-accent" />
@@ -44,7 +44,7 @@ export function Masthead() {
               AI-assisted development to explore ideas, build prototypes and bring them to life.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="masthead-actions flex flex-wrap items-center gap-3">
               <a
                 href="#contact"
                 onClick={(e) => {

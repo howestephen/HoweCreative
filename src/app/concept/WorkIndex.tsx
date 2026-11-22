@@ -16,6 +16,7 @@ import {
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { imageVariants, posterUrl, tileFit } from "../lib/responsive-image";
 import { usePageMeta } from "../lib/usePageMeta";
+import { useScrollReveal } from "../lib/scroll-reveal";
 
 /** Outcome-first teasers - the one line a hiring manager reads. */
 const TEASERS: Record<string, string> = {
@@ -434,7 +435,14 @@ export function Lightbox({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        // Closing the viewer can re-enable the study's Escape handler before
+        // this same event reaches it. Consume the key on the top layer.
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        onClose();
+        return;
+      }
       if (e.key === "ArrowRight") onStep(1);
       if (e.key === "ArrowLeft") onStep(-1);
       // The study overlay stays mounted underneath; keep focus up here.
@@ -454,16 +462,13 @@ export function Lightbox({
   // stacking context (z-10). Nested inside main, even z-[200] sat below the
   // fixed site header (z-50), which hid the close button under the menu.
   return createPortal(
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.18 }}
+    <div
       ref={containerRef}
       // The browser's own pinch-zoom is disabled here: zooming the whole page
       // over a full-screen image exhausted memory on iPhones and crashed the
       // tab. ZoomableImage handles pinch and pan on the image alone.
       style={{ touchAction: "none" }}
-      className="fixed inset-0 z-[200] bg-background"
+      className="gallery-entrance fixed inset-0 z-[200] bg-background"
       role="dialog"
       aria-modal="true"
       aria-label={`${title} gallery`}
@@ -473,7 +478,7 @@ export function Lightbox({
           `max-h-full` on the image resolves correctly and nothing is clipped.
           Clicking the empty area closes. */}
       <div
-        className="absolute inset-0 flex items-center justify-center px-4 py-16 sm:px-20"
+        className="gallery-stage absolute inset-0 flex items-center justify-center px-4 py-16 sm:px-20"
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
@@ -528,7 +533,7 @@ export function Lightbox({
           {current.alt}
         </p>
       )}
-    </motion.div>,
+    </div>,
     container ?? document.body,
   );
 }
@@ -654,7 +659,7 @@ function StudyBanner({ src }: { src: string }) {
 }
 
 /** A study opens in a base-ui Dialog: it traps focus, locks the page behind
- *  it, and closes on Escape or a press on the scrim. The URL controls whether
+ *  it, and closes on Escape or via the Close button. The URL controls whether
  *  it is open. Base UI keeps the popup mounted during its exit. */
 function StudyOverlay({
   project,
@@ -721,37 +726,34 @@ function StudyOverlay({
           inert={!isOpen}
           className="study-viewport fixed inset-0 z-[150] overflow-y-auto overscroll-contain bg-neutral-900/70"
         >
-          {/* The margin lives here, not on the scrolling viewport: padding on
-              the scroller would hold the sticky title bar that far down, with
-              the study showing through above it. */}
-          <div className="min-h-full sm:p-6 lg:p-10">
           <Dialog.Popup
             ref={setPopup}
             initialFocus={closeRef}
             finalFocus={false}
-            className="study-popup relative mx-auto min-h-screen w-full max-w-5xl border-border bg-background shadow-2xl sm:min-h-0 sm:border"
+            className="study-popup relative min-h-screen w-full bg-background"
           >
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-background px-5 py-4 sm:px-8">
-              <div className="min-w-0">
-                <div className="meta-mono text-accent">
-                  {indexLabel(index)} · {shortCategory(project)}
+            <div className="sticky top-0 z-10 border-b border-border bg-background">
+              <div className="mx-auto flex max-w-5xl items-start justify-between gap-4 px-5 py-4 sm:px-8">
+                <div className="min-w-0">
+                  <div className="meta-mono text-accent">
+                    {indexLabel(index)} · {shortCategory(project)}
+                  </div>
+                  <Dialog.Title className="mt-1 text-2xl md:text-3xl">{project.title}</Dialog.Title>
                 </div>
-                <Dialog.Title className="mt-1 text-2xl md:text-3xl">{project.title}</Dialog.Title>
+                <Dialog.Close
+                  ref={closeRef}
+                  className="press-feedback inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
+                >
+                  <X className="h-4 w-4" />
+                  Close
+                </Dialog.Close>
               </div>
-              <Dialog.Close
-                ref={closeRef}
-                className="press-feedback inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
-              >
-                <X className="h-4 w-4" />
-                Close
-              </Dialog.Close>
             </div>
-            <div className="px-5 py-7 sm:px-8 sm:py-9">
+            <div className="mx-auto max-w-5xl px-5 py-7 sm:px-8 sm:py-9">
               <StudyDetail project={project} onOpenImage={onOpenImage} />
             </div>
             {renderLightbox(popup)}
           </Dialog.Popup>
-          </div>
         </Dialog.Viewport>
       </Dialog.Portal>
     </Dialog.Root>
@@ -761,6 +763,7 @@ function StudyOverlay({
 const STUDY_PARAM = "study";
 
 export function WorkIndex() {
+  const headingReveal = useScrollReveal();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -837,15 +840,15 @@ export function WorkIndex() {
     <section id="work" className="scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <h2 className="text-3xl md:text-4xl">Selected work</h2>
+          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">Selected work</motion.h2>
           <span className="label-mono text-muted-foreground">
             2018-2026 · {portfolioProjects.length} projects
           </span>
         </div>
-        <p className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
+        <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
           Delivered work for employers and clients, alongside personal projects in development.
           Open a study for the brief, creative decisions and current outcome.
-        </p>
+        </motion.p>
 
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {portfolioProjects.map((project, index) => (

@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
 
 import type { PortfolioProject, PortfolioSection, ProjectMediaItem, StoryChapter } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { imageVariants } from "../lib/responsive-image";
+import { useScrollReveal } from "../lib/scroll-reveal";
 
 /** The seven sections, told as three chapters. */
 const CHAPTERS = [
@@ -39,8 +41,9 @@ function Body({ text, dark }: { text: string; dark: boolean }) {
 }
 
 function Section({ section, dark, large = false }: { section: PortfolioSection; dark: boolean; large?: boolean }) {
+  const textReveal = useScrollReveal(8);
   return (
-    <section aria-label={section.title}>
+    <motion.section {...textReveal} aria-label={section.title}>
       <div className={`label-mono ${dark ? "text-background/60" : "text-accent"}`}>{section.title}</div>
       {large ? (
         <p className="mt-3 font-[family-name:var(--font-headline)] text-xl leading-snug text-background sm:text-2xl">
@@ -49,7 +52,7 @@ function Section({ section, dark, large = false }: { section: PortfolioSection; 
       ) : (
         <Body text={section.body} dark={dark} />
       )}
-    </section>
+    </motion.section>
   );
 }
 
@@ -168,6 +171,7 @@ function Chapter({
   onOpen: (src: string) => void;
   dark: boolean;
 }) {
+  const chapterReveal = useScrollReveal(14, 0.35);
   const mine = sectionTitles
     .map((name) => sections.find((s) => s.title === name))
     .filter((s): s is PortfolioSection => Boolean(s));
@@ -213,10 +217,12 @@ function Chapter({
       }`}
     >
       <div className={`px-6 pt-7 pb-2 sm:border-r sm:px-7 sm:py-8 ${dark ? "border-background/15" : "border-border"}`}>
-        <div className={`font-[family-name:var(--font-headline)] text-5xl leading-none sm:text-6xl ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>
-          {number}
-        </div>
-        <h3 className="mt-4 text-2xl sm:text-3xl">{title}</h3>
+        <motion.div {...chapterReveal} className="chapter-heading">
+          <div className={`font-[family-name:var(--font-headline)] text-5xl leading-none sm:text-6xl ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>
+            {number}
+          </div>
+          <h3 className="mt-4 text-2xl sm:text-3xl">{title}</h3>
+        </motion.div>
       </div>
       <div className="min-w-0 px-6 pt-4 pb-8 sm:px-9 sm:py-8">
         {body}

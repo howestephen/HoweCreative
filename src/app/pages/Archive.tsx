@@ -340,6 +340,22 @@ const setRowClosing = (row: HTMLDetailsElement, closing: boolean) => {
   if (row.lastElementChild instanceof HTMLElement) row.lastElementChild.inert = closing;
 };
 
+const setRowTravelDuration = (row: HTMLDetailsElement, canStyleDisclosure: boolean) => {
+  const content = row.lastElementChild?.firstElementChild;
+  if (!(content instanceof HTMLElement)) return;
+  const wasOpen = row.open;
+  // Measure the full inner grid, even when the outer panel is clipped.
+  row.setAttribute("data-measuring", "");
+  if (!canStyleDisclosure && !wasOpen) row.open = true;
+  const distance = content.getBoundingClientRect().height;
+  if (!canStyleDisclosure && !wasOpen) row.open = false;
+  row.removeAttribute("data-measuring");
+
+  // One CSS pixel per millisecond keeps the same pace for short and tall rows.
+  row.style.setProperty("--archive-travel", `${Math.round(distance)}ms`);
+  row.setAttribute("data-paced", "");
+};
+
 function Row({
   year,
   title,
@@ -359,6 +375,7 @@ function Row({
       onToggle={(event) => {
         const row = event.currentTarget;
         if (!row.open) {
+          if (!row.hasAttribute("data-closing")) row.removeAttribute("data-paced");
           row.querySelectorAll("video").forEach((video) => {
             if (!video.paused) video.pause();
           });
@@ -444,7 +461,10 @@ export function Archive() {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const finishOnReduction = () => {
       if (!reducedMotion?.matches) return;
-      list.querySelectorAll<HTMLDetailsElement>("details[data-closing]").forEach((row) => setRowClosing(row, false));
+      list.querySelectorAll<HTMLDetailsElement>("details[data-closing]").forEach((row) => {
+        setRowClosing(row, false);
+        row.removeAttribute("data-paced");
+      });
     };
     const finishClosure = (event: AnimationEvent) => {
       if (event.animationName !== "archive-collapse" || !(event.target instanceof HTMLElement)) return;
@@ -456,6 +476,7 @@ export function Archive() {
         (animation) => animation instanceof CSSAnimation && animation.animationName === event.animationName,
       )) return;
       setRowClosing(row, false);
+      if (!row.open) row.removeAttribute("data-paced");
     };
     list.addEventListener("animationend", finishClosure);
     list.addEventListener("animationcancel", finishClosure);
@@ -473,6 +494,7 @@ export function Archive() {
     listRef.current?.setAttribute("data-instant", "");
     for (const row of rows()) {
       setRowClosing(row, false);
+      row.removeAttribute("data-paced");
       row.open = next;
     }
     setAllOpen(next);
@@ -514,10 +536,10 @@ export function Archive() {
             if (!(event.target instanceof Element)) return;
             const row = event.target.closest("summary")?.parentElement;
             if (!(row instanceof HTMLDetailsElement)) return;
-            const closing = row.open &&
-              (window.CSS?.supports?.("selector(details::details-content)") ?? false) &&
-              (window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? false);
-            setRowClosing(row, closing);
+            const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? false;
+            const canStyleDisclosure = window.CSS?.supports?.("selector(details::details-content)") ?? false;
+            if (motion) setRowTravelDuration(row, canStyleDisclosure);
+            setRowClosing(row, motion && canStyleDisclosure && row.open);
             event.currentTarget.removeAttribute("data-instant");
           }}
         >

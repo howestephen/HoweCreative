@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { useScrollReveal } from "../lib/scroll-reveal";
 
 import { CAREER_START, yearsSince } from "../lib/tenure";
 
@@ -96,6 +97,7 @@ const QUALIFICATIONS = [
 
 export function Method() {
   const reduceMotion = useReducedMotion();
+  const headingReveal = useScrollReveal();
   const [showAllRoles, setShowAllRoles] = useState(false);
   const visibleExperience = showAllRoles ? EXPERIENCE : EXPERIENCE.slice(0, RECENT_ROLE_COUNT);
 
@@ -103,7 +105,7 @@ export function Method() {
     <section id="method" className="scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <div className="mb-12 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <h2 className="text-3xl md:text-4xl">How I work</h2>
+          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">How I work</motion.h2>
           <span className="label-mono text-muted-foreground">
             the short version
           </span>
@@ -129,7 +131,7 @@ export function Method() {
 
         <div id="experience" className="mt-20 scroll-mt-24 border-t border-border pt-14">
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h2 className="text-3xl md:text-4xl">Experience</h2>
+            <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">Experience</motion.h2>
             <span className="label-mono text-accent">
               2005 to today · {yearsSince(CAREER_START)} years
             </span>

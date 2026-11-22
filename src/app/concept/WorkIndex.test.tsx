@@ -149,9 +149,10 @@ describe("WorkIndex", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /view larger/i })[0]);
     expect(screen.getByRole("dialog", { name: "Quiver gallery" })).toBeInTheDocument();
 
-    // From the focused lightbox control, so the study dialog hears it too.
-    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    fireEvent(document.activeElement!, escape);
 
+    expect(escape.defaultPrevented).toBe(true);
     expect(screen.queryByRole("dialog", { name: "Quiver gallery" })).not.toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "Quiver" })).toBeInTheDocument();
     await waitFor(() => expect(document.documentElement).toHaveAttribute("data-base-ui-scroll-locked"));
@@ -180,9 +181,12 @@ describe("WorkIndex", () => {
     expect(image.style.transform).toContain("scale(1)");
   });
 
-  it("uses a solid scrim, not a backdrop blur, behind the study", () => {
+  it("fills the viewport with the study and uses a solid scrim during the entrance", () => {
     renderAt("/?study=quiver");
-    const overlay = screen.getByRole("dialog", { name: "Quiver" }).closest(".fixed");
+    const study = screen.getByRole("dialog", { name: "Quiver" });
+    const overlay = study.closest(".fixed");
+    expect(study).toHaveClass("min-h-screen", "w-full");
+    expect(study).not.toHaveClass("max-w-5xl");
     expect(document.querySelector("[class*='backdrop-blur']")).toBeNull();
     expect(overlay?.className).toContain("bg-neutral-900/70");
   });

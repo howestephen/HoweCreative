@@ -132,7 +132,7 @@ No state = no ship.
 | Dialogs | `@base-ui/react` Dialog | Tested focus trap, scroll lock, Escape and outside-press for the study overlay | Radix Dialog |
 | Carousels | `embla-carousel-react` (off the curated list, which has none) | Drag, swipe and arrows for the study's image and film rows, unstyled | Keen Slider |
 | Variants | `class-variance-authority` + `clsx` | One typed definition per block type (`src/app/concept/study-styles.ts`) | Plain Tailwind strings |
-| Motion | `motion` (already installed) | Lightbox and page entries; the study dialog uses base-ui's starting-style transitions | CSS only |
+| Motion | `motion` and CSS | Motion reveals content in view. CSS handles entrances and archive travel, with Base UI managing the study exit. | CSS only |
 | Icons | `lucide-react` | Already installed | none |
 
 Visual rule: the site is hard-edged blocks. Bordered panels on the card
@@ -153,18 +153,19 @@ the foreground colour `#191714`, not a separate near-black.
 
 ### Motion and interaction
 
-- Archive entries expand and fade over 260 ms with the plus indicator.
-  Opening or closing all entries is immediate. Closing a row pauses its films.
-- The study and its scrim enter together over 280 ms and exit over 180 ms.
-  Closing returns focus to the study card. Short press feedback marks the
-  primary buttons and gallery controls.
-- The home, archive and CV headings enter as groups. The home metrics follow
-  the introduction by 55 ms. The CV heading is static in print.
+- Archive rows travel at one CSS pixel per millisecond, using each row's
+  measured content height. Bulk changes are immediate. Closing a row
+  pauses its films.
+- Full-screen studies slide and fade in, with reading width kept inside the
+  panel. Gallery images expand into the full-screen viewer. Focus returns to
+  the originating card or thumbnail on close.
+- The opening home sequence introduces the headline, summary and actions in
+  order. Selected home text, study chapter numbers and study text reveal once
+  as they enter view. The CV heading is static in print.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.
-- On phone widths, rows reveal over 340 ms and the study slides up 44 px
-  over 360 ms. Browsers without stylable disclosure content use the panel
-  opening animation.
+- On phone widths, the study slides up 44 px over 360 ms. Browsers without
+  stylable disclosure content use the panel opening animation.
 
 ---
 
