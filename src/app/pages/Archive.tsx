@@ -24,7 +24,7 @@ type EarlierEntry = {
   era: string;
   disciplines: string;
   summary: string;
-  credit: string;
+  credit?: string;
   density?: "dense";
   media: EarlierMedia[];
 };
@@ -39,7 +39,9 @@ function Film({ video, title, className = "" }: { video: ProjectMediaItem; title
       preload="none"
       aria-label={video.alt ?? title}
       className={`aspect-video w-full border border-border bg-black object-contain ${className}`}
-    />
+    >
+      {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}
+    </video>
   );
 }
 
@@ -527,7 +529,7 @@ export function Archive() {
               <Row key={entry.slug} year={entry.era} title={entry.title} disciplines={entry.disciplines} onToggle={syncOpen}>
                 {/* One paragraph under the title: what it was, then who made what. */}
                 <p className="max-w-2xl text-sm leading-relaxed text-foreground/90">
-                  {entry.summary} {entry.credit}
+                  {entry.summary}{entry.credit && ` ${entry.credit}`}
                 </p>
                 <MediaGrid
                   title={entry.title}

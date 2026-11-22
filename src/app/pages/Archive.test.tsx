@@ -103,6 +103,25 @@ describe("Archive", () => {
     const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
     expect(row.querySelector("video")!.className).toContain("lg:col-span-6");
   });
+
+  it("credits the director alongside the full documentary and attaches its English captions", () => {
+    renderAt("/archive");
+    const row = screen.getByRole("heading", { name: "One Man's Work, Another Man's Play" }).closest("details")!;
+    fireEvent.click(row.querySelector("summary")!);
+    expect(within(row).getByText(/Directed by Stephen Howe\./)).toBeVisible();
+    const film = row.querySelector("video")!;
+    expect(film).toHaveAttribute("preload", "none");
+    expect(film.querySelector("track[kind='captions']")).toHaveAttribute("srclang", "en");
+  });
+
+  it("credits Stephen's production roles alongside the two other early films", () => {
+    renderAt("/archive");
+    const row = screen.getByRole("heading", { name: "Early films" }).closest("details")!;
+    fireEvent.click(row.querySelector("summary")!);
+    expect(within(row).getByText("Stephen Howe worked across directing, audio and editing on these university films.")).toBeVisible();
+    expect(row.querySelectorAll("video")).toHaveLength(2);
+  });
+
   it("opens the clicked earlier-work image in the viewer", () => {
     renderAt("/archive");
     const entry = earlierWork.find((e) => e.media.some((m) => m.type === "image"))!;
@@ -138,6 +157,7 @@ describe("Archive", () => {
         expect(existsSync(resolve("public", media.src.slice(1))), media.src).toBe(true);
         if (media.type !== "image") {
           if ("poster" in media && media.poster) expect(existsSync(resolve("public", media.poster.slice(1))), media.poster).toBe(true);
+          if ("captions" in media && media.captions) expect(existsSync(resolve("public", media.captions.slice(1))), media.captions).toBe(true);
           continue;
         }
         for (const width of imageVariants(media.src)?.v ?? [])

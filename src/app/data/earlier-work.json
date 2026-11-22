@@ -773,12 +773,29 @@
     "cover": "/earlier-work/412-promotions/play-and-display.webp"
   },
   {
+    "slug": "one-mans-work",
+    "title": "One Man's Work, Another Man's Play",
+    "era": "2005 - 2009",
+    "disciplines": "Direction / Documentary",
+    "summary": "A university documentary about Scalextric, from a home-built circuit to club racing in Bournemouth.",
+    "credit": "Directed by Stephen Howe.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/early-films/one-mans-work.mp4",
+        "poster": "/earlier-work/early-films/one-mans-work.poster.jpg",
+        "captions": "/earlier-work/early-films/one-mans-work.en.vtt",
+        "alt": "One Man's Work, Another Man's Play, university documentary"
+      }
+    ],
+    "cover": "/earlier-work/early-films/one-mans-work.poster.jpg"
+  },
+  {
     "slug": "early-films",
     "title": "Early films",
     "era": "2005 - 2009",
-    "disciplines": "Filming / Editing / Documentary",
-    "summary": "Films from university, shown as they were made.",
-    "credit": "Group projects; each contribution is credited in the film.",
+    "disciplines": "Direction / Audio / Editing",
+    "summary": "Stephen Howe worked across directing, audio and editing on these university films.",
     "media": [
       {
         "type": "video",

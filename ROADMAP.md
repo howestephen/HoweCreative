@@ -129,6 +129,13 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
   recording stay out. A Walk To Stoke Park now ends before its credits card.
+- [x] One Man's Work, Another Man's Play: the full 12 min 30 s university
+  documentary has its own Earlier work entry. The source's squeezed
+  1440×1080 image is restored to 1920×1080 square-pixel 16:9 at 25 fps,
+  with original framing and credits. The page names Stephen Howe as
+  director above the player. English captions are in draft for review.
+  The two other university films list his contributions across directing,
+  audio and editing in their shared entry.
 - The new films have not been watched through on the site.
 
 ## Stephen
@@ -170,9 +177,14 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   `Other/UNCX/Marketing/` (Hello Labs product banners, announcements, article
   banners, launch, lock posts, project spotlights); they belong to the full
   rebrand, not the archive (21 November).
-- [S] Decide whether the two long university films (One Man's Work, 12
+- [S] Include the draft English captions for One Man's Work, Another Man's
+  Play in the copy review before publication.
+- [x] Decide whether the two long university films (One Man's Work, 12
   minutes; Portsmouth Power News, 8 minutes) go on the site whole, as
-  excerpts or not at all.
+  excerpts or not at all. Split on 22 November 2026. The full One Man's
+  Work is on the preview. The remaining decision is the next item.
+- [S] Decide whether Portsmouth Power News (8 minutes) goes on the site
+  whole, as an excerpt or not at all.
 - [S] Rule on the Switch Studios stills, piece by piece, before any is shown.
 - [S] Delete the old publication-scan token secret under Actions in the GitHub
   repository settings (the hosted publication scan no longer exists).
