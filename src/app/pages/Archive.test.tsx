@@ -8,7 +8,7 @@ import earlierWork from "../data/earlier-work.json";
 import { imageVariants, variantUrl } from "../lib/responsive-image";
 import { portfolioProjects } from "../data/portfolio";
 import { WorkIndex } from "../concept/WorkIndex";
-import { Archive } from "./Archive";
+import { Archive, columnWaste, fillSpan, rowSizes } from "./Archive";
 
 function renderAt(url: string) {
   const router = createMemoryRouter(
@@ -23,36 +23,40 @@ function renderAt(url: string) {
 }
 
 describe("Archive", () => {
-  it("lists every current study and every earlier project", () => {
+  it("goes straight into the earlier work, without repeating the home page's studies", () => {
     renderAt("/archive");
-    for (const project of portfolioProjects) expect(screen.getByRole("heading", { name: project.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Earlier work" })).toBeInTheDocument();
     for (const entry of earlierWork) expect(screen.getByRole("heading", { name: entry.title })).toBeInTheDocument();
+    for (const project of portfolioProjects)
+      expect(screen.queryByRole("heading", { name: project.title })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /read the full case study/i })).not.toBeInTheDocument();
   });
 
-  it("orders current work newest first, by end year then start year", () => {
+  it("opens and closes every project at once", () => {
     renderAt("/archive");
-    const section = screen.getByRole("heading", { name: "Current work" }).closest("section")!;
-    const titles = within(section).getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    const years = titles.map((t) => portfolioProjects.find((p) => p.title === t)!.year);
-    const span = (y: string) => (y.match(/\d{4}/g) ?? ["0"]).map(Number);
-    for (let i = 1; i < years.length; i++) {
-      const [a, b] = [span(years[i - 1]), span(years[i])];
-      const later = Math.max(...a) > Math.max(...b) || (Math.max(...a) === Math.max(...b) && Math.min(...a) >= Math.min(...b));
-      expect(later, `${titles[i - 1]} (${years[i - 1]}) before ${titles[i]} (${years[i]})`).toBe(true);
-    }
-    // Switch Studios (2018 to 2021) comes after Tombland (2024).
-    expect(titles.indexOf("Tombland")).toBeLessThan(titles.indexOf("Switch Studios Blackjack"));
+    const rows = () => [...document.querySelectorAll("details")];
+    fireEvent.click(screen.getByRole("button", { name: "Open all" }));
+    expect(rows().every((d) => d.open)).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Close all" }));
+    expect(rows().some((d) => d.open)).toBe(false);
   });
 
-  it("links each study to its full case study on the home page", () => {
-    const router = renderAt("/archive");
-    const links = screen.getAllByRole("link", { name: /read the full case study/i });
-    expect(links).toHaveLength(portfolioProjects.length);
-    fireEvent.click(links[0]);
-    expect(router.state.location.pathname).toBe("/");
-    expect(router.state.location.search).toBe(`?study=${portfolioProjects[0].slug}`);
+  it("puts beside the stills only the films they are tall enough for, the rest beneath", () => {
+    renderAt("/archive");
+    const row = screen.getByRole("heading", { name: "First UNCX rebrand" }).closest("details")!;
+    const grid = within(row as HTMLElement).getByTestId("media-grid");
+    const parts = [...grid.children];
+    // A landscape still and a square one stand about three film rows high.
+    expect(parts[0].querySelectorAll("video")).toHaveLength(6);
+    expect(parts[parts.length - 1].querySelectorAll("video")).toHaveLength(8);
+    expect(grid.querySelectorAll("video")).toHaveLength(14);
   });
 
+  it("runs a lone film the full width of its column", () => {
+    renderAt("/archive");
+    const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
+    expect(row.querySelector("video")!.className).toContain("lg:col-span-6");
+  });
   it("opens the clicked earlier-work image in the viewer", () => {
     renderAt("/archive");
     const entry = earlierWork.find((e) => e.media.some((m) => m.type === "image"))!;
@@ -74,17 +78,6 @@ describe("Archive", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(document.activeElement).toBe(thumb);
     expect(document.documentElement.style.overflow).toBe("");
-  });
-
-  it("closes a study opened from the archive back to the archive", () => {
-    const router = renderAt("/archive");
-    fireEvent.click(screen.getAllByRole("link", { name: /read the full case study/i })[0]);
-    const study = screen.getByRole("dialog", { name: portfolioProjects[0].title });
-    fireEvent.click(within(study).getAllByRole("button", { name: /^close$/i })[0]);
-    return new Promise<void>((done) => setTimeout(() => {
-      expect(router.state.location.pathname).toBe("/archive");
-      done();
-    }, 0));
   });
 
   it("is reached from a Full archive link under the selected work", () => {
@@ -122,5 +115,30 @@ describe("Archive", () => {
     } finally {
       scrollTo.mockRestore();
     }
+  });
+});
+
+describe("fill rules", () => {
+  it("lets a short last row share the full width", () => {
+    expect(fillSpan(0, 1)).toContain("lg:col-span-6");
+    expect(fillSpan(1, 2)).toContain("lg:col-span-3");
+    expect(fillSpan(0, 3)).toContain("lg:col-span-2");
+    expect(fillSpan(3, 4)).toContain("lg:col-span-3");
+    expect(fillSpan(6, 7)).toContain("lg:col-span-6");
+    expect(fillSpan(5, 7)).toContain("lg:col-span-2");
+    expect(fillSpan(4, 5)).toContain("sm:col-span-2");
+  });
+
+  it("measures the gap columns would leave", () => {
+    expect(columnWaste([1, 1, 1], 3)).toBeCloseTo(0);
+    expect(columnWaste([2, 1, 1], 2)).toBeCloseTo(0);
+    // One tall piece beside two short ones leaves most of the row empty.
+    expect(columnWaste([3, 0.5, 0.5], 3)).toBeGreaterThan(0.5);
+  });
+
+  it("splits pieces into even rows", () => {
+    expect(rowSizes(6, 4)).toEqual([3, 3]);
+    expect(rowSizes(29, 6)).toEqual([6, 6, 6, 6, 5]);
+    expect(rowSizes(4, 4)).toEqual([4]);
   });
 });

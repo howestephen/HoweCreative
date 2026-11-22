@@ -1,89 +1,210 @@
 [
   {
-    "slug": "uncx-before-the-rebrand",
-    "title": "Pre-rebrand UNCX",
-    "era": "2021 - 2024",
+    "slug": "kaleio",
+    "title": "Kaleio",
+    "era": "2024",
+    "disciplines": "Motion / 3D / Video",
+    "summary": "A promotional film for Kaleio. The client rejected the video.",
+    "credit": "Film by Stephen Howe. The Kaleio logo and brand are the client's own.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/kaleio/kaleio-promo.mp4",
+        "poster": "/earlier-work/kaleio/kaleio-promo.poster.jpg",
+        "alt": "Kaleio promotional film"
+      }
+    ],
+    "cover": "/earlier-work/kaleio/kaleio-promo.poster.jpg"
+  },
+  {
+    "slug": "x-trending",
+    "title": "X-Trending",
+    "era": "2024",
+    "disciplines": "Logo design / Brand / 3D / Motion",
+    "summary": "A UNCX sub-brand that helped projects trend on X. I designed both of its identities: X-Trending, with a logo built from the X mark, and xTrend, with a liquid pink-to-green look.",
+    "credit": "Logo, brand, 3D and motion by Stephen Howe at UNCX Network.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/x-trending/glass-loop.mp4",
+        "poster": "/earlier-work/x-trending/glass-loop.poster.jpg",
+        "alt": "X-Trending glass loop film"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/x-trending/competition-promo.mp4",
+        "poster": "/earlier-work/x-trending/competition-promo.poster.jpg",
+        "alt": "X-Trending competition promo film"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/x-trending/logo.webp",
+        "alt": "X-Trending logo"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/x-trending/reasons-to-ape.webp",
+        "alt": "Reasons to ape X-Trending: growth, exposure, community"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/x-trending/liquid-background.webp",
+        "alt": "xTrend liquid pink-and-green background artwork"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/x-trending/xtrend-mark-3d.webp",
+        "alt": "xTrend 3D logomark"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/x-trending/xtrend-mark-lines.webp",
+        "alt": "xTrend logomark in pink-to-green lines"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/x-trending/brand-logos.webp",
+        "alt": "xTrend brand sheet: logo set"
+      }
+    ],
+    "cover": "/earlier-work/x-trending/glass-loop.poster.jpg"
+  },
+  {
+    "slug": "uncx-first-rebrand",
+    "title": "First UNCX rebrand",
+    "era": "2023 - 2024",
     "disciplines": "Brand / 3D / Motion",
-    "summary": "The earlier stages of the UNCX brand, when I was its whole design department. Unicrypt became UNCX Network in late 2022 with a new logo on the existing brand; through 2023 and 2024 I updated the look myself, with glass and chrome 3D and heavier type, before the full rebrand that followed.",
-    "credit": "Brand, 3D, motion and edit by Stephen Howe as sole designer at Unicrypt, later UNCX Network. Each piece is labelled with its period.",
+    "summary": "After the rename I rebuilt the look myself through 2023 and 2024, with glass and chrome 3D and heavier type, before the full rebrand that followed.",
+    "credit": "Brand, 3D, motion and edit by Stephen Howe as sole designer at UNCX Network.",
     "media": [
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/v3-promo.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg",
-        "alt": "Lockers v3 promo film, UNCX Network brand update, 2023 to 2024"
+        "alt": "Lockers v3 promo film, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.poster.jpg",
-        "alt": "Product spotlight film: liquidity lockers, UNCX Network brand update, 2023 to 2024"
+        "alt": "Product spotlight film: liquidity lockers, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/staking-and-farming.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/staking-and-farming.poster.jpg",
-        "alt": "Product spotlight film: staking and farming, UNCX Network brand update, 2023 to 2024"
+        "alt": "Product spotlight film: staking and farming, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/roadmap-timeline.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/roadmap-timeline.poster.jpg",
-        "alt": "Roadmap film with 3D product icons, UNCX Network brand update, 2023 to 2024"
+        "alt": "Roadmap film with 3D product icons, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/v2-teaser.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/v2-teaser.poster.jpg",
-        "alt": "UNCX v2 teaser film, UNCX Network brand update, 2023 to 2024"
+        "alt": "UNCX v2 teaser film, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/telos-integration.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/telos-integration.poster.jpg",
-        "alt": "Telos integration film, UNCX Network brand update, 2023 to 2024"
+        "alt": "Telos integration film, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/the-graph-partnership.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/the-graph-partnership.poster.jpg",
-        "alt": "The Graph partnership announcement film, square format, UNCX Network brand update, 2023 to 2024"
+        "alt": "The Graph partnership announcement film, square format, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/token-minter-announcement.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/token-minter-announcement.poster.jpg",
-        "alt": "Token minter launch announcement film, square format, UNCX Network brand update, 2023 to 2024"
+        "alt": "Token minter launch announcement film, square format, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.poster.jpg",
-        "alt": "Stealth launch app announcement film, square format, UNCX Network brand update, 2023 to 2024"
+        "alt": "Stealth launch app announcement film, square format, first UNCX rebrand, 2023 to 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/glass-lock-ad.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/glass-lock-ad.poster.jpg",
-        "alt": "Glass lock advert, square format, UNCX Network brand update, 2023 to 2024"
+        "alt": "Glass lock advert, square format, first UNCX rebrand, 2023 to 2024"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-first-rebrand/glass-emblem-ad.mp4",
+        "poster": "/earlier-work/uncx-first-rebrand/glass-emblem-ad.poster.jpg",
+        "alt": "Rotating glass emblem advert, square format, first UNCX rebrand, 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/ethcc-2024.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/ethcc-2024.poster.jpg",
-        "alt": "EthCC 2024 glitch animation, square format, UNCX Network brand update, 2024"
+        "alt": "EthCC 2024 glitch animation, square format, first UNCX rebrand, 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-first-rebrand/erc404.mp4",
         "poster": "/earlier-work/uncx-first-rebrand/erc404.poster.jpg",
-        "alt": "ERC-404 chrome coin loop, square format, UNCX Network brand update, 2024"
+        "alt": "ERC-404 chrome coin loop, square format, first UNCX rebrand, 2024"
       },
       {
         "type": "video",
         "src": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.mp4",
         "poster": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.poster.jpg",
         "alt": "Time To Lock Liquidity: an early experiment in AI animation, made in ComfyUI"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-first-rebrand/glass-cubes.webp",
+        "alt": "Glass cube composition, 3D render, first UNCX rebrand, 2024"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-first-rebrand/nft-minter-3d.webp",
+        "alt": "3D NFT minter illustration, UNCX Network, 2023"
+      }
+    ],
+    "cover": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg"
+  },
+  {
+    "slug": "early-unicrypt-uncx",
+    "title": "Early Unicrypt / UNCX Network",
+    "era": "2021 - 2023",
+    "disciplines": "Brand / 3D / Motion",
+    "summary": "Launch films, announcements and the staking and farming services promo for Unicrypt Network, then the first UNCX Network brand after the rename in late 2022: a new logo on the same green 3D, purple and blue.",
+    "credit": "Brand, 3D, motion and edit by Stephen Howe as sole designer at Unicrypt and UNCX Network.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/staking-services-promo.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/staking-services-promo.poster.jpg",
+        "alt": "Staking and farming services promo film, green 3D on purple and blue, Unicrypt Network, 2022"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.poster.jpg",
+        "alt": "Avalanche launch announcement film, Unicrypt Network, 2022"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/staking-promo.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/staking-promo.poster.jpg",
+        "alt": "Staking launch teaser film, Unicrypt Network, 2021 to 2022"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.mp4",
+        "poster": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.poster.jpg",
+        "alt": "Dogechain launch teaser film, Unicrypt Network, 2022"
       },
       {
         "type": "video",
@@ -104,33 +225,29 @@
         "alt": "2023 end of year statistics film, first UNCX Network brand, 2022 to 2023"
       },
       {
-        "type": "video",
-        "src": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.mp4",
-        "poster": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.poster.jpg",
-        "alt": "Avalanche launch announcement film, Unicrypt, 2022"
-      },
-      {
-        "type": "video",
-        "src": "/earlier-work/uncx-unicrypt/staking-promo.mp4",
-        "poster": "/earlier-work/uncx-unicrypt/staking-promo.poster.jpg",
-        "alt": "Staking launch teaser film, Unicrypt, 2021 to 2022"
-      },
-      {
-        "type": "video",
-        "src": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.mp4",
-        "poster": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.poster.jpg",
-        "alt": "Dogechain launch teaser film, Unicrypt, 2022"
-      },
-      {
-        "type": "video",
-        "src": "/earlier-work/uncx-unicrypt/staking-walkthrough.mp4",
-        "poster": "/earlier-work/uncx-unicrypt/staking-walkthrough.poster.jpg",
-        "alt": "How to stake UNCX: app walkthrough film, portrait format, Unicrypt, 2022"
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/staking-rewards-in-uncx.webp",
+        "alt": "Staking rewards announcement graphic, Unicrypt Network, 2022"
       },
       {
         "type": "image",
-        "src": "/earlier-work/uncx-first-rebrand/nft-minter-3d.webp",
-        "alt": "3D NFT minter illustration, UNCX Network, 2023"
+        "src": "/earlier-work/uncx-unicrypt/the-graph-marketplace.webp",
+        "alt": "The Graph marketplace announcement graphic, Unicrypt Network, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/goerli-testnet-unicrypt.webp",
+        "alt": "Goerli testnet integration graphic, Unicrypt Network, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/dogechain-presale.webp",
+        "alt": "Dogechain presale announcement graphic, Unicrypt Network, 2022"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/uncx-unicrypt/ama-cheesus.webp",
+        "alt": "AMA announcement graphic, Unicrypt Network, 2022"
       },
       {
         "type": "image",
@@ -149,36 +266,16 @@
       },
       {
         "type": "image",
-        "src": "/earlier-work/uncx-first-rebrand/goerli-testnet-uncx.webp",
-        "alt": "Goerli testnet integration graphic, first UNCX Network brand, 2022 to 2023"
+        "src": "/earlier-work/uncx-first-rebrand/roadmap-cover.webp",
+        "alt": "UNCX roadmap cover graphic, first UNCX Network brand, 2022 to 2023"
       },
       {
         "type": "image",
-        "src": "/earlier-work/uncx-unicrypt/goerli-testnet-unicrypt.webp",
-        "alt": "Goerli testnet integration graphic, Unicrypt, 2022"
-      },
-      {
-        "type": "image",
-        "src": "/earlier-work/uncx-unicrypt/staking-rewards-in-uncx.webp",
-        "alt": "Staking rewards announcement graphic, Unicrypt, 2022"
-      },
-      {
-        "type": "image",
-        "src": "/earlier-work/uncx-unicrypt/the-graph-marketplace.webp",
-        "alt": "The Graph marketplace announcement graphic, Unicrypt, 2022"
-      },
-      {
-        "type": "image",
-        "src": "/earlier-work/uncx-unicrypt/dogechain-presale.webp",
-        "alt": "Dogechain presale announcement graphic, Unicrypt, 2022"
-      },
-      {
-        "type": "image",
-        "src": "/earlier-work/uncx-unicrypt/ama-cheesus.webp",
-        "alt": "AMA announcement graphic, Unicrypt, 2022"
+        "src": "/earlier-work/uncx-first-rebrand/ethprague-web3berlin-2023.webp",
+        "alt": "ETH Prague and Web3 Berlin event graphic, first UNCX Network brand, 2023"
       }
     ],
-    "cover": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg"
+    "cover": "/earlier-work/uncx-unicrypt/staking-services-promo.poster.jpg"
   },
   {
     "slug": "streamm",
@@ -235,23 +332,6 @@
     "cover": "/earlier-work/streamm/logo-3d-hexagon.webp"
   },
   {
-    "slug": "kaleio",
-    "title": "Kaleio",
-    "era": "Freelance",
-    "disciplines": "Motion / 3D / Video",
-    "summary": "A promotional film for Kaleio.",
-    "credit": "Film by Stephen Howe. The Kaleio logo and brand are the client's own.",
-    "media": [
-      {
-        "type": "video",
-        "src": "/earlier-work/kaleio/kaleio-promo.mp4",
-        "poster": "/earlier-work/kaleio/kaleio-promo.poster.jpg",
-        "alt": "Kaleio promotional film"
-      }
-    ],
-    "cover": "/earlier-work/kaleio/kaleio-promo.poster.jpg"
-  },
-  {
     "slug": "mide-video",
     "title": "Míde Houlihan - Scarecrow video",
     "era": "2019 - 2020",
@@ -276,23 +356,6 @@
       }
     ],
     "cover": "/earlier-work/mide-video/frame-03.webp"
-  },
-  {
-    "slug": "a-walk-to-stoke-park",
-    "title": "A Walk To Stoke Park",
-    "era": "2017",
-    "disciplines": "Filming / Editing",
-    "summary": "A short travel film, shot and edited as a personal project.",
-    "credit": "Filmed and edited by Stephen Howe.",
-    "media": [
-      {
-        "type": "video",
-        "src": "/earlier-work/stoke-park/a-walk-to-stoke-park.mp4",
-        "poster": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg",
-        "alt": "A Walk To Stoke Park, travel film, 2017"
-      }
-    ],
-    "cover": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg"
   },
   {
     "slug": "chalet-chardons-host-training",
@@ -322,6 +385,51 @@
       }
     ],
     "cover": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.poster.jpg"
+  },
+  {
+    "slug": "book-your-wellness",
+    "title": "Book Your Wellness",
+    "era": "2016 - 2018",
+    "disciplines": "Web / User experience / Visual design",
+    "summary": "Interface and page-layout work for a wellness marketplace, alongside ongoing web management and user-experience improvements for international leisure clients.",
+    "credit": "Freelance interface and graphic design. Shown as historical project material.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/book-your-wellness/animated-logo.mp4",
+        "poster": "/earlier-work/book-your-wellness/animated-logo.poster.jpg",
+        "alt": "Book Your Wellness animated logo"
+      },
+      {
+        "type": "video",
+        "src": "/earlier-work/book-your-wellness/booking-walkthrough.mp4",
+        "poster": "/earlier-work/book-your-wellness/booking-walkthrough.poster.jpg",
+        "alt": "Book Your Wellness booking walkthrough, from search to a retreat page"
+      },
+      {
+        "type": "image",
+        "src": "/earlier-work/book-your-wellness/signup-page.webp",
+        "alt": "Book Your Wellness sign-up page design"
+      }
+    ],
+    "cover": "/earlier-work/book-your-wellness/signup-page.webp"
+  },
+  {
+    "slug": "a-walk-to-stoke-park",
+    "title": "A Walk To Stoke Park",
+    "era": "2017",
+    "disciplines": "Filming / Editing",
+    "summary": "A short travel film, shot and edited as a personal project.",
+    "credit": "Filmed and edited by Stephen Howe.",
+    "media": [
+      {
+        "type": "video",
+        "src": "/earlier-work/stoke-park/a-walk-to-stoke-park.mp4",
+        "poster": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg",
+        "alt": "A Walk To Stoke Park, travel film, 2017"
+      }
+    ],
+    "cover": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg"
   },
   {
     "slug": "chalet-chardons",
@@ -387,34 +495,6 @@
       }
     ],
     "cover": "/earlier-work/chalet-chardons/chef-training-poster.jpg"
-  },
-  {
-    "slug": "book-your-wellness",
-    "title": "Book Your Wellness",
-    "era": "2016 - 2018",
-    "disciplines": "Web / User experience / Visual design",
-    "summary": "Interface and page-layout work for a wellness marketplace, alongside ongoing web management and user-experience improvements for international leisure clients.",
-    "credit": "Freelance interface and graphic design. Shown as historical project material.",
-    "media": [
-      {
-        "type": "video",
-        "src": "/earlier-work/book-your-wellness/animated-logo.mp4",
-        "poster": "/earlier-work/book-your-wellness/animated-logo.poster.jpg",
-        "alt": "Book Your Wellness animated logo"
-      },
-      {
-        "type": "video",
-        "src": "/earlier-work/book-your-wellness/booking-walkthrough.mp4",
-        "poster": "/earlier-work/book-your-wellness/booking-walkthrough.poster.jpg",
-        "alt": "Book Your Wellness booking walkthrough, from search to a retreat page"
-      },
-      {
-        "type": "image",
-        "src": "/earlier-work/book-your-wellness/signup-page.webp",
-        "alt": "Book Your Wellness sign-up page design"
-      }
-    ],
-    "cover": "/earlier-work/book-your-wellness/signup-page.webp"
   },
   {
     "slug": "qtac",

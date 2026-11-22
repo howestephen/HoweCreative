@@ -55,9 +55,10 @@ describe("WorkIndex", () => {
     // The edits with the phone are the primary films; the plain cuts are secondary.
     expect(featured).toHaveAttribute("src", "/case-studies/quiver/advanced-with-phone.mp4");
     // Featured once, not repeated in the strip: the other three finals plus
-    // three process clips.
+    // two process clips (archer and impact; the mist test is not shown).
     expect(dialog.querySelectorAll('video[src$="/advanced-with-phone.mp4"]')).toHaveLength(1);
-    expect(dialog.querySelectorAll("video")).toHaveLength(7);
+    expect(dialog.querySelectorAll("video")).toHaveLength(6);
+    expect(dialog.querySelector('video[src$="/evidence-mist.mp4"]')).toBeNull();
   });
 
   it("does not feature a video for studies that lead with an image", () => {

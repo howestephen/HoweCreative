@@ -861,7 +861,7 @@ export function WorkIndex() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-            The full archive has every project in one index, with earlier work from 2009 and its original credits.
+            Earlier work from 2005 to 2024: brand stages, films, print, hospitality and the early web.
           </p>
           <Link
             to="/archive"

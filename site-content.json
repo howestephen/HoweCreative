@@ -108,17 +108,6 @@
             "alt": "Quiver local inference test of a hooded archer prepared from a controlled source composition"
           },
           {
-            "type": "video",
-            "src": "/case-studies/quiver/evidence-mist.mp4",
-            "poster": "/case-studies/quiver/evidence-mist.poster.jpg",
-            "alt": "Quiver atmosphere test generated as a separate editable mist layer"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/quiver/archer-portrait.webp",
-            "alt": "Quiver film still: a hooded archer in directional light"
-          },
-          {
             "type": "image",
             "src": "/case-studies/quiver/hood-detail.webp",
             "alt": "Quiver film still: close detail of the hooded figure"
@@ -127,6 +116,41 @@
             "type": "image",
             "src": "/case-studies/quiver/bow-detail.webp",
             "alt": "Quiver film still: the bow and arrow, central to planning physically legible action"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-portrait.webp",
+            "alt": "Quiver film still: a hooded archer in directional light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-iron-door-empty.webp",
+            "alt": "Quiver impact plate: the iron door, empty"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-iron-door-arrow.webp",
+            "alt": "Quiver impact plate: the same iron door with the arrow struck"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-full-draw-close.webp",
+            "alt": "Quiver film still: close on the draw, arrow nocked"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/buy-enforcement.webp",
+            "alt": "Quiver film still: buy-enforcement message within the visual treatment"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/launch-control.webp",
+            "alt": "Quiver film still: launch-control message and art direction"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/banner-hall.webp",
+            "alt": "Quiver film still: hooded archers beneath the emblem banner"
           },
           {
             "type": "image",
@@ -140,13 +164,13 @@
           },
           {
             "type": "image",
-            "src": "/case-studies/quiver/archer-full-draw-close.webp",
-            "alt": "Quiver film still: close on the draw, arrow nocked"
+            "src": "/case-studies/quiver/archer-reach-for-arrow.webp",
+            "alt": "Quiver film still: the archer reaching back for an arrow"
           },
           {
             "type": "image",
-            "src": "/case-studies/quiver/archer-reach-for-arrow.webp",
-            "alt": "Quiver film still: the archer reaching back for an arrow"
+            "src": "/case-studies/quiver/archer-over-shoulder.webp",
+            "alt": "Quiver film still: over the shoulder of the archer at full draw"
           },
           {
             "type": "image",
@@ -155,13 +179,33 @@
           },
           {
             "type": "image",
-            "src": "/case-studies/quiver/buy-enforcement.webp",
-            "alt": "Quiver film still: buy-enforcement message within the visual treatment"
+            "src": "/case-studies/quiver/plate-amphora-empty.webp",
+            "alt": "Quiver impact plate: the amphora, empty"
           },
           {
             "type": "image",
-            "src": "/case-studies/quiver/launch-control.webp",
-            "alt": "Quiver film still: launch-control message and art direction"
+            "src": "/case-studies/quiver/plate-amphora-arrow.webp",
+            "alt": "Quiver impact plate: the same amphora with the arrow struck"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/launch-rules.webp",
+            "alt": "Quiver film still: launch-rules message with the phone interface"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-target-empty.webp",
+            "alt": "Quiver impact plate: the worn target, empty"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-target-arrow.webp",
+            "alt": "Quiver impact plate: the same worn target with the arrow struck"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-palisade-arrow.webp",
+            "alt": "Quiver impact plate: the palisade with the arrow struck"
           }
         ],
         "story": {
@@ -177,12 +221,11 @@
           },
           "approach": {
             "images": [
-              "/case-studies/quiver/archer-full-draw-right.webp",
-              "/case-studies/quiver/archer-aim-upward.webp",
-              "/case-studies/quiver/archer-reach-for-arrow.webp"
+              "/case-studies/quiver/plate-iron-door-empty.webp",
+              "/case-studies/quiver/plate-iron-door-arrow.webp"
             ],
             "feature": "/case-studies/quiver/archer-full-draw-close.webp",
-            "caption": "One element at a time in black and white: the archer drawing, aiming and reaching for an arrow."
+            "caption": "One element at a time in black and white: each arrow impact was generated between a matched empty plate and the same plate with the arrow."
           },
           "result": {
             "images": [

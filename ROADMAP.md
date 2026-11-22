@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-20
+updated: 2026-11-22
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -101,6 +101,27 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   as blocks with the study's chosen images inside, then the remaining images
   and the films. Study cards recoloured to the brand black (originals in
   `assets-archive/`). Merge, then retire the branch.
+  Added on the branch, 21 and 22 November 2026, waiting for the same
+  sign-off:
+  - Archive page: opens straight on the earlier work (the repeated current
+    studies and profile are gone), with Open all / Close all. Each entry has
+    one paragraph (summary and credit together). Media fill the row width:
+    single films full width, mixed sets split into films beside stills,
+    level rows or masonry, whichever wastes least (`fillSpan`,
+    `columnWaste`, `rowSizes` in `src/app/pages/Archive.tsx`, tested).
+  - UNCX archive regrouped into two eras: early Unicrypt and UNCX (2021 to
+    2023) and the first rebrand (2023 to 2024). The wrong token image and
+    the Goerli duplicate with the wrong font are removed. X-Trending is its
+    own entry (two films, six uncropped stills). Kaleio is dated 2024, noted
+    as rejected by the client.
+  - Quiver: eleven more stills from the PC's Quiver folder (matched empty
+    and arrow plates, banner hall, launch rules, archer shots), set in the
+    brief, approach and result chapters. Nothing from the ident-recreation
+    folder is used. The mist test is removed; the archer and impact test
+    clips play at 2.5 times speed (4 s and 2 s), as the finished films do.
+    Retired files are in `assets-archive/retired-2026-11-20-layout/quiver/`.
+  Handed to Codex for review feedback, sign-off and merge:
+  `handoffs/2026-11-22-case-study-chapters.md` (local only).
 - [ ] Design pass, one stage at a time with Stephen's review after each:
   interaction polish (`emil-design-eng`), accessibility audit
   (`house-accessibility-review`), then copy (`copy-editing`).
@@ -116,10 +137,33 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   change, including the marketing stills chosen for the rebrand study.
 - [S] Set a Deployment Retention policy in the Vercel project settings
   before the films are pushed, so old deployments are deleted automatically.
+- [S] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in
+  Portfolio Assets: it is in the 17 November index (38 frames) but no longer
+  in the folder. Possibly deleted on purpose; confirm (raised 21 November).
+- [S] Supply the UNCX marketing graphic that uses the node-cubes transfer
+  render (May 2024) with text: Portfolio Assets holds only the bare renders,
+  and no Marketing, announcement or film file matches (searched 21 November).
 - [S] Supply the Mide film's source file (it is not in Portfolio Assets) so
   its ending can be trimmed and it can go on the site.
-- [S] Give the year for the Kaleio film, and confirm the periods shown on
-  the earlier UNCX films.
+- [x] Give the year for the Kaleio film, and confirm the periods shown on
+  the earlier UNCX films: Kaleio is 2024, rejected by the client (Stephen,
+  21 November 2026); the periods still need confirming (next item).
+- [S] Confirm the periods shown on the earlier UNCX films.
+- [S] Say whether to add the shortlisted UNCX archive pieces (22 November):
+  six announcements (Multichain, Arbitrum grant, Camelot, Unicrypt coming to
+  Solana, green Cheesus, EEA) and six films (FC Nõmme, IOTA product update,
+  AVAX validator, Update loading teaser, Token2049 2024, lockers-v2 banner).
+- [S] X-Trending archive entry (added 21 November, from the Dribbble stills
+  in `~/Videos/Grok Showreel (reference)/reference-stills/` and two films):
+  confirm its year and which identity came first, X-Trending or xTrend. Its
+  full source folder is only on the Alexandria drive
+  (`UNCX 2026 Archive Final/Assets/_Sub Brands/xTrend/`); copy it into
+  Portfolio Assets if uncropped brand pages are wanted.
+- [S] Paused, to return to: choose bento-era marketing graphics for the
+  main rebrand case study. Candidates are the 2024-dated files in
+  `Other/UNCX/Marketing/` (Hello Labs product banners, announcements, article
+  banners, launch, lock posts, project spotlights); they belong to the full
+  rebrand, not the archive (21 November).
 - [S] Decide whether the two long university films (One Man's Work, 12
   minutes; Portsmouth Power News, 8 minutes) go on the site whole, as
   excerpts or not at all.
