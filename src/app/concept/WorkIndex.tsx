@@ -82,7 +82,7 @@ function ScrollStrip({
   }, [embla]);
 
   const arrow =
-    "border border-border bg-card p-2.5 text-foreground transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
+    "press-feedback border border-border bg-card p-2.5 text-foreground hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
   return (
     <div>
       <div className="mb-3 flex h-9 items-center justify-between gap-3">
@@ -495,7 +495,7 @@ export function Lightbox({
           type="button"
           onClick={onClose}
           autoFocus
-          className="pointer-events-auto inline-flex shrink-0 items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-lg transition-colors hover:bg-accent-hover"
+          className="press-feedback pointer-events-auto inline-flex shrink-0 items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-lg hover:bg-accent-hover"
         >
           <X className="h-4 w-4" />
           Close
@@ -562,7 +562,7 @@ function CardImage({ project }: { project: PortfolioProject }) {
       decoding="async"
       // Card art is a logo or key image on its own dark ground, so it is
       // contained and never cropped.
-      className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      className="study-card-art h-full w-full object-contain"
     />
   );
 }
@@ -597,9 +597,9 @@ function StudyCard({
           spanTablet
             ? // Side by side while it spans two tablet columns, then stacked
               // like the rest on desktop.
-              "group flex h-full w-full flex-col border border-border bg-card text-left transition-colors hover:border-accent sm:grid sm:grid-cols-5 lg:flex"
+              "study-card press-feedback group flex h-full w-full flex-col border border-border bg-card text-left hover:border-accent sm:grid sm:grid-cols-5 lg:flex"
             : // Every card is the same size: image above text.
-              "group flex h-full w-full flex-col border border-border bg-card text-left transition-colors hover:border-accent"
+              "study-card press-feedback group flex h-full w-full flex-col border border-border bg-card text-left hover:border-accent"
         }
       >
         <div
@@ -631,7 +631,7 @@ function StudyCard({
             className="mt-auto inline-flex items-center gap-1.5 self-end pt-0.5 label-mono text-foreground transition-colors group-hover:text-accent sm:pt-2"
           >
             Read more
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="study-card-arrow h-3.5 w-3.5" />
           </span>
         </div>
       </button>
@@ -654,21 +654,24 @@ function StudyBanner({ src }: { src: string }) {
 }
 
 /** A study opens in a base-ui Dialog: it traps focus, locks the page behind
- *  it, and closes on Escape or a press on the scrim. The URL owns whether it
- *  is open, so the dialog is always rendered open and closing goes through
- *  `onClose`, which steps the history back. */
+ *  it, and closes on Escape or a press on the scrim. The URL controls whether
+ *  it is open. Base UI keeps the popup mounted during its exit. */
 function StudyOverlay({
   project,
   index,
+  isOpen,
   lightboxOpen,
   onClose,
+  onClosed,
   onOpenImage,
   renderLightbox,
 }: {
   project: PortfolioProject;
   index: number;
+  isOpen: boolean;
   lightboxOpen: boolean;
   onClose: () => void;
+  onClosed: () => void;
   onOpenImage: (index: number) => void;
   /** The image viewer, portalled into the dialog so it counts as inside it. */
   renderLightbox: (container: HTMLElement | null) => ReactNode;
@@ -677,16 +680,17 @@ function StudyOverlay({
   const viewportRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  usePageMeta({
-    title: `${project.title} - Stephen Howe`,
-    description: TEASERS[project.slug] ?? project.shortDescription,
-    path: `/?study=${project.slug}`,
-  });
-
   // A new study always starts at its top.
   useEffect(() => {
     if (viewportRef.current) viewportRef.current.scrollTop = 0;
   }, [project.slug]);
+
+  useEffect(() => {
+    if (isOpen) return;
+    popup?.querySelectorAll("video").forEach((video) => {
+      if (!video.paused) video.pause();
+    });
+  }, [isOpen, popup]);
 
   // Chromium's native video controls stop keydown before it reaches the
   // document, where the dialog listens for Escape, so Escape from a film is
@@ -702,16 +706,20 @@ function StudyOverlay({
 
   return (
     <Dialog.Root
-      open
+      open={isOpen}
       onOpenChange={(open) => {
         // While the lightbox is up it handles its own Escape and clicks.
         if (!open && !lightboxOpen) onClose();
+      }}
+      onOpenChangeComplete={(open) => {
+        if (!open && !isOpen) onClosed();
       }}
     >
       <Dialog.Portal>
         <Dialog.Viewport
           ref={viewportRef}
-          className="fixed inset-0 z-[150] overflow-y-auto overscroll-contain bg-neutral-900/70 transition-opacity duration-200 data-[starting-style]:opacity-0"
+          inert={!isOpen}
+          className="study-viewport fixed inset-0 z-[150] overflow-y-auto overscroll-contain bg-neutral-900/70"
         >
           {/* The margin lives here, not on the scrolling viewport: padding on
               the scroller would hold the sticky title bar that far down, with
@@ -721,7 +729,7 @@ function StudyOverlay({
             ref={setPopup}
             initialFocus={closeRef}
             finalFocus={false}
-            className="relative mx-auto min-h-screen w-full max-w-5xl border-border bg-background shadow-2xl transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.25,0.8,0.3,1)] data-[starting-style]:translate-y-4 data-[starting-style]:opacity-0 sm:min-h-0 sm:border"
+            className="study-popup relative mx-auto min-h-screen w-full max-w-5xl border-border bg-background shadow-2xl sm:min-h-0 sm:border"
           >
             <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-background px-5 py-4 sm:px-8">
               <div className="min-w-0">
@@ -732,7 +740,7 @@ function StudyOverlay({
               </div>
               <Dialog.Close
                 ref={closeRef}
-                className="inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+                className="press-feedback inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
               >
                 <X className="h-4 w-4" />
                 Close
@@ -764,6 +772,15 @@ export function WorkIndex() {
   const openSlug = searchParams.get(STUDY_PARAM);
   const openIndex = portfolioProjects.findIndex((p) => p.slug === openSlug);
   const openProject = openIndex >= 0 ? portfolioProjects[openIndex] : undefined;
+  const [displayedIndex, setDisplayedIndex] = useState(openIndex);
+  if (openIndex >= 0 && displayedIndex !== openIndex) setDisplayedIndex(openIndex);
+  const displayedProject = portfolioProjects[displayedIndex];
+
+  usePageMeta(openProject && {
+    title: `${openProject.title} - Stephen Howe`,
+    description: TEASERS[openProject.slug] ?? openProject.shortDescription,
+    path: `/?study=${openProject.slug}`,
+  });
 
   const openStudy = (slug: string) => {
     const next = new URLSearchParams(searchParams);
@@ -784,18 +801,6 @@ export function WorkIndex() {
     next.delete(STUDY_PARAM);
     setSearchParams(next, { replace: true, preventScrollReset: true });
   }, [fromGrid, navigate, searchParams, setSearchParams]);
-
-  // Return focus to the card that opened the study once it closes.
-  const lastOpenSlug = useRef<string | null>(null);
-  useEffect(() => {
-    if (openProject) {
-      lastOpenSlug.current = openProject.slug;
-      return;
-    }
-    const slug = lastOpenSlug.current;
-    lastOpenSlug.current = null;
-    if (slug) cardRefs.current[slug]?.focus({ preventScroll: true });
-  }, [openProject]);
 
   // Back (or the phone's back gesture) closes the study without going through
   // closeStudy, so drop the gallery whenever no study is open.
@@ -865,23 +870,30 @@ export function WorkIndex() {
           </p>
           <Link
             to="/archive"
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start border border-foreground/25 px-4 py-2 label-mono text-foreground transition-colors hover:border-accent hover:text-accent sm:self-auto"
+            className="press-feedback inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start border border-foreground/25 px-4 py-2 label-mono text-foreground hover:border-accent hover:text-accent sm:self-auto"
           >
             Full archive <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
 
-      {openProject && (
+      {displayedProject && (
         <StudyOverlay
-          project={openProject}
-          index={openIndex}
+          key={displayedProject.slug}
+          project={displayedProject}
+          index={displayedIndex}
+          isOpen={openProject !== undefined}
           lightboxOpen={lightbox !== null}
           onClose={closeStudy}
-          onOpenImage={(imageIndex) => openLightbox(openProject.slug, imageIndex)}
+          onClosed={() => {
+            setDisplayedIndex(-1);
+            cardRefs.current[displayedProject.slug]?.focus({ preventScroll: true });
+          }}
+          onOpenImage={(imageIndex) => openLightbox(displayedProject.slug, imageIndex)}
           renderLightbox={(container) =>
             // Mounted and unmounted outright, never left mid-exit: a stalled
             // exit could leave a transparent, click-blocking layer behind.
+            openProject &&
             lightbox &&
             lightboxProject && (
               <Lightbox

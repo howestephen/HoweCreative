@@ -98,6 +98,20 @@ describe("WorkIndex", () => {
     expect(router.state.historyAction).toBe("REPLACE");
   });
 
+  it("reopens the study with Forward and moves focus back inside", async () => {
+    const router = renderAt("/");
+    const opener = cards()[0];
+    fireEvent.click(opener);
+
+    await act(async () => { await router.navigate(-1); });
+    await waitFor(() => expect(opener).toHaveFocus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    await act(async () => { await router.navigate(1); });
+    const dialog = screen.getByRole("dialog", { name: "Quiver" });
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus());
+  });
+
   it("opens every study on its header, above the text", () => {
     for (const project of portfolioProjects) {
       renderAt(`/?study=${project.slug}`);

@@ -347,7 +347,23 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <details className="group/row border-t border-border last:border-b" onToggle={onToggle}>
+    <details
+      className="archive-row group/row border-t border-border last:border-b"
+      onToggle={(event) => {
+        const row = event.currentTarget;
+        if (!row.open) {
+          row.querySelectorAll("video").forEach((video) => {
+            if (!video.paused) video.pause();
+          });
+        }
+        onToggle();
+      }}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget && event.animationName === "archive-collapse") {
+          event.currentTarget.removeAttribute("data-closing");
+        }
+      }}
+    >
       <summary className="group/summary grid cursor-pointer list-none grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
         {/* On phones a two-line date spans both lines, so the disciplines sit tight under the title. */}
         <span className={`${eyebrow} row-span-2 text-muted-foreground sm:row-span-1`}>{year}</span>
@@ -355,11 +371,13 @@ function Row({
         <span className="col-start-2 text-sm text-muted-foreground sm:col-start-auto">{disciplines}</span>
         <Plus
           aria-hidden="true"
-          className="col-start-3 row-start-1 h-4 w-4 text-muted-foreground transition-transform group-open/row:rotate-45 sm:col-start-4"
+          className="archive-indicator col-start-3 row-start-1 h-4 w-4 text-muted-foreground group-hover/summary:text-accent group-open/row:rotate-45 sm:col-start-4"
         />
       </summary>
       {/* The words run along the top; everything to look at sits beneath them. */}
-      <div className="grid gap-6 pb-8 sm:pl-[7rem]">{children}</div>
+      <div className="min-h-0">
+        <div className="grid gap-6 pb-8 sm:pl-[7rem]">{children}</div>
+      </div>
     </details>
   );
 }
@@ -419,24 +437,31 @@ export function Archive() {
   const syncOpen = useCallback(() => setAllOpen(rows().every((d) => d.open)), []);
   const toggleAll = () => {
     const next = !allOpen;
-    for (const d of rows()) d.open = next;
+    // Apply the bulk change without opening or closing every media grid in motion.
+    listRef.current?.setAttribute("data-instant", "");
+    for (const row of rows()) {
+      row.removeAttribute("data-closing");
+      row.open = next;
+    }
     setAllOpen(next);
   };
 
   return (
     <div className="w-full">
       <section aria-labelledby="earlier-title" className="mx-auto max-w-6xl px-6 pb-16 pt-32 md:pb-24 md:pt-40">
-        <p className={`${eyebrow} mb-4 text-accent`}>Archive</p>
-        <h1 id="earlier-title" className="text-4xl leading-tight md:text-6xl">
-          Earlier work
-        </h1>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-          Brand stages, films, print, hospitality and the early web, from before the{" "}
-          <Link to="/" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent">
-            current case studies
-          </Link>
-          . Open a project to see its work and credits.
-        </p>
+        <div className="page-intro">
+          <p className={`${eyebrow} mb-4 text-accent`}>Archive</p>
+          <h1 id="earlier-title" className="text-4xl leading-tight md:text-6xl">
+            Earlier work
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+            Brand stages, films, print, hospitality and the early web, from before the{" "}
+            <Link to="/#work" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent">
+              current case studies
+            </Link>
+            . Open a project to see its work and credits.
+          </p>
+        </div>
         <div className="mt-10 flex items-baseline justify-between gap-4 border-b border-border pb-3">
           <span className={`${eyebrow} text-muted-foreground`}>
             {entries.length} projects / 2005 to 2024
@@ -445,12 +470,22 @@ export function Archive() {
             type="button"
             onClick={toggleAll}
             aria-pressed={allOpen}
-            className={`${eyebrow} inline-flex min-h-11 items-center text-foreground transition-colors hover:text-accent`}
+            className={`${eyebrow} press-feedback inline-flex min-h-11 items-center text-foreground hover:text-accent`}
           >
             {allOpen ? "Close all" : "Open all"}
           </button>
         </div>
-        <div ref={listRef} className="[&>details:first-child]:border-t-0">
+        <div
+          ref={listRef}
+          className="archive-list [&>details:first-child]:border-t-0"
+          onClickCapture={(event) => {
+            if (!(event.target instanceof Element)) return;
+            const row = event.target.closest("summary")?.parentElement;
+            if (!(row instanceof HTMLDetailsElement)) return;
+            row.toggleAttribute("data-closing", row.open);
+            event.currentTarget.removeAttribute("data-instant");
+          }}
+        >
           {entries.map((entry) => {
             const media = entry.media;
             const images = media.filter((m) => m.type === "image");

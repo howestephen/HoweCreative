@@ -4,13 +4,14 @@ import { WorkIndex } from "../concept/WorkIndex";
 import { Capabilities } from "../concept/Capabilities";
 import { Method } from "../concept/Method";
 import { ContactFoot } from "../concept/ContactFoot";
+import { scrollToSection } from "../lib/navigation-scroll";
 
 export function Home() {
   // Arriving from another page with #section (the header links on the
   // archive), scroll to it once the page has rendered.
   useEffect(() => {
-    const target = window.location.hash.slice(1);
-    if (target) document.getElementById(target)?.scrollIntoView({ block: "start" });
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section) scrollToSection(section, "instant");
   }, []);
 
   return (

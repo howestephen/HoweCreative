@@ -1,6 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Outlet } from "react-router";
-import { Link } from "react-router";
+import { Link, Outlet, useNavigate } from "react-router";
+import { navigationScrollBehavior, scrollToSection } from "../lib/navigation-scroll";
 
 const NAV = [
   { label: "Work", target: "work" },
@@ -9,14 +9,14 @@ const NAV = [
   { label: "Contact", target: "contact" },
 ] as const;
 
-function jumpTo(target: string) {
-  const section = document.getElementById(target);
-  // On a page without that section, such as the archive, go to it on the home page.
-  if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-  else window.location.assign(`/#${target}`);
-}
-
 export function Layout() {
+  const navigate = useNavigate();
+  const jumpTo = (target: string) => {
+    const section = document.getElementById(target);
+    if (section) scrollToSection(section);
+    else navigate({ pathname: "/", hash: `#${target}` });
+  };
+
   return (
     // reducedMotion="user" makes every motion/react animation respect the
     // OS-level prefers-reduced-motion setting (the plotter mark handles it
@@ -48,7 +48,7 @@ export function Layout() {
             onClick={(e) => {
               if (window.location.pathname === "/") {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: navigationScrollBehavior() });
               }
             }}
             className="min-h-11 label-mono leading-[44px] text-foreground"
@@ -72,14 +72,14 @@ export function Layout() {
             </div>
             <a
               href="/cv"
-              className="hidden min-h-11 items-center border border-foreground/25 px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-foreground sm:inline-flex"
+              className="press-feedback hidden min-h-11 items-center border border-foreground/25 px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-foreground sm:inline-flex"
             >
               CV
             </a>
             <button
               type="button"
               onClick={() => jumpTo("contact")}
-              className="min-h-11 bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+              className="press-feedback min-h-11 bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground hover:bg-accent-hover"
             >
               Contact
             </button>

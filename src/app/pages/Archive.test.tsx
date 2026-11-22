@@ -41,6 +41,29 @@ describe("Archive", () => {
     expect(rows().some((d) => d.open)).toBe(false);
   });
 
+  it("restores single-row transitions after a bulk toggle", () => {
+    renderAt("/archive");
+    fireEvent.click(screen.getByRole("button", { name: "Open all" }));
+    const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
+    expect(row.parentElement).toHaveAttribute("data-instant");
+    fireEvent.click(row.querySelector("summary")!);
+    expect(row.open).toBe(false);
+    expect(row.parentElement).not.toHaveAttribute("data-instant");
+  });
+
+  it("pauses an archive film when its row closes", () => {
+    renderAt("/archive");
+    const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
+    const film = row.querySelector("video")!;
+    vi.spyOn(film, "paused", "get").mockReturnValue(false);
+    const pause = vi.spyOn(film, "pause").mockImplementation(() => {});
+    row.open = true;
+    fireEvent(row, new Event("toggle"));
+    row.open = false;
+    fireEvent(row, new Event("toggle"));
+    expect(pause).toHaveBeenCalledOnce();
+  });
+
   it("puts beside the stills only the films they are tall enough for, the rest beneath", () => {
     renderAt("/archive");
     const row = screen.getByRole("heading", { name: "First UNCX rebrand" }).closest("details")!;

@@ -45,12 +45,9 @@ Open:
   on `fix/video-captions`.
 - Decide on the 15 images the September image review marked CUT.
 - Send a test message through the production contact form.
-- Print preview `/cv` in Chromium and Safari.
+- Print preview `/cv` in Safari.
 - At 320px the hCaptcha widget (a fixed 302px) makes the page scroll
   sideways; hCaptcha's compact size would fit.
-- At 320px the two CV buttons (about 290px) overflow the 272px column to
-  the left, as they did before. Below the masthead the CV controls are out
-  of view; they no longer follow the scroll, so they never cover the dates.
 
 ## Asset pass from Portfolio Assets - 20 November 2026
 
@@ -96,7 +93,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   their borders with the text centred both ways; list points are split by
   short red rules. Copy trimmed to about two thirds on every study.
 - [ ] Case study chapters (branch `claude/case-study-chapters`, test work,
-  merged to main only when Stephen approves the design): each study opens on
+  merge after Stephen approves the design and completes his review of all
+  website copy): each study opens on
   a headline beside its summary, then The brief, The approach and The result
   as blocks with the study's chosen images inside, then the remaining images
   and the films. Study cards recoloured to the brand black (originals in
@@ -123,8 +121,10 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   Handed to Codex for review feedback, sign-off and merge:
   `handoffs/2026-11-22-case-study-chapters.md` (local only).
 - [ ] Design pass, one stage at a time with Stephen's review after each:
-  interaction polish (`emil-design-eng`), accessibility audit
-  (`house-accessibility-review`), then copy (`copy-editing`).
+  interaction polish is ready for review on the preview. Native archive rows
+  expand and collapse smoothly, study dialogs ease in and out, and the home,
+  archive and CV have shorter entrances and button feedback. The CV actions
+  fit at 320 px. The accessibility audit and Stephen's full copy review follow.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
@@ -135,6 +135,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [S] Review the 20 November asset pass on the preview and say what to
   change, including the marketing stills chosen for the rebrand study.
+- [S] Review the motion pass on the preview and confirm when the full website
+  copy review is complete, before the case-study chapters branch is merged.
 - [S] Set a Deployment Retention policy in the Vercel project settings
   before the films are pushed, so old deployments are deleted automatically.
 - [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in

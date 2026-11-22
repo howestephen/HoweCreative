@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-10-30
+updated: 2026-11-22
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -150,6 +150,18 @@ Fix layout problems inside that system, never by removing the blocks.
 
 Brand black: dark grounds (cards, banners, image wells, the result block) use
 the foreground colour `#191714`, not a separate near-black.
+
+### Motion and interaction
+
+- Archive entries expand and fade over 260 ms with the plus indicator.
+  Opening or closing all entries is immediate. Closing a row pauses its films.
+- The study and its scrim enter together over 280 ms and exit over 180 ms.
+  Closing returns focus to the study card. Short press feedback marks the
+  primary buttons and gallery controls.
+- The home, archive and CV headings enter as groups. The home metrics follow
+  the introduction by 55 ms. The CV heading is static in print.
+- Reduced motion gives immediate disclosure, dialog and section navigation.
+  Card artwork and arrow movement on hover require a fine pointer.
 
 ---
 

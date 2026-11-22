@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
 
 import { siteProfile } from "../data/portfolio";
+import { scrollToSection } from "../lib/navigation-scroll";
 import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
 import { PlotterMark } from "./PlotterMark";
 
@@ -19,62 +19,46 @@ function buildMetrics() {
   ] as const;
 }
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 10 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-
 export function Masthead() {
   const metrics = buildMetrics();
 
   return (
     <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-16 pt-28 md:pb-24 md:pt-36">
       <div className="grid items-stretch gap-12 lg:grid-cols-12">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="flex flex-col justify-between gap-8 lg:col-span-7"
-        >
-          <div className="flex flex-col gap-7">
-            <motion.div variants={item}>
+        <div className="flex flex-col justify-between gap-8 lg:col-span-7">
+          <div className="page-intro flex flex-col gap-7">
+            <div>
               <span className="inline-flex items-center gap-2 border border-border bg-card px-3 py-1.5 label-mono text-muted-foreground">
                 <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-accent" />
                 Open to roles &amp; contracts - remote,&nbsp;UK
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              variants={item}
-              className="max-w-[14ch] text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04]"
-            >
+            <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04]">
               I turn complex briefs into <em className="italic text-accent">creative work</em>
               <span className="text-accent">.</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p variants={item} className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
               Stephen Howe - Creative Technologist. I combine design, motion, 3D and
               AI-assisted development to explore ideas, build prototypes and bring them to life.
-            </motion.p>
+            </p>
 
-            <motion.div variants={item} className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                  const contact = document.getElementById("contact");
+                  if (contact) scrollToSection(contact);
                 }}
-                className="inline-flex items-center gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+                className="press-feedback inline-flex items-center gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
               >
                 Get in touch
               </a>
               <a
                 href="/cv"
-                className="inline-flex items-center gap-2 border border-foreground/25 px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                className="press-feedback inline-flex items-center gap-2 border border-foreground/25 px-6 py-3.5 text-sm font-medium text-foreground hover:border-foreground"
               >
                 View CV
               </a>
@@ -96,10 +80,10 @@ export function Masthead() {
                   GitHub <ArrowUpRight className="h-3 w-3" />
                 </a>
               </span>
-            </motion.div>
+            </div>
           </div>
 
-          <motion.dl variants={item} className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
+          <dl className="page-intro page-intro-secondary grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
             {metrics.map((metric) => (
               <div key={metric.label} className="flex flex-col">
                 <dt className="flex-1 label-mono leading-tight text-muted-foreground">
@@ -110,17 +94,12 @@ export function Masthead() {
                 </dd>
               </div>
             ))}
-          </motion.dl>
-        </motion.div>
+          </dl>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
-          className="min-h-[340px] lg:col-span-5 lg:min-h-0"
-        >
+        <div className="min-h-[340px] lg:col-span-5 lg:min-h-0">
           <PlotterMark />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

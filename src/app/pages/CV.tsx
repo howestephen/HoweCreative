@@ -242,18 +242,18 @@ export function CV() {
           controls scroll with the page and never cover the CV's dates. */}
       <nav
         aria-label="CV actions"
-        className="no-print absolute inset-x-0 top-4 z-50 mx-auto flex max-w-[780px] justify-end gap-2 px-6 print:hidden"
+        className="no-print absolute inset-x-0 top-4 z-50 mx-auto flex max-w-[780px] justify-end gap-2 px-6 max-[359px]:gap-1.5 max-[359px]:px-3 print:hidden"
       >
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-sm border border-neutral-300 bg-white px-3 py-2 text-xs font-medium text-neutral-700 shadow-sm transition-colors hover:border-[#d90429] hover:text-[#d90429]"
+          className="press-feedback inline-flex items-center rounded-sm border border-neutral-300 bg-white px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-700 shadow-sm hover:border-[#d90429] hover:text-[#d90429] max-sm:min-h-11"
         >
           Print / Save as PDF
         </button>
         <Link
           to="/"
-          className="rounded-sm border border-neutral-300 bg-white px-3 py-2 text-xs font-medium text-neutral-700 shadow-sm transition-colors hover:border-[#d90429] hover:text-[#d90429]"
+          className="press-feedback inline-flex items-center rounded-sm border border-neutral-300 bg-white px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-700 shadow-sm hover:border-[#d90429] hover:text-[#d90429] max-sm:min-h-11"
         >
           ← Back to portfolio
         </Link>
@@ -262,7 +262,7 @@ export function CV() {
       <main className="mx-auto max-w-[780px] px-6 pb-16 pt-20 sm:pt-14 print:max-w-none print:px-0 print:pb-0 print:pt-0">
         {/* Masthead: name set large in the site's display serif, with a heavy
             accent rule beneath it. One strong graphic gesture, no ornament. */}
-        <header className="mb-5 break-inside-avoid print:mb-4">
+        <header className="page-intro mb-5 break-inside-avoid print:mb-4">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             <div>
               <h1 className="text-[2.6rem] leading-[1.05] sm:text-5xl">Stephen Howe</h1>

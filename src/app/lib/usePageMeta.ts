@@ -24,10 +24,12 @@ function slot(tag: "meta" | "link", key: string, value: string, attr: string): S
 }
 
 /** Sets the title, description, canonical and Open Graph tags for the current
- *  route, and puts back whatever the page had before when it unmounts. The
+ *  route or study, and restores the previous metadata when it closes. The
  *  tags in index.html describe the home page and stay the fallback. */
-export function usePageMeta({ title, description, path }: PageMeta) {
+export function usePageMeta(meta?: PageMeta) {
+  const { title, description, path } = meta ?? {};
   useEffect(() => {
+    if (title === undefined || description === undefined || path === undefined) return;
     const url = ORIGIN + path;
     const updates: [Slot, string][] = [
       [slot("meta", "name", "description", "content"), description],

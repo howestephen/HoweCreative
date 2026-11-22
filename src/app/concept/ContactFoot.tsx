@@ -129,7 +129,7 @@ export function ContactFoot() {
 
           <div className="lg:col-span-3">
             {status === "success" ? (
-              <div role="status" className="flex h-full flex-col justify-center border border-border bg-card p-8">
+              <div role="status" className="page-intro flex h-full flex-col justify-center border border-border bg-card p-8">
                 <div className="mb-2 label-mono text-accent">
                   Message sent
                 </div>
@@ -231,7 +231,7 @@ export function ContactFoot() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="bg-accent px-8 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+                    className="press-feedback bg-accent px-8 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover disabled:opacity-50"
                   >
                     {status === "sending" ? "Sending…" : "Send message"}
                   </button>

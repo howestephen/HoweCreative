@@ -1,0 +1,148 @@
+:root {
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-press: 120ms;
+  --motion-disclosure: 260ms;
+  --motion-panel: 280ms;
+  --motion-panel-exit: 180ms;
+}
+
+@utility press-feedback {
+  transition-property: color, background-color, border-color, opacity, scale;
+  transition-duration: var(--motion-press);
+  transition-timing-function: var(--motion-ease-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: 0.98;
+    }
+  }
+}
+
+.study-viewport {
+  transition: opacity var(--motion-panel) var(--motion-ease-out);
+}
+
+.study-popup {
+  transition:
+    opacity var(--motion-panel) var(--motion-ease-out),
+    translate var(--motion-panel) var(--motion-ease-out);
+}
+
+:is(.study-viewport, .study-popup):is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+@starting-style {
+  :is(.study-viewport, .study-popup) {
+    opacity: 0;
+  }
+}
+
+:is(.study-viewport, .study-popup)[data-ending-style] {
+  transition-duration: var(--motion-panel-exit);
+  pointer-events: none;
+}
+
+.archive-indicator {
+  transition: color var(--motion-press) ease;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-intro {
+    animation: page-intro var(--motion-panel) var(--motion-ease-out) both;
+  }
+
+  .page-intro-secondary {
+    animation-delay: 55ms;
+  }
+
+  @keyframes page-intro {
+    from {
+      opacity: 0.6;
+      translate: 0 6px;
+    }
+  }
+
+  .study-popup:is([data-starting-style], [data-ending-style]) {
+    translate: 0 12px;
+  }
+
+  @starting-style {
+    .study-popup {
+      translate: 0 12px;
+    }
+  }
+
+  .archive-indicator {
+    transition:
+      color var(--motion-press) ease,
+      rotate var(--motion-disclosure) var(--motion-ease-out);
+  }
+
+  @supports selector(details::details-content) {
+    .archive-row::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: clip;
+      opacity: 0;
+    }
+
+    .archive-row[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .archive-list:not([data-instant]) > .archive-row::details-content {
+      transition:
+        grid-template-rows var(--motion-disclosure) var(--motion-ease-out),
+        opacity var(--motion-disclosure) var(--motion-ease-out);
+    }
+
+    /* WebKit hides native details content at the start of a collapse.
+       Keep it rendered and inert for that transition, then let the browser
+       handle the closed contents, including find-in-page. */
+    .archive-row[data-closing]::details-content {
+      content-visibility: visible;
+    }
+
+    .archive-list:not([data-instant]) > .archive-row[data-closing]:not([open])::details-content {
+      interactivity: inert;
+      animation: archive-collapse var(--motion-disclosure);
+    }
+
+    @keyframes archive-collapse {
+      from, to {
+        pointer-events: none;
+      }
+    }
+  }
+
+  .archive-list[data-instant] .archive-indicator {
+    transition-duration: 0s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .study-card-art {
+      transition: scale var(--motion-panel) var(--motion-ease-out);
+    }
+
+    .study-card-arrow {
+      transition: translate var(--motion-panel) var(--motion-ease-out);
+    }
+
+    .study-card:hover .study-card-art {
+      scale: 1.025;
+    }
+
+    .study-card:hover .study-card-arrow {
+      translate: 3px -2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.study-viewport, .study-popup),
+  :is(.study-viewport, .study-popup)[data-ending-style] {
+    transition-duration: 0s;
+  }
+}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { CAREER_START, yearsSince } from "../lib/tenure";
 
@@ -95,6 +95,7 @@ const QUALIFICATIONS = [
 ] as const;
 
 export function Method() {
+  const reduceMotion = useReducedMotion();
   const [showAllRoles, setShowAllRoles] = useState(false);
   const visibleExperience = showAllRoles ? EXPERIENCE : EXPERIENCE.slice(0, RECENT_ROLE_COUNT);
 
@@ -112,10 +113,10 @@ export function Method() {
           {PRINCIPLES.map((principle, i) => (
             <motion.div
               key={principle.index}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
+              initial={reduceMotion ? false : { opacity: 0.65, transform: "translateY(8px)" }}
+              whileInView={{ opacity: 1, transform: "translateY(0)" }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.26, delay: i === 0 ? 0 : i === 1 ? 0.05 : 0.08, ease: [0.23, 1, 0.32, 1] }}
             >
               <div className="mb-3 label-mono text-accent">
                 {principle.index}
