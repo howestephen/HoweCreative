@@ -11,7 +11,7 @@ import { Masthead } from "./concept/Masthead";
 import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
 import { imageVariants } from "./lib/responsive-image";
-import { home } from "./data/site-content.json";
+import { home, study } from "./data/site-content.json";
 import { portfolioProjects, selectedProjects } from "./data/portfolio";
 import { CV } from "./pages/CV";
 
@@ -260,6 +260,13 @@ describe("refinements", () => {
         "The result",
       ]);
       expect(chapters[2].className, project.slug).toMatch(has("bg-foreground"));
+      if (project.tags.length) {
+        const tags = within(dialog).getByRole("list", { name: study.toolsLabel });
+        expect(chapters[2].parentElement?.nextElementSibling).toBe(tags);
+        expect(within(tags).getAllByRole("listitem").map(item => item.textContent)).toEqual(project.tags);
+        const gallery = within(dialog).queryByRole("region", { name: study.additionalImages });
+        if (gallery) expect(tags.compareDocumentPosition(gallery) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      }
       // Each section sits in its chapter.
       expect(within(chapters[0]).getByRole("region", { name: "Problem" })).toBeInTheDocument();
       expect(within(chapters[1]).getByRole("region", { name: "Key decisions" })).toBeInTheDocument();

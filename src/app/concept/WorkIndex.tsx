@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObjec
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { Dialog } from "@base-ui/react/dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { factCell, tagChip, type FactWidth } from "./study-styles";
@@ -201,20 +202,11 @@ function StudyDetail({
         <dl data-testid="study-facts" className="flex flex-wrap rounded-b-panel border-x border-b border-border bg-card">
           {facts.map(([term, value, width]) => (
             <div key={term} className={factCell({ width })}>
-              <dt className="label-mono text-muted-foreground">{term}</dt>
+              <dt className="label-mono text-accent">{term}</dt>
               <dd className="mt-1.5 text-[15px] font-medium leading-snug text-foreground">{value}</dd>
             </div>
           ))}
         </dl>
-        {project.tags.length > 0 && (
-          <ul aria-label={study.toolsLabel} className="mt-4 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li key={tag} className={tagChip()}>
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
 
       {/* The opening: the study's one-line idea, large, with the summary
@@ -236,6 +228,16 @@ function StudyDetail({
       </div>
 
       <StudyChapters project={project} onOpenImage={openBySrc} viewport={viewport} />
+
+      {project.tags.length > 0 && (
+        <ul aria-label={study.toolsLabel} className="mt-6 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <li key={tag} className={tagChip()}>
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Films come before the remaining stills: the chapters have already
           shown images, but most studies have shown no film yet. */}
@@ -806,7 +808,7 @@ export function WorkIndex() {
   return (
     <section id="work" className="scroll-mt-14 border-y border-border bg-card">
       <div className="mx-auto max-w-6xl section-space px-6">
-        <h2 data-home-entry className="home-section-title mb-8 md:mb-10"><span className="home-line">{work.heading}</span></h2>
+        <HomeSectionTitle title={work.heading} className="mb-8 md:mb-10" />
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {selectedProjects.map((project, index) => (
             <StudyCard

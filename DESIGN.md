@@ -26,7 +26,7 @@ timing lives in `src/styles/motion.css`. Keep site wording in
 | --- | --- |
 | Type | Fraunces for titles and editorial figures, Instrument Sans for reading and actions, IBM Plex Mono for short labels and dates. |
 | Surfaces | Warm paper for the introduction, career history and study canvas. Ivory for selected work and reading panels. Linen gives process and contact their own bands. Dark ink anchors the result chapter. |
-| Accent | The brand red marks the headline phrase, disciplines on project cards, chapter numbers and career years. Resting arrows and disclosure icons indicate an action on touchscreens. Fact labels, tool chips and qualification dates use neutral ink. |
+| Accent | The brand red marks the headline phrase, disciplines on project cards, chapter numbers and career years. Resting arrows and disclosure icons indicate an action on touchscreens. Main homepage section headings accent one word. Study fact labels use red with ink values, and qualification dates use muted ink. |
 | Rhythm | The main sections use 72 to 112 px of responsive padding per edge. Keep a 24 px gutter between project cards and separate study chapters with 28 to 40 px. Hairline rules mark the work collection and separate list entries. |
 | Shape | Use the 10 px panel token for cards and chapter surfaces. Use the 5 px control token for buttons, fields and smaller media. A study banner and its facts share one outer silhouette. Full-screen viewers meet the screen edge squarely. |
 
@@ -59,7 +59,7 @@ form announces success and failure. Social profiles sit together in Contact.
 - Study opening  -  the study's headline in Fraunces, closing words in red, beside its summary behind a red rule
 - Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block
 - Fact cell (`factCell`)  -  Role (spare width), Client (medium), Year and Status (fixed narrow) under the header
-- Tag chip (`tagChip`)  -  a muted chip for a tool or skill
+- Tag chip (`tagChip`)  -  burgundy text on a pale rose ground for a tool or skill, following the result chapter and before the supporting films and stills
 - Inside the work  -  every image the chapters do not show, in columns at its own shape
 - Film row (`ScrollStrip`)  -  an Embla carousel of films at one height, with arrows and a position bar
 

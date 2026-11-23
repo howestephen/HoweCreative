@@ -143,7 +143,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   and editing. The migration preserves the text shown in the preview.
   Removed unused draft profile copy and obsolete project and archive fields.
   The earlier work archive follows the selected projects. How I work introduces
-  the process examples on a separate linen ground. Experience and Education follow the process examples.
+  the process examples on a separate linen ground. Career history and Education follow the process examples.
   The lower homepage now shows working materials and outcomes from Quiver,
   Solana Diary and UNCX App Prototyping. The detailed skills list expands on demand.
   Nine studies appear in Selected work. The three unlisted studies retain
@@ -152,7 +152,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   Controls follow the shared action hierarchy across the homepage, studies,
   archive and CV. Study chapters share the restrained card radius.
   Process images retain their own aspect ratios in layouts suited to each
-  example. Project disciplines, opening arrows and career years carry the red accent.
+  example. Section headings and study fact labels carry red accents, with burgundy tool badges following the result chapter, before supporting media.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up

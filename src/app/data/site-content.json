@@ -18,7 +18,7 @@
         "target": "capabilities"
       },
       {
-        "label": "Experience",
+        "label": "Career history",
         "target": "experience"
       }
     ],
@@ -155,7 +155,7 @@
       "redraw": "Redraw"
     },
     "experience": {
-      "heading": "Experience",
+      "heading": "Career history",
       "period": "2005 to today",
       "showRecent": "Show recent roles only",
       "showEarlier": "Show {count} earlier roles",

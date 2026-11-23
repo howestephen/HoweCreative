@@ -16,5 +16,5 @@ export const factCell = cva("min-w-0 border-border px-5 py-3.5", {
   },
 });
 
-/** A tool or skill under the facts: quiet metadata beneath the visual. */
-export const tagChip = cva("rounded-control bg-muted px-2.5 py-1 meta-mono text-muted-foreground");
+/** A tool or skill listed at the end of the project story. */
+export const tagChip = cva("rounded-control bg-accent/[0.06] px-2.5 py-1 meta-mono text-secondary");

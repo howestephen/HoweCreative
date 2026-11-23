@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
+import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { home } from "../data/site-content.json";
 
 
@@ -16,7 +17,7 @@ export function Experience() {
       <div className="mx-auto max-w-6xl section-space px-6">
         <div id="experience" className="scroll-mt-24">
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h2 data-home-entry id="experience-heading" className="home-section-title"><span className="home-line">{experience.heading}</span></h2>
+            <HomeSectionTitle id="experience-heading" title={experience.heading} />
             <span className="meta-mono text-muted-foreground">
               {experience.period}
             </span>

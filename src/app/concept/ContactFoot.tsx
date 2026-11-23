@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { ArrowUpRight } from "lucide-react";
 
+import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { contact, profile, shared } from "../data/site-content.json";
 import {
   MAX_BRIEF_LENGTH,
@@ -90,9 +91,7 @@ export function ContactFoot() {
       <div className="mx-auto max-w-6xl px-6 pb-8 pt-[clamp(4.5rem,7.5vw,7rem)]">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-5">
           <div className="min-w-0 lg:col-span-2">
-            <h2 data-home-entry className="home-section-title mb-4">
-              <span className="home-line">{contact.headline}{contact.headlinePunctuation}</span>
-            </h2>
+            <HomeSectionTitle title={contact.headline + contact.headlinePunctuation} className="mb-4" />
             <p data-home-entry className="entry-detail mb-6 max-w-md text-base leading-relaxed text-muted-foreground">
               {contact.introduction}
             </p>

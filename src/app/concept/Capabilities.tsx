@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
+import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { portfolioProjects, type ProjectMediaItem } from "../data/portfolio";
 import { home } from "../data/site-content.json";
 import { imageVariants, posterUrl, srcSetFor } from "../lib/responsive-image";
@@ -51,7 +52,7 @@ export function Capabilities() {
     <section id="capabilities" className="scroll-mt-14 bg-linen">
       <div className="mx-auto max-w-6xl section-space px-6">
         <div className="flex flex-col gap-4 pb-8 md:flex-row md:items-end md:justify-between">
-          <h2 data-home-entry id="capabilities-title" className="home-section-title"><span className="home-line">{capabilities.heading}</span></h2>
+          <HomeSectionTitle id="capabilities-title" title={capabilities.heading} accentFirst />
           <fieldset aria-labelledby="capabilities-title" className="inline-flex w-fit max-w-full min-w-0 flex-wrap items-stretch rounded-control bg-card p-1">
             {capabilities.examples.map((example) => (
               <label key={example.project} className="relative flex flex-1 cursor-pointer">
