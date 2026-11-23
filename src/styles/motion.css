@@ -15,6 +15,11 @@
     --motion-intro-offset: 14px;
     --motion-study-offset: 44px;
   }
+
+  .masthead-line,
+  .masthead-line > span {
+    display: block;
+  }
 }
 
 @utility press-feedback {
@@ -63,7 +68,7 @@
     animation: page-intro var(--motion-panel) var(--motion-ease-out) both;
   }
 
-  .masthead-intro > :is(h1, p, .masthead-actions) {
+  .masthead-intro > :is(h1, p, :where(.masthead-actions)) {
     animation: page-intro 420ms var(--motion-ease-out) both;
   }
 
@@ -84,6 +89,47 @@
     from {
       opacity: 0.6;
       translate: 0 var(--motion-intro-offset);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .masthead-intro > h1 {
+      animation: none;
+    }
+
+    .masthead-line {
+      clip-path: inset(-0.12em -0.14em);
+    }
+
+    .masthead-line > span {
+      animation: masthead-rise 600ms var(--motion-ease-out) both;
+    }
+
+    .masthead-line:nth-child(2) > span {
+      animation-delay: 95ms;
+    }
+
+    .masthead-line:nth-child(3) > span {
+      animation-delay: 205ms;
+    }
+
+    .masthead-intro > p {
+      --motion-intro-offset: 18px;
+      animation-delay: 260ms;
+      animation-duration: 440ms;
+    }
+
+    .masthead-intro > .masthead-actions {
+      --motion-intro-offset: 8px;
+      animation-delay: 330ms;
+      animation-duration: 380ms;
+    }
+
+    @keyframes masthead-rise {
+      from {
+        opacity: 0.16;
+        translate: 0 0.95em;
+      }
     }
   }
 

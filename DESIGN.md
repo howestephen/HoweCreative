@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-11-22
+updated: 2026-11-23
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -161,8 +161,10 @@ the foreground colour `#191714`, not a separate near-black.
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
 - The opening home sequence introduces the headline, summary and actions in
-  order. Home statistics, selected home text, study chapter numbers and study
-  text reveal once as they enter view. On phones, reveals start 96 px inside
+  order. On phones, three headline lines rise in reading order. The summary
+  and actions overlap the last line with shorter moves. Home statistics,
+  selected home text, study chapter numbers and study text reveal once as
+  they enter view. On phones, these scroll reveals start 96 px inside
   the viewport, then travel twice as far over 520 ms. The CV heading is
   static in print.
 - Reduced motion gives immediate disclosure, dialog and section navigation.

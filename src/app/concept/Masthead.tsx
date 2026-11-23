@@ -37,9 +37,12 @@ export function Masthead() {
               </span>
             </div>
 
-            <h1 className="max-w-[14ch] text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04]">
-              I turn complex briefs into <em className="italic text-accent">creative work</em>
-              <span className="text-accent">.</span>
+            <h1 className="text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04] max-[359px]:text-[2.25rem] sm:max-w-[14ch]">
+              <span className="masthead-line"><span>I turn complex</span></span>{" "}
+              <span className="masthead-line"><span>briefs into</span></span>{" "}
+              <span className="masthead-line text-accent">
+                <span><em className="italic">creative work</em>.</span>
+              </span>
             </h1>
 
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">

@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-22
+updated: 2026-11-23
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -131,6 +131,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   fixed header. Reduce Motion aligns the title immediately.
   Phone scroll reveals start further into view and hold visible movement
   through a quick flick. Home statistics reveal on scroll.
+  The phone homepage now opens with a three-line title reveal, followed
+  by the supporting summary and actions.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
