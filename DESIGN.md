@@ -161,8 +161,10 @@ the foreground colour `#191714`, not a separate near-black.
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
 - The opening home sequence introduces the headline, summary and actions in
-  order. Selected home text, study chapter numbers and study text reveal once
-  as they enter view. The CV heading is static in print.
+  order. Home statistics, selected home text, study chapter numbers and study
+  text reveal once as they enter view. On phones, reveals start 96 px inside
+  the viewport, then travel twice as far over 520 ms. The CV heading is
+  static in print.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.
 - On phone widths, the study slides up 44 px over 360 ms. Browsers without

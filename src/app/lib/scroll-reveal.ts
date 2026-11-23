@@ -1,13 +1,29 @@
+import { useSyncExternalStore } from "react";
 import { useReducedMotion, type MotionProps } from "motion/react";
 
-export function useScrollReveal(distance = 10, opacity = 0.65) {
+const phoneWidth = "(max-width: 639px)";
+const subscribeToPhoneWidth = (onChange: () => void) => {
+  const media = window.matchMedia?.(phoneWidth);
+  media?.addEventListener?.("change", onChange);
+  return () => media?.removeEventListener?.("change", onChange);
+};
+
+export function useScrollReveal(distance = 10, opacity = 0.65, duration = 0.34) {
   const reducedMotion = useReducedMotion();
-  const canReveal = !reducedMotion && typeof IntersectionObserver !== "undefined";
+  const phone = useSyncExternalStore(
+    subscribeToPhoneWidth,
+    () => window.matchMedia?.(phoneWidth).matches ?? false,
+    () => false,
+  );
+  if (reducedMotion || typeof IntersectionObserver === "undefined") return { initial: false } as const;
 
   return {
-    initial: canReveal ? { opacity, transform: `translateY(${distance}px)` } : false,
+    initial: { opacity, transform: `translateY(${phone ? distance * 2 : distance}px)` },
     whileInView: { opacity: 1, transform: "translateY(0)" },
-    viewport: { once: true, amount: 0.2 },
-    transition: { duration: 0.34, ease: [0.23, 1, 0.32, 1] },
+    // Start inside the viewport so a quick scroll doesn't consume the movement at the edge.
+    viewport: phone ? { once: true, margin: "0px 0px -96px 0px" } : { once: true, amount: 0.2 },
+    transition: phone
+      ? { duration: 0.52, ease: "easeOut" }
+      : { duration, ease: [0.23, 1, 0.32, 1] },
   } satisfies MotionProps;
 }

@@ -1,7 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "motion/react";
 
 import { siteProfile } from "../data/portfolio";
 import { scrollToSection } from "../lib/navigation-scroll";
+import { useScrollReveal } from "../lib/scroll-reveal";
 import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
 import { PlotterMark } from "./PlotterMark";
 
@@ -21,6 +23,7 @@ function buildMetrics() {
 
 export function Masthead() {
   const metrics = buildMetrics();
+  const metricsReveal = useScrollReveal();
 
   return (
     <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-16 pt-28 md:pb-24 md:pt-36">
@@ -83,7 +86,7 @@ export function Masthead() {
             </div>
           </div>
 
-          <dl className="page-intro page-intro-secondary grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
+          <motion.dl {...metricsReveal} className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
             {metrics.map((metric) => (
               <div key={metric.label} className="flex flex-col">
                 <dt className="flex-1 label-mono leading-tight text-muted-foreground">
@@ -94,7 +97,7 @@ export function Masthead() {
                 </dd>
               </div>
             ))}
-          </dl>
+          </motion.dl>
         </div>
 
         <div className="min-h-[340px] lg:col-span-5 lg:min-h-0">

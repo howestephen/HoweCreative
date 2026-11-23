@@ -63,10 +63,6 @@
     animation: page-intro var(--motion-panel) var(--motion-ease-out) both;
   }
 
-  .page-intro-secondary {
-    animation-delay: 120ms;
-  }
-
   .masthead-intro > :is(h1, p, .masthead-actions) {
     animation: page-intro 420ms var(--motion-ease-out) both;
   }

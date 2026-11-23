@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { portfolioProjects } from "../data/portfolio";
 import { WorkIndex } from "./WorkIndex";
@@ -18,6 +18,22 @@ function cards() {
 }
 
 describe("WorkIndex", () => {
+  it.each([[true, 20], [false, 10]])("sets the initial heading travel for phone width %s", (phone, distance) => {
+    const originalMatchMedia = window.matchMedia.bind(window);
+    const matchMedia = vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
+      ...originalMatchMedia(query),
+      matches: phone && query === "(max-width: 639px)",
+    }));
+    try {
+      renderAt("/");
+      expect(screen.getByRole("heading", { name: "Selected work" })).toHaveStyle({
+        transform: `translateY(${distance}px)`,
+      });
+    } finally {
+      matchMedia.mockRestore();
+    }
+  });
+
   it("shows every study as a card, with Quiver first", () => {
     renderAt("/");
     expect(cards()).toHaveLength(portfolioProjects.length);

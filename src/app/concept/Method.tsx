@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useScrollReveal } from "../lib/scroll-reveal";
 
 import { CAREER_START, yearsSince } from "../lib/tenure";
@@ -96,8 +96,8 @@ const QUALIFICATIONS = [
 ] as const;
 
 export function Method() {
-  const reduceMotion = useReducedMotion();
   const headingReveal = useScrollReveal();
+  const principleReveal = useScrollReveal(8, 0.65, 0.26);
   const [showAllRoles, setShowAllRoles] = useState(false);
   const visibleExperience = showAllRoles ? EXPERIENCE : EXPERIENCE.slice(0, RECENT_ROLE_COUNT);
 
@@ -115,10 +115,8 @@ export function Method() {
           {PRINCIPLES.map((principle, i) => (
             <motion.div
               key={principle.index}
-              initial={reduceMotion ? false : { opacity: 0.65, transform: "translateY(8px)" }}
-              whileInView={{ opacity: 1, transform: "translateY(0)" }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.26, delay: i === 0 ? 0 : i === 1 ? 0.05 : 0.08, ease: [0.23, 1, 0.32, 1] }}
+              {...principleReveal}
+              transition={{ ...principleReveal.transition, delay: i === 0 ? 0 : i === 1 ? 0.05 : 0.08 }}
             >
               <div className="mb-3 label-mono text-accent">
                 {principle.index}

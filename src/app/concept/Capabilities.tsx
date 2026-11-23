@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useScrollReveal } from "../lib/scroll-reveal";
 
 const PRACTICES = [
@@ -35,8 +35,8 @@ const PRACTICES = [
 ] as const;
 
 export function Capabilities() {
-  const reduceMotion = useReducedMotion();
   const headingReveal = useScrollReveal();
+  const cardReveal = useScrollReveal(8, 0.65, 0.26);
 
   return (
     <section id="capabilities" className="scroll-mt-24 border-t border-border bg-card/60">
@@ -56,10 +56,8 @@ export function Capabilities() {
           {PRACTICES.map((practice, i) => (
             <motion.div
               key={practice.title}
-              initial={reduceMotion ? false : { opacity: 0.65, transform: "translateY(8px)" }}
-              whileInView={{ opacity: 1, transform: "translateY(0)" }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.26, delay: i === 0 ? 0 : i === 1 ? 0.05 : 0.08, ease: [0.23, 1, 0.32, 1] }}
+              {...cardReveal}
+              transition={{ ...cardReveal.transition, delay: i === 0 ? 0 : i === 1 ? 0.05 : 0.08 }}
               className="flex flex-col bg-background p-7"
             >
               {/* Red accent bar replaces the index number; it also gives every
