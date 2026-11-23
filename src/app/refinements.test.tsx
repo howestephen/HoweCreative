@@ -11,7 +11,7 @@ import { Masthead } from "./concept/Masthead";
 import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
 import { home } from "./data/site-content.json";
-import { portfolioProjects } from "./data/portfolio";
+import { portfolioProjects, selectedProjects } from "./data/portfolio";
 import { CV } from "./pages/CV";
 
 // jsdom has no layout, so these assert the classes and rules that produce it.
@@ -151,10 +151,10 @@ describe("tablet layout", () => {
   it("L4: spans only an odd last card across both tablet columns", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
     const cards = [...document.querySelectorAll("#work ol > li")];
-    expect(cards).toHaveLength(portfolioProjects.length);
+    expect(cards).toHaveLength(selectedProjects.length);
     const last = cards[cards.length - 1]!;
     const spanning = cards.filter((li) => has("lg:col-span-1").test(li.className));
-    const oddTail = portfolioProjects.length % 2 === 1;
+    const oddTail = selectedProjects.length % 2 === 1;
     expect(spanning).toEqual(oddTail ? [last] : []);
     if (oddTail) {
       expect(last.className).toMatch(has("sm:col-span-2"));

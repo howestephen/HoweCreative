@@ -18,6 +18,7 @@ export type ProjectMediaItem = {
 };
 
 export type PortfolioProject = {
+  unlisted?: boolean;
   slug: string;
   title: string;
   category: string;
@@ -57,3 +58,4 @@ export type StudyStory = {
 };
 
 export const portfolioProjects = caseStudies.projects as PortfolioProject[];
+export const selectedProjects = portfolioProjects.filter((project) => !project.unlisted);

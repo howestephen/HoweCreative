@@ -10,6 +10,7 @@ import { imageRatio, StudyChapters, storyImages } from "./StudyStory";
 
 import {
   portfolioProjects,
+  selectedProjects,
   type PortfolioProject,
   type ProjectMediaItem,
 } from "../data/portfolio";
@@ -708,7 +709,7 @@ function StudyOverlay({
               <div className="mx-auto flex max-w-5xl items-start justify-between gap-4 px-5 py-4 sm:px-8">
                 <div className="min-w-0">
                   <div className="meta-mono text-accent">
-                    {indexLabel(index)} · {project.category}
+                    {index >= 0 && `${indexLabel(index)} · `}{project.category}
                   </div>
                   <Dialog.Title className="mt-1 text-2xl md:text-3xl">{project.title}</Dialog.Title>
                 </div>
@@ -755,6 +756,7 @@ export function WorkIndex() {
     title: `${openProject.title} - ${profile.displayName}`,
     description: openProject.shortDescription,
     path: `/?study=${openProject.slug}`,
+    noIndex: openProject.unlisted,
   });
 
   const openStudy = (slug: string) => {
@@ -814,7 +816,7 @@ export function WorkIndex() {
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">{work.heading}</motion.h2>
           <span className="label-mono text-muted-foreground">
-            {work.period} · {portfolioProjects.length} {work.projectCount}
+            {work.period} · {selectedProjects.length} {work.projectCount}
           </span>
         </div>
         <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
@@ -822,14 +824,14 @@ export function WorkIndex() {
         </motion.p>
 
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {portfolioProjects.map((project, index) => (
+          {selectedProjects.map((project, index) => (
             <StudyCard
               key={project.slug}
               project={project}
               index={index}
               // Between 640 and 1023 the grid has two columns; an odd card
               // out spans both.
-              spanTablet={index === portfolioProjects.length - 1 && index % 2 === 0}
+              spanTablet={index === selectedProjects.length - 1 && index % 2 === 0}
               onOpen={() => openStudy(project.slug)}
               cardRef={(el) => {
                 cardRefs.current[project.slug] = el;
@@ -860,7 +862,7 @@ export function WorkIndex() {
         <StudyOverlay
           key={displayedProject.slug}
           project={displayedProject}
-          index={displayedIndex}
+          index={selectedProjects.indexOf(displayedProject)}
           isOpen={openProject !== undefined}
           lightboxOpen={lightbox !== null}
           onClose={closeStudy}

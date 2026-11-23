@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import { portfolioProjects } from "../data/portfolio";
+import { portfolioProjects, selectedProjects } from "../data/portfolio";
 import { WorkIndex } from "./WorkIndex";
 
 function renderAt(url: string) {
@@ -34,16 +34,16 @@ describe("WorkIndex", () => {
     }
   });
 
-  it("shows every study as a card, with Quiver first", () => {
+  it("shows every listed study as a card, with Quiver first", () => {
     renderAt("/");
-    expect(cards()).toHaveLength(portfolioProjects.length);
+    expect(cards()).toHaveLength(selectedProjects.length);
     expect(cards()[0]).toHaveTextContent("Quiver");
     // Every card is the same size, and the studies fill whole rows of three.
     for (const card of cards()) expect(card.closest("li")!.className).not.toMatch(/lg:col-span-[23]/);
-    expect(portfolioProjects.length % 3).toBe(0);
+    expect(selectedProjects.length % 3).toBe(0);
     expect(portfolioProjects.some((p) => p.slug === "ai-portfolio-system")).toBe(false);
     // Every card invites the reader in the same way and shows its whole teaser.
-    expect(screen.getAllByText("Read more")).toHaveLength(portfolioProjects.length);
+    expect(screen.getAllByText("Read more")).toHaveLength(selectedProjects.length);
     expect(screen.queryByText("Watch the film")).not.toBeInTheDocument();
     for (const card of cards()) {
       const teaser = document.getElementById(card.getAttribute("aria-describedby")!)!;
@@ -267,7 +267,7 @@ describe("WorkIndex", () => {
   it("ignores an unknown study slug", () => {
     renderAt("/?study=not-a-study");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(cards()).toHaveLength(portfolioProjects.length);
+    expect(cards()).toHaveLength(selectedProjects.length);
   });
 
   it("traps Tab focus inside the open study with base-ui's focus guards", async () => {

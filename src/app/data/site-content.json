@@ -1927,6 +1927,7 @@
       },
       {
         "slug": "uncx-menu",
+        "unlisted": true,
         "title": "UNCX Unified Menu",
         "category": "Interface System",
         "year": "2026",
@@ -2416,6 +2417,7 @@
       },
       {
         "slug": "badger-club",
+        "unlisted": true,
         "title": "Badger Club App",
         "category": "Product System",
         "year": "2026",
@@ -3090,6 +3092,7 @@
       },
       {
         "slug": "noticia-lingo",
+        "unlisted": true,
         "title": "Noticia Lingo App",
         "category": "Product System",
         "year": "2026",

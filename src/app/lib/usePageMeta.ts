@@ -7,6 +7,7 @@ export type PageMeta = {
   description: string;
   /** Path and query on the site, such as "/archive" or "/?study=quiver". */
   path: string;
+  noIndex?: boolean;
 };
 
 type Slot = { selector: string; create: () => HTMLElement; attr: string };
@@ -27,7 +28,7 @@ function slot(tag: "meta" | "link", key: string, value: string, attr: string): S
  *  route or study, and restores the previous metadata when it closes. The
  *  tags in index.html describe the home page and stay the fallback. */
 export function usePageMeta(meta?: PageMeta) {
-  const { title, description, path } = meta ?? {};
+  const { title, description, path, noIndex } = meta ?? {};
   useEffect(() => {
     if (title === undefined || description === undefined || path === undefined) return;
     const url = ORIGIN + path;
@@ -40,6 +41,8 @@ export function usePageMeta(meta?: PageMeta) {
       [slot("meta", "name", "twitter:title", "content"), title],
       [slot("meta", "name", "twitter:description", "content"), description],
     ];
+
+    if (noIndex) updates.push([slot("meta", "name", "robots", "content"), "noindex"]);
 
     const previousTitle = document.title;
     document.title = title;
@@ -63,5 +66,5 @@ export function usePageMeta(meta?: PageMeta) {
       document.title = previousTitle;
       for (const restore of undo.reverse()) restore();
     };
-  }, [title, description, path]);
+  }, [title, description, path, noIndex]);
 }

@@ -4,7 +4,7 @@ import { cleanup, render } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, type RouteObject } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { portfolioProjects } from "./data/portfolio";
+import { portfolioProjects, selectedProjects } from "./data/portfolio";
 import { WorkIndex } from "./concept/WorkIndex";
 import { Archive } from "./pages/Archive";
 import { CV } from "./pages/CV";
@@ -38,12 +38,14 @@ describe("static files (WP-7)", () => {
     expect(robots).toMatch(/^Allow: \/$/m);
   });
 
-  it("serves a sitemap listing the pages and every study, and no redesign URL", () => {
+  it("serves a sitemap listing the pages and the listed studies only", () => {
     expect(existsSync(resolve(root, "public/sitemap.xml"))).toBe(true);
     const sitemap = read("public/sitemap.xml");
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].split("&amp;").join("&"));
     for (const path of ["/", "/archive", "/cv"]) expect(locs).toContain(ORIGIN + path);
-    for (const p of portfolioProjects) expect(locs).toContain(`${ORIGIN}/?study=${p.slug}`);
+    expect(locs.filter((url) => url.includes("study=")).sort()).toEqual(
+      selectedProjects.map((p) => `${ORIGIN}/?study=${p.slug}`).sort(),
+    );
     expect(locs.some((l) => l.includes("particle-redesign"))).toBe(false);
   });
 
@@ -77,6 +79,15 @@ describe("per-route metadata (WP-7)", () => {
     expect(meta('meta[property="og:url"]')?.getAttribute("content")).toBe(`${ORIGIN}/?study=quiver`);
     expect(meta('meta[property="og:title"]')?.getAttribute("content")).toContain("Quiver");
     expect(description()).toBeTruthy();
+  });
+
+  it.each(["badger-club", "noticia-lingo", "uncx-menu"])("keeps %s available by link and out of the index", (slug) => {
+    expect(selectedProjects.some((project) => project.slug === slug)).toBe(false);
+    renderAt(`/?study=${slug}`);
+    expect(canonical()).toBe(`${ORIGIN}/?study=${slug}`);
+    expect(meta('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+    cleanup();
+    expect(meta('meta[name="robots"]')).toBeNull();
   });
 
   it("gives every study its own title", () => {
