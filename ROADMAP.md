@@ -133,13 +133,15 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   through a quick flick. Home statistics reveal on scroll.
   The phone homepage now opens with a three-line title reveal, followed
   by the supporting summary and actions.
-  Portfolio copy on the preview now leads with deliverables, explains the
-  role and outcome in each case study, and invites both permanent and
-  freelance enquiries. The archive and CV use the same factual account.
+  The preview copy pass covers the case studies and archive. Independent
+  editorial review checked ownership, what shipped and which archive assets
+  are shown. The rest of the site uses the wording from before this pass.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
   recording stay out. A Walk To Stoke Park now ends before its credits card.
+  The current archive selection shows the animated logo, one booking
+  walkthrough and the sign-up design still.
 - [x] One Man's Work, Another Man's Play: the full 12 min 30 s university
   documentary is part of Early films in Earlier work. The source's squeezed
   1440×1080 image is restored to 1920×1080 square-pixel 16:9 at 25 fps,

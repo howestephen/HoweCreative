@@ -4,8 +4,8 @@
     "brandPrefix": "HOWE",
     "brandSuffix": "_CREATIVE",
     "role": "Creative Technologist",
-    "headline": "I design brands, direct films and build products.",
-    "summary": "I'm Stephen Howe, a creative technologist. I work with studios and product teams from first concept to delivery, across 3D, motion and front-end development.",
+    "headline": "I turn complex briefs into prototypes and creative work, combining design, motion, 3D and AI-assisted development.",
+    "summary": "This portfolio was designed and built with Figma Make, Codex, and Claude Code - driven by a custom prompt system that walks a phased roadmap, executing build and QA tasks in an iterative loop.",
     "navVersion": "v2.0",
     "githubUrl": "https://github.com/howestephen",
     "linkedinUrl": "https://www.linkedin.com/in/howestephen/",
@@ -21,8 +21,8 @@
         "category": "Creative Direction / Generative Production / Motion Systems",
         "year": "2026",
         "status": "Complete",
-        "shortDescription": "I took Quiver's launch from a logo and product brief to four finished films, leading the script, art direction, motion and edit.",
-        "fullDescription": "Quiver, a UNCX partner, needed to explain its product at launch. I developed a visual world around a hooded archer and delivered four films from one reusable After Effects project.",
+        "shortDescription": "Four product launch films developed from a sparse brief: creative direction, constrained generative production, motion design, editing, AI-generated music and reusable production tooling.",
+        "fullDescription": "I made four launch films for Quiver, a separate team that partnered with UNCX. I took the work from an existing logo, product and rough ident reference through art direction, generated footage, motion design and final edit.",
         "tags": [
           "Art Direction",
           "Generative AI",
@@ -43,31 +43,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "Quiver started with a logo, the product and a rough ident reference. I led the concept and scripts, directed the generated footage and handled the motion design, edit and audio."
+            "body": "Quiver was the client. I developed the concept and script from its existing product, logo and rough ident reference. I handled art direction, the generation workflow, motion design, editing and audio."
           },
           {
             "title": "Problem",
-            "body": "The films needed to explain the product and feel like they belonged together. The difficult shots were the ones that had to be physically convincing, especially the bowstring and arrow impact."
+            "body": "The film had to feel like one intentional world across generated footage, product messages, motion graphics and music. The risk was reliability: the bowstring had to make physical sense, and the model kept adding a face to a hidden character."
           },
           {
             "title": "Constraints",
-            "body": "- The product messages had to stay readable over dark footage\n- Each scene needed several takes, so I did the generation locally on one RTX 4090"
+            "body": "- Each scene needed several attempts, too costly on cloud subscription services\n- Local inference on one RTX 4090, with the preparation and storage that brings\n- Product messages had to stay legible over dark, atmospheric footage"
           },
           {
             "title": "Key decisions",
-            "body": "- Design the shots in black and white and generate one action at a time\n- Use matched source frames to control the arrow impacts and keep the character's face hidden\n- Use AI-assisted scripts to assemble four edits from one After Effects project"
+            "body": "- Generate the shots locally with Wan 2.2 in ComfyUI, allowing three to five attempts per scene\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
           },
           {
             "title": "Compromises",
-            "body": "Rendering locally kept subscription costs out of the budget. I spent that time reviewing takes and reworking details such as finger position and which objects passed in front of others."
+            "body": "- Time instead of money: several local renders per usable scene\n- Retries for easily missed details, such as finger position and depth ordering"
           },
           {
             "title": "Outcome",
-            "body": "I delivered a 42-second introduction and a 58-second explainer, each with and without phone imagery. The four films were delivered in 1080p at 24 fps, alongside an organised footage library and reusable After Effects project."
+            "body": "Four finished 16:9 films at 1920 x 1080 and 24 fps: a 42-second basic and a 58-second advanced explanation, each with and without phone imagery, plus a structured footage library and a reusable After Effects production system."
           },
           {
             "title": "What I learned",
-            "body": "The strongest results came from giving the model one specific action to solve. Planning the shot and controlling its start and end frames made the remaining errors easier to spot and fix."
+            "body": "Keeping the model's job small, one element at a time in a black-and-white style, made generation dependable. The failures that remained, mainly bowstring logic and unwanted faces, were predictable enough to catch and re-render."
           }
         ],
         "media": [
@@ -209,8 +209,8 @@
           }
         ],
         "story": {
-          "headline": "From a sparse brief to four launch films.",
-          "accent": "four launch films.",
+          "headline": "Four launch films from one production workflow.",
+          "accent": "one production workflow.",
           "brief": {
             "images": [
               "/case-studies/quiver/hood-detail.webp",
@@ -243,8 +243,8 @@
         "category": "Launch Films / Social Video / Scriptwriting",
         "year": "2025-2026",
         "status": "Complete",
-        "shortDescription": "I developed the video launch for Sapien, writing the scripts and making the launch film, promo, feature shorts and tutorials.",
-        "fullDescription": "Sapien, a memecoin launchpad and UNCX partner, needed to introduce its product on social media. I developed a video style around its existing brand and took the full set from concept through to edit.",
+        "shortDescription": "Launch film, promo, social shorts and tutorials for Sapien, a memecoin launchpad and UNCX partner: concept, scripts and every video.",
+        "fullDescription": "I developed the video concept, wrote the scripts and made the social films for Sapien, a memecoin launchpad and UNCX partner. The set included a promo, a launch film, feature shorts, tutorials and a later series of redesigned shorts.",
         "tags": [
           "Concept",
           "Scriptwriting",
@@ -261,31 +261,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "I shaped the video approach, wrote the scripts and produced the films. The product and brand mark came from the Sapien team."
+            "body": "I developed and produced the video series from concept through to edit. The product and brand mark were Sapien's."
           },
           {
             "title": "Problem",
-            "body": "Sapien needed to explain what it did, why a launcher would use it and how to get started. Each message needed a format that worked on social media."
+            "body": "The launchpad had no social media presence. It needed video to argue the idea, show the product and teach people to use it."
           },
           {
             "title": "Constraints",
-            "body": "- There were no existing social assets or established video style\n- The short films had to explain an unfamiliar product in very little time"
+            "body": "- No existing social media assets or video style to build on\n- A new product, so every script had to explain as well as persuade"
           },
           {
             "title": "Key decisions",
-            "body": "- Open the launch film with the problem Sapien was built to solve\n- Give each feature its own short so viewers could follow one idea per post\n- Rebuild the second series of shorts in code with Claude and Remotion"
+            "body": "- Lead with the argument: the problem with memecoin launches before the product\n- One short per product feature, so one message fits one post\n- Rebuild the later shorts in code with Claude and Remotion"
           },
           {
             "title": "Compromises",
-            "body": "I used one layout across the feature shorts. That gave the series a consistent look and kept each edit focused on its product message."
+            "body": "- The feature shorts share one layout, trading variety for steady output"
           },
           {
             "title": "Outcome",
-            "body": "I delivered the promo, launch film, feature shorts and tutorials in a consistent dark and mint style. I built the later shorts in Remotion."
+            "body": "A complete video set, from promo to tutorials, in one dark and mint visual language."
           },
           {
             "title": "What I learned",
-            "body": "Writing the scripts and making the films let me cut unnecessary lines before committing time to animation."
+            "body": "Writing the scripts as well as the films keeps them short: a line that does not earn its place is cut before it is animated."
           }
         ],
         "media": [
@@ -390,8 +390,8 @@
         "category": "Automated Publishing / Media Pipeline",
         "year": "2026",
         "status": "Archived",
-        "shortDescription": "I designed an identity and built a publishing workflow that turned live Solana data and news into posts I approved in Telegram.",
-        "fullDescription": "Solana Diary, a UNCX partner project, needed a way to publish timely market updates. I built seven services that gathered data, rendered my designs and sent each post to me for approval before it went live on X.",
+        "shortDescription": "An automated Solana-media pipeline for X: seven services that turned live on-chain data and news into designed, on-brand posts - each one approved by me from Telegram before it published, all running on free-tier APIs.",
+        "fullDescription": "An automated media pipeline for Solana Diary, a UNCX partner project: seven services that turned live on-chain data and news into on-brand posts for X, each approved by me from Telegram before it published.",
         "tags": [
           "Automation",
           "Media Pipeline",
@@ -564,31 +564,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "I designed the identity and post templates and built the data, rendering and approval workflow. The project name and positioning were already set."
+            "body": "The project aimed to gain traction in Solana marketing on X. I built the code and graphics systems and designed every asset: the identity, post templates, backend and approval flow."
           },
           {
             "title": "Problem",
-            "body": "The project needed fresh market data and news several times a day. Every post also needed an editorial check so misleading figures or risky promotions could be caught before publication."
+            "body": "The project needed fresh market data and news several times a day. Every post needed an editorial check for unreliable figures or risky token promotions."
           },
           {
             "title": "Constraints",
-            "body": "- Free-tier data APIs with rate limits\n- X was the only distribution channel"
+            "body": "- Free-tier APIs only, with no budget for paid data\n- The name and positioning were fixed before I joined\n- X as the single distribution channel"
           },
           {
             "title": "Key decisions",
-            "body": "- Approve or edit every post in Telegram before publishing\n- Populate Figma-designed templates with live data using code\n- Pace API calls to stay within the free tiers"
+            "body": "- Review and approve every post in Telegram before publication\n- Use code to fill Figma-designed templates with live data\n- Choose APIs with per-second limits and pace calls to stay within the free tiers"
           },
           {
             "title": "Compromises",
-            "body": "Manual review limited how much I could publish, but gave me final control over every post. I paused the magazine-style website while I rebuilt the publishing workflow."
+            "body": "- Human approval on every post capped throughput in exchange for safety\n- The magazine-style web front end was paused during the backend rewrite"
           },
           {
             "title": "Outcome",
-            "body": "Seven Railway services ran the daily workflow and supported roughly 15 post formats. X later permanently suspended the account, citing impersonation after the name was judged too close to an existing brand."
+            "body": "Seven Railway services ran the daily publishing workflow across roughly 15 post formats. X later permanently suspended the account, citing impersonation. The project name was close to that of an established brand."
           },
           {
             "title": "What I learned",
-            "body": "A publishing system depends on its identity and platform as much as its code. I would check the name and platform rules before building the next one."
+            "body": "Platform risk is a design constraint from day one. When you automate publishing, the identity you publish under needs the same scrutiny as the code."
           }
         ]
       },
@@ -599,8 +599,8 @@
         "category": "Interface System / Design System",
         "year": "2026",
         "status": "Implemented",
-        "shortDescription": "I researched and designed one navigation system for the UNCX product suite. It was built and rolled out across the products.",
-        "fullDescription": "Users found a different menu each time they moved between UNCX products. I designed a shared navigation component that kept key tools easy to find and gave newcomers enough context to choose the right one.",
+        "shortDescription": "Cross-product navigation component system with variable-driven Figma prototypes, research-backed hierarchy, and scalable state logic.",
+        "fullDescription": "I designed a shared Figma navigation component for the UNCX homepage, Academy and product suite. It gave the development team one hierarchy and component structure to implement across the products.",
         "tags": [
           "Figma",
           "Design Systems",
@@ -652,8 +652,8 @@
           }
         ],
         "story": {
-          "headline": "One menu for the UNCX product suite.",
-          "accent": "the UNCX product suite.",
+          "headline": "Making a complex product suite navigable.",
+          "accent": "product suite navigable.",
           "brief": {
             "images": [
               "/case-studies/uncx-menu/research.webp"
@@ -682,31 +682,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "I led the navigation research, hierarchy, Figma component design and developer handover at UNCX Network."
+            "body": "At UNCX Network, I researched the navigation, defined the hierarchy, designed the Figma component and wrote the implementation specification."
           },
           {
             "title": "Problem",
-            "body": "The homepage, Academy and tools for different blockchains each had their own menu. Users had to learn the navigation again whenever they switched products."
+            "body": "Users moving between EVM tools, Solana products, the Academy and the homepage met a different menu every time. One system had to work across many products and sub-brands."
           },
           {
             "title": "Constraints",
-            "body": "- New users needed help choosing between specialist tools\n- The highest-revenue products needed to stay easy to find"
+            "body": "- Specialised products: the menu had to explain each one without slowing experts down\n- Some products earned far more and needed priority without devaluing the rest"
           },
           {
             "title": "Key decisions",
-            "body": "- Group products by purpose and give the highest-priority tools a clear place\n- Add one-line descriptions so newcomers could choose a tool without slowing returning users down\n- Use configurable Figma variables so the same component could serve different products"
+            "body": "- Definitive hierarchy levels, with revenue-generating products given visual priority\n- Mildly educational: short descriptions teach newcomers while experts scan past\n- Configurable content slots, so every product context uses the same component"
           },
           {
             "title": "Compromises",
-            "body": "Lower-priority links moved down the hierarchy. The development team adapted the mobile version during implementation."
+            "body": "- Non-value-generating menu options were de-prioritised\n- The design kept evolving in build; developers have since adapted the mobile version"
           },
           {
             "title": "Outcome",
-            "body": "The menu was implemented across the product suite, retaining the shared hierarchy and structure."
+            "body": "The development team implemented the menu across the product suite using the shared hierarchy and structure."
           },
           {
             "title": "What I learned",
-            "body": "A clear hierarchy makes the business priorities visible. Documenting the reasoning helped developers carry those priorities through their own implementation decisions."
+            "body": "Navigation hierarchy is a business decision as much as a UX one. In a developer-led team the structure and reasoning outlast the details, so make them clearest in the handoff."
           }
         ]
       },
@@ -717,8 +717,8 @@
         "category": "Brand System / Visual Infrastructure",
         "year": "2022-2026",
         "status": "Complete",
-        "shortDescription": "I designed the first UNCX identity, directed the studio on the next rebrand and finished the website and Academy designs in-house.",
-        "fullDescription": "The move from Unicrypt to UNCX happened in two phases. I designed the initial identity and launch materials in 2022. From 2024, I directed an external studio on the next design system and completed the website, Academy and brand designs in-house.",
+        "shortDescription": "The rebrand of Unicrypt Network into UNCX Network: a logo, brand, marketing and website rebuild from 2022, then a full new design system, website and Academy from 2024, built by an outside studio to my brief and direction and finished in-house.",
+        "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing colours. I developed the glass and chrome look in-house through 2023 and 2024, then directed an external studio on the later design system. I finished the outstanding website, Academy and brand designs in-house.",
         "tags": [
           "Figma",
           "Cinema 4D",
@@ -1043,31 +1043,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "As UNCX's in-house designer, I designed the 2022 logo, brand, marketing and website. I later wrote the brief and directed the outside studio on the 2024 update, which introduced the Academy."
+            "body": "As UNCX's in-house designer, I designed the logo and updated the marketing and website for the rename. I developed the next look myself, then wrote the brief and directed the outside studio for the later rebrand."
           },
           {
             "title": "Problem",
-            "body": "The initial name change needed a quick visual update. The next phase needed shared colour, type and component rules so the website, product and marketing could feel like the same brand."
+            "body": "The brand had to move from Unicrypt to UNCX, then mature: inconsistent product treatments, no systemised colour or typography, and marketing that did not match the product UI."
           },
           {
             "title": "Constraints",
-            "body": "- The 2022 name change came at short notice\n- The outside studio needed product and brand context\n- Several development teams had to implement the design consistently"
+            "body": "- 2022: a short-notice name change with minimal runway\n- 2024: a studio without deep knowledge of the brand or products\n- Several development subteams had to implement consistently"
           },
           {
             "title": "Key decisions",
-            "body": "- Design the initial identity in-house and hand the website to a developer for implementation\n- Brief the studio on a bolder typographic style and a system that worked across different chains\n- Complete the remaining brand, website and Academy designs in-house"
+            "body": "- Design the 2022 logo around the existing palette and work with a developer on the website\n- Introduce glass and chrome 3D and heavier type in the in-house refresh\n- Brief and direct the external studio on the later system, then finish the remaining brand, website and Academy designs in-house"
           },
           {
             "title": "Compromises",
-            "body": "The 2022 phase focused on getting the name and identity out quickly. The later studio engagement and internal work gave the teams a shared system to build from."
+            "body": "- The 2022 change favoured speed over a complete system, which the 2024 phase delivered\n- Consistent implementation across subteams took longer than the design itself"
           },
           {
             "title": "Outcome",
-            "body": "The later rebrand produced guidelines, a Figma component library, more than 10 website page designs, marketing templates and motion references for the website, Academy and campaigns."
+            "body": "A modern system across the website, Academy and marketing: guidelines, Figma component libraries, 10+ website page designs, marketing templates and motion style references."
           },
           {
             "title": "What I learned",
-            "body": "Give an external studio a defined deliverable and a clear handover. The in-house team is then better placed to carry the system into product-specific pages and assets."
+            "body": "I would specify which screens and assets must be ready for development when the studio hands over its work."
           }
         ]
       },
@@ -1078,8 +1078,8 @@
         "category": "Product System / Operational Platform",
         "year": "2026",
         "status": "In Development",
-        "shortDescription": "I'm designing and building a badge tracker that gives group leaders one place to manage progress and share it with families.",
-        "fullDescription": "Badger Club is a personal project in development. Leaders manage badges and messages in one place. Families can check progress and contact the leader without creating an account.",
+        "shortDescription": "Personal project in development: a badge-tracking app for group leaders, designed and built with AI-assisted tools.",
+        "fullDescription": "A personal project in development: a badge-tracking app for group leaders, which I am designing and building. Leaders manage progress and messages; families see progress and contact the leader without an account.",
         "tags": [
           "React",
           "Next.js",
@@ -1175,8 +1175,8 @@
           }
         ],
         "story": {
-          "headline": "One place to track badges and share progress.",
-          "accent": "share progress.",
+          "headline": "Less administration. More achievement.",
+          "accent": "More achievement.",
           "brief": {
             "images": [
               "/case-studies/badger-club/database-schema.webp"
@@ -1205,31 +1205,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "I'm designing and building the product, from the leader and family screens to the data model, sign-in and email."
+            "body": "I cover product design, React frontend, Supabase data model, Google authentication, Resend email and Cloudflare security."
           },
           {
             "title": "Problem",
-            "body": "Badge records were spread across spreadsheets and paper. Leaders also had to answer progress questions and keep families up to date."
+            "body": "Badge tracking relied on spreadsheets, paper records and patchy contact with parents, with leaders carrying the whole admin burden."
           },
           {
             "title": "Constraints",
-            "body": "- Give families access without adding accounts for parents or children\n- Keep the feature set manageable for a solo build"
+            "body": "- Legal and complexity limits on accounts for parents and children\n- A solo build, so scope had to stay controllable"
           },
           {
             "title": "Key decisions",
-            "body": "- Give leaders accounts and use shareable progress links for families\n- Let families use email while leaders manage messages in one inbox\n- Build the main flows in small, testable stages"
+            "body": "- Leader-only accounts: families see progress through shareable links, with no sign-up\n- Messaging by audience: leaders get an in-app inbox, parents get email\n- Atomised build phases, so AI-assisted development did not drift"
           },
           {
             "title": "Compromises",
-            "body": "I dropped the original multi-user model and simplified the messaging, so the project could focus on progress and communication."
+            "body": "- The original multi-user platform was dropped\n- A fully mirrored inbox was simplified to reduce Resend complexity"
           },
           {
             "title": "Outcome",
-            "body": "Feedback from users of an earlier version informed the redesign. The new version remains in development."
+            "body": "Feedback on an earlier version informed the redesign. The current version remains in development, including the work needed before launch."
           },
           {
             "title": "What I learned",
-            "body": "Removing the family sign-up was the most useful simplification. It made progress easier to share and reduced the number of accounts leaders had to manage."
+            "body": "Removing accounts was the strongest product decision: fewer barriers for families mattered more than more features."
           }
         ]
       },
@@ -1239,9 +1239,9 @@
         "title": "UNCX Video & 3D System",
         "category": "Media System / Motion Pipeline",
         "year": "2023",
-        "status": "Delivered",
-        "shortDescription": "I built the reusable 3D and motion system behind more than 200 UNCX videos, from launch films to Academy tutorials.",
-        "fullDescription": "I designed and ran an in-house production system for UNCX. Shared Cinema 4D scenes, After Effects templates and a material library supported launch films, explainers, tutorials and partner work.",
+        "status": "Live",
+        "shortDescription": "End-to-end video production pipeline spanning Cinema 4D, After Effects, and Redshift - built for repeatable, high-frequency output.",
+        "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates and a Redshift material library. I used it on launches, explainers, tutorials and partner work. A separate code-based version is in development.",
         "tags": [
           "Cinema 4D",
           "Redshift",
@@ -1451,8 +1451,8 @@
           }
         ],
         "story": {
-          "headline": "A production system behind 200+ UNCX videos.",
-          "accent": "200+ UNCX videos.",
+          "headline": "A visual world. A repeatable workflow.",
+          "accent": "A repeatable workflow.",
           "approach": {
             "images": [
               "/case-studies/uncx-video-system/render-chain-lock-templates.webp"
@@ -1475,31 +1475,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "I designed and ran UNCX's 3D and motion production alongside my brand and product work."
+            "body": "In-house at UNCX Network. I designed and ran the whole pipeline alongside other responsibilities."
           },
           {
             "title": "Problem",
-            "body": "Freelancers and one-off project files had left the team without a shared library or visual language. Each new film repeated setup work and made it harder to keep a consistent look."
+            "body": "Video production was split across separate project files. With no shared scene library or templates, each video repeated setup work."
           },
           {
             "title": "Constraints",
-            "body": "- Tight deadlines and long scripts from the marketing team\n- Formats ranged from short launch films to longer Academy tutorials"
+            "body": "- Long scripts from the marketing team and tight delivery timelines\n- Many formats, from short launch trailers to long-form Academy content"
           },
           {
             "title": "Key decisions",
-            "body": "- Agree script lengths early so each film fit the time available\n- Build reusable scenes, camera rigs and Redshift materials for recurring visual ideas\n- Develop a separate code-based successor using ElevenLabs, Remotion and Blender"
+            "body": "- Agree script lengths early so each film fits the available production time\n- Reuse Cinema 4D scenes, camera rigs and Redshift materials for recurring visuals\n- Develop a separate code-based version with ElevenLabs, Remotion and Blender"
           },
           {
             "title": "Compromises",
-            "body": "I designed recurring shots to be reused, saving custom animation for where it added something to the film. The code-based successor is still in development and keeps some 3D work manual."
+            "body": "I reused recurring shots to limit production time. For the code-based version, I plan to make the 3D shots in Blender."
           },
           {
             "title": "Outcome",
-            "body": "The Cinema 4D and After Effects system supported more than 200 videos at UNCX, including Academy content and films for EthCC 2025 and Avalanche Summit."
+            "body": "Cinema 4D scene templates, After Effects project structures, Redshift material libraries and thumbnail templates, used for 200+ videos at UNCX Network, including EthCC 2025 and Avalanche Summit event films."
           },
           {
             "title": "What I learned",
-            "body": "Reuse paid off most in the repeated setup, rendering and assembly. That left more time to develop the shots that needed their own visual idea."
+            "body": "Manual 3D, finding a visual analogy for every line of script, led to creative burnout. Automating everything around it taught me to spend creative energy only where it is needed."
           }
         ]
       },
@@ -1510,8 +1510,8 @@
         "category": "Platform System / Education Product",
         "year": "2025",
         "status": "Complete",
-        "shortDescription": "I wrote the Academy brief and designed its pages and graphics, building on an external studio's identity and component library.",
-        "fullDescription": "UNCX Academy brought articles, videos and a glossary together in one place. I defined what the site needed, then designed the pages and visuals from the studio's brand and component work.",
+        "shortDescription": "Educational platform brand and design system - logotype, component library, article system, video pages, and glossary for DeFi learning.",
+        "fullDescription": "I wrote the brief for UNCX's DeFi learning site, then designed pages and visuals using the identity and components from an external studio. The Academy brought articles, videos and a glossary together.",
         "tags": [
           "Figma",
           "Cinema 4D",
@@ -1673,8 +1673,8 @@
           }
         ],
         "story": {
-          "headline": "One home for UNCX's learning content.",
-          "accent": "UNCX's learning content.",
+          "headline": "An easier way into a complex subject.",
+          "accent": "a complex subject.",
           "brief": {
             "images": [
               "/case-studies/uncx-academy/components.webp"
@@ -1706,27 +1706,27 @@
           },
           {
             "title": "Problem",
-            "body": "Learning content was spread across blog posts, YouTube and documentation. The Academy needed a central place to find it and decide where to start."
+            "body": "DeFi education was scattered across blog posts, YouTube and documentation, with no unified platform, visual language or learning structure."
           },
           {
             "title": "Constraints",
-            "body": "- The Academy needed to sit within the parent UNCX brand\n- The external studio needed a clear brief and handover for the product-specific pages"
+            "body": "- The external team lacked the product context for content-specific designs\n- The platform had to align with the parent UNCX brand"
           },
           {
             "title": "Key decisions",
-            "body": "- Use the studio's identity and components as the foundation for the in-house page design\n- Give articles, videos and the glossary related templates so they read as part of one site"
+            "body": "- A tighter handoff than the rebrand: external foundations, in-house content design\n- Platform and video content built from the same brand specification"
           },
           {
             "title": "Compromises",
-            "body": "The site launched with static hero artwork. I focused the in-house work on the pages and graphics needed for launch."
+            "body": "The Academy launched with static hero images. My other hero concepts were left unbuilt."
           },
           {
             "title": "Outcome",
-            "body": "The in-house developer launched the Academy from my Figma page designs, including articles, videos, the glossary, integrations and about pages. I also produced the article covers."
+            "body": "An in-house developer built and launched the Academy from my Figma page designs. These covered the homepage, articles, videos, glossary, integrations and about page. I also made the article covers."
           },
           {
             "title": "What I learned",
-            "body": "The studio built the foundations and I carried them into the pages the content needed. Clear ownership made the handover work."
+            "body": "Lessons from one external engagement carried straight into the next: the handoff process mattered as much as the design."
           }
         ]
       },
@@ -1737,8 +1737,8 @@
         "category": "Product System / Operational Platform",
         "year": "2026",
         "status": "In Development",
-        "shortDescription": "I'm designing and building a language-learning app that turns news articles into interactive lessons, starting with Spanish.",
-        "fullDescription": "Noticia Lingo is a personal project in development. I'm building it for English speakers learning Spanish who want to practise with the language as it appears in real news.",
+        "shortDescription": "Personal project in development: a language-learning app that turns real news into interactive lessons, designed and built with AI-assisted tools.",
+        "fullDescription": "A personal project in development: a language-learning app that turns real news into lessons, starting with English speakers learning Spanish.",
         "tags": [
           "React",
           "Next.js",
@@ -1790,8 +1790,8 @@
           }
         ],
         "story": {
-          "headline": "Language lessons built around real news.",
-          "accent": "real news.",
+          "headline": "Learn a language through the world around you.",
+          "accent": "the world around you.",
           "brief": {
             "images": [
               "/case-studies/noticia-lingo/noticia-landing-full.webp"
@@ -1820,31 +1820,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "I lead the product design and build, including the React interface, lesson interaction and the data behind it."
+            "body": "I'm designing and building the app myself with AI-assisted tools. My work covers the React interface, the lesson interactions and the data behind them."
           },
           {
             "title": "Problem",
-            "body": "I wanted learners to practise vocabulary and comprehension using the same language they would encounter outside an app."
+            "body": "Language apps rely on decontextualised flashcards and drills, and learners lose motivation when content feels disconnected from real usage."
           },
           {
             "title": "Constraints",
-            "body": "- Exercises need to work with different news articles\n- The project needs a route to more languages without rewriting the lesson system\n- Hosting and launch requirements need to fit a solo build"
+            "body": "- Lessons have to work against any news article, not fixed question-and-answer pairs\n- Launching legally in the US and EU requires compliance work first\n- Hosting costs need to stay low now and scale later"
           },
           {
             "title": "Key decisions",
-            "body": "- Build lesson types as reusable exercises that can be filled from different articles\n- Adapt the challenge to the learner's level\n- Keep language-specific rules separate from the lesson interaction"
+            "body": "- Multilingual from the start: new languages need grammar and tooling, not a rewrite\n- Lessons as reusable puzzle logic that works against any article\n- Move from Supabase and Vercel to Neon, and potentially Cloudflare, to cut costs"
           },
           {
             "title": "Compromises",
-            "body": "I spent more time on the reusable lesson system up front so I could test different articles and language levels without redesigning each exercise."
+            "body": "- More time up front in exchange for a simpler path once there are users"
           },
           {
             "title": "Outcome",
-            "body": "The core lesson types and difficulty levels are built. Personalised news and the remaining work for launch are still in development."
+            "body": "The lesson types and difficulty levels are built. Personalised news is still being specified. The app is in development."
           },
           {
             "title": "What I learned",
-            "body": "Building around real articles made reuse a design requirement from the first lesson. The exercises had to work when the vocabulary, sentence structure and subject changed."
+            "body": "Architecture, compliance and hosting are cheap to decide before launch and expensive after it. This project and Badger Club both feed my AI product template."
           }
         ]
       },
@@ -1855,8 +1855,8 @@
         "category": "Product Concepting / UX Prototyping",
         "year": "2021-2026",
         "status": "Prototype work",
-        "shortDescription": "I designed wireframes and interactive prototypes for more than 10 UNCX app concepts. Some went into production.",
-        "fullDescription": "I turned requirements for UNCX's token tools, launchpads, Telegram products and NFT tools into flows and prototypes. The team could see how a product would work before committing to build it.",
+        "shortDescription": "Rapid prototyping across token minting, launchpad flows, Telegram bots, NFT minting, and full launchpad concepts - from wireframes to interactive concepts.",
+        "fullDescription": "Five years of product concepts for UNCX Network: token minting, launchpads, Telegram bots and NFT tooling. Much of the value was deciding early whether a product was worth building at all.",
         "tags": [
           "Figma",
           "FigJam",
@@ -1974,8 +1974,8 @@
           }
         ],
         "story": {
-          "headline": "Make the product testable before development.",
-          "accent": "before development.",
+          "headline": "Working out the interaction before the build.",
+          "accent": "before the build.",
           "brief": {
             "images": [
               "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp",
@@ -2007,31 +2007,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "From 2021 to 2026 at UNCX Network, I designed route maps, flows, wireframes and interactive Figma prototypes for product and engineering teams."
+            "body": "In-house at UNCX Network, 2021 to 2026. I produced route layouts, flow diagrams, wireframes and interactive Figma prototypes so features could be judged before development committed."
           },
           {
             "title": "Problem",
-            "body": "When developers worked directly from text requirements, gaps in the interaction often showed up during development. A prototype made those decisions visible earlier."
+            "body": "Without prototypes, developers built from text specifications that drifted from intent."
           },
           {
             "title": "Constraints",
-            "body": "- Requirements arrived as the products developed\n- Specialist blockchain tools often needed different flows and components"
+            "body": "- Requirements arrived gradually as projects developed\n- Novel DeFi processes with no established UX conventions to reference\n- Every product had unique abilities, so UI could rarely be reused"
           },
           {
             "title": "Key decisions",
-            "body": "- Map the routes first, then work through the interactions in FigJam\n- Prototype the key flows so teams could judge whether the build was worth doing\n- Keep brand typography and colour consistent across concepts"
+            "body": "- Start from the route layout, then work out interactions in FigJam flow diagrams\n- Show stakeholders a system's limits and depth early, so they could judge the build\n- Keep standard colours and fonts, but design UI elements fresh for each product"
           },
           {
             "title": "Compromises",
-            "body": "Several ideas stopped at prototype after the team reviewed the build effort. Approved concepts often needed to be developed further in the production design system."
+            "body": "- Many projects never started: concepting showed the time cost outweighed a small product\n- Approved concepts often had to be rebuilt in a proper design system"
           },
           {
             "title": "Outcome",
-            "body": "I worked across more than 10 concepts, including token minting, launchpads, Telegram flows and NFT tools. Some shipped, while others stayed at prototype stage."
+            "body": "I designed flows, wireframes or prototypes for 10+ app concepts at UNCX, including token minting, launchpads, Telegram flows, NFT minting and stealth launch admin. Some reached production. Others stopped at the concept stage."
           },
           {
             "title": "What I learned",
-            "body": "An early prototype has done useful work when it exposes a costly idea before development starts. Detailed components are worth the investment once the team commits to building."
+            "body": "Product design systems only become useful once you know you are building. Before that, accept that a concept may never leave the first stage."
           }
         ]
       },
@@ -2042,8 +2042,8 @@
         "category": "Music Video / Editing / Art Direction",
         "year": "2024",
         "status": "Complete",
-        "shortDescription": "I made two 4K music videos for Tombland using licensed stock footage, giving each track its own visual treatment.",
-        "fullDescription": "Tombland needed two music videos without a shoot. I set the concepts, selected the licensed footage and brought each film together through palette, rhythm and edit.",
+        "shortDescription": "Two music videos for the artist Tombland, made entirely from licensed stock footage, chosen and stylised to fit the artist's brand.",
+        "fullDescription": "I made two music videos for Tombland entirely from licensed stock footage. I chose the shots, gave each film its own palette and cut them to the tracks.",
         "tags": [
           "Music Video",
           "Art Direction",
@@ -2058,31 +2058,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "I led the concept, footage selection, edit and styling for both films. The Tombland logo and the music are the artist's own."
+            "body": "Client work: I set each concept, chose the footage for it, cut it and styled the picture. The Tombland logo and the music are the artist's own."
           },
           {
             "title": "Problem",
-            "body": "Footage from different sources needed to feel intentional and support the character of each track."
+            "body": "Footage from different sources had to feel like one film and fit the character of the track. There was no original shoot."
           },
           {
             "title": "Constraints",
-            "body": "- Every shot had to come from licensed footage\n- Each edit needed a consistent visual language across shots from different sources"
+            "body": "- No original footage, and every shot had to be licensed\n- Footage from many sources had to read as one film"
           },
           {
             "title": "Key decisions",
-            "body": "- Use red light on black for Perfect Words and black and white for Make Me Want It\n- Cut to the rhythm of each track and look for shots that work together as a sequence"
+            "body": "- Red light on black for Perfect Words; black and white for Make Me Want It\n- Cut picture to the music, so the edit carries the rhythm, and keep it dark"
           },
           {
             "title": "Compromises",
-            "body": "I adapted each treatment to the footage I could find and license, keeping the palette and rhythm consistent."
+            "body": "- Each concept was shaped around the stock footage that could be found"
           },
           {
             "title": "Outcome",
-            "body": "I delivered two finished music videos in 4K, each running over three minutes."
+            "body": "Two finished music videos, each over three minutes, delivered in 4K."
           },
           {
             "title": "What I learned",
-            "body": "A strict palette can make footage from different sources feel like one film. The edit still has to make it belong to the track."
+            "body": "A strict palette does most of the work of making unrelated footage belong to one film."
           }
         ],
         "media": [
@@ -2155,8 +2155,8 @@
         "category": "Game Marketing / Motion / Production",
         "year": "2018-2021",
         "status": "Released",
-        "shortDescription": "I made release films and marketing packs for Switch Studios' blackjack games and placed the supplied logos in each title.",
-        "fullDescription": "Switch Studios needed a recognisable launch treatment for its blackjack games across desktop, tablet and phone. I produced the films and marketing packs as part of the in-house development team.",
+        "shortDescription": "Promotional films and marketing packs for the Switch Studios blackjack games, with the game logos placed into each title.",
+        "fullDescription": "Promotional films and marketing packs for the Switch Studios blackjack suite. The films open on the Microgaming ident they were released with.",
         "tags": [
           "Motion Design",
           "Video Editing",
@@ -2170,31 +2170,31 @@
         "overlaySections": [
           {
             "title": "Context and role",
-            "body": "As an in-house designer from 2018 to 2021, I made the blackjack films and marketing packs. I placed the in-game logos, which were designed by the studio's design lead."
+            "body": "As an in-house designer at Switch Studios from July 2018 to June 2021, I made the blackjack release films and marketing packs. I placed the in-game logos, which were designed by the studio's design lead."
           },
           {
             "title": "Problem",
-            "body": "Each game needed its own name and colour while clearly belonging to the same blackjack range."
+            "body": "The games had to launch as one family: each title with its own name and colour, sharing the same features and promise."
           },
           {
             "title": "Constraints",
-            "body": "- The studio's logos had to be used as supplied\n- The portfolio shows material that was released publicly"
+            "body": "- The logos had to be used as designed\n- Only publicly released material can be shown here"
           },
           {
             "title": "Key decisions",
-            "body": "- Use one film structure so the games are introduced in a consistent way\n- Show each title running on desktop, tablet and phone"
+            "body": "- One film structure across the suite, so every game is introduced the same way\n- Show the game on desktop, tablet and phone in every film"
           },
           {
             "title": "Compromises",
-            "body": "The structure stayed consistent across the films. Colour, logo and selected features gave each game its own identity."
+            "body": "- Each title differs mainly in its colour, logo and features"
           },
           {
             "title": "Outcome",
-            "body": "I delivered promotional films and marketing packs for the range. The first portfolio film shows scenes from six titles side by side."
+            "body": "Released promotional films and marketing packs across the suite. The first film here plays a scene from six of them side by side, without sound."
           },
           {
             "title": "What I learned",
-            "body": "A reusable structure gave each release a head start and kept the games recognisable as one range."
+            "body": "A shared format makes a suite quicker to launch and easier to recognise as one family."
           }
         ],
         "media": [

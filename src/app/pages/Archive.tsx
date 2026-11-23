@@ -510,8 +510,8 @@ export function Archive() {
             Earlier work
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Films, identities, print and websites from 2005 to 2024, from university
-            projects to freelance and in-house work. For recent projects, see the{" "}
+            University films, freelance projects and earlier in-house work. Open a project
+            to see the work and my role. For recent projects, see the{" "}
             <Link to="/#work" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent">
               current case studies
             </Link>

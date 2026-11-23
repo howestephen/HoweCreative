@@ -18,6 +18,33 @@ import { imageVariants, posterUrl, tileFit } from "../lib/responsive-image";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useScrollReveal } from "../lib/scroll-reveal";
 
+/** Outcome-first teasers - the one line a hiring manager reads. */
+const TEASERS: Record<string, string> = {
+  quiver:
+    "Four client launch films from a sparse brief - concept, art direction, generative experimentation and final edit.",
+  "solana-diary":
+    "Seven services that turned live Solana data and news into designed posts - every one approved from my phone before it hit X.",
+  "uncx-rebrand":
+    "From Unicrypt to UNCX Network in stages - one visual system across 10+ product pages.",
+  "uncx-video-system":
+    "The pipeline behind 200+ videos at UNCX - templated 3D and motion production at launch cadence.",
+  "badger-club":
+    "Personal project in development: a badge-tracking app I am designing and building with AI-assisted tools.",
+  "uncx-menu":
+    "One navigation system for an entire product suite - researched, variable-driven, signed off and built.",
+  "uncx-academy": "An education platform's brand and design system, fed by the video pipeline.",
+  "uncx-app-concepts":
+    "Product concepts and interactive prototypes at UNCX - helping the team decide what was worth building.",
+  "noticia-lingo": "Personal project in development: a language-learning app that turns real news into interactive lessons.",
+  sapien:
+    "A launchpad's whole video voice for a UNCX partner - concept, every script and every film, with later shorts built in code.",
+  tombland:
+    "Two music videos for a musician, made entirely from licensed stock footage - chosen, cut to the music and styled to the artist's brand.",
+  "switch-studios":
+    "Release films and marketing packs for a suite of blackjack games - studio work from 2018 to 2021.",
+};
+
+
 /** A labelled carousel row on Embla, shared by the images and the films so
  *  both behave the same: drag or swipe freely, or step with the arrows,
  *  which grey out at either end. Drags that start on a film are left to the
@@ -558,6 +585,8 @@ function StudyCard({
   onOpen: () => void;
   cardRef: (el: HTMLButtonElement | null) => void;
 }) {
+  const teaser = TEASERS[project.slug] ?? project.shortDescription;
+
   return (
     <li className={spanTablet ? "sm:col-span-2 lg:col-span-1" : undefined}>
       <button
@@ -601,12 +630,12 @@ function StudyCard({
             {project.title}
           </h3>
           <p id={`card-${project.slug}-teaser`} className="text-sm leading-snug text-muted-foreground sm:leading-relaxed">
-            {project.shortDescription}
+            {teaser}
           </p>
           <span
             className="mt-auto inline-flex items-center gap-1.5 self-end pt-0.5 label-mono text-foreground transition-colors group-hover:text-accent sm:pt-2"
           >
-            View case study
+            Read more
             <ArrowUpRight className="study-card-arrow h-3.5 w-3.5" />
           </span>
         </div>
@@ -752,7 +781,7 @@ export function WorkIndex() {
 
   usePageMeta(openProject && {
     title: `${openProject.title} - Stephen Howe`,
-    description: openProject.shortDescription,
+    description: TEASERS[openProject.slug] ?? openProject.shortDescription,
     path: `/?study=${openProject.slug}`,
   });
 
@@ -817,9 +846,8 @@ export function WorkIndex() {
           </span>
         </div>
         <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Launch films, brand systems and product design for clients and employers,
-          alongside personal projects in development. Each case study shows what I owned
-          and what the work became.
+          Delivered work for employers and clients, alongside personal projects in development.
+          Open a study for the brief, creative decisions and current outcome.
         </motion.p>
 
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -841,7 +869,7 @@ export function WorkIndex() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Explore earlier films, identities, print and web work from 2005 to 2024.
+            Earlier work from 2005 to 2024: brand stages, films, print, hospitality and the early web.
           </p>
           <Link
             to="/archive"

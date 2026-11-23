@@ -167,10 +167,10 @@ describe("refinements", () => {
     render(<Capabilities />);
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
     const intros = [
-      screen.getByRole("heading", { name: "What I do" }).closest("section")?.querySelector("p"),
-      screen.getByRole("heading", { name: "Selected work" }).closest("section")?.querySelector("p"),
+      screen.getByText(/Start with the brief/),
+      screen.getByText(/Delivered work for employers and clients/),
     ];
-    for (const p of intros) expect(p).toHaveClass("mb-12");
+    for (const p of intros) expect(p.className).toMatch(has("mb-12"));
   });
 
   it("R3: sets the education institution lines at the relaxed body line-height", () => {

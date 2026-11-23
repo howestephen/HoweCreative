@@ -43,7 +43,7 @@ describe("WorkIndex", () => {
     expect(portfolioProjects.length % 3).toBe(0);
     expect(portfolioProjects.some((p) => p.slug === "ai-portfolio-system")).toBe(false);
     // Every card invites the reader in the same way and shows its whole teaser.
-    expect(screen.getAllByText("View case study")).toHaveLength(portfolioProjects.length);
+    expect(screen.getAllByText("Read more")).toHaveLength(portfolioProjects.length);
     expect(screen.queryByText("Watch the film")).not.toBeInTheDocument();
     for (const card of cards()) {
       const teaser = document.getElementById(card.getAttribute("aria-describedby")!)!;
@@ -224,7 +224,7 @@ describe("WorkIndex", () => {
   it("gives each card a short accessible name with the teaser as its description", () => {
     renderAt("/");
     expect(cards()[0]).toHaveAccessibleName("Quiver, Creative Direction, 2026");
-    expect(cards()[0]).toHaveAccessibleDescription(portfolioProjects[0]!.shortDescription);
+    expect(cards()[0]).toHaveAccessibleDescription(/Four client launch films/);
   });
 
   it("shows every written section of every study, in order", () => {
