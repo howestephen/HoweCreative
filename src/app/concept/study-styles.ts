@@ -2,16 +2,13 @@ import { cva } from "class-variance-authority";
 
 export type FactWidth = "role" | "client" | "short";
 
-/** One cell of the facts row under the study header. Role takes the spare
- *  width, Client a medium cell, Year and Status a fixed narrow one, so short
- *  values never sit in wide empty boxes. On phones Role and Client take full
- *  rows and Year and Status share one. */
-export const factCell = cva("min-w-0 border-border px-3 py-2 sm:px-5 sm:py-3.5", {
+/** The role leads on phones. Let the year and status take their content width on larger screens. */
+export const factCell = cva("min-w-0 border-border px-2.5 py-2 sm:px-4 sm:py-3", {
   variants: {
     width: {
-      role: "basis-full sm:basis-0 sm:grow",
-      client: "basis-full border-t sm:basis-auto sm:w-60 sm:shrink-0 sm:border-t-0 sm:border-l",
-      short: "basis-1/2 border-t border-l first-of-type:border-l-0 sm:basis-auto sm:w-28 sm:shrink-0 sm:border-t-0",
+      role: "col-span-full md:col-span-1",
+      client: "col-span-full min-[24rem]:col-span-1 border-t md:border-l md:border-t-0",
+      short: "border-l border-t md:border-t-0",
     },
   },
 });

@@ -52,7 +52,7 @@ export function Capabilities() {
 
   return (
     <section id="capabilities" className="scroll-mt-14 bg-linen">
-      <div className="mx-auto max-w-6xl section-space px-6">
+      <div className="page-frame section-space">
         <HomeSectionTitle id="capabilities-title" title={capabilities.heading} accentFirst className="mb-6 md:mb-8" />
         <div id="practice-example" role="region" aria-labelledby="practice-project" className="grid items-start gap-6 lg:grid-cols-3">
           <div className="min-w-0">

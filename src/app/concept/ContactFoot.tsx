@@ -88,7 +88,7 @@ export function ContactFoot() {
 
   return (
     <section id="contact" className="scroll-mt-20 bg-linen">
-      <div className="mx-auto max-w-6xl px-6 pb-8 pt-[clamp(4.5rem,7.5vw,7rem)]">
+      <div className="page-frame pb-8 pt-[clamp(4.5rem,7.5vw,7rem)]">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <div className="min-w-0">
             <HomeSectionTitle title={contact.headline + contact.headlinePunctuation} className="mb-4" />

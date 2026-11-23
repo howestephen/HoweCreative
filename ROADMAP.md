@@ -167,7 +167,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   audio and editing on all three university films.
 - The new films have not been watched through on the site.
 
-- [x] Branch preview: responsive masthead drawing, mobile work list, process examples, career and contact alignment, and wider tablet study chapters.
+- [x] Branch preview: responsive masthead drawing, mobile work list, process examples, career and contact alignment, and wider tablet study chapters. The study header and media use the homepage width. Career history pairs attributed role notes with expandable qualifications.
 
 ## Stephen
 

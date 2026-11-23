@@ -59,10 +59,10 @@ function ScrollStrip({
   }, [embla]);
 
   const arrow =
-    "press-feedback rounded-control border border-border bg-card p-2.5 text-foreground hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
+    "press-feedback inline-flex size-11 items-center justify-center rounded-control border border-border bg-card p-2.5 text-foreground hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
   return (
     <div>
-      <div className="mb-3 flex h-9 items-center justify-between gap-3">
+      <div className="mb-3 flex min-h-11 items-center justify-between gap-3">
         <span className="label-mono text-accent">{label}</span>
         <div className="flex items-center gap-2">
           <span className="meta-mono text-muted-foreground">
@@ -197,9 +197,7 @@ function StudyDetail({
         ) : (
           project.image && <StudyBanner src={project.image} />
         )}
-        {/* Each fact takes the width its content needs: Role the most, Year
-            and Status a fixed narrow cell. */}
-        <dl data-testid="study-facts" className="flex flex-wrap rounded-b-panel border-x border-b border-border bg-card">
+        <dl data-testid="study-facts" className="grid grid-cols-2 min-[24rem]:grid-cols-[minmax(0,1fr)_auto_minmax(min-content,.75fr)] md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_auto_auto] rounded-b-panel border-x border-b border-border bg-card">
           {facts.map(([term, value, width]) => (
             <div key={term} className={factCell({ width })}>
               <dt className="label-mono text-accent">{term}</dt>
@@ -209,35 +207,31 @@ function StudyDetail({
         </dl>
       </div>
 
-      {/* The opening: the study's one-line idea, large, with the summary
-          beside it behind a red rule. */}
-      <div className="mt-14 mb-12 grid items-end gap-8 sm:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-        {headline && (
-          <h3 className="text-balance text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.4rem]">
-            {plain}
-            {accent && headline.endsWith(accent) && <span className="text-accent">{accent}</span>}
-          </h3>
+      <div className="mx-auto max-w-[60rem]">
+        <div className="mb-10 mt-10 space-y-4 sm:mb-12 sm:mt-14">
+          {headline && (
+            <h3 className="max-w-[24ch] text-balance text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+              {plain}
+              {accent && headline.endsWith(accent) && <span className="text-accent">{accent}</span>}
+            </h3>
+          )}
+          <p className="max-w-prose text-lg leading-relaxed text-foreground sm:text-[1.2rem]">
+            {project.fullDescription}
+          </p>
+        </div>
+
+        <StudyChapters project={project} onOpenImage={openBySrc} viewport={viewport} />
+
+        {project.tags.length > 0 && (
+          <ul aria-label={study.toolsLabel} className="mt-6 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <li key={tag} className={tagChip()}>
+                {tag}
+              </li>
+            ))}
+          </ul>
         )}
-        <p
-          className={`border-l-[3px] border-accent pl-5 text-lg leading-relaxed text-foreground sm:text-[1.2rem] ${
-            headline ? "" : "lg:col-span-2 max-w-3xl"
-          }`}
-        >
-          {project.fullDescription}
-        </p>
       </div>
-
-      <StudyChapters project={project} onOpenImage={openBySrc} viewport={viewport} />
-
-      {project.tags.length > 0 && (
-        <ul aria-label={study.toolsLabel} className="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <li key={tag} className={tagChip()}>
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
 
       {/* Films come before the remaining stills: the chapters have already
           shown images, but most studies have shown no film yet. */}
@@ -702,7 +696,7 @@ function StudyOverlay({
             className="study-popup relative min-h-screen w-full bg-background"
           >
             <div className="sticky top-0 z-10 border-b border-border bg-background">
-              <div className="mx-auto flex max-w-5xl items-start justify-between gap-4 px-5 py-4 sm:px-8">
+              <div className="page-frame flex items-center justify-between gap-4 py-2 sm:py-3">
                 <div className="min-w-0">
                   <div className="meta-mono text-accent">
                     {index >= 0 && `${indexLabel(index)} · `}{project.category}
@@ -718,7 +712,7 @@ function StudyOverlay({
                 </Dialog.Close>
               </div>
             </div>
-            <div className="mx-auto max-w-5xl px-5 py-7 sm:px-8 sm:py-9">
+            <div className="page-frame py-5 sm:py-8">
               <StudyDetail project={project} onOpenImage={onOpenImage} viewport={viewportRef} />
             </div>
             {renderLightbox(popup)}
@@ -807,7 +801,7 @@ export function WorkIndex() {
 
   return (
     <section id="work" className="scroll-mt-14 border-y border-border bg-card">
-      <div className="mx-auto max-w-6xl px-6 pt-12 pb-9 sm:pt-16 sm:pb-12">
+      <div className="page-frame pt-12 pb-9 sm:pt-16 sm:pb-12">
         <HomeSectionTitle title={work.heading} className="mb-8 md:mb-10" />
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {selectedProjects.map((project, index) => (

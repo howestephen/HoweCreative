@@ -232,6 +232,12 @@
 
 
 /* Each section owns its breathing room on both sides of the colour change. */
+@utility page-frame {
+  margin-inline: auto;
+  max-width: var(--container-6xl);
+  padding-inline: min(1.5rem, 24px);
+}
+
 @utility section-space {
   padding-block: clamp(4.5rem, 7.5vw, 7rem);
 }
@@ -289,12 +295,12 @@
 .career-row {
   display: grid;
   gap: .35rem;
-  padding-block: 1.1rem;
+  padding-block: 1.25rem;
   border-bottom: 1px solid var(--border);
 }
 @media (min-width: 48rem) {
   .career-row {
-    grid-template-columns: 6rem minmax(0, 1fr) calc(50% - .75rem);
+    grid-template-columns: 6rem minmax(0, 1fr);
     gap: 1.5rem;
   }
 }

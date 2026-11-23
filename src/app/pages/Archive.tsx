@@ -384,7 +384,7 @@ function Row({
         onToggle();
       }}
     >
-      <summary className="group/summary grid cursor-pointer list-none scroll-mt-[calc(3.5rem+1px)] grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
+      <summary className="group/summary grid cursor-pointer list-none scroll-mt-[calc(3.5rem+1px)] grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 md:gap-x-6 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
         {/* On phones a two-line date spans both lines, so the disciplines sit tight under the title. */}
         <span className={`${eyebrow} row-span-2 text-muted-foreground sm:row-span-1`}>{year}</span>
         <h3 className="text-lg leading-snug text-foreground transition-colors group-hover/summary:text-accent sm:text-xl">{title}</h3>
@@ -396,7 +396,7 @@ function Row({
       </summary>
       {/* The words run along the top; everything to look at sits beneath them. */}
       <div className="archive-panel min-h-0">
-        <div className="grid gap-6 pb-8 sm:pl-[7rem]">{children}</div>
+        <div className="grid gap-6 pb-8 sm:pl-[7rem] md:pl-[7.5rem]">{children}</div>
       </div>
     </details>
   );
@@ -502,10 +502,10 @@ export function Archive() {
 
   return (
     <div className="w-full">
-      <section aria-labelledby="earlier-title" className="mx-auto max-w-6xl px-6 pb-16 pt-32 md:pb-24 md:pt-40">
+      <section aria-labelledby="earlier-title" className="page-frame pb-16 pt-32 md:pb-24 md:pt-40">
         <div className="page-intro">
           <p className={`${eyebrow} mb-4 text-accent`}>{archive.label}</p>
-          <h1 id="earlier-title" className="text-4xl leading-tight md:text-6xl">
+          <h1 id="earlier-title" className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-tight">
             {archive.heading}
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -559,7 +559,7 @@ export function Archive() {
             return (
               <Row key={entry.slug} year={entry.era} title={entry.title} disciplines={entry.disciplines} onToggle={syncOpen}>
                 {/* One paragraph under the title: what it was, then who made what. */}
-                <p className="max-w-2xl text-sm leading-relaxed text-foreground/90">
+                <p className="max-w-[62ch] text-sm leading-relaxed text-foreground/90">
                   {entry.summary}{entry.credit && ` ${entry.credit}`}
                 </p>
                 <MediaGrid

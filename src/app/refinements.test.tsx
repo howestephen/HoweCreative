@@ -89,22 +89,22 @@ describe("label styles (R1)", () => {
 });
 
 describe("tablet layout", () => {
-  it("places four attributed figures with career history", () => {
-    render(<><Masthead /><Experience /></>);
-    expect(document.querySelector("#top dl")).toBeNull();
-    expect(document.querySelectorAll("#experience dl dt")).toHaveLength(4);
+  it("keeps production figures with the jobs that earned them", () => {
+    render(<Experience />);
+    const roles = within(document.getElementById("career-roles")!).getAllByRole("listitem");
+    expect(roles[0]).toHaveTextContent(/UNCX Network.*200\+ videos/);
+    expect(roles[1]).toHaveTextContent(/Switch Studios.*30 HTML5 casino games shipped/);
   });
 
-  it("shows the UNCX stat as 5 yrs, fixed at the role's end date", () => {
+  it("keeps the career span current and qualification details available", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
-      for (const now of ["2026-11-02", "2031-06-15"]) {
-        vi.setSystemTime(new Date(now));
-        render(<Experience />);
-        const label = screen.getByText("lead designer, UNCX");
-        expect(label.nextElementSibling!.textContent).toBe("5 yrs");
-        cleanup();
-      }
+      vi.setSystemTime(new Date(2031, 5, 15));
+      render(<Experience />);
+      expect(screen.getByText(/26 years in design and technology/)).toBeVisible();
+      const course = screen.getByText(home.experience.qualifications[0].title).closest("summary")!;
+      fireEvent.click(course);
+      expect(screen.getByText(home.experience.qualifications[0].detail)).toBeVisible();
     } finally {
       vi.useRealTimers();
     }

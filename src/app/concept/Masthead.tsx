@@ -6,7 +6,7 @@ const { hero } = home;
 
 export function Masthead() {
   return (
-    <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-9 pt-24 md:py-24 md:pt-32">
+    <section id="top" className="page-frame scroll-mt-24 pb-9 pt-24 md:py-24 md:pt-32">
       <div className="masthead-intro">
         <div className="masthead-availability">
           <span className="inline-flex items-center gap-2 label-mono text-muted-foreground">

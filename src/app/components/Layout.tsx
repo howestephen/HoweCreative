@@ -37,7 +37,7 @@ export function Layout() {
       </a>
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6">
+        <div className="page-frame flex h-14 items-center justify-between gap-2 sm:gap-4">
           <Link
             to="/"
             onClick={(e) => {
@@ -46,12 +46,12 @@ export function Layout() {
                 window.scrollTo({ top: 0, behavior: navigationScrollBehavior() });
               }
             }}
-            className="inline-flex min-h-11 shrink-0 items-center font-medium text-foreground"
+            className="inline-flex min-h-11 min-w-0 items-center font-medium leading-tight text-foreground"
           >
             {profile.displayName}
           </Link>
 
-          <nav className="flex items-center gap-4 sm:gap-6">
+          <nav className="flex shrink-0 items-center gap-2 sm:gap-6">
             {navigation.sections.map((item) => (
               <Link
                 key={item.target}

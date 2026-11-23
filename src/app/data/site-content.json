@@ -34,20 +34,7 @@
         "punctuation": "."
       },
       "introduction": "Stephen Howe - Creative Technologist. I combine design, motion, 3D and AI-assisted development to explore ideas, build prototypes and bring them to life.",
-      "cvButton": "View CV",
-      "metrics": {
-        "yearsUnit": "yrs",
-        "career": "in design & tech",
-        "uncxTenure": "lead designer, UNCX",
-        "games": {
-          "value": "30",
-          "label": "games at Switch Studios"
-        },
-        "videos": {
-          "value": "200+",
-          "label": "videos at UNCX"
-        }
-      }
+      "cvButton": "View CV"
     },
     "work": {
       "heading": "Selected work",
@@ -156,7 +143,7 @@
     },
     "experience": {
       "heading": "Career history",
-      "period": "2005 to today",
+      "tenure": "{years} years in design and technology.",
       "showRecent": "Show recent roles only",
       "showEarlier": "Show {count} earlier roles",
       "educationHeading": "Education & recognition",
@@ -164,7 +151,7 @@
         {
           "years": "2021-26",
           "role": "Lead Designer, UNCX Network",
-          "note": "Sole designer at a multi-chain DeFi protocol - brand to product."
+          "note": "Sole designer across brand and product at a multi-chain DeFi protocol. Produced 200+ videos across launches, explainers and education."
         },
         {
           "years": "2018-21",
