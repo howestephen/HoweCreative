@@ -29,27 +29,26 @@ export function StudyCover({ project, decorative = false }: { project: Portfolio
   );
 }
 
-export function StudyCard({ project, lead, onOpen, cardRef }: {
+export function StudyCard({ project, onOpen, cardRef }: {
   project: PortfolioProject;
-  lead: boolean;
   onOpen: () => void;
   cardRef: (element: HTMLButtonElement | null) => void;
 }) {
   const captionId = `card-${project.slug}`;
   return (
-    <li className={lead ? "min-w-0 sm:col-span-2 lg:row-span-2" : "min-w-0"}>
+    <li className="min-w-0">
       <button
         ref={cardRef} type="button" onClick={onOpen} aria-haspopup="dialog"
         aria-labelledby={`${captionId}-title`}
         aria-describedby={`${captionId}-teaser ${captionId}-disciplines`}
-        className={`study-card block w-full text-left${lead ? " study-card--lead" : ""}`}
+        className="study-card block w-full text-left"
       >
         <div className="overflow-hidden rounded-control">
           <StudyCover project={project} decorative />
         </div>
         <div data-home-entry className="entry-detail pt-3.5 sm:pt-4">
           <div className="flex items-start justify-between gap-3">
-            <h3 id={`${captionId}-title`} className={`min-w-0 text-pretty leading-[1.12] ${lead ? "text-3xl lg:text-[2.75rem]" : "text-2xl"}`}>
+            <h3 id={`${captionId}-title`} className="min-w-0 text-pretty text-2xl leading-[1.12]">
               {project.title}
             </h3>
             <ArrowRight aria-hidden="true" className="study-card-arrow mt-[.35em] size-4 shrink-0 text-accent" />

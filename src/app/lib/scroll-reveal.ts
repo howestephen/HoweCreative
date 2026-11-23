@@ -3,7 +3,7 @@ import { useReducedMotion, useScroll, useTransform } from "motion/react";
 
 /** Observe the stationary heading, move only its text. Pixels keep the reading
  *  threshold proportional to viewport height in both portrait and landscape. */
-export function useHomeReveals() {
+export function useHomeReveals(discipline: string | null) {
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (!root.current || typeof IntersectionObserver === "undefined") return;
@@ -30,16 +30,15 @@ export function useHomeReveals() {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(observe, 150);
     };
-    for (const heading of headings) heading.dataset.arrived = "false";
+    for (const heading of headings) heading.dataset.arrived ??= "false";
     observe();
     window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("resize", onResize);
       window.clearTimeout(resizeTimer);
       observer.disconnect();
-      for (const heading of headings) delete heading.dataset.arrived;
     };
-  }, []);
+  }, [discipline]);
   return root;
 }
 

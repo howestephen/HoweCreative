@@ -1,4 +1,5 @@
 import { Expand } from "lucide-react";
+import { ShotInspector } from "./ShotInspector";
 import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { Lightbox } from "../components/Lightbox";
 import { portfolioProjects } from "../data/portfolio";
@@ -17,7 +18,7 @@ export function Capabilities() {
         <div className="practice-book">
           {capabilities.examples.map((example) => {
             const project = portfolioProjects.find((item) => item.slug === example.project);
-            const samples = example.frames.flatMap((frame) => {
+            const samples = (example.frames ?? []).flatMap((frame) => {
               const media = project?.media?.find((item) => item.src === frame.src);
               return media ? [{ label: frame.label, media }] : [];
             });
@@ -30,29 +31,33 @@ export function Capabilities() {
                   </h3>
                   <p className="mt-3 max-w-[49ch] leading-relaxed text-foreground">{example.approach}</p>
                 </div>
-                <figure className="practice-evidence" data-practice={example.project}>
-                  <div className="practice-pair">
-                    {samples.map(({ label, media }, index) => {
-                      const size = imageVariants(media.src);
-                      return (
-                        <button
-                          type="button" key={media.src} className="practice-sample group text-left"
-                          aria-haspopup="dialog" aria-label={`${gallery.viewLarger} ${label}`}
-                          onClick={(event) => open(project?.title ?? example.label, samples.map((sample) => sample.media), index, event.currentTarget)}
-                        >
-                          <span className="practice-frame">
-                            <img src={media.src} srcSet={srcSetFor(media.src)}
-                              sizes="auto, (min-width: 768px) 260px, 46vw" width={size?.w} height={size?.h}
-                              alt={media.alt} loading="lazy" decoding="async"
-                            />
-                          </span>
-                          <span className="practice-caption">{label}<Expand size={12} aria-hidden /></span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <figcaption className="practice-credit">{project?.title}</figcaption>
-                </figure>
+                {example.shot ? (
+                  <ShotInspector shot={example.shot} project={project?.title ?? example.label} />
+                ) : (
+                  <figure className="practice-evidence" data-practice={example.project}>
+                    <div className="practice-pair">
+                      {samples.map(({ label, media }, index) => {
+                        const size = imageVariants(media.src);
+                        return (
+                          <button
+                            type="button" key={media.src} className="practice-sample group text-left"
+                            aria-haspopup="dialog" aria-label={`${gallery.viewLarger} ${label}`}
+                            onClick={(event) => open(project?.title ?? example.label, samples.map((sample) => sample.media), index, event.currentTarget)}
+                          >
+                            <span className="practice-frame">
+                              <img src={media.src} srcSet={srcSetFor(media.src)}
+                                sizes="auto, (min-width: 768px) 260px, 46vw" width={size?.w} height={size?.h}
+                                alt={media.alt} loading="lazy" decoding="async"
+                              />
+                            </span>
+                            <span className="practice-caption">{label}<Expand size={12} aria-hidden /></span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <figcaption className="practice-credit">{project?.title}</figcaption>
+                  </figure>
+                )}
               </article>
             );
           })}

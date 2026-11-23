@@ -136,6 +136,12 @@ describe("tablet layout", () => {
       const spread = screen.getByRole("article", { name: example.title });
       const project = portfolioProjects.find((item) => item.slug === example.project)!;
       expect(within(spread).getByText(example.approach)).toBeVisible();
+      if (example.shot) {
+        expect(within(spread).getByRole("slider", { name: example.shot.scrub })).toBeVisible();
+        expect(within(spread).getByRole("link", { name: example.shot.original })).toHaveAttribute("href", example.shot.src);
+        expect(project.media?.some((item) => item.src === example.shot.src && item.type === "video")).toBe(true);
+        continue;
+      }
       expect(within(spread).getByText(project.title)).toBeVisible();
       const samples = within(spread).getAllByRole("img");
       expect(samples).toHaveLength(2);
@@ -153,10 +159,11 @@ describe("tablet layout", () => {
 
   it("opens the process evidence in place and returns focus to the chosen example", () => {
     render(<Capabilities />);
-    const first = home.capabilities.examples[0];
+    const first = home.capabilities.examples.find((entry) => entry.project === "solana-diary")!;
+    if (!first.frames) throw new Error("Missing process evidence");
     const opener = screen.getByRole("button", { name: `View larger: ${first.frames[1].label}` });
     fireEvent.click(opener);
-    const viewer = screen.getByRole("dialog", { name: "Quiver gallery" });
+    const viewer = screen.getByRole("dialog", { name: "Solana Diary gallery" });
     expect(within(viewer).getByRole("img")).toHaveAttribute("src", first.frames[1].src);
     expect(document.documentElement.style.overflow).toBe("hidden");
     fireEvent.keyDown(window, { key: "ArrowLeft" });
@@ -167,13 +174,10 @@ describe("tablet layout", () => {
     expect(document.documentElement.style.overflow).not.toBe("hidden");
   });
 
-  it("leads the two-column tablet collection with Quiver", () => {
-    renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
-    const cards = [...document.querySelectorAll("#work ol > li")];
-    expect(cards).toHaveLength(selectedProjects.length);
-    const spanning = cards.filter((card) => card.classList.contains("sm:col-span-2"));
-    expect(spanning).toEqual([cards[0]]);
-    expect(cards[0]).toHaveTextContent("Quiver");
+  it("keeps the complete work collection available when a shared filter is unknown", () => {
+    renderRoutes("/?discipline=unknown", [{ path: "/", Component: WorkIndex }]);
+    expect(screen.getByRole("combobox")).toHaveValue("");
+    expect(document.querySelectorAll("#work ol > li")).toHaveLength(selectedProjects.length);
   });
 });
 
@@ -195,13 +199,13 @@ describe("refinements", () => {
 
   it("R4: balances h1 and h2 and keeps the place name on one line", () => {
     expect(THEME).toMatch(/h1,\s*h2\s*\{\s*text-wrap:\s*balance;/);
-    render(<Masthead />);
+    renderRoutes("/", [{ path: "/", Component: Masthead }]);
     expect(screen.getByText(/Open to roles/).textContent).toContain("Remote, UK");
   });
 
   it("keeps social links together in Contact and the masthead focused on work", () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["#work"]);
+    expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["#work", "/?study=quiver"]);
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
     const links = ["LinkedIn", "GitHub", "Dribbble"].map(

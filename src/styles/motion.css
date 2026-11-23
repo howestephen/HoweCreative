@@ -85,7 +85,10 @@
   }
 
   .masthead-line:nth-child(2) { --line-delay: 55ms; }
-  .masthead-line:nth-child(3) { --line-delay: 105ms; }
+  .masthead-accent { animation: masthead-ink 700ms ease-out 100ms backwards; }
+  @keyframes masthead-ink { from { opacity: .18; } }
+  .film-poster .film-play { transition: translate 200ms ease-out; }
+  @media (hover: hover) { .film-poster:hover .film-play { translate: 0 -2px; } }
   .masthead-role { --entry-offset: 3px; }
   .masthead-mark { --entry-offset: 7px; --line-delay: 80ms; }
   .masthead-actions { --entry-offset: 5px; --line-delay: 135ms; }

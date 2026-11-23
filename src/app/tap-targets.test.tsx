@@ -98,7 +98,7 @@ describe("tap targets on phones (WP-4)", () => {
   });
 
   it("keeps the availability indicator still", () => {
-    render(<Masthead />);
+    renderRoutes("/", [{ path: "/", Component: Masthead }]);
     const dot = screen.getByText(/Open to roles/).querySelector("span")!;
     expect(dot.className).not.toContain("animate-pulse");
   });

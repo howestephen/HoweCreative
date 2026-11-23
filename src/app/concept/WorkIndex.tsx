@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { Lightbox } from "../components/Lightbox";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { Dialog } from "@base-ui/react/dialog";
 import useEmblaCarousel from "embla-carousel-react";
@@ -398,6 +398,14 @@ export function WorkIndex() {
 
   // The open study lives in the URL (?study=quiver) so a study can be linked
   // to directly and the browser Back button closes it.
+  const group = work.groups.find((entry) => entry.id === searchParams.get("discipline"));
+  const visible = group ? selectedProjects.filter((project) => group.projects.includes(project.slug)) : selectedProjects;
+  const selectGroup = (id: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (id) next.set("discipline", id);
+    else next.delete("discipline");
+    setSearchParams(next, { replace: true, preventScrollReset: true });
+  };
   const openSlug = searchParams.get(STUDY_PARAM);
   const openIndex = portfolioProjects.findIndex((p) => p.slug === openSlug);
   const openProject = openIndex >= 0 ? portfolioProjects[openIndex] : undefined;
@@ -418,19 +426,24 @@ export function WorkIndex() {
     setSearchParams(next, { preventScrollReset: true, state: { studyFromGrid: true } });
   };
 
-  const fromGrid = Boolean((location.state as { studyFromGrid?: boolean } | null)?.studyFromGrid);
+  const fromFeature = location.state?.studyOrigin === "feature";
+  const fromPage = fromFeature || Boolean(location.state?.studyFromGrid);
+  const returnToFeature = useRef(false);
+  useEffect(() => {
+    if (openProject) returnToFeature.current = fromFeature;
+  }, [openProject, fromFeature]);
   const closeStudy = useCallback(() => {
     setLightbox(null);
     // Opened from the grid: step back so Back/Forward stay in step. Arrived on
     // a shared link: drop the parameter in place instead of leaving the site.
-    if (fromGrid) {
+    if (fromPage) {
       navigate(-1);
       return;
     }
     const next = new URLSearchParams(searchParams);
     next.delete(STUDY_PARAM);
     setSearchParams(next, { replace: true, preventScrollReset: true });
-  }, [fromGrid, navigate, searchParams, setSearchParams]);
+  }, [fromPage, navigate, searchParams, setSearchParams]);
 
   // Back (or the phone's back gesture) closes the study without going through
   // closeStudy, so drop the gallery whenever no study is open.
@@ -466,13 +479,23 @@ export function WorkIndex() {
   return (
     <section id="work" className="scroll-mt-14 border-y border-border bg-card">
       <div className="page-frame section-space">
-        <HomeSectionTitle title={work.heading} className="mb-7 sm:mb-10" />
-        <ol className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
-          {selectedProjects.map((project, index) => (
+        <div className="work-heading">
+          <HomeSectionTitle title={work.heading} />
+          <label className="work-filter">
+            <span className="sr-only">{work.filterLabel}</span>
+            <select value={group?.id ?? ""} onChange={(event) => selectGroup(event.target.value)} aria-controls="project-collection">
+              <option value="">{work.allLabel}</option>
+              {work.groups.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
+            </select>
+            <ChevronDown aria-hidden size={16} />
+          </label>
+        </div>
+        <span className="sr-only" role="status">{work.resultCount.replace("{count}", String(visible.length))}</span>
+        <ol id="project-collection" className="work-collection" data-filtered={Boolean(group)}>
+          {visible.map((project) => (
             <StudyCard
               key={project.slug}
               project={project}
-              lead={index === 0}
               onOpen={() => openStudy(project.slug)}
               cardRef={(el) => {
                 cardRefs.current[project.slug] = el;
@@ -495,7 +518,8 @@ export function WorkIndex() {
           onClose={closeStudy}
           onClosed={() => {
             setDisplayedIndex(-1);
-            cardRefs.current[displayedProject.slug]?.focus({ preventScroll: true });
+            const opener = returnToFeature.current ? document.getElementById("featured-study") : cardRefs.current[displayedProject.slug];
+            opener?.focus({ preventScroll: true });
           }}
           onOpenImage={(imageIndex) => openLightbox(displayedProject.slug, imageIndex)}
           renderLightbox={(container) =>

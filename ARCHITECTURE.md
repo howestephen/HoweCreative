@@ -65,7 +65,7 @@ Current runtime boundaries:
 - deployment target: Vercel
 
 The CV route is lazy-loaded so its long career-history module does not block the
-homepage. The active editorial homepage uses Canvas 2D for its generative mark. `StudyCover` shares the project artwork between the index and image-led study openings. The process section, archive and study galleries reuse `Lightbox`. The two standalone page galleries share scroll locking and focus restoration through `usePageGallery`.
+homepage. The active editorial homepage uses Canvas 2D for its generative mark. `StudyCover` shares the project artwork between the index and image-led study openings. `FeaturedFilm` and `ShotInspector` attach a local video source on the first play or seek gesture. The work index and study dialog share URL search state so a reader can return to the same discipline. Paired practice images, the archive and study galleries reuse `Lightbox`. The two standalone page galleries share scroll locking and focus restoration through `usePageGallery`.
 
 Case-study images are served responsively. `scripts/build-thumbs.mjs`
 writes WebP copies at standard widths into each folder's `thumbs/` and
