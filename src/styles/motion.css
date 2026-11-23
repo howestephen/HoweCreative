@@ -68,26 +68,33 @@
     animation: page-intro var(--motion-panel) var(--motion-ease-out) both;
   }
 
-  .masthead-intro > :is(h1, p, :where(.masthead-actions)) {
-    animation: page-intro 420ms var(--motion-ease-out) both;
+  .masthead-intro {
+    --masthead-ease: cubic-bezier(0, 0, 0.58, 1);
   }
 
   .masthead-intro > h1 {
-    --motion-intro-offset: 18px;
+    --motion-intro-opacity: 0.22;
+    --motion-intro-offset: 0.64em;
+    animation: page-intro 880ms var(--masthead-ease) 80ms both;
+  }
+
+  .masthead-intro > :is(p, :where(.masthead-actions)) {
+    animation: page-intro 500ms var(--masthead-ease) both;
   }
 
   .masthead-intro > p {
-    animation-delay: 55ms;
+    --motion-intro-offset: 22px;
+    animation-delay: 310ms;
   }
 
   .masthead-intro > .masthead-actions {
-    --motion-intro-offset: 4px;
-    animation-delay: 95ms;
+    --motion-intro-offset: 12px;
+    animation-delay: 430ms;
   }
 
   @keyframes page-intro {
     from {
-      opacity: 0.6;
+      opacity: var(--motion-intro-opacity, 0.6);
       translate: 0 var(--motion-intro-offset);
     }
   }
@@ -97,39 +104,18 @@
       animation: none;
     }
 
-    .masthead-line {
-      clip-path: inset(-0.12em -0.14em);
-    }
-
     .masthead-line > span {
-      animation: masthead-rise 600ms var(--motion-ease-out) both;
+      --motion-intro-opacity: 0.16;
+      --motion-intro-offset: 0.95em;
+      animation: page-intro 740ms var(--masthead-ease) 80ms both;
     }
 
     .masthead-line:nth-child(2) > span {
-      animation-delay: 95ms;
+      animation-delay: 190ms;
     }
 
     .masthead-line:nth-child(3) > span {
-      animation-delay: 205ms;
-    }
-
-    .masthead-intro > p {
-      --motion-intro-offset: 18px;
-      animation-delay: 260ms;
-      animation-duration: 440ms;
-    }
-
-    .masthead-intro > .masthead-actions {
-      --motion-intro-offset: 8px;
-      animation-delay: 330ms;
-      animation-duration: 380ms;
-    }
-
-    @keyframes masthead-rise {
-      from {
-        opacity: 0.16;
-        translate: 0 0.95em;
-      }
+      animation-delay: 315ms;
     }
   }
 

@@ -160,13 +160,12 @@ the foreground colour `#191714`, not a separate near-black.
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The opening home sequence introduces the headline, summary and actions in
-  order. On phones, three headline lines rise in reading order. The summary
-  and actions overlap the last line with shorter moves. Home statistics,
-  selected home text, study chapter numbers and study text reveal once as
-  they enter view. On phones, these scroll reveals start 96 px inside
-  the viewport, then travel twice as far over 520 ms. The CV heading is
-  static in print.
+- The homepage headline fades and rises together on desktop and line by
+  line on phones. The summary and actions follow with shorter moves.
+  Study chapter headings and body text fade and rise from 30% to 60% inside
+  the study viewport. Progress follows the scroll in both directions.
+  Home statistics and selected home text reveal once in view. The CV
+  heading is static in print.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.
 - On phone widths, the study slides up 44 px over 360 ms. Browsers without

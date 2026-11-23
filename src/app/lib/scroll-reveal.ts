@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from "react";
-import { useReducedMotion, type MotionProps } from "motion/react";
+import { useRef, useSyncExternalStore, type RefObject } from "react";
+import { useReducedMotion, useScroll, useTransform, type MotionProps } from "motion/react";
 
 const phoneWidth = "(max-width: 639px)";
 const subscribeToPhoneWidth = (onChange: () => void) => {
@@ -26,4 +26,22 @@ export function useScrollReveal(distance = 10, opacity = 0.65, duration = 0.34) 
       ? { duration: 0.52, ease: "easeOut" }
       : { duration, ease: [0.23, 1, 0.32, 1] },
   } satisfies MotionProps;
+}
+
+export function useStudyScrollReveal<T extends HTMLElement>(
+  viewport: RefObject<HTMLDivElement | null>,
+  distance: number,
+  initialOpacity: number,
+) {
+  const ref = useRef<T>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    container: viewport,
+    target: ref,
+    offset: ["start 70%", "start 40%"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 1], [initialOpacity, 1]);
+  const transform = useTransform(scrollYProgress, [0, 1], [`translateY(${distance}px)`, "translateY(0px)"]);
+
+  return { ref, style: reducedMotion ? undefined : { opacity, transform } };
 }

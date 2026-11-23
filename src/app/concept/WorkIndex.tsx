@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -152,9 +152,11 @@ function VideoStrip({ videos }: { videos: ProjectMediaItem[] }) {
 function StudyDetail({
   project,
   onOpenImage,
+  viewport,
 }: {
   project: PortfolioProject;
   onOpenImage: (index: number) => void;
+  viewport: RefObject<HTMLDivElement | null>;
 }) {
   const media = project.media ?? [];
   const images = media.filter((m) => m.type === "image");
@@ -234,7 +236,7 @@ function StudyDetail({
         </p>
       </div>
 
-      <StudyChapters project={project} onOpenImage={openBySrc} />
+      <StudyChapters project={project} onOpenImage={openBySrc} viewport={viewport} />
 
       {/* Films come before the remaining stills: the chapters have already
           shown images, but most studies have shown no film yet. */}
@@ -720,7 +722,7 @@ function StudyOverlay({
               </div>
             </div>
             <div className="mx-auto max-w-5xl px-5 py-7 sm:px-8 sm:py-9">
-              <StudyDetail project={project} onOpenImage={onOpenImage} />
+              <StudyDetail project={project} onOpenImage={onOpenImage} viewport={viewportRef} />
             </div>
             {renderLightbox(popup)}
           </Dialog.Popup>

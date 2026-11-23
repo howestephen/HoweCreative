@@ -133,6 +133,9 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   through a quick flick. Home statistics reveal on scroll.
   The phone homepage now opens with a three-line title reveal, followed
   by the supporting summary and actions.
+  The homepage title now fades and rises on desktop and phones. Study
+  headings and text fade and move further onto the screen, and reverse as
+  the study scroll reverses.
   The preview copy pass covers the case studies and archive. Independent
   editorial review checked ownership, what shipped and which archive assets
   are shown. The rest of the site uses the wording from before this pass.
