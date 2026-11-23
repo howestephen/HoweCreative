@@ -838,6 +838,11 @@ export function WorkIndex() {
           ))}
         </ol>
 
+        <aside className="mt-8 max-w-2xl border-l-2 border-accent pl-4">
+          <h3 className="text-lg">{work.approachNote.title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{work.approachNote.body}</p>
+        </aside>
+
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             {work.archiveIntroduction}

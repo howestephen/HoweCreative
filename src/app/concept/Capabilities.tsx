@@ -11,16 +11,12 @@ export function Capabilities() {
   return (
     <section id="capabilities" className="scroll-mt-24 border-t border-border bg-card/60">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">{capabilities.heading}</motion.h2>
           <span className="label-mono text-muted-foreground">
             {capabilities.kicker}
           </span>
         </div>
-        <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          {capabilities.introduction}
-        </motion.p>
-
         <div className="grid gap-px border border-border bg-border lg:grid-cols-3">
           {capabilities.practices.map((practice, i) => (
             <motion.div
@@ -54,6 +50,9 @@ export function Capabilities() {
             </motion.div>
           ))}
         </div>
+        <motion.p {...headingReveal} className="mt-7 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {capabilities.introduction}
+        </motion.p>
       </div>
     </section>
   );

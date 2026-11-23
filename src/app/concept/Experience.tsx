@@ -6,51 +6,27 @@ import { useScrollReveal } from "../lib/scroll-reveal";
 
 import { CAREER_START, yearsSince } from "../lib/tenure";
 
-const { method } = home;
+const { experience } = home;
 
 const RECENT_ROLE_COUNT = 3;
 
-export function Method() {
+export function Experience() {
   const headingReveal = useScrollReveal();
-  const principleReveal = useScrollReveal(8, 0.65, 0.26);
   const [showAllRoles, setShowAllRoles] = useState(false);
-  const visibleExperience = showAllRoles ? method.experience : method.experience.slice(0, RECENT_ROLE_COUNT);
+  const visibleRoles = showAllRoles ? experience.roles : experience.roles.slice(0, RECENT_ROLE_COUNT);
 
   return (
-    <section id="method" className="scroll-mt-24 border-t border-border">
+    <section id="method" aria-labelledby="experience-heading" className="scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-        <div className="mb-12 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">{method.heading}</motion.h2>
-          <span className="label-mono text-muted-foreground">
-            {method.kicker}
-          </span>
-        </div>
-
-        <div className="grid gap-10 md:grid-cols-3">
-          {method.principles.map((principle, i) => (
-            <motion.div
-              key={principle.index}
-              {...principleReveal}
-              transition={{ ...principleReveal.transition, delay: i === 0 ? 0 : i === 1 ? 0.05 : 0.08 }}
-            >
-              <div className="mb-3 label-mono text-accent">
-                {principle.index}
-              </div>
-              <h3 className="mb-3 text-xl">{principle.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{principle.body}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        <div id="experience" className="mt-20 scroll-mt-24 border-t border-border pt-14">
+        <div id="experience" className="scroll-mt-24">
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">{method.experienceHeading}</motion.h2>
+            <motion.h2 id="experience-heading" {...headingReveal} className="text-3xl md:text-4xl">{experience.heading}</motion.h2>
             <span className="label-mono text-accent">
-              {method.experiencePeriod} · {yearsSince(CAREER_START)} {method.yearsUnit}
+              {experience.period} · {yearsSince(CAREER_START)} {experience.yearsUnit}
             </span>
           </div>
           <div className="space-y-0">
-            {visibleExperience.map((entry) => (
+            {visibleRoles.map((entry) => (
               <div
                 key={entry.role}
                 className="grid gap-1 border-b border-border py-4 md:grid-cols-[7rem_1fr_1fr] md:gap-6"
@@ -62,7 +38,7 @@ export function Method() {
             ))}
           </div>
 
-          {method.experience.length > RECENT_ROLE_COUNT && (
+          {experience.roles.length > RECENT_ROLE_COUNT && (
             <button
               type="button"
               onClick={() => setShowAllRoles((value) => !value)}
@@ -71,11 +47,11 @@ export function Method() {
             >
               {showAllRoles ? (
                 <>
-                  <Minus className="h-3 w-3" /> {method.showRecent}
+                  <Minus className="h-3 w-3" /> {experience.showRecent}
                 </>
               ) : (
                 <>
-                  <Plus className="h-3 w-3" /> {method.showEarlier.replace("{count}", String(method.experience.length - RECENT_ROLE_COUNT))}
+                  <Plus className="h-3 w-3" /> {experience.showEarlier.replace("{count}", String(experience.roles.length - RECENT_ROLE_COUNT))}
                 </>
               )}
             </button>
@@ -85,14 +61,14 @@ export function Method() {
 
         <div id="education" className="mt-20 scroll-mt-24 border-t border-border pt-14">
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h2 className="text-3xl md:text-4xl">{method.educationHeading}</h2>
+            <h2 className="text-3xl md:text-4xl">{experience.educationHeading}</h2>
             <span className="label-mono text-muted-foreground">
-              {method.educationKicker}
+              {experience.educationKicker}
             </span>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {method.qualifications.map((item) => (
+            {experience.qualifications.map((item) => (
               <div key={item.title} className="border-l-2 border-accent pl-4">
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-lg leading-snug text-foreground">{item.title}</h3>

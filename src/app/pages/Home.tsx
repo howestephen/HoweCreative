@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Masthead } from "../concept/Masthead";
 import { WorkIndex } from "../concept/WorkIndex";
 import { Capabilities } from "../concept/Capabilities";
-import { Method } from "../concept/Method";
+import { Experience } from "../concept/Experience";
 import { ContactFoot } from "../concept/ContactFoot";
 import { scrollToSection } from "../lib/navigation-scroll";
 
@@ -19,7 +19,7 @@ export function Home() {
       <Masthead />
       <WorkIndex />
       <Capabilities />
-      <Method />
+      <Experience />
       <ContactFoot />
     </div>
   );

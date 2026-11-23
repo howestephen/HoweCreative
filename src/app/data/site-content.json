@@ -19,8 +19,8 @@
         "target": "capabilities"
       },
       {
-        "label": "Method",
-        "target": "method"
+        "label": "Experience",
+        "target": "experience"
       },
       {
         "label": "Contact",
@@ -63,7 +63,11 @@
       "introduction": "Delivered work for employers and clients, alongside personal projects in development. Open a study for the brief, creative decisions and current outcome.",
       "cardAction": "Read more",
       "archiveIntroduction": "Earlier work from 2005 to 2024: brand stages, films, print, hospitality and the early web.",
-      "archiveButton": "Full archive"
+      "archiveButton": "Full archive",
+      "approachNote": {
+        "title": "Trade-offs are the design",
+        "body": "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and where senior work earns its keep."
+      }
     },
     "capabilities": {
       "heading": "What I do",
@@ -102,34 +106,21 @@
         }
       ]
     },
-    "method": {
-      "heading": "How I work",
-      "kicker": "the short version",
-      "experienceHeading": "Experience",
-      "experiencePeriod": "2005 to today",
+    "plotter": {
+      "imageLabel": "Generative line drawing, seed",
+      "caption": "Generative drawing / seed",
+      "redrawTitle": "Draw a new structure",
+      "redraw": "Redraw"
+    },
+    "experience": {
+      "heading": "Experience",
+      "period": "2005 to today",
       "yearsUnit": "years",
       "showRecent": "Show recent roles only",
       "showEarlier": "Show {count} earlier roles",
       "educationHeading": "Education & recognition",
       "educationKicker": "degree · bootcamp · certifications",
-      "principles": [
-        {
-          "index": "01",
-          "title": "Explore, then make",
-          "body": "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth taking further."
-        },
-        {
-          "index": "02",
-          "title": "Trade-offs are the design",
-          "body": "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and where senior work earns its keep."
-        },
-        {
-          "index": "03",
-          "title": "Tools serve the idea",
-          "body": "I build templates, tools and automation where they make the work easier to produce. Creative direction, judgement and approval stay with me."
-        }
-      ],
-      "experience": [
+      "roles": [
         {
           "years": "2021-26",
           "role": "Lead Designer, UNCX Network",
@@ -195,12 +186,6 @@
           "detail": "A twelve-week intensive covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills daily to ship production software alongside my design work."
         }
       ]
-    },
-    "plotter": {
-      "imageLabel": "Generative line drawing, seed",
-      "caption": "Generative drawing / seed",
-      "redrawTitle": "Draw a new structure",
-      "redraw": "Redraw"
     }
   },
   "contact": {

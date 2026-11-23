@@ -9,7 +9,7 @@ import { ContactFoot } from "./concept/ContactFoot";
 import { Masthead } from "./concept/Masthead";
 import { WorkIndex } from "./concept/WorkIndex";
 import { CV } from "./pages/CV";
-import { Method } from "./concept/Method";
+import { Experience } from "./concept/Experience";
 
 // jsdom has no layout, so the 44px minimum is asserted through the classes that give it.
 const MIN_44 = /(^|\s)(min-h-11|h-11)(\s|$)/;
@@ -54,7 +54,7 @@ describe("tap targets on phones (WP-4)", () => {
           <>
             <Masthead />
             <WorkIndex />
-            <Method />
+            <Experience />
           </>
         ),
       },

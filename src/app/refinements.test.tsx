@@ -8,7 +8,7 @@ import { Layout } from "./components/Layout";
 import { Capabilities } from "./concept/Capabilities";
 import { ContactFoot } from "./concept/ContactFoot";
 import { Masthead } from "./concept/Masthead";
-import { Method } from "./concept/Method";
+import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
 import { portfolioProjects } from "./data/portfolio";
 import { CV } from "./pages/CV";
@@ -163,18 +163,23 @@ describe("tablet layout", () => {
 });
 
 describe("refinements", () => {
-  it("R2: gives every section intro the same gap to its content", () => {
+  it("puts the capabilities examples before the supporting text", () => {
     render(<Capabilities />);
+    const capabilities = screen.getByRole("heading", { name: "What I do" }).closest("section")!;
+    const firstPractice = screen.getByRole("heading", { level: 3, name: "Brand & product design" });
+    const note = capabilities.lastElementChild?.lastElementChild;
+    expect(note).toHaveClass("mt-7");
+    expect(firstPractice.compareDocumentPosition(note!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("gives the work introduction space before the case-study cards", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
-    const intros = [
-      screen.getByText(/Start with the brief/),
-      screen.getByText(/Delivered work for employers and clients/),
-    ];
-    for (const p of intros) expect(p.className).toMatch(has("mb-12"));
+    const work = screen.getByRole("heading", { name: "Selected work" }).closest("section");
+    expect(work?.querySelector("p")).toHaveClass("mb-12");
   });
 
   it("R3: sets the education institution lines at the relaxed body line-height", () => {
-    render(<Method />);
+    render(<Experience />);
     for (const name of [/University of Portsmouth/, /Tech Educators/]) {
       expect(screen.getByText(name).className).toMatch(has("leading-relaxed"));
     }
