@@ -28,7 +28,7 @@ export function AppErrorBoundary() {
 
   return (
     <div className="min-h-screen bg-background px-6 py-16 text-foreground/90">
-      <div className="mx-auto max-w-3xl border border-accent/38 bg-card/95 p-8">
+      <div className="mx-auto max-w-3xl rounded-panel border border-border bg-card/95 p-8">
         <div className="mb-4 label-mono text-accent">
           {errors.recovery}
         </div>
@@ -37,7 +37,7 @@ export function AppErrorBoundary() {
         {notFound ? (
           <a
             href="/"
-            className="mt-6 inline-flex min-h-11 items-center border border-accent bg-accent px-4 py-3 label-mono text-accent-foreground transition-colors hover:bg-accent-hover"
+            className="action-primary mt-6"
           >
             {errors.backToPortfolio}
           </a>
@@ -45,7 +45,7 @@ export function AppErrorBoundary() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-6 min-h-11 border border-accent bg-accent px-4 py-3 label-mono text-accent-foreground transition-colors hover:bg-accent-hover"
+            className="action-primary mt-6"
           >
             {errors.reload}
           </button>

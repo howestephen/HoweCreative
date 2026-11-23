@@ -69,8 +69,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-panel: 1.125rem;
-  --radius-control: .625rem;
+  --radius-panel: .625rem;
+  --radius-control: .3125rem;
   --color-linen: #eee8dd;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -230,6 +230,23 @@
   letter-spacing: 0.14em;
 }
 
+
+/* Each section owns its breathing room on both sides of the colour change. */
+@utility section-space {
+  padding-block: clamp(4.5rem, 7.5vw, 7rem);
+}
+
+@utility action-primary {
+  @apply press-feedback inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover;
+}
+
+@utility action-secondary {
+  @apply press-feedback inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-foreground/25 bg-card px-4 py-2 text-sm font-medium text-foreground hover:border-foreground;
+}
+
+@utility action-link {
+  @apply press-feedback inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline;
+}
 
 @utility home-section-title {
   font-size: clamp(2.2rem, 4vw, 3.35rem);

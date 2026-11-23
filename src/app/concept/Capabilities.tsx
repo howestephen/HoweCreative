@@ -48,16 +48,16 @@ export function Capabilities() {
   const project = portfolioProjects.find((item) => item.slug === selected.project);
 
   return (
-    <section id="capabilities" className="scroll-mt-20 bg-card/60">
-      <div className="mx-auto max-w-6xl px-6 pb-16 pt-10 md:pb-24 md:pt-16">
-        <div className="flex flex-col gap-4 pb-5 md:flex-row md:items-end md:justify-between">
+    <section id="capabilities" className="scroll-mt-14 bg-linen">
+      <div className="mx-auto max-w-6xl section-space px-6">
+        <div className="flex flex-col gap-4 pb-8 md:flex-row md:items-end md:justify-between">
           <h2 data-home-entry id="capabilities-title" className="home-section-title"><span className="home-line">{capabilities.heading}</span></h2>
-          <fieldset aria-labelledby="capabilities-title" className="inline-flex w-fit max-w-full min-w-0 flex-wrap items-stretch rounded-control bg-linen p-1">
+          <fieldset aria-labelledby="capabilities-title" className="inline-flex w-fit max-w-full min-w-0 flex-wrap items-stretch rounded-control bg-card p-1">
             {capabilities.examples.map((example) => (
               <label key={example.project} className="relative flex flex-1 cursor-pointer">
                 <input type="radio" className="peer sr-only" name="practice-example" value={example.project}
                   checked={example === selected} onChange={() => setSelected(example)} aria-controls="practice-example" />
-                <span className="inline-flex min-h-11 w-full items-center justify-center rounded-[.45rem] px-2 text-center text-sm font-medium leading-tight text-muted-foreground transition-colors hover:text-foreground peer-checked:bg-card peer-checked:text-foreground peer-checked:ring-1 peer-checked:ring-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 sm:px-4 sm:whitespace-nowrap">
+                <span className="inline-flex min-h-11 w-full items-center justify-center rounded-control px-2 text-center text-sm font-medium leading-tight text-muted-foreground transition-colors hover:text-foreground peer-checked:bg-card peer-checked:text-foreground peer-checked:ring-1 peer-checked:ring-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 sm:px-4 sm:whitespace-nowrap">
                   {example.label}
                 </span>
               </label>
@@ -65,7 +65,7 @@ export function Capabilities() {
           </fieldset>
         </div>
 
-        <div className="rounded-panel bg-linen p-3 sm:p-5 md:p-6" id="practice-example" role="region" aria-labelledby="practice-project">
+        <div className="rounded-panel bg-card p-3 sm:p-5 md:p-6" id="practice-example" role="region" aria-labelledby="practice-project">
           <div className="practice-frames" data-project={selected.project}>
             {selected.frames.map((frame) => {
               const media = project?.media?.find((item) => item.src === frame.src);

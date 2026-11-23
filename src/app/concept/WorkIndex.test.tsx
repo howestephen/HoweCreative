@@ -18,10 +18,12 @@ function cards() {
 }
 
 describe("WorkIndex", () => {
-  it("gives the heading its own reveal target and keeps the card description stationary", () => {
+  it("reveals the work heading and card captions independently of the artwork", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { name: "Selected work" })).toHaveAttribute("data-home-entry");
-    expect(document.querySelector("#work ol p")).not.toHaveAttribute("data-home-entry");
+    const first = cards()[0];
+    expect(first.querySelector("p")?.closest("[data-home-entry]")).toContainElement(first.querySelector("h3"));
+    expect(first.querySelector("img")?.closest("[data-home-entry]")).toBeNull();
   });
 
   it("shows every listed study as a card, with Quiver first", () => {

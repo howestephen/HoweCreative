@@ -239,7 +239,7 @@ function Chapter({
   return (
     <article
       aria-label={title}
-      className={`grid sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)] ${
+      className={`grid rounded-panel sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)] ${
         dark ? "bg-foreground text-background" : "border border-border bg-card"
       }`}
     >
@@ -277,7 +277,7 @@ export function StudyChapters({
 }) {
   const media = project.media ?? [];
   return (
-    <div className="space-y-4">
+    <div className="space-y-7 md:space-y-10">
       {CHAPTERS.map((chapter) => (
         <Chapter
           key={chapter.key}

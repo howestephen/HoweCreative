@@ -209,9 +209,9 @@ describe("Archive", () => {
     expect(document.documentElement.style.overflow).toBe("");
   });
 
-  it("is reached from a Full archive link beside the Selected work heading", () => {
+  it("is reached from the earlier work archive link after the selected studies", () => {
     const router = renderAt("/");
-    fireEvent.click(screen.getByRole("link", { name: /full archive/i }));
+    fireEvent.click(screen.getByRole("link", { name: /earlier work archive/i }));
     expect(router.state.location.pathname).toBe("/archive");
   });
 

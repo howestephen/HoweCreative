@@ -74,16 +74,17 @@ describe("label styles (R1)", () => {
   it("defines the label and meta styles once and uses no other mono tracking on the site", () => {
     expect(THEME.match(/@utility label-mono/g)).toHaveLength(1);
     expect(THEME.match(/@utility meta-mono/g)).toHaveLength(1);
-    let uses = 0;
     for (const file of sources(SRC)) {
       // The CV is a print document with its own type scale.
       if (file.endsWith("pages/CV.tsx")) continue;
       const text = readFileSync(file, "utf8");
       expect(text, file).not.toMatch(/tracking-\[/);
       expect(text, file).not.toMatch(/font-mono text-\[/);
-      uses += (text.match(/(^|[\s"'`])(label|meta)-mono(?=[\s"'`])/g) ?? []).length;
     }
-    expect(uses).toBeGreaterThanOrEqual(30);
+    renderRoutes("/", [{ path: "/", Component: Masthead }]);
+    expect(screen.getByText(/Open to roles/)).toHaveClass("label-mono");
+    render(<Experience />);
+    expect(screen.getByText(home.experience.roles[0].years)).toHaveClass("meta-mono");
   });
 });
 
@@ -118,12 +119,13 @@ describe("tablet layout", () => {
     expect(document.body.textContent).not.toMatch(/Present/);
   });
 
-  it("L2: shows the header brand suffix only from lg", () => {
-    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: null }] }]);
-    const suffix = screen.getByText(/- Creative Technologist/);
-    expect(suffix.className).toMatch(has("hidden"));
-    expect(suffix.className).toMatch(has("lg:inline"));
-    expect(suffix.className).not.toMatch(/(^|\s)(sm|md):inline/);
+  it("keeps the name and section links in the header and the CV in the masthead", () => {
+    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, Component: Masthead }] }]);
+    const header = screen.getByRole("banner");
+    expect(within(header).getByRole("link", { name: "Stephen Howe" })).toHaveAttribute("href", "/");
+    expect(within(header).getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
+    expect(within(header).queryByRole("link", { name: /CV/ })).toBeNull();
+    expect(screen.getByRole("link", { name: "View CV" })).toHaveAttribute("href", "/cv");
   });
 
   it("shows the process behind each practice using media from its named study", () => {
@@ -189,13 +191,12 @@ describe("refinements", () => {
     }
   });
 
-  it("puts archive navigation beside the heading and ends the section with the studies", () => {
+  it("places the earlier work archive after the selected studies", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
-    const header = screen.getByRole("heading", { name: "Selected work" }).parentElement!;
-    expect(within(header).getByRole("link", { name: "Full archive" })).toHaveAttribute("href", "/archive");
     const studies = screen.getByRole("list");
-    expect(header.nextElementSibling).toBe(studies);
-    expect(studies.nextElementSibling).toBeNull();
+    const archive = screen.getByRole("link", { name: "Earlier work archive" });
+    expect(studies.nextElementSibling).toBe(archive);
+    expect(archive).toHaveAttribute("href", "/archive");
   });
 
   it("R3: sets the education institution lines at the relaxed body line-height", () => {
@@ -211,10 +212,9 @@ describe("refinements", () => {
     expect(screen.getByText(/Open to roles/).textContent).toContain("remote, UK");
   });
 
-  it("R5: starts the phone link row at the column edge and keeps the contact links on one row", () => {
+  it("keeps social links together in Contact and the masthead focused on work and CV", () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    const row = screen.getByRole("link", { name: /LinkedIn/ }).parentElement!;
-    expect(row.className).not.toMatch(/(^|\s)pl-/);
+    expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["#work", "/cv"]);
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
     const links = ["LinkedIn", "GitHub", "Dribbble"].map(

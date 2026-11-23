@@ -1,14 +1,15 @@
 import { MotionConfig } from "motion/react";
-import { Link, Outlet, useNavigate } from "react-router";
+import type { MouseEvent } from "react";
+import { Link, Outlet } from "react-router";
 import { navigation, profile } from "../data/site-content.json";
 import { navigationScrollBehavior, scrollToSection } from "../lib/navigation-scroll";
 
 export function Layout() {
-  const navigate = useNavigate();
-  const jumpTo = (target: string) => {
+  const jumpTo = (event: MouseEvent<HTMLAnchorElement>, target: string) => {
     const section = document.getElementById(target);
-    if (section) scrollToSection(section);
-    else navigate({ pathname: "/", hash: `#${target}` });
+    if (!section || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    scrollToSection(section);
   };
 
   return (
@@ -35,7 +36,7 @@ export function Layout() {
         {navigation.skipToMain}
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6">
           <Link
             to="/"
@@ -45,38 +46,25 @@ export function Layout() {
                 window.scrollTo({ top: 0, behavior: navigationScrollBehavior() });
               }
             }}
-            className="min-h-11 label-mono leading-[44px] text-foreground"
+            className="inline-flex min-h-11 shrink-0 items-center font-medium text-foreground"
           >
             {profile.displayName}
-            <span className="hidden text-muted-foreground lg:inline">{navigation.brandSuffix}</span>
           </Link>
 
-          <nav className="flex items-center gap-5">
-            <div className="hidden items-center gap-5 md:flex">
-              {navigation.sections.map((item) => (
-                <button
-                  key={item.target}
-                  type="button"
-                  onClick={() => jumpTo(item.target)}
-                  className="min-h-11 label-mono text-muted-foreground transition-colors hover:text-accent"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <a
-              href="/cv"
-              className="press-feedback rounded-control hidden min-h-11 items-center border border-foreground/25 px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-foreground sm:inline-flex"
-            >
-              {navigation.cv}
-            </a>
-            <button
-              type="button"
-              onClick={() => jumpTo("contact")}
-              className="press-feedback rounded-control min-h-11 bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground hover:bg-accent-hover"
-            >
+          <nav className="flex items-center gap-4 sm:gap-6">
+            {navigation.sections.map((item) => (
+              <Link
+                key={item.target}
+                to={`/#${item.target}`}
+                onClick={(e) => jumpTo(e, item.target)}
+                className={`min-h-11 items-center text-sm text-muted-foreground hover:text-accent ${item.target === "work" ? "inline-flex" : "hidden md:inline-flex"}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/#contact" onClick={(e) => jumpTo(e, "contact")} className="action-link">
               {navigation.contact}
-            </button>
+            </Link>
           </nav>
         </div>
       </header>

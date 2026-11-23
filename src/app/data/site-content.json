@@ -8,7 +8,6 @@
   },
   "navigation": {
     "skipToMain": "Skip to main content",
-    "brandSuffix": " - Creative Technologist",
     "sections": [
       {
         "label": "Work",
@@ -23,7 +22,6 @@
         "target": "experience"
       }
     ],
-    "cv": "CV",
     "contact": "Contact"
   },
   "home": {
@@ -53,7 +51,7 @@
     },
     "work": {
       "heading": "Selected work",
-      "archiveButton": "Full archive"
+      "archiveButton": "Earlier work archive"
     },
     "capabilities": {
       "heading": "How I work",

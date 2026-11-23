@@ -12,7 +12,7 @@ import { CV } from "./pages/CV";
 import { Experience } from "./concept/Experience";
 
 // jsdom has no layout, so the 44px minimum is asserted through the classes that give it.
-const MIN_44 = /(^|\s)(min-h-11|h-11)(\s|$)/;
+const MIN_44 = /(^|\s)(min-h-11|h-11|action-link|action-primary|action-secondary)(\s|$)/;
 
 function renderRoutes(url: string, routes: RouteObject[] = [{ path: "/", Component: WorkIndex }]) {
   const router = createMemoryRouter(routes, { initialEntries: [url] });
@@ -60,8 +60,8 @@ describe("tap targets on phones (WP-4)", () => {
       },
     ]);
     const main = document.body;
-    for (const name of [/LinkedIn/, /GitHub/, /Full archive/]) {
-      for (const link of within(main).getAllByRole("link", { name })) expect(link.className, String(name)).toMatch(MIN_44);
+    for (const name of ["Selected work", "View CV", "Earlier work archive"]) {
+      for (const link of within(main).getAllByRole("link", { name })) expect(link.className, name).toMatch(MIN_44);
     }
     expect(screen.getByRole("button", { name: /earlier/ }).className).toMatch(MIN_44);
     const redraw = screen.getAllByRole("button", { name: /Redraw/ });
@@ -96,11 +96,10 @@ describe("tap targets on phones (WP-4)", () => {
     expect(label.className).toMatch(/text-neutral-500/);
   });
 
-  it("keeps the open-to-roles dot still under reduced motion", () => {
+  it("keeps the availability indicator still", () => {
     render(<Masthead />);
     const dot = screen.getByText(/Open to roles/).querySelector("span")!;
-    expect(dot.className).toMatch(/motion-safe:animate-pulse/);
-    expect(dot.className).not.toMatch(/(^|\s)animate-pulse/);
+    expect(dot.className).not.toContain("animate-pulse");
   });
 
   it("sets concept eyebrows at 11px on phones and 10px from sm up", () => {

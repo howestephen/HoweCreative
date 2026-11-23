@@ -39,7 +39,7 @@ function Film({ video, title, className = "" }: { video: ProjectMediaItem; title
       playsInline
       preload="none"
       aria-label={video.alt ?? title}
-      className={`aspect-video w-full border border-border bg-black object-contain ${className}`}
+      className={`aspect-video w-full rounded-control border border-border bg-black object-contain ${className}`}
     >
       {video.captions && <track kind="captions" src={video.captions} srcLang="en" label={archive.captionLanguage} default />}
     </video>
@@ -63,7 +63,7 @@ function Still({
       onClick={onOpen}
       aria-label={`${gallery.viewLarger} ${media.alt ?? title}`}
       style={{ aspectRatio: String(Math.max(0.5, imageRatio(media.src))) }}
-      className={`group/thumb block w-full overflow-hidden border border-border bg-foreground transition-colors hover:border-accent ${className}`}
+      className={`group/thumb block w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent ${className}`}
     >
       <ImageWithFallback
         src={media.src}
@@ -185,7 +185,7 @@ function MediaGrid({
             type="button"
             onClick={openOf(media)}
             aria-label={`${gallery.viewLarger} ${media.alt ?? title}`}
-            className={`group/thumb block aspect-video overflow-hidden border border-border bg-foreground transition-colors hover:border-accent ${fillSpan(videos.length + i, count)}`}
+            className={`group/thumb block aspect-video overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent ${fillSpan(videos.length + i, count)}`}
           >
             <ImageWithFallback
               src={media.src}
@@ -391,7 +391,7 @@ function Row({
         <span className="col-start-2 text-sm text-muted-foreground sm:col-start-auto">{disciplines}</span>
         <Plus
           aria-hidden="true"
-          className="archive-indicator col-start-3 row-start-1 h-4 w-4 text-muted-foreground group-hover/summary:text-accent group-open/row:rotate-45 sm:col-start-4"
+          className="archive-indicator col-start-3 row-start-1 h-4 w-4 text-accent group-open/row:rotate-45 sm:col-start-4"
         />
       </summary>
       {/* The words run along the top; everything to look at sits beneath them. */}
@@ -510,7 +510,7 @@ export function Archive() {
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
             {archive.introduction}{" "}
-            <Link to="/#work" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent">
+            <Link to="/#work" className="text-accent underline underline-offset-4">
               {archive.recentWorkLink}
             </Link>{archive.introductionPunctuation}
           </p>
@@ -523,7 +523,7 @@ export function Archive() {
             type="button"
             onClick={toggleAll}
             aria-pressed={allOpen}
-            className={`${eyebrow} press-feedback inline-flex min-h-11 items-center text-foreground hover:text-accent`}
+            className="action-link"
           >
             {allOpen ? archive.closeAll : archive.openAll}
           </button>

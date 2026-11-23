@@ -1,6 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
-
-import { home, profile, shared } from "../data/site-content.json";
+import { home } from "../data/site-content.json";
 import { scrollToSection } from "../lib/navigation-scroll";
 import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
 import { PlotterMark } from "./PlotterMark";
@@ -29,9 +27,9 @@ export function Masthead() {
       <div className="grid items-stretch gap-7 lg:gap-12 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-8 lg:col-span-7">
           <div className="masthead-intro flex flex-col gap-7">
-            <div>
+            <div className="masthead-availability">
               <span className="inline-flex items-center gap-2 label-mono text-muted-foreground">
-                <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-accent" />
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 {hero.availability}
               </span>
             </div>
@@ -44,7 +42,7 @@ export function Masthead() {
               </span>
             </h1>
 
-            <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="masthead-summary max-w-xl text-lg leading-relaxed text-muted-foreground">
               {hero.introduction}
             </p>
 
@@ -56,40 +54,22 @@ export function Masthead() {
                   const work = document.getElementById("work");
                   if (work) scrollToSection(work);
                 }}
-                className="press-feedback inline-flex min-h-11 items-center rounded-control gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
+                className="action-primary"
               >
                 {home.work.heading}
               </a>
               <a
                 href="/cv"
-                className="press-feedback inline-flex min-h-11 items-center rounded-control gap-2 border border-foreground/25 px-6 py-3.5 text-sm font-medium text-foreground hover:border-foreground"
+                className="action-secondary"
               >
                 {hero.cvButton}
               </a>
-              <span className="flex items-center gap-4 sm:pl-2">
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
-                >
-                  {shared.linkedin} <ArrowUpRight className="h-3 w-3" />
-                </a>
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
-                >
-                  {shared.github} <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </span>
             </div>
           </div>
 
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
             {metrics.map((metric) => (
-              <div key={metric.label} className="flex flex-col">
+              <div key={metric.label} data-home-entry className="entry-detail flex flex-col">
                 <dt className="flex-1 label-mono leading-tight text-muted-foreground">
                   {metric.label}
                 </dt>

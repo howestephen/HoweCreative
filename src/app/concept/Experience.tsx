@@ -13,7 +13,7 @@ export function Experience() {
 
   return (
     <section id="method" aria-labelledby="experience-heading" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl section-space px-6">
         <div id="experience" className="scroll-mt-24">
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <h2 data-home-entry id="experience-heading" className="home-section-title"><span className="home-line">{experience.heading}</span></h2>
@@ -25,7 +25,7 @@ export function Experience() {
             {visibleRoles.map((entry) => (
               <div
                 key={entry.role}
-                className="grid gap-1 border-b border-border py-4 md:grid-cols-[7rem_1fr_1fr] md:gap-6"
+                data-home-entry className="entry-detail grid gap-1 border-b border-border py-4 md:grid-cols-[7rem_1fr_1fr] md:gap-6"
               >
                 <span className="meta-mono text-accent">{entry.years}</span>
                 <span className="font-medium text-foreground">{entry.role}</span>
@@ -39,15 +39,15 @@ export function Experience() {
               type="button"
               onClick={() => setShowAllRoles((value) => !value)}
               aria-expanded={showAllRoles}
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control border border-accent/40 px-4 py-2.5 label-mono text-accent transition-colors hover:border-accent hover:bg-card"
+              className="action-secondary mt-5"
             >
               {showAllRoles ? (
                 <>
-                  <Minus className="h-3 w-3" /> {experience.showRecent}
+                  <Minus className="h-3 w-3 text-accent" /> {experience.showRecent}
                 </>
               ) : (
                 <>
-                  <Plus className="h-3 w-3" /> {experience.showEarlier.replace("{count}", String(experience.roles.length - RECENT_ROLE_COUNT))}
+                  <Plus className="h-3 w-3 text-accent" /> {experience.showEarlier.replace("{count}", String(experience.roles.length - RECENT_ROLE_COUNT))}
                 </>
               )}
             </button>
@@ -62,7 +62,7 @@ export function Experience() {
               <div key={item.title} className="rounded-panel bg-card p-5 md:p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <h4 className="text-lg leading-snug text-foreground">{item.title}</h4>
-                  <span className="shrink-0 meta-mono text-accent">
+                  <span className="shrink-0 meta-mono text-muted-foreground">
                     {item.year}
                   </span>
                 </div>

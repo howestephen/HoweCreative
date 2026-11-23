@@ -9,14 +9,14 @@ import { usePageMeta } from "../lib/usePageMeta";
 // caps, accent-coloured, with a hairline running to the right margin. Same
 // device as the site, so the CV and the portfolio look like one system.
 const SECTION_HEADING =
-  "flex items-center gap-3 font-mono text-[11px] uppercase print:text-[10px] tracking-[0.2em] text-[#d90429] after:h-px after:flex-1 after:bg-[#d90429]/25";
+  "flex items-center gap-3 font-mono text-[11px] uppercase print:text-[10px] tracking-[0.2em] text-accent after:h-px after:flex-1 after:bg-accent/25";
 const BULLET_LIST = "mt-1.5 space-y-1 text-[13px] leading-snug text-neutral-700 cv-bullets";
 const ENTRY_META = "whitespace-nowrap font-mono text-[11px] text-neutral-500";
 
 // Scoped, page-local style overrides.
 //
-// The global stylesheet (src/styles/theme.css) forces h1-h6 onto the dark
-// site's pixel/mono headline font via `!important` inside Tailwind's `base`
+// The global stylesheet (src/styles/theme.css) forces h1-h6 onto the site's
+// display font via `!important` inside Tailwind's `base`
 // cascade layer. A plain Tailwind class (even with the `!` important
 // modifier, which only reaches the `utilities` layer) cannot win that fight:
 // per the CSS cascade-layers spec, importance inverts layer priority, so an
@@ -45,7 +45,7 @@ const CV_STYLES = `
   }
 
   .cv-page p,
-  .cv-page a,
+  .cv-page main a,
   .cv-page li,
   .cv-page textarea {
     font-family: inherit;
@@ -65,35 +65,35 @@ const CV_STYLES = `
     top: 0.52em;
     width: 0.28rem;
     height: 0.28rem;
-    background: #d90429;
+    background: var(--accent);
   }
 
-  .cv-page a {
-    color: #d90429;
+  .cv-page main a {
+    color: var(--accent);
     text-decoration: underline;
-    text-decoration-color: rgba(217, 4, 41, 0.35);
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
     text-underline-offset: 2px;
   }
 
-  .cv-page a:hover,
-  .cv-page a:focus-visible {
-    text-decoration-color: #d90429;
+  .cv-page main a:hover,
+  .cv-page main a:focus-visible {
+    text-decoration-color: var(--accent);
   }
 
   /* Contact chips: quiet neutral boxes, not four red underlined links. */
-  .cv-contact a {
+  .cv-page .cv-contact a {
     color: #262626;
     text-decoration: none;
   }
-  .cv-contact a:hover,
-  .cv-contact a:focus-visible {
-    color: #d90429;
-    border-color: #d90429;
+  .cv-page .cv-contact a:hover,
+  .cv-page .cv-contact a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
     text-decoration: none;
   }
 
   .cv-page :focus-visible {
-    outline-color: #d90429;
+    outline-color: var(--accent);
   }
 
   @media print {
@@ -146,13 +146,13 @@ export function CV() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="press-feedback inline-flex items-center rounded-sm border border-neutral-300 bg-white px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-700 shadow-sm hover:border-[#d90429] hover:text-[#d90429] max-sm:min-h-11"
+          className="action-primary whitespace-nowrap"
         >
           {cv.print}
         </button>
         <Link
           to="/"
-          className="press-feedback inline-flex items-center rounded-sm border border-neutral-300 bg-white px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-700 shadow-sm hover:border-[#d90429] hover:text-[#d90429] max-sm:min-h-11"
+          className="action-secondary whitespace-nowrap"
         >
           {cv.back}
         </Link>
@@ -165,7 +165,7 @@ export function CV() {
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             <div>
               <h1 className="text-[2.6rem] leading-[1.05] sm:text-5xl">{profile.displayName}</h1>
-              <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#d90429]">
+              <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                 {profile.role}
               </p>
             </div>
@@ -178,7 +178,7 @@ export function CV() {
             </p>
           </div>
 
-          <div className="mt-3 h-[3px] w-full bg-[#d90429]" />
+          <div className="mt-3 h-[3px] w-full bg-accent" />
 
           {/* Flex rather than a fixed grid: each box sizes to its own text and
               the boxes grow to share the row, so the email never wraps. */}
@@ -201,7 +201,7 @@ export function CV() {
         </header>
 
         <h2 className={`${SECTION_HEADING} mb-3`}>{cv.summaryHeading}</h2>
-        <p className="mb-6 border-l-2 border-[#d90429] pl-4 text-[14px] leading-relaxed text-neutral-800 print:mb-5 print:leading-normal">
+        <p className="mb-6 border-l-2 border-accent pl-4 text-[14px] leading-relaxed text-neutral-800 print:mb-5 print:leading-normal">
           {cv.summary}
         </p>
 

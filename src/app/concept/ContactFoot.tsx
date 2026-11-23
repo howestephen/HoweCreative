@@ -87,20 +87,20 @@ export function ContactFoot() {
 
   return (
     <section id="contact" className="scroll-mt-20 bg-linen">
-      <div className="mx-auto max-w-6xl px-6 pb-8 pt-16 md:pt-20">
+      <div className="mx-auto max-w-6xl px-6 pb-8 pt-[clamp(4.5rem,7.5vw,7rem)]">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-5">
           <div className="min-w-0 lg:col-span-2">
             <h2 data-home-entry className="home-section-title mb-4">
               <span className="home-line">{contact.headline}{contact.headlinePunctuation}</span>
             </h2>
-            <p className="mb-6 max-w-md text-base leading-relaxed text-muted-foreground">
+            <p data-home-entry className="entry-detail mb-6 max-w-md text-base leading-relaxed text-muted-foreground">
               {contact.introduction}
             </p>
 
             <div className="flex flex-col items-start gap-3">
               <a
                 href="/cv"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control border border-foreground/25 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                className="action-secondary"
               >
                 {contact.cvButton}
               </a>
@@ -227,7 +227,7 @@ export function ContactFoot() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="press-feedback rounded-control bg-accent px-8 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover disabled:opacity-50"
+                    className="action-primary disabled:opacity-50"
                   >
                     {status === "sending" ? form.sending : form.submit}
                   </button>

@@ -140,7 +140,7 @@ function VideoStrip({ videos }: { videos: ProjectMediaItem[] }) {
             preload="none"
             aria-label={media.alt}
             style={{ aspectRatio: String(videoRatio(media)) }}
-            className={`w-auto shrink-0 border border-border bg-black object-contain ${ROW_HEIGHT}`}
+            className={`w-auto shrink-0 rounded-control border border-border bg-black object-contain ${ROW_HEIGHT}`}
           />
         ))}
       </div>
@@ -191,17 +191,17 @@ function StudyDetail({
             playsInline
             preload="none"
             aria-label={featured.alt ?? project.title}
-            className="aspect-video w-full border border-border bg-black"
+            className="block aspect-video w-full rounded-t-panel border border-border bg-black"
           />
         ) : (
           project.image && <StudyBanner src={project.image} />
         )}
         {/* Each fact takes the width its content needs: Role the most, Year
             and Status a fixed narrow cell. */}
-        <dl data-testid="study-facts" className="flex flex-wrap border-x border-b border-border bg-card">
+        <dl data-testid="study-facts" className="flex flex-wrap rounded-b-panel border-x border-b border-border bg-card">
           {facts.map(([term, value, width]) => (
             <div key={term} className={factCell({ width })}>
-              <dt className="label-mono text-accent">{term}</dt>
+              <dt className="label-mono text-muted-foreground">{term}</dt>
               <dd className="mt-1.5 text-[15px] font-medium leading-snug text-foreground">{value}</dd>
             </div>
           ))}
@@ -477,7 +477,7 @@ export function Lightbox({
           type="button"
           onClick={onClose}
           autoFocus
-          className="press-feedback rounded-control pointer-events-auto inline-flex shrink-0 items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-lg hover:bg-accent-hover"
+          className="action-secondary pointer-events-auto shrink-0"
         >
           <X className="h-4 w-4" />
           {gallery.close}
@@ -587,10 +587,11 @@ function StudyCard({
         </div>
 
         <div
-          className={`flex min-w-0 flex-1 flex-col gap-1 px-4 py-3 sm:gap-2 sm:p-5${spanTablet ? " sm:col-span-2 sm:justify-center lg:justify-start" : ""}`}
+          data-home-entry
+          className={`entry-detail flex min-w-0 flex-1 flex-col gap-1 px-4 py-3 sm:gap-2 sm:p-5${spanTablet ? " sm:col-span-2 sm:justify-center lg:justify-start" : ""}`}
         >
           <div className="flex items-baseline justify-between gap-3 meta-mono">
-            <span className="min-w-0 truncate text-muted-foreground">
+            <span className="min-w-0 truncate text-accent">
               {project.category}
             </span>
             <span className="shrink-0 text-muted-foreground">{project.year}</span>
@@ -599,7 +600,7 @@ function StudyCard({
             <h3 className="text-xl leading-snug text-foreground">
               {project.title}
             </h3>
-            <ArrowUpRight aria-hidden="true" className="study-card-arrow size-4 shrink-0 self-center text-muted-foreground group-hover:text-accent" />
+            <ArrowUpRight aria-hidden="true" className="study-card-arrow size-4 shrink-0 self-center text-accent" />
           </div>
           <p id={`card-${project.slug}-teaser`} className="text-sm leading-snug text-muted-foreground sm:leading-relaxed">
             {project.shortDescription}
@@ -617,7 +618,7 @@ function StudyBanner({ src }: { src: string }) {
   return (
     <div
       data-testid="study-banner"
-      className="aspect-video w-full overflow-hidden border border-border bg-foreground"
+      className="aspect-video w-full overflow-hidden rounded-t-panel border border-border bg-foreground"
     >
       <ImageWithFallback src={src} alt="" decoding="async" className={`h-full w-full ${tileFit(src)}`} />
     </div>
@@ -708,7 +709,7 @@ function StudyOverlay({
                 </div>
                 <Dialog.Close
                   ref={closeRef}
-                  className="press-feedback rounded-control inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
+                  className="action-secondary shrink-0"
                 >
                   <X className="h-4 w-4" />
                   {gallery.close}
@@ -803,15 +804,10 @@ export function WorkIndex() {
   }, []);
 
   return (
-    <section id="work" className="scroll-mt-20 bg-card/60">
-      <div className="mx-auto max-w-6xl px-6 pb-8 pt-14 md:pb-12 md:pt-20">
-        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 data-home-entry className="home-section-title"><span className="home-line">{work.heading}</span></h2>
-          <Link to="/archive" className="press-feedback inline-flex min-h-11 items-center gap-1.5 rounded-control text-sm font-medium text-accent underline-offset-4 hover:underline">
-            {work.archiveButton} <ArrowUpRight aria-hidden="true" className="size-4" />
-          </Link>
-        </div>
-        <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+    <section id="work" className="scroll-mt-14 border-y border-border bg-card">
+      <div className="mx-auto max-w-6xl section-space px-6">
+        <h2 data-home-entry className="home-section-title mb-8 md:mb-10"><span className="home-line">{work.heading}</span></h2>
+        <ol className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {selectedProjects.map((project, index) => (
             <StudyCard
               key={project.slug}
@@ -826,6 +822,9 @@ export function WorkIndex() {
             />
           ))}
         </ol>
+        <Link to="/archive" className="action-link mt-6 md:mt-8">
+          {work.archiveButton} <ArrowUpRight aria-hidden="true" className="size-4" />
+        </Link>
       </div>
 
       {displayedProject && (
