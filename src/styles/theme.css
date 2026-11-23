@@ -258,6 +258,47 @@
   display: block;
 }
 
+.masthead-intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) clamp(5rem, 24vw, 7rem);
+  grid-template-areas: "availability availability" "title title" "summary summary" "actions mark";
+  gap: 1.25rem .75rem;
+}
+.masthead-availability { grid-area: availability; }
+.masthead-intro h1 { grid-area: title; }
+.masthead-summary { grid-area: summary; }
+.masthead-actions { grid-area: actions; }
+.masthead-mark { grid-area: mark; }
+
+@media (min-width: 40rem) {
+  .masthead-intro {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "availability mark" "title mark" "summary mark" "actions mark";
+    gap: 1.5rem;
+  }
+  .masthead-mark { align-self: center; }
+}
+@media (min-width: 64rem) {
+  .masthead-intro {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "availability availability mark" "title title mark" "summary summary mark" "actions actions mark";
+  }
+}
+
+.career-row {
+  display: grid;
+  gap: .35rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 48rem) {
+  .career-row {
+    grid-template-columns: 6rem minmax(0, 1fr) calc(50% - .75rem);
+    gap: 1.5rem;
+  }
+}
+
 /* The grid allocates widths; each piece keeps its own intrinsic height. */
 .practice-frames {
   display: grid;
@@ -296,5 +337,30 @@
   .practice-frames[data-project="solana-diary"] {
     grid-template-columns: minmax(0, 1.87fr) minmax(0, .8fr) minmax(0, 1fr);
     grid-template-areas: "first second result";
+  }
+}
+
+/* After the three lead projects, the phone collection becomes an illustrated list. */
+@media (max-width: 39.999rem) {
+  #work li:nth-child(n + 4) .study-card {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 22vw, 7rem) minmax(0, 1fr);
+    align-items: start;
+    gap: .875rem;
+    padding-top: 1rem;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  #work li:nth-child(n + 4) .study-card > :first-child { border-radius: var(--radius-control); }
+  #work li:nth-child(n + 4) .entry-detail { padding: 0; }
+  #work li:nth-child(n + 4) .entry-detail .meta-mono { flex-wrap: wrap; gap: 0 .5rem; }
+  #work li:nth-child(n + 4) .entry-detail .meta-mono span { white-space: normal; }
+
+  /* Keep the connected screens as an overview and show the components at detail scale. */
+  .practice-frames[data-project="uncx-app-concepts"] > :nth-child(2) .practice-still { aspect-ratio: 2; }
+  .practice-frames[data-project="uncx-app-concepts"] > :nth-child(2) img {
+    width: 385%;
+    max-width: none;
+    transform: translate(-33%, -12%);
   }
 }

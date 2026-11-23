@@ -167,11 +167,13 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   audio and editing on all three university films.
 - The new films have not been watched through on the site.
 
+- [x] Branch preview: responsive masthead drawing, mobile work list, process examples, career and contact alignment, and wider tablet study chapters.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to
   change, including the marketing stills chosen for the rebrand study.
-- [S] Review the motion pass on the preview and confirm when the full website
+- [S] Review the responsive homepage, study layout and motion on the preview and confirm when the full website
   copy review is complete, before the case-study chapters branch is merged.
 - [S] Set a Deployment Retention policy in the Vercel project settings
   before the films are pushed, so old deployments are deleted automatically.

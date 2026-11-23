@@ -89,41 +89,15 @@ export function ContactFoot() {
   return (
     <section id="contact" className="scroll-mt-20 bg-linen">
       <div className="mx-auto max-w-6xl px-6 pb-8 pt-[clamp(4.5rem,7.5vw,7rem)]">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-5">
-          <div className="min-w-0 lg:col-span-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+          <div className="min-w-0">
             <HomeSectionTitle title={contact.headline + contact.headlinePunctuation} className="mb-4" />
-            <p data-home-entry className="entry-detail mb-6 max-w-md text-base leading-relaxed text-muted-foreground">
+            <p data-home-entry className="entry-detail max-w-md text-base leading-relaxed text-muted-foreground">
               {contact.introduction}
             </p>
-
-            <div className="flex flex-col items-start gap-3">
-              <a
-                href="/cv"
-                className="action-secondary"
-              >
-                {contact.cvButton}
-              </a>
-              <div className="flex items-center gap-x-4 sm:gap-x-6">
-                {[
-                  { label: shared.linkedin, href: profile.linkedinUrl },
-                  { label: shared.github, href: profile.githubUrl },
-                  { label: shared.dribbble, href: profile.dribbbleUrl },
-                ].map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
-                  >
-                    {link.label} <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-3">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
             {status === "success" ? (
               <div role="status" className="page-intro flex h-full flex-col justify-center rounded-panel border border-border bg-card p-8">
                 <div className="mb-2 label-mono text-accent">
@@ -233,6 +207,31 @@ export function ContactFoot() {
                 </div>
               </form>
             )}
+          </div>
+          <div className="flex flex-col items-start gap-3 lg:col-start-1 lg:row-start-2">
+            <a
+              href="/cv"
+              className="action-secondary"
+            >
+              {contact.cvButton}
+            </a>
+            <div className="flex items-center gap-x-4 sm:gap-x-6">
+              {[
+                { label: shared.linkedin, href: profile.linkedinUrl },
+                { label: shared.github, href: profile.githubUrl },
+                { label: shared.dribbble, href: profile.dribbbleUrl },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
+                >
+                  {link.label} <ArrowUpRight className="h-3 w-3" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 

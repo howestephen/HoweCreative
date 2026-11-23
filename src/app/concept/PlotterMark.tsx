@@ -470,10 +470,10 @@ export function PlotterMark() {
   const seedLabel = seed.toString(16).toUpperCase().padStart(6, "0");
 
   return (
-    <figure className="flex h-full flex-col overflow-hidden rounded-panel border border-border bg-card">
+    <figure className="mx-auto w-full max-w-[22rem]">
       <div
         ref={containerRef}
-        className="relative min-h-0 flex-1"
+        className="relative aspect-square w-full"
       >
         <canvas
           ref={canvasRef}
@@ -482,12 +482,12 @@ export function PlotterMark() {
           aria-label={`${home.plotter.imageLabel} ${seedLabel}`}
         />
       </div>
-      <figcaption className="flex items-center justify-between gap-3 border-t border-border px-3 py-2 meta-mono text-muted-foreground">
-        <span>{home.plotter.caption} {seedLabel}</span>
+      <figcaption className="flex items-center justify-center gap-2 meta-mono text-muted-foreground sm:justify-between sm:border-t sm:border-border">
+        <span className="sr-only sm:not-sr-only">{home.plotter.caption} {seedLabel}</span>
         <button
           type="button"
           onClick={() => setDrawing((prev) => nextDrawing(prev.family))}
-          className="-my-3 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-foreground transition-colors hover:text-accent"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-foreground transition-colors hover:text-accent"
           title={home.plotter.redrawTitle}
         >
           <RefreshCw className="h-3 w-3" />

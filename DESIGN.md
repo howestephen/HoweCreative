@@ -72,6 +72,10 @@ time. Film plates sit beside the edit, publishing assets share a row at their
 native proportions, and Figma boards stack at phone widths. Skills and tools
 expand beneath the examples.
 
+The masthead drawing uses a square canvas beside the introduction, with a compact signature beside the actions on phones. The first three projects have full cards on phones and the remaining six use illustrated rows. The first project spans the tablet grid. A ruled archive link closes the collection. The process selector and explanation sit together beside the examples on desktop and above them at smaller widths.
+
+Career figures, roles and qualifications share a section. Qualification details and the contact form start at the same desktop column. On phones the enquiry form follows the invitation, with CV and social links below. Study chapter numbers and titles share a line below desktop widths and use a 200 px side column above.
+
 ### Motion and interaction
 
 - Archive rows travel at one CSS pixel per millisecond, using each row's
@@ -81,8 +85,8 @@ expand beneath the examples.
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The masthead lines start 0, 55 and 105 ms apart with 14 px of travel.
-  The introduction and actions follow at 125 and 165 ms with 8 and 5 px
+- The masthead lines start 0, 55 and 105 ms after first paint with 11 px of travel.
+  The introduction and actions follow at 125 and 135 ms with 8 and 5 px
   of travel. Each settles over 650 ms. The availability marker stays still.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Each keeps its reading position

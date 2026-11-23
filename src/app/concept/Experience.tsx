@@ -1,15 +1,31 @@
 import { useState } from "react";
+import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
 import { Minus, Plus } from "lucide-react";
 import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { home } from "../data/site-content.json";
 
 
-const { experience } = home;
+const { experience, hero } = home;
+
+// Every figure names where it came from: a stat with no employer attached
+// reads like current work, which is misleading across a 21-year career.
+// The two duration figures are computed from real dates: the career figure
+// keeps counting, the UNCX one is fixed by the role's end date.
+function buildMetrics() {
+  const now = new Date();
+  return [
+    { value: `${yearsSince(CAREER_START, now)} ${hero.metrics.yearsUnit}`, label: hero.metrics.career },
+    { value: tenureSince(UNCX_START, UNCX_END), label: hero.metrics.uncxTenure },
+    hero.metrics.games,
+    hero.metrics.videos,
+  ] as const;
+}
 
 const RECENT_ROLE_COUNT = 3;
 
 export function Experience() {
   const [showAllRoles, setShowAllRoles] = useState(false);
+  const metrics = buildMetrics();
   const visibleRoles = showAllRoles ? experience.roles : experience.roles.slice(0, RECENT_ROLE_COUNT);
 
   return (
@@ -22,11 +38,23 @@ export function Experience() {
               {experience.period}
             </span>
           </div>
-          <div className="space-y-0">
+          <dl className="mb-4 grid grid-cols-2 gap-6 border-y border-border py-6 sm:grid-cols-4">
+            {metrics.map((metric) => (
+              <div key={metric.label} data-home-entry className="entry-detail flex flex-col">
+                <dt className="label-mono leading-tight text-muted-foreground">
+                  {metric.label}
+                </dt>
+                <dd className="headline-font order-first mb-1 whitespace-nowrap text-xl leading-none text-foreground md:text-2xl">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div>
             {visibleRoles.map((entry) => (
               <div
                 key={entry.role}
-                data-home-entry className="entry-detail grid gap-1 border-b border-border py-4 md:grid-cols-[7rem_1fr_1fr] md:gap-6"
+                data-home-entry className="entry-detail career-row"
               >
                 <span className="meta-mono text-accent">{entry.years}</span>
                 <span className="font-medium text-foreground">{entry.role}</span>
@@ -40,7 +68,7 @@ export function Experience() {
               type="button"
               onClick={() => setShowAllRoles((value) => !value)}
               aria-expanded={showAllRoles}
-              className="action-secondary mt-5"
+              className="action-link mt-2"
             >
               {showAllRoles ? (
                 <>
@@ -58,17 +86,15 @@ export function Experience() {
 
         <div id="education" className="mt-12 scroll-mt-24 md:mt-14">
           <h3 data-home-entry className="mb-5 text-2xl"><span className="home-line">{experience.educationHeading}</span></h3>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="border-t border-border">
             {experience.qualifications.map((item) => (
-              <div key={item.title} className="rounded-panel bg-card p-5 md:p-6">
-                <div className="flex items-baseline justify-between gap-3">
+              <div key={item.title} className="career-row">
+                <span className="meta-mono text-muted-foreground">{item.year}</span>
+                <div>
                   <h4 className="text-lg leading-snug text-foreground">{item.title}</h4>
-                  <span className="shrink-0 meta-mono text-muted-foreground">
-                    {item.year}
-                  </span>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.institution}</p>
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.institution}</p>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/90">{item.detail}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
               </div>
             ))}
           </div>

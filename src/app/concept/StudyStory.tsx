@@ -169,11 +169,11 @@ function ChapterHeading({ number, title, dark, viewport }: {
   const reveal = useStudyScrollReveal<HTMLDivElement>(viewport, 40, 0.35);
 
   return (
-    <motion.div {...reveal} className="chapter-heading">
+    <motion.div {...reveal} className="chapter-heading flex items-baseline gap-4 lg:block">
       <div className={`font-[family-name:var(--font-headline)] text-5xl leading-none sm:text-6xl ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>
         {number}
       </div>
-      <h3 className="mt-4 text-2xl sm:text-3xl">{title}</h3>
+      <h3 className="text-2xl sm:text-3xl lg:mt-4">{title}</h3>
     </motion.div>
   );
 }
@@ -239,11 +239,11 @@ function Chapter({
   return (
     <article
       aria-label={title}
-      className={`grid rounded-panel sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)] ${
+      className={`grid rounded-panel lg:grid-cols-[12.5rem_minmax(0,1fr)] ${
         dark ? "bg-foreground text-background" : "border border-border bg-card"
       }`}
     >
-      <div className={`px-6 pt-7 pb-2 sm:border-r sm:px-7 sm:py-8 ${dark ? "border-background/15" : "border-border"}`}>
+      <div className={`px-6 pt-7 pb-2 sm:px-9 lg:border-r lg:px-6 lg:py-8 ${dark ? "border-background/15" : "border-border"}`}>
         <ChapterHeading number={number} title={title} dark={dark} viewport={viewport} />
       </div>
       <div className="min-w-0 px-6 pt-4 pb-8 sm:px-9 sm:py-8">

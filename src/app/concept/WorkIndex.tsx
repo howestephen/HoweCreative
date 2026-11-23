@@ -68,7 +68,7 @@ function ScrollStrip({
           <span className="meta-mono text-muted-foreground">
             {count} {count === 1 ? unit : `${unit}s`}
           </span>
-          <div className="flex gap-1">
+          {count > 1 && <div className="flex gap-1">
             <button
               type="button"
               onClick={() => embla?.scrollPrev()}
@@ -87,14 +87,14 @@ function ScrollStrip({
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
-          </div>
+          </div>}
         </div>
       </div>
       {/* Focusable, so the row can be stepped with the arrow keys too. */}
       <div
         ref={viewportRef}
         role="region"
-        tabIndex={0}
+        tabIndex={count > 1 ? 0 : undefined}
         aria-label={label}
         data-carousel=""
         onKeyDown={(e) => {
@@ -807,16 +807,14 @@ export function WorkIndex() {
 
   return (
     <section id="work" className="scroll-mt-14 border-y border-border bg-card">
-      <div className="mx-auto max-w-6xl section-space px-6">
+      <div className="mx-auto max-w-6xl px-6 pt-12 pb-9 sm:pt-16 sm:pb-12">
         <HomeSectionTitle title={work.heading} className="mb-8 md:mb-10" />
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {selectedProjects.map((project, index) => (
             <StudyCard
               key={project.slug}
               project={project}
-              // Between 640 and 1023 the grid has two columns; an odd card
-              // out spans both.
-              spanTablet={index === selectedProjects.length - 1 && index % 2 === 0}
+              spanTablet={index === 0}
               onOpen={() => openStudy(project.slug)}
               cardRef={(el) => {
                 cardRefs.current[project.slug] = el;
@@ -824,7 +822,7 @@ export function WorkIndex() {
             />
           ))}
         </ol>
-        <Link to="/archive" className="action-link mt-6 md:mt-8">
+        <Link to="/archive" className="action-link mt-6 w-full justify-between border-y border-border py-4 md:mt-8">
           {work.archiveButton} <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>
       </div>

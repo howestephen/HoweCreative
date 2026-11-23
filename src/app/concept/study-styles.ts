@@ -6,7 +6,7 @@ export type FactWidth = "role" | "client" | "short";
  *  width, Client a medium cell, Year and Status a fixed narrow one, so short
  *  values never sit in wide empty boxes. On phones Role and Client take full
  *  rows and Year and Status share one. */
-export const factCell = cva("min-w-0 border-border px-5 py-3.5", {
+export const factCell = cva("min-w-0 border-border px-3 py-2 sm:px-5 sm:py-3.5", {
   variants: {
     width: {
       role: "basis-full sm:basis-0 sm:grow",

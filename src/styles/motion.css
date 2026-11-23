@@ -74,19 +74,13 @@
     transition-delay: 0ms;
   }
 
-  /* On first paint the observer may already have delivered the entry.
-     An explicit first frame also works when there was no painted transition start. */
-  h1[data-home-entry][data-arrived] .home-line {
-    transition: none;
-  }
-
-  h1[data-arrived="true"] .home-line,
-  .masthead-intro:has(h1[data-arrived="true"]) :is(.masthead-availability, .masthead-summary, .masthead-actions) {
+  .masthead-intro h1 .home-line,
+  .masthead-intro :is(.masthead-availability, .masthead-summary, .masthead-actions) {
     animation: masthead-arrive 650ms cubic-bezier(.2, .65, .3, 1) var(--line-delay, 0ms) backwards;
   }
 
   @keyframes masthead-arrive {
-    from { opacity: .12; translate: 0 var(--entry-offset, 14px); }
+    from { opacity: .12; translate: 0 var(--entry-offset, 11px); }
     to { opacity: 1; translate: 0 0; }
   }
 
@@ -94,7 +88,7 @@
   .masthead-line:nth-child(3) { --line-delay: 105ms; }
   .masthead-availability { --entry-offset: 0px; }
   .masthead-summary { --entry-offset: 8px; --line-delay: 125ms; }
-  .masthead-actions { --entry-offset: 5px; --line-delay: 165ms; }
+  .masthead-actions { --entry-offset: 5px; --line-delay: 135ms; }
 
   .entry-detail[data-arrived] {
     transition: opacity 520ms ease-out, translate 520ms var(--motion-ease-out);

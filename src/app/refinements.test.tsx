@@ -89,13 +89,10 @@ describe("label styles (R1)", () => {
 });
 
 describe("tablet layout", () => {
-  it("L1: puts the hero stats in two columns in the lg band and four from xl", () => {
-    renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    const dl = document.querySelector("#top dl")!;
-    // xl:gap-x-4 leaves the widest value 6px of room in its 1280px cell.
-    for (const cls of ["grid-cols-2", "sm:grid-cols-4", "lg:grid-cols-2", "xl:grid-cols-4", "xl:gap-x-4"]) {
-      expect(dl.className).toMatch(has(cls));
-    }
+  it("places four attributed figures with career history", () => {
+    render(<><Masthead /><Experience /></>);
+    expect(document.querySelector("#top dl")).toBeNull();
+    expect(document.querySelectorAll("#experience dl dt")).toHaveLength(4);
   });
 
   it("shows the UNCX stat as 5 yrs, fixed at the role's end date", () => {
@@ -103,7 +100,7 @@ describe("tablet layout", () => {
     try {
       for (const now of ["2026-11-02", "2031-06-15"]) {
         vi.setSystemTime(new Date(now));
-        renderRoutes("/", [{ path: "/", Component: Masthead }]);
+        render(<Experience />);
         const label = screen.getByText("lead designer, UNCX");
         expect(label.nextElementSibling!.textContent).toBe("5 yrs");
         cleanup();
@@ -154,28 +151,13 @@ describe("tablet layout", () => {
     }
   });
 
-  it("L4: spans only an odd last card across both tablet columns", () => {
+  it("leads the two-column tablet collection with Quiver", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
     const cards = [...document.querySelectorAll("#work ol > li")];
     expect(cards).toHaveLength(selectedProjects.length);
-    const last = cards[cards.length - 1]!;
-    const spanning = cards.filter((li) => has("lg:col-span-1").test(li.className));
-    const oddTail = selectedProjects.length % 2 === 1;
-    expect(spanning).toEqual(oddTail ? [last] : []);
-    if (oddTail) {
-      expect(last.className).toMatch(has("sm:col-span-2"));
-      const button = last.querySelector("button")!;
-      // Side by side in the tablet band, back to a stacked card on desktop.
-      for (const cls of ["flex", "flex-col", "sm:grid", "sm:grid-cols-5", "lg:flex"]) {
-        expect(button.className, cls).toMatch(has(cls));
-      }
-      const [image, text] = [...button.children];
-      expect(image!.className).toMatch(has("sm:col-span-3"));
-      expect(text!.className).toMatch(has("sm:col-span-2"));
-    }
-    for (const li of cards.slice(0, -1)) {
-      expect(li.querySelector("button")!.className).not.toMatch(/(^|\s)sm:grid/);
-    }
+    const spanning = cards.filter((card) => card.classList.contains("sm:col-span-2"));
+    expect(spanning).toEqual([cards[0]]);
+    expect(cards[0]).toHaveTextContent("Quiver");
   });
 });
 
