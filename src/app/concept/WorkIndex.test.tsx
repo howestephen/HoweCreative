@@ -26,19 +26,11 @@ describe("WorkIndex", () => {
     expect(first.querySelector("img")?.closest("[data-home-entry]")).toBeNull();
   });
 
-  it("lets a visitor narrow the collection and return from a study to the same selection", async () => {
-    const router = renderAt("/");
-    const filter = screen.getByRole("combobox", { name: "Filter projects by discipline" });
-    fireEvent.change(filter, { target: { value: "tools" } });
-    expect(cards()).toHaveLength(2);
-    expect(cards()[0]).toHaveAccessibleName("Solana Diary");
-    fireEvent.click(cards()[1]);
-    expect(screen.getByRole("dialog", { name: "UNCX App Prototyping" })).toBeVisible();
-    await act(() => router.navigate(-1));
-    expect(filter).toHaveValue("tools");
-    expect(router.state.location.search).toBe("?discipline=tools");
-    fireEvent.change(filter, { target: { value: "" } });
-    expect(cards()).toHaveLength(selectedProjects.length);
+  it("shows the editorial sequence even on legacy discipline links", () => {
+    renderAt("/?discipline=tools");
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(cards().map((card) => within(card).getByRole("heading").textContent))
+      .toEqual(selectedProjects.map((project) => project.title));
   });
 
   it("shows every listed study as a card, with Quiver first", () => {

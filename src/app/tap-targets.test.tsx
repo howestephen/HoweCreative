@@ -38,7 +38,7 @@ describe("tap targets on phones (WP-4)", () => {
     expect(within(footer).queryByText(/read the case study/)).toBeNull();
   });
 
-  it("gives the hero links, archive link, roles toggle and Redraw a 44px minimum", () => {
+  it("gives the CV link, archive link, roles toggle and Redraw a 44px minimum", () => {
     vi.stubGlobal(
       "IntersectionObserver",
       class {
@@ -61,7 +61,7 @@ describe("tap targets on phones (WP-4)", () => {
       },
     ]);
     const main = document.body;
-    for (const name of ["Selected work", "View CV", "Earlier work archive"]) {
+    for (const name of ["View CV", "Earlier work archive"]) {
       for (const link of within(main).getAllByRole("link", { name })) expect(link.className, name).toMatch(MIN_44);
     }
     expect(screen.getByRole("button", { name: /earlier/ }).className).toMatch(MIN_44);

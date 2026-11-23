@@ -12,7 +12,7 @@ import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
 import { imageVariants } from "./lib/responsive-image";
 import { home, study } from "./data/site-content.json";
-import { portfolioProjects, selectedProjects } from "./data/portfolio";
+import { portfolioProjects } from "./data/portfolio";
 import { CV } from "./pages/CV";
 
 // jsdom has no layout, so these assert the classes and rules that produce it.
@@ -130,55 +130,37 @@ describe("tablet layout", () => {
     expect(within(masthead).getByRole("button", { name: /Redraw/ })).toBeVisible();
   });
 
-  it("shows the process behind each practice using media from its named study", () => {
+  it("pairs the studio approach with actual working materials", () => {
     render(<Capabilities />);
-    for (const example of home.capabilities.examples) {
-      const spread = screen.getByRole("article", { name: example.title });
-      const project = portfolioProjects.find((item) => item.slug === example.project)!;
-      expect(within(spread).getByText(example.approach)).toBeVisible();
-      if (example.shot) {
-        expect(within(spread).getByRole("slider", { name: example.shot.scrub })).toBeVisible();
-        expect(within(spread).getByRole("link", { name: example.shot.original })).toHaveAttribute("href", example.shot.src);
-        expect(project.media?.some((item) => item.src === example.shot.src && item.type === "video")).toBe(true);
-        continue;
-      }
-      expect(within(spread).getByText(project.title)).toBeVisible();
-      const samples = within(spread).getAllByRole("img");
-      expect(samples).toHaveLength(2);
-      example.frames.forEach((frame, index) => {
-        const media = project.media?.find((item) => item.src === frame.src);
-        expect(samples[index]).toHaveAccessibleName(media?.alt);
-        expect(samples[index]).toHaveAttribute("src", frame.src);
-        const dimensions = imageVariants(frame.src)!;
-        expect(samples[index]).toHaveAttribute("width", String(dimensions.w));
-        expect(samples[index]).toHaveAttribute("height", String(dimensions.h));
-        expect(within(spread).getByText(frame.label)).toBeVisible();
-      });
-    }
+    for (const paragraph of home.capabilities.paragraphs) expect(screen.getByText(paragraph)).toBeVisible();
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(home.capabilities.samples.length);
+    home.capabilities.samples.forEach((sample, index) => {
+      const project = portfolioProjects.find((item) => item.slug === sample.project)!;
+      const media = project.media?.find((item) => item.src === sample.src);
+      if (!media) throw new Error(`Missing study image: ${sample.src}`);
+      expect(images[index]).toHaveAccessibleName(media.alt);
+      expect(images[index]).toHaveAttribute("width", String(imageVariants(media.src)!.w));
+      expect(screen.getByText(sample.caption)).toBeVisible();
+    });
   });
 
-  it("opens the process evidence in place and returns focus to the chosen example", () => {
+  it("opens a working material and returns focus to it on close", () => {
     render(<Capabilities />);
-    const first = home.capabilities.examples.find((entry) => entry.project === "solana-diary")!;
-    if (!first.frames) throw new Error("Missing process evidence");
-    const opener = screen.getByRole("button", { name: `View larger: ${first.frames[1].label}` });
+    const [first, second] = home.capabilities.samples;
+    const opener = screen.getByRole("button", { name: `View larger: ${second!.caption}` });
     fireEvent.click(opener);
-    const viewer = screen.getByRole("dialog", { name: "Solana Diary gallery" });
-    expect(within(viewer).getByRole("img")).toHaveAttribute("src", first.frames[1].src);
+    const viewer = screen.getByRole("dialog", { name: `${home.capabilities.heading} gallery` });
+    expect(within(viewer).getByRole("img")).toHaveAttribute("src", second!.src);
     expect(document.documentElement.style.overflow).toBe("hidden");
     fireEvent.keyDown(window, { key: "ArrowLeft" });
-    expect(within(viewer).getByRole("img")).toHaveAttribute("src", first.frames[0].src);
+    expect(within(viewer).getByRole("img")).toHaveAttribute("src", first!.src);
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(opener).toHaveFocus();
     expect(document.documentElement.style.overflow).not.toBe("hidden");
   });
 
-  it("keeps the complete work collection available when a shared filter is unknown", () => {
-    renderRoutes("/?discipline=unknown", [{ path: "/", Component: WorkIndex }]);
-    expect(screen.getByRole("combobox")).toHaveValue("");
-    expect(document.querySelectorAll("#work ol > li")).toHaveLength(selectedProjects.length);
-  });
 });
 
 describe("refinements", () => {
@@ -205,7 +187,9 @@ describe("refinements", () => {
 
   it("keeps social links together in Contact and the masthead focused on work", () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["#work", "/?study=quiver"]);
+    const masthead = document.getElementById("top")!;
+    expect(masthead.querySelector("video, a")).toBeNull();
+    expect(within(masthead).getAllByRole("button")).toHaveLength(1);
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
     const links = ["LinkedIn", "GitHub", "Dribbble"].map(

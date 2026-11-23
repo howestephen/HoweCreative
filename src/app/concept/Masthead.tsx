@@ -1,7 +1,5 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { home, profile } from "../data/site-content.json";
-import { jumpToSection } from "../lib/navigation-scroll";
-import { FeaturedFilm } from "./FeaturedFilm";
 import { PlotterMark } from "./PlotterMark";
 
 export function Masthead() {
@@ -11,19 +9,15 @@ export function Masthead() {
       <p className="masthead-role label-mono">{profile.role}</p>
       <h1 id="masthead-title">
         <span className="masthead-line"><span className="home-line">{headline.firstLine}</span></span>{" "}
-        <span className="masthead-line"><span className="home-line">{headline.secondLine}{" "}
-          <span className="masthead-accent text-accent"><em>{headline.accent}</em>{headline.punctuation}</span>
-        </span></span>
+        <span className="masthead-line"><span className="home-line">{headline.secondLine}</span></span>{" "}
+        <span className="masthead-line text-accent">
+          <span className="home-line"><em>{headline.accent}</em>{headline.punctuation}</span>
+        </span>
       </h1>
-      <div className="masthead-actions">
-        <p className="masthead-availability text-sm text-muted-foreground">
-          <span aria-hidden className="inline-block size-1.5 rounded-full bg-accent" />{" "}
-          {home.hero.availability}
-          <span className="masthead-location">{home.hero.location}</span>
-        </p>
-        <a href="#work" onClick={(event) => jumpToSection(event, "work")} className="action-link">{home.work.heading}<ArrowDown size={16} aria-hidden /></a>
-      </div>
-      <FeaturedFilm />
+      <p className="masthead-availability text-sm text-muted-foreground">
+        <span aria-hidden className="inline-block size-1.5 rounded-full bg-accent" />{" "}
+        {home.hero.availability} <span className="masthead-location">{home.hero.location}</span>
+      </p>
       <div className="masthead-mark"><PlotterMark /></div>
     </section>
   );

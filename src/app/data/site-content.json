@@ -33,18 +33,7 @@
         "punctuation": "."
       },
       "availability": "Open to roles & contracts",
-      "location": "Remote, UK",
-      "film": {
-        "project": "quiver",
-        "src": "/case-studies/quiver/basic-with-phone.mp4",
-        "still": "/case-studies/quiver/archer-full-draw-close.webp",
-        "play": "Play film",
-        "playLabel": "Play the Quiver launch film",
-        "runtime": "0:42",
-        "credit": "Launch film · AI art direction and edit",
-        "studyLabel": "Read the Quiver case study",
-        "error": "The film couldn’t load. Select Play film to try again."
-      }
+      "location": "Remote, UK"
     },
     "plotter": {
       "imageLabel": "Generative line drawing, seed",
@@ -59,99 +48,24 @@
     },
     "work": {
       "heading": "Selected work",
-      "archiveButton": "Earlier work archive",
-      "filterLabel": "Filter projects by discipline",
-      "allLabel": "All disciplines",
-      "resultCount": "{count} projects",
-      "groups": [
-        {
-          "id": "film",
-          "label": "Film & motion",
-          "projects": [
-            "quiver",
-            "sapien",
-            "uncx-video-system",
-            "tombland",
-            "switch-studios"
-          ]
-        },
-        {
-          "id": "brand",
-          "label": "Brand & graphics",
-          "projects": [
-            "solana-diary",
-            "uncx-rebrand",
-            "uncx-academy",
-            "switch-studios"
-          ]
-        },
-        {
-          "id": "tools",
-          "label": "Tools & prototypes",
-          "projects": [
-            "solana-diary",
-            "uncx-app-concepts"
-          ]
-        }
-      ]
+      "archiveButton": "Earlier work archive"
     },
     "capabilities": {
       "heading": "How I work",
-      "examples": [
-        {
-          "project": "quiver",
-          "label": "AI art direction",
-          "title": "Direct the shot between two frames.",
-          "approach": "I set the start and end of each impact, then used Wan 2.2 in ComfyUI to generate the movement between them. Scrub this test to see when the arrow lands.",
-          "shot": {
-            "src": "/case-studies/quiver/evidence-impact.mp4",
-            "startFrame": "/case-studies/quiver/impact-start.webp",
-            "strip": "/case-studies/quiver/impact-frame-strip.webp",
-            "fps": 24,
-            "frames": 48,
-            "label": "Arrow impact test",
-            "play": "Play shot",
-            "pause": "Pause shot",
-            "replay": "Replay shot",
-            "scrub": "Scrub the impact test",
-            "frameLabel": "Frame {current} of {total}",
-            "before": "Before impact",
-            "after": "After impact",
-            "original": "Open original film",
-            "error": "The shot could not play."
-          }
-        },
-        {
-          "project": "solana-diary",
-          "label": "Creative tools",
-          "title": "Automate the layout. Keep the editorial call.",
-          "approach": "I designed templates in Figma and wrote the code to fill them with live data. Each story came to my phone in Telegram so I could check the figures and decide what went out.",
-          "frames": [
-            {
-              "label": "Editorial approval",
-              "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp"
-            },
-            {
-              "label": "Published story",
-              "src": "/case-studies/solana-diary/news_cards__2026-05-22__id5201__USDF-STABLECOIN-LAUNCHES-ON-SOLANA-WITH-COIN__POSTED.webp"
-            }
-          ]
-        },
+      "paragraphs": [
+        "I like to give people something they can react to while the idea is still easy to change. For a film, that might be a rough cut to judge the pace. For a product, it’s a prototype the team can try before deciding whether to build it.",
+        "The brief guides my choice of tools. I cut the Tombland music videos from licensed footage, choosing each shot for the track. At UNCX, a regular stream of films called for a different approach. I built a library of 3D scenes and materials I could reuse, then gave each film its own edit."
+      ],
+      "samples": [
         {
           "project": "uncx-app-concepts",
-          "label": "Prototyping",
-          "title": "Try the flow before committing to a build.",
-          "approach": "A written spec can hide a difficult step. I map the route in FigJam, then link screens in Figma so the team can try the flow and decide which ideas are worth building.",
-          "frames": [
-            {
-              "label": "Linked minting flow",
-              "src": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp"
-            },
-            {
-              "label": "Token setup screen",
-              "src": "/case-studies/uncx-app-concepts/blueprint-desktop-token-basics.webp"
-            }
-          ]
+          "src": "/case-studies/uncx-app-concepts/launchpad-prototypes.webp",
+          "caption": "Trying the launchpad journey in Figma"
+        },
+        {
+          "project": "uncx-video-system",
+          "src": "/case-studies/uncx-video-system/cinema4d-viewport.webp",
+          "caption": "A reusable UNCX scene in Cinema 4D"
         }
       ]
     },

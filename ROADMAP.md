@@ -171,7 +171,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Homepage hiring journey on the private branch. The redrawable print leads into a portrait introduction, nine evidence-led covers and three illustrated methods. Skills appear alongside the work. The CV leads with creative production and the enquiry reflects the same role focus. Original covers are held in the local media archive. The live release still awaits the copy review.
 
-- [x] First-screen Quiver screening with direct study access, a shareable discipline filter for nine studies and frame-by-frame inspection of an original production test on the private preview.
+- [x] Simplified the private preview to a headline and redrawable print, nine curated studies in one sequence, and a short account of the working approach across briefs. Project-specific film techniques are covered in the case studies.
 
 ## Stephen
 

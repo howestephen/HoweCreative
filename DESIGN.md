@@ -10,7 +10,7 @@ generated_from: conversation
 
 # Portfolio design system
 
-The page serves studio leads commissioning creative work, hiring managers evaluating a multidisciplinary role and clients deciding who can take a brief through production. A visitor can watch a finished client film in the opening, then meet the designer in the portrait introduction. Selected work gives each visitor a fast route to a relevant deliverable. How I work shows a decision in enough detail to judge Stephen's contribution. Career history establishes responsibility and continuity, and Contact offers a direct enquiry. A visitor ready to act early can reach work, contact or the printable CV from the opening.
+The page serves studio leads commissioning creative work, hiring managers evaluating a multidisciplinary role and clients deciding who can take a brief through production. The opening introduces the designer and gives visitors a direct route to his portfolio. Selected work gives each visitor a fast route to a relevant deliverable. How I work explains the choices that carry across briefs. Career history establishes responsibility and continuity, and Contact offers a direct enquiry. A visitor ready to act early can reach work, contact or the printable CV from the opening.
 
 ## Visual language
 
@@ -34,7 +34,7 @@ The site header, main sections, study title bar, lead media and supporting galle
 | --- | --- | --- |
 | `action-primary` | Solid red for the leading action in a task | Send an enquiry, print the CV |
 | `action-secondary` | Ink outline for a supporting action | Close a study or gallery |
-| `action-link` | Unboxed red text for a route or list action | Selected work and the featured study in the masthead, View CV below it, Contact in the header, show earlier roles, earlier work archive, open all archive entries |
+| `action-link` | Unboxed red text for a route or list action | View CV below it, Contact in the header, show earlier roles, earlier work archive, open all archive entries |
 
 Keep ordinary section navigation plain. Give action controls a 44 px minimum
 target and retain the two-pixel keyboard focus ring. Keep primary actions
@@ -64,11 +64,11 @@ form announces success and failure. Social profiles sit together in Contact.
 Brand black: dark grounds (cards, banners, image wells, the result block) use
 the foreground colour `#191714`, not a separate near-black.
 
-The opening pairs a playable Quiver launch film with a redrawable print on a white mount. The level 16:9 frame and tilted square drawing distinguish the commissioned film from the personal experiment. On phones the film follows the headline and the print shares the next row with availability. The film credit links straight to its case study. The portrait and CV follow below.
+The masthead pairs the headline with a redrawable print on white paper. Availability sits beneath the headline and the header links to the work collection. The portrait introduction follows with the CV link.
 
-Selected work opens with three equal covers, followed by six compact illustrated entries. Each names its disciplines beside the artwork. The discipline selector gives a film, brand or prototyping brief its own shorter collection of full cards. The selection is shareable and survives a trip into a study. The earlier work archive follows the collection.
+Selected work opens with three equal covers, followed by six compact illustrated entries. Each names its disciplines beside the artwork. A single editorial order gives the collection its sequence. The earlier work archive follows the nine studies.
 
-How I work uses an ivory reading surface on linen. A two-second Quiver impact test has a frame slider with a strip drawn from the clip. The reader can scrub the impact or play all 48 frames at production speed. The creative tooling and prototyping examples each show two original artefacts which open for close inspection. The CV carries the fuller inventory of tools.
+How I work is a short first-person note on linen, with a product prototype and a reusable film scene as illustrations. The case studies hold the technical breakdowns and project-specific decisions.
 
 Career history pairs a dated list of roles with a smaller education column on desktop. The career span sits under the heading and production figures appear beside the employer. Qualification titles and institutions are visible, with details available on expansion. On phones the employment list comes first. On phones the enquiry form follows the invitation, with CV and social links below. Study chapter numbers and titles share a line below desktop widths and use a 200 px side column above.
 
@@ -81,8 +81,8 @@ Career history pairs a dated list of roles with a smaller education column on de
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The two masthead text groups rise 11 px at 0 and 55 ms. The accent phrase fades in at 100 ms.
-  The drawing mount and work action follow at 80 and 135 ms. Each settles over
+- The three headline lines rise 11 px at 0, 55 and 105 ms.
+  The drawing mount and availability note follow at 80 and 135 ms. Each settles over
   650 ms. The availability dot has no looping animation.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position

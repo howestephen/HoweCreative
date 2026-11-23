@@ -75,7 +75,7 @@
   }
 
   .masthead-intro h1 .home-line,
-  .masthead-intro :is(.masthead-role, .masthead-mark, .masthead-actions) {
+  .masthead-intro :is(.masthead-role, .masthead-mark, .masthead-availability) {
     animation: masthead-arrive 650ms cubic-bezier(.2, .65, .3, 1) var(--line-delay, 0ms) backwards;
   }
 
@@ -85,13 +85,10 @@
   }
 
   .masthead-line:nth-child(2) { --line-delay: 55ms; }
-  .masthead-accent { animation: masthead-ink 700ms ease-out 100ms backwards; }
-  @keyframes masthead-ink { from { opacity: .18; } }
-  .film-poster .film-play { transition: translate 200ms ease-out; }
-  @media (hover: hover) { .film-poster:hover .film-play { translate: 0 -2px; } }
+  .masthead-line:nth-child(3) { --line-delay: 105ms; }
   .masthead-role { --entry-offset: 3px; }
   .masthead-mark { --entry-offset: 7px; --line-delay: 80ms; }
-  .masthead-actions { --entry-offset: 5px; --line-delay: 135ms; }
+  .masthead-availability { --entry-offset: 5px; --line-delay: 135ms; }
 
   .entry-detail[data-arrived] {
     transition: translate 520ms var(--motion-ease-out);

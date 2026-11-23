@@ -20,9 +20,9 @@ Stephen Howe’s portfolio for AI art direction, creative prototyping and multid
 
 ## Active experience
 
-- `Masthead` and `ProfileIntroduction` pair a playable client film and interactive drawing with a short portrait introduction and CV link. The caption opens the featured case study.
-- `WorkIndex` shows nine selected studies with individual covers and discipline credits. The discipline filter narrows the collection at `/?discipline=<id>`. Each study opens at `/?study=<slug>`. Three unlisted studies remain accessible by direct link.
-- `Capabilities` presents three working methods using a frame-by-frame film inspector and two pairs of inspectable production materials.
+- `Masthead` pairs the headline and redrawable print. The header links to the portfolio. `ProfileIntroduction` introduces Stephen and links to the CV.
+- `WorkIndex` shows nine selected studies in editorial order. Each opens at `/?study=<slug>`. Three unlisted studies remain accessible by direct link.
+- `Capabilities` explains Stephen’s working approach, with two examples of working materials.
 - `Experience` groups roles with their outcomes and qualifications.
 - `ContactFoot` - contact form and conversion links
 - `/cv` - standalone printable CV, loaded as a separate route chunk
