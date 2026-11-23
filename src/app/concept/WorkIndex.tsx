@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObjec
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { motion } from "motion/react";
 import { Dialog } from "@base-ui/react/dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { factCell, tagChip, type FactWidth } from "./study-styles";
@@ -18,7 +17,6 @@ import { gallery, home, profile, study } from "../data/site-content.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { imageVariants, posterUrl, tileFit } from "../lib/responsive-image";
 import { usePageMeta } from "../lib/usePageMeta";
-import { useScrollReveal } from "../lib/scroll-reveal";
 
 const { work } = home;
 
@@ -60,7 +58,7 @@ function ScrollStrip({
   }, [embla]);
 
   const arrow =
-    "press-feedback border border-border bg-card p-2.5 text-foreground hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
+    "press-feedback rounded-control border border-border bg-card p-2.5 text-foreground hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
   return (
     <div>
       <div className="mb-3 flex h-9 items-center justify-between gap-3">
@@ -264,7 +262,7 @@ function StudyDetail({
                 onClick={() => openBySrc(item.src)}
                 aria-label={`${gallery.viewLarger} ${item.alt ?? project.title}`}
                 style={{ aspectRatio: String(Math.max(0.5, imageRatio(item.src))) }}
-                className="group/thumb mb-2 block w-full break-inside-avoid overflow-hidden border border-border bg-foreground transition-colors hover:border-accent"
+                className="group/thumb mb-2 block w-full break-inside-avoid overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
               >
                 <ImageWithFallback
                   src={item.src}
@@ -479,7 +477,7 @@ export function Lightbox({
           type="button"
           onClick={onClose}
           autoFocus
-          className="press-feedback pointer-events-auto inline-flex shrink-0 items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-lg hover:bg-accent-hover"
+          className="press-feedback rounded-control pointer-events-auto inline-flex shrink-0 items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-lg hover:bg-accent-hover"
         >
           <X className="h-4 w-4" />
           {gallery.close}
@@ -492,7 +490,7 @@ export function Lightbox({
             type="button"
             onClick={() => onStep(-1)}
             aria-label={gallery.previous}
-            className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:left-4"
+            className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-control border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:left-4"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -500,7 +498,7 @@ export function Lightbox({
             type="button"
             onClick={() => onStep(1)}
             aria-label={gallery.next}
-            className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:right-4"
+            className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-control border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:right-4"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -549,13 +547,11 @@ function CardImage({ project }: { project: PortfolioProject }) {
 
 function StudyCard({
   project,
-  index,
   spanTablet = false,
   onOpen,
   cardRef,
 }: {
   project: PortfolioProject;
-  index: number;
   spanTablet?: boolean;
   onOpen: () => void;
   cardRef: (el: HTMLButtonElement | null) => void;
@@ -575,9 +571,9 @@ function StudyCard({
           spanTablet
             ? // Side by side while it spans two tablet columns, then stacked
               // like the rest on desktop.
-              "study-card press-feedback group flex h-full w-full flex-col border border-border bg-card text-left hover:border-accent sm:grid sm:grid-cols-5 lg:flex"
+              "study-card press-feedback group flex overflow-hidden rounded-panel h-full w-full flex-col border border-border bg-card text-left hover:border-accent sm:grid sm:grid-cols-5 lg:flex"
             : // Every card is the same size: image above text.
-              "study-card press-feedback group flex h-full w-full flex-col border border-border bg-card text-left hover:border-accent"
+              "study-card press-feedback group flex overflow-hidden rounded-panel h-full w-full flex-col border border-border bg-card text-left hover:border-accent"
         }
       >
         <div
@@ -594,23 +590,20 @@ function StudyCard({
           className={`flex min-w-0 flex-1 flex-col gap-1 px-4 py-3 sm:gap-2 sm:p-5${spanTablet ? " sm:col-span-2 sm:justify-center lg:justify-start" : ""}`}
         >
           <div className="flex items-baseline justify-between gap-3 meta-mono">
-            <span className="min-w-0 truncate text-accent">
-              {indexLabel(index)} · {project.category}
+            <span className="min-w-0 truncate text-muted-foreground">
+              {project.category}
             </span>
             <span className="shrink-0 text-muted-foreground">{project.year}</span>
           </div>
-          <h3 className="text-lg leading-snug text-foreground transition-colors group-hover:text-accent sm:text-xl">
-            {project.title}
-          </h3>
+          <div className="flex items-baseline justify-between gap-2">
+            <h3 className="text-xl leading-snug text-foreground">
+              {project.title}
+            </h3>
+            <ArrowUpRight aria-hidden="true" className="study-card-arrow size-4 shrink-0 self-center text-muted-foreground group-hover:text-accent" />
+          </div>
           <p id={`card-${project.slug}-teaser`} className="text-sm leading-snug text-muted-foreground sm:leading-relaxed">
             {project.shortDescription}
           </p>
-          <span
-            className="mt-auto inline-flex items-center gap-1.5 self-end pt-0.5 label-mono text-foreground transition-colors group-hover:text-accent sm:pt-2"
-          >
-            {work.cardAction}
-            <ArrowUpRight className="study-card-arrow h-3.5 w-3.5" />
-          </span>
         </div>
       </button>
     </li>
@@ -715,7 +708,7 @@ function StudyOverlay({
                 </div>
                 <Dialog.Close
                   ref={closeRef}
-                  className="press-feedback inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
+                  className="press-feedback rounded-control inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
                 >
                   <X className="h-4 w-4" />
                   {gallery.close}
@@ -736,7 +729,6 @@ function StudyOverlay({
 const STUDY_PARAM = "study";
 
 export function WorkIndex() {
-  const headingReveal = useScrollReveal();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -811,24 +803,23 @@ export function WorkIndex() {
   }, []);
 
   return (
-    <section id="work" className="scroll-mt-24 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+    <section id="work" className="scroll-mt-20 bg-card/60">
+      <div className="mx-auto max-w-6xl px-6 pb-8 pt-14 md:pb-12 md:pt-20">
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">{work.heading}</motion.h2>
+          <h2 data-home-entry className="home-section-title"><span className="home-line">{work.heading}</span></h2>
           <span className="label-mono text-muted-foreground">
             {work.period} · {selectedProjects.length} {work.projectCount}
           </span>
         </div>
-        <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
+        <p className="mb-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
           {work.introduction}
-        </motion.p>
+        </p>
 
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {selectedProjects.map((project, index) => (
             <StudyCard
               key={project.slug}
               project={project}
-              index={index}
               // Between 640 and 1023 the grid has two columns; an odd card
               // out spans both.
               spanTablet={index === selectedProjects.length - 1 && index % 2 === 0}
@@ -840,21 +831,17 @@ export function WorkIndex() {
           ))}
         </ol>
 
-        <aside className="mt-8 max-w-2xl border-l-2 border-accent pl-4">
-          <h3 className="text-lg">{work.approachNote.title}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{work.approachNote.body}</p>
-        </aside>
-
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-            {work.archiveIntroduction}
-          </p>
-          <Link
-            to="/archive"
-            className="press-feedback inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start border border-foreground/25 px-4 py-2 label-mono text-foreground hover:border-accent hover:text-accent sm:self-auto"
-          >
-            {work.archiveButton} <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+        <div className="mt-8 grid gap-6 border-t border-border pt-6 md:mt-10 md:grid-cols-2 md:gap-16">
+          <aside className="max-w-prose">
+            <h3 className="text-lg">{work.approachNote.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{work.approachNote.body}</p>
+          </aside>
+          <div className="flex flex-col items-start gap-2">
+            <Link to="/archive" className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-control border border-border px-4 text-sm font-medium hover:border-accent">
+              {work.archiveButton} <ArrowUpRight className="size-4" />
+            </Link>
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{work.archiveIntroduction}</p>
+          </div>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { portfolioProjects, selectedProjects } from "../data/portfolio";
 import { WorkIndex } from "./WorkIndex";
@@ -18,20 +18,10 @@ function cards() {
 }
 
 describe("WorkIndex", () => {
-  it.each([[true, 20], [false, 10]])("sets the initial heading travel for phone width %s", (phone, distance) => {
-    const originalMatchMedia = window.matchMedia.bind(window);
-    const matchMedia = vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
-      ...originalMatchMedia(query),
-      matches: phone && query === "(max-width: 639px)",
-    }));
-    try {
-      renderAt("/");
-      expect(screen.getByRole("heading", { name: "Selected work" })).toHaveStyle({
-        transform: `translateY(${distance}px)`,
-      });
-    } finally {
-      matchMedia.mockRestore();
-    }
+  it("gives the heading its own reveal target and keeps the introduction stationary", () => {
+    renderAt("/");
+    expect(screen.getByRole("heading", { name: "Selected work" })).toHaveAttribute("data-home-entry");
+    expect(document.querySelector("#work p")).not.toHaveAttribute("data-home-entry");
   });
 
   it("shows every listed study as a card, with Quiver first", () => {
@@ -43,7 +33,7 @@ describe("WorkIndex", () => {
     expect(selectedProjects.length % 3).toBe(0);
     expect(portfolioProjects.some((p) => p.slug === "ai-portfolio-system")).toBe(false);
     // Every card invites the reader in the same way and shows its whole teaser.
-    expect(screen.getAllByText("Read more")).toHaveLength(selectedProjects.length);
+    expect(screen.queryByText("Read more")).not.toBeInTheDocument();
     expect(screen.queryByText("Watch the film")).not.toBeInTheDocument();
     for (const card of cards()) {
       const teaser = document.getElementById(card.getAttribute("aria-describedby")!)!;

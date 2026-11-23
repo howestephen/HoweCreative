@@ -1,28 +1,24 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { motion } from "motion/react";
 import { home } from "../data/site-content.json";
-import { useScrollReveal } from "../lib/scroll-reveal";
 
-import { CAREER_START, yearsSince } from "../lib/tenure";
 
 const { experience } = home;
 
 const RECENT_ROLE_COUNT = 3;
 
 export function Experience() {
-  const headingReveal = useScrollReveal();
   const [showAllRoles, setShowAllRoles] = useState(false);
   const visibleRoles = showAllRoles ? experience.roles : experience.roles.slice(0, RECENT_ROLE_COUNT);
 
   return (
-    <section id="method" aria-labelledby="experience-heading" className="scroll-mt-24 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+    <section id="method" aria-labelledby="experience-heading" className="scroll-mt-24">
+      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <div id="experience" className="scroll-mt-24">
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <motion.h2 id="experience-heading" {...headingReveal} className="text-3xl md:text-4xl">{experience.heading}</motion.h2>
-            <span className="label-mono text-accent">
-              {experience.period} · {yearsSince(CAREER_START)} {experience.yearsUnit}
+            <h2 data-home-entry id="experience-heading" className="home-section-title"><span className="home-line">{experience.heading}</span></h2>
+            <span className="meta-mono text-muted-foreground">
+              {experience.period}
             </span>
           </div>
           <div className="space-y-0">
@@ -43,7 +39,7 @@ export function Experience() {
               type="button"
               onClick={() => setShowAllRoles((value) => !value)}
               aria-expanded={showAllRoles}
-              className="mt-5 inline-flex min-h-11 items-center gap-2 border border-foreground/25 px-4 py-2.5 label-mono text-foreground transition-colors hover:border-foreground hover:text-accent"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control border border-foreground/25 px-4 py-2.5 label-mono text-foreground transition-colors hover:border-foreground hover:text-accent"
             >
               {showAllRoles ? (
                 <>
@@ -59,19 +55,13 @@ export function Experience() {
 
         </div>
 
-        <div id="education" className="mt-20 scroll-mt-24 border-t border-border pt-14">
-          <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h2 className="text-3xl md:text-4xl">{experience.educationHeading}</h2>
-            <span className="label-mono text-muted-foreground">
-              {experience.educationKicker}
-            </span>
-          </div>
-
+        <div id="education" className="mt-12 scroll-mt-24 md:mt-14">
+          <h3 data-home-entry className="mb-5 text-2xl"><span className="home-line">{experience.educationHeading}</span></h3>
           <div className="grid gap-6 md:grid-cols-2">
             {experience.qualifications.map((item) => (
-              <div key={item.title} className="border-l-2 border-accent pl-4">
+              <div key={item.title} className="rounded-panel bg-card p-5 md:p-6">
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-lg leading-snug text-foreground">{item.title}</h3>
+                  <h4 className="text-lg leading-snug text-foreground">{item.title}</h4>
                   <span className="shrink-0 meta-mono text-muted-foreground">
                     {item.year}
                   </span>

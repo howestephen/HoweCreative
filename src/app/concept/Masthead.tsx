@@ -1,9 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
 
 import { home, profile, shared } from "../data/site-content.json";
 import { scrollToSection } from "../lib/navigation-scroll";
-import { useScrollReveal } from "../lib/scroll-reveal";
 import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
 import { PlotterMark } from "./PlotterMark";
 
@@ -25,25 +23,24 @@ function buildMetrics() {
 
 export function Masthead() {
   const metrics = buildMetrics();
-  const metricsReveal = useScrollReveal();
 
   return (
-    <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-16 pt-28 md:pb-24 md:pt-36">
-      <div className="grid items-stretch gap-12 lg:grid-cols-12">
+    <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-12 pt-24 md:pb-20 md:pt-32">
+      <div className="grid items-stretch gap-7 lg:gap-12 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-8 lg:col-span-7">
           <div className="masthead-intro flex flex-col gap-7">
             <div>
-              <span className="inline-flex items-center gap-2 border border-border bg-card px-3 py-1.5 label-mono text-muted-foreground">
+              <span className="inline-flex items-center gap-2 label-mono text-muted-foreground">
                 <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-accent" />
                 {hero.availability}
               </span>
             </div>
 
-            <h1 className="text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04] max-[359px]:text-[2.25rem] sm:max-w-[14ch]">
-              <span className="masthead-line"><span>{hero.headline.firstLine}</span></span>{" "}
-              <span className="masthead-line"><span>{hero.headline.secondLine}</span></span>{" "}
+            <h1 data-home-entry className="text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04] max-[359px]:text-[2.25rem]">
+              <span className="masthead-line"><span className="home-line">{hero.headline.firstLine}</span></span>{" "}
+              <span className="masthead-line"><span className="home-line">{hero.headline.secondLine}</span></span>{" "}
               <span className="masthead-line text-accent">
-                <span><em className="italic">{hero.headline.accent}</em>{hero.headline.punctuation}</span>
+                <span className="home-line"><em className="italic">{hero.headline.accent}</em>{hero.headline.punctuation}</span>
               </span>
             </h1>
 
@@ -53,19 +50,19 @@ export function Masthead() {
 
             <div className="masthead-actions flex flex-wrap items-center gap-3">
               <a
-                href="#contact"
+                href="#work"
                 onClick={(e) => {
                   e.preventDefault();
-                  const contact = document.getElementById("contact");
-                  if (contact) scrollToSection(contact);
+                  const work = document.getElementById("work");
+                  if (work) scrollToSection(work);
                 }}
-                className="press-feedback inline-flex items-center gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
+                className="press-feedback inline-flex min-h-11 items-center rounded-control gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
               >
-                {hero.contactButton}
+                {home.work.heading}
               </a>
               <a
                 href="/cv"
-                className="press-feedback inline-flex items-center gap-2 border border-foreground/25 px-6 py-3.5 text-sm font-medium text-foreground hover:border-foreground"
+                className="press-feedback inline-flex min-h-11 items-center rounded-control gap-2 border border-foreground/25 px-6 py-3.5 text-sm font-medium text-foreground hover:border-foreground"
               >
                 {hero.cvButton}
               </a>
@@ -90,7 +87,7 @@ export function Masthead() {
             </div>
           </div>
 
-          <motion.dl {...metricsReveal} className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
             {metrics.map((metric) => (
               <div key={metric.label} className="flex flex-col">
                 <dt className="flex-1 label-mono leading-tight text-muted-foreground">
@@ -101,10 +98,10 @@ export function Masthead() {
                 </dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
 
-        <div className="min-h-[340px] lg:col-span-5 lg:min-h-0">
+        <div className="min-h-[220px] lg:col-span-5 lg:min-h-0">
           <PlotterMark />
         </div>
       </div>

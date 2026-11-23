@@ -189,7 +189,7 @@ describe("refinements", () => {
   it("gives the work introduction space before the case-study cards", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
     const work = screen.getByRole("heading", { name: "Selected work" }).closest("section");
-    expect(work?.querySelector("p")).toHaveClass("mb-12");
+    expect(work?.querySelector("p")).toHaveClass("mb-8");
   });
 
   it("R3: sets the education institution lines at the relaxed body line-height", () => {

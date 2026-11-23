@@ -91,7 +91,7 @@ function ImageRow({
               onClick={() => onOpen(src)}
               aria-label={`${gallery.viewLarger} ${alt}`}
               style={{ flex: `${ratio} 1 0%`, aspectRatio: String(ratio) }}
-              className="group/img min-w-0 overflow-hidden border border-border bg-foreground transition-colors hover:border-accent"
+              className="group/img min-w-0 overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
             >
               <ImageWithFallback
                 src={src}
@@ -146,7 +146,7 @@ function Feature({
         onClick={() => onOpen(src)}
         aria-label={`${gallery.viewLarger} ${alt}`}
         style={{ aspectRatio: String(ratio) }}
-        className="group/img w-full overflow-hidden border border-border bg-foreground transition-colors hover:border-accent"
+        className="group/img w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
       >
         <ImageWithFallback
           src={src}

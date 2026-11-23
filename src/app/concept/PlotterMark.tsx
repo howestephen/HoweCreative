@@ -470,10 +470,10 @@ export function PlotterMark() {
   const seedLabel = seed.toString(16).toUpperCase().padStart(6, "0");
 
   return (
-    <figure className="flex h-full flex-col">
+    <figure className="flex h-full flex-col overflow-hidden rounded-panel border border-border bg-card">
       <div
         ref={containerRef}
-        className="relative min-h-0 flex-1 border border-border bg-card"
+        className="relative min-h-0 flex-1"
       >
         <canvas
           ref={canvasRef}
@@ -482,7 +482,7 @@ export function PlotterMark() {
           aria-label={`${home.plotter.imageLabel} ${seedLabel}`}
         />
       </div>
-      <figcaption className="flex items-center justify-between gap-3 border-x border-b border-border bg-card px-3 py-2 meta-mono text-muted-foreground">
+      <figcaption className="flex items-center justify-between gap-3 border-t border-border px-3 py-2 meta-mono text-muted-foreground">
         <span>{home.plotter.caption} {seedLabel}</span>
         <button
           type="button"

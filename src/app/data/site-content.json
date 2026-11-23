@@ -21,10 +21,6 @@
       {
         "label": "Experience",
         "target": "experience"
-      },
-      {
-        "label": "Contact",
-        "target": "contact"
       }
     ],
     "cv": "CV",
@@ -40,7 +36,6 @@
         "punctuation": "."
       },
       "introduction": "Stephen Howe - Creative Technologist. I combine design, motion, 3D and AI-assisted development to explore ideas, build prototypes and bring them to life.",
-      "contactButton": "Get in touch",
       "cvButton": "View CV",
       "metrics": {
         "yearsUnit": "yrs",
@@ -61,7 +56,6 @@
       "period": "2018-2026",
       "projectCount": "projects",
       "introduction": "Delivered work for employers and clients, alongside personal projects in development. Open a study for the brief, creative decisions and current outcome.",
-      "cardAction": "Read more",
       "archiveIntroduction": "Earlier work from 2005 to 2024: brand stages, films, print, hospitality and the early web.",
       "archiveButton": "Full archive",
       "approachNote": {
@@ -174,11 +168,9 @@
     "experience": {
       "heading": "Experience",
       "period": "2005 to today",
-      "yearsUnit": "years",
       "showRecent": "Show recent roles only",
       "showEarlier": "Show {count} earlier roles",
       "educationHeading": "Education & recognition",
-      "educationKicker": "degree · bootcamp · certifications",
       "roles": [
         {
           "years": "2021-26",
@@ -248,7 +240,6 @@
     }
   },
   "contact": {
-    "label": "Contact",
     "headline": "Let’s talk",
     "headlinePunctuation": ".",
     "introduction": "Open to creative technologist, AI designer, and design engineer roles - permanent or contract, remote from the UK with EU and US-East overlap.",

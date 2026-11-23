@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { motion } from "motion/react";
 
 import { portfolioProjects, type ProjectMediaItem } from "../data/portfolio";
 import { home } from "../data/site-content.json";
 import { posterUrl, srcSetFor } from "../lib/responsive-image";
-import { useScrollReveal } from "../lib/scroll-reveal";
 
 const { capabilities } = home;
 
@@ -13,7 +11,7 @@ function ProcessFrame({ media, label, result }: { media: ProjectMediaItem; label
   const box = result ? "aspect-video md:h-full md:min-h-0" : "aspect-video";
   return (
     <figure className={result ? "col-span-2 flex min-w-0 flex-col md:col-start-2 md:col-span-1 md:row-start-1 md:row-span-2" : "min-w-0 md:col-start-1"}>
-      <div className={`grid place-items-center overflow-hidden border border-border bg-foreground ${box}`}>
+      <div className={`process-figure grid place-items-center overflow-hidden rounded-control bg-foreground ${box}`}>
         {media.type === "video" ? (
           <video className="block h-full w-full object-contain" src={media.src} poster={posterUrl(media.poster, 960)}
             controls playsInline preload="none" aria-label={media.alt}>
@@ -32,20 +30,19 @@ function ProcessFrame({ media, label, result }: { media: ProjectMediaItem; label
 
 export function Capabilities() {
   const [selected, setSelected] = useState(capabilities.examples[0]);
-  const headingReveal = useScrollReveal();
   const project = portfolioProjects.find((item) => item.slug === selected.project);
 
   return (
-    <section id="capabilities" className="scroll-mt-24 border-t border-border bg-card/60">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        <div className="flex flex-col gap-5 border-b border-border pb-5 md:flex-row md:items-end md:justify-between">
-          <motion.h2 {...headingReveal} id="capabilities-title" className="text-3xl md:text-4xl">{capabilities.heading}</motion.h2>
-          <fieldset aria-labelledby="capabilities-title" className="flex min-w-0 flex-wrap gap-x-4 sm:gap-x-6">
+    <section id="capabilities" className="scroll-mt-20 bg-card/60">
+      <div className="mx-auto max-w-6xl px-6 pb-16 pt-10 md:pb-24 md:pt-16">
+        <div className="flex flex-col gap-4 pb-5 md:flex-row md:items-end md:justify-between">
+          <h2 data-home-entry id="capabilities-title" className="home-section-title"><span className="home-line">{capabilities.heading}</span></h2>
+          <fieldset aria-labelledby="capabilities-title" className="inline-flex w-fit max-w-full min-w-0 flex-wrap items-stretch rounded-control bg-linen p-1">
             {capabilities.examples.map((example) => (
-              <label key={example.project} className="relative cursor-pointer">
+              <label key={example.project} className="relative flex flex-1 cursor-pointer">
                 <input type="radio" className="peer sr-only" name="practice-example" value={example.project}
                   checked={example === selected} onChange={() => setSelected(example)} aria-controls="practice-example" />
-                <span className="inline-flex min-h-11 items-center border-b-2 border-transparent text-sm font-medium text-muted-foreground transition-colors hover:text-foreground peer-checked:border-accent peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+                <span className="inline-flex min-h-11 w-full items-center justify-center rounded-[.45rem] px-2 text-center text-sm font-medium leading-tight text-muted-foreground transition-colors hover:text-foreground peer-checked:bg-card peer-checked:text-foreground peer-checked:ring-1 peer-checked:ring-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 sm:px-4 sm:whitespace-nowrap">
                   {example.label}
                 </span>
               </label>
@@ -53,23 +50,23 @@ export function Capabilities() {
           </fieldset>
         </div>
 
-        <div id="practice-example" role="region" aria-labelledby="practice-project">
-          <div className="my-5 grid items-baseline gap-2 md:my-7 md:grid-cols-[1fr_2fr] md:gap-6">
-            <h3 id="practice-project" className="text-2xl md:text-3xl">{project?.title}</h3>
-            <p className="max-w-prose text-sm leading-relaxed text-muted-foreground md:text-base">{selected.caption}</p>
-          </div>
+        <div className="rounded-panel bg-linen p-3 sm:p-5 md:p-6" id="practice-example" role="region" aria-labelledby="practice-project">
           <div className="grid grid-cols-2 gap-x-3 gap-y-2 md:grid-cols-[1fr_2fr] md:gap-x-6">
             {selected.frames.map((frame, i) => {
               const media = project?.media?.find((item) => item.src === frame.src);
               return media && <ProcessFrame key={media.src} media={media} label={frame.label} result={i === 2} />;
             })}
           </div>
+          <div className="mt-3 flex max-w-4xl flex-col gap-1 sm:mt-4 sm:flex-row sm:items-baseline sm:gap-4">
+            <h3 id="practice-project" className="shrink-0 text-lg">{project?.title}</h3>
+            <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">{selected.caption}</p>
+          </div>
         </div>
 
-        <details className="group mt-4 border-y border-border">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
+        <details className="group mt-3">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center w-fit gap-3 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
             {capabilities.detailsLabel}
-            <ChevronDown aria-hidden="true" className="size-4 text-accent group-open:rotate-180" />
+            <ChevronDown aria-hidden="true" className="size-4 text-muted-foreground group-open:rotate-180" />
           </summary>
           <div className="border-t border-border py-5">
             <p className="mb-6 max-w-prose text-sm leading-relaxed">{capabilities.introduction}</p>

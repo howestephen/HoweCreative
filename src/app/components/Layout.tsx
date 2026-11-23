@@ -66,14 +66,14 @@ export function Layout() {
             </div>
             <a
               href="/cv"
-              className="press-feedback hidden min-h-11 items-center border border-foreground/25 px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-foreground sm:inline-flex"
+              className="press-feedback rounded-control hidden min-h-11 items-center border border-foreground/25 px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-foreground sm:inline-flex"
             >
               {navigation.cv}
             </a>
             <button
               type="button"
               onClick={() => jumpTo("contact")}
-              className="press-feedback min-h-11 bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground hover:bg-accent-hover"
+              className="press-feedback rounded-control min-h-11 bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground hover:bg-accent-hover"
             >
               {navigation.contact}
             </button>

@@ -6,7 +6,10 @@ import { Experience } from "../concept/Experience";
 import { ContactFoot } from "../concept/ContactFoot";
 import { scrollToSection } from "../lib/navigation-scroll";
 
+import { useHomeReveals } from "../lib/scroll-reveal";
+
 export function Home() {
+  const root = useHomeReveals();
   // Arriving from another page with #section (the header links on the
   // archive), scroll to it once the page has rendered.
   useEffect(() => {
@@ -15,7 +18,7 @@ export function Home() {
   }, []);
 
   return (
-    <div className="w-full">
+    <div ref={root} className="w-full">
       <Masthead />
       <WorkIndex />
       <Capabilities />

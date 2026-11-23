@@ -135,9 +135,12 @@ No state = no ship.
 | Motion | `motion` and CSS | Motion reveals content in view. CSS handles entrances and archive travel, with Base UI managing the study exit. | CSS only |
 | Icons | `lucide-react` | Already installed | none |
 
-Visual rule: the site is hard-edged blocks. Bordered panels on the card
-ground, tags as bordered chips, one inverted block per study (the Outcome).
-Fix layout problems inside that system, never by removing the blocks.
+The homepage uses 18 px corners for cards and artwork, 10 px for controls
+and fields. Warm paper holds the page together. The project grid and process
+examples share an ivory ground; linen groups the working materials and closes
+the page at Contact. Red identifies the headline accent, primary actions and
+interaction feedback. Dates and categories use muted ink. The study interiors
+keep their chapter structure and dark Outcome block.
 
 ### Component inventory
 
@@ -164,12 +167,12 @@ time. Skills and tools expand beneath the examples.
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The homepage headline fades and rises together on desktop and line by
-  line on phones. The summary and actions follow with shorter moves.
-  Study chapter headings and body text fade and rise from 30% to 60% inside
-  the study viewport. Progress follows the scroll in both directions.
-  Home statistics and selected home text reveal once in view. The CV
-  heading is static in print.
+- The three homepage headline lines have overlapping entrances on phones and
+  desktops. Home section titles ease in as the heading crosses
+  73% of the viewport height. Text moves within a stationary heading; the
+  grid, card titles and reading copy hold position. A home title stays fully
+  visible after its entrance. Study text follows scroll in both directions between
+  30% and 60% inside the study viewport. The printed CV heading stays static.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.
 - On phone widths, the study slides up 44 px over 360 ms. Browsers without

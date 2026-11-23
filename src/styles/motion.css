@@ -15,11 +15,6 @@
     --motion-intro-offset: 14px;
     --motion-study-offset: 44px;
   }
-
-  .masthead-line,
-  .masthead-line > span {
-    display: block;
-  }
 }
 
 @utility press-feedback {
@@ -68,54 +63,47 @@
     animation: page-intro var(--motion-panel) var(--motion-ease-out) both;
   }
 
-  .masthead-intro {
-    --masthead-ease: cubic-bezier(0, 0, 0.58, 1);
+  [data-home-entry][data-arrived] .home-line {
+    transition: opacity 620ms ease-out, translate 670ms cubic-bezier(.2, .65, .3, 1);
+    transition-delay: var(--line-delay, 0ms);
   }
 
-  .masthead-intro > h1 {
-    --motion-intro-opacity: 0.22;
-    --motion-intro-offset: 0.64em;
-    animation: page-intro 880ms var(--masthead-ease) 80ms both;
+  [data-home-entry][data-arrived="false"] .home-line {
+    opacity: .70;
+    translate: 0 .55em;
+    transition-delay: 0ms;
   }
 
-  .masthead-intro > :is(p, :where(.masthead-actions)) {
-    animation: page-intro 500ms var(--masthead-ease) both;
+  /* On first paint the observer may already have delivered the entry.
+     An explicit first frame also works when there was no painted transition start. */
+  h1[data-home-entry][data-arrived] .home-line {
+    transition: none;
   }
 
-  .masthead-intro > p {
-    --motion-intro-offset: 22px;
-    animation-delay: 310ms;
+  h1[data-arrived="true"] .home-line {
+    animation: masthead-arrive 740ms cubic-bezier(.2, .65, .3, 1) var(--line-delay, 0ms) backwards;
   }
 
-  .masthead-intro > .masthead-actions {
-    --motion-intro-offset: 12px;
-    animation-delay: 430ms;
+  @keyframes masthead-arrive {
+    from { opacity: .18; translate: 0 .72em; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .masthead-line:nth-child(2) { --line-delay: 100ms; }
+  .masthead-line:nth-child(3) { --line-delay: 235ms; }
+
+  .process-figure {
+    animation: process-appear 260ms ease-out;
+  }
+
+  @keyframes process-appear {
+    from { opacity: .72; }
   }
 
   @keyframes page-intro {
     from {
       opacity: var(--motion-intro-opacity, 0.6);
       translate: 0 var(--motion-intro-offset);
-    }
-  }
-
-  @media (max-width: 639px) {
-    .masthead-intro > h1 {
-      animation: none;
-    }
-
-    .masthead-line > span {
-      --motion-intro-opacity: 0.16;
-      --motion-intro-offset: 0.95em;
-      animation: page-intro 740ms var(--masthead-ease) 80ms both;
-    }
-
-    .masthead-line:nth-child(2) > span {
-      animation-delay: 190ms;
-    }
-
-    .masthead-line:nth-child(3) > span {
-      animation-delay: 315ms;
     }
   }
 

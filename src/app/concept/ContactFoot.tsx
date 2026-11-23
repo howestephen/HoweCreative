@@ -1,10 +1,8 @@
 import { useRef, useState, type FormEvent } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
 
 import { contact, profile, shared } from "../data/site-content.json";
-import { useScrollReveal } from "../lib/scroll-reveal";
 import {
   MAX_BRIEF_LENGTH,
   MAX_NAME_LENGTH,
@@ -17,13 +15,12 @@ import {
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputClasses =
-  "w-full border border-border bg-card px-4 py-3 text-sm text-foreground transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "w-full rounded-control border border-border bg-card px-4 py-3 text-sm text-foreground transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const labelClasses =
   "mb-2 block label-mono text-muted-foreground";
 const { form } = contact;
 
 export function ContactFoot() {
-  const headingReveal = useScrollReveal();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState("");
@@ -89,24 +86,21 @@ export function ContactFoot() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 border-t border-border bg-card/60">
-      <div className="mx-auto max-w-6xl px-6 pb-10 pt-20 md:pt-28">
-        <div className="grid gap-12 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <div className="mb-3 label-mono text-accent">
-              {contact.label}
-            </div>
-            <motion.h2 {...headingReveal} className="mb-6 text-4xl md:text-5xl">
-              {contact.headline}<span className="text-accent">{contact.headlinePunctuation}</span>
-            </motion.h2>
-            <motion.p {...headingReveal} className="mb-8 max-w-md text-base leading-relaxed text-muted-foreground">
+    <section id="contact" className="scroll-mt-20 bg-linen">
+      <div className="mx-auto max-w-6xl px-6 pb-8 pt-16 md:pt-20">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-5">
+          <div className="min-w-0 lg:col-span-2">
+            <h2 data-home-entry className="home-section-title mb-4">
+              <span className="home-line">{contact.headline}{contact.headlinePunctuation}</span>
+            </h2>
+            <p className="mb-6 max-w-md text-base leading-relaxed text-muted-foreground">
               {contact.introduction}
-            </motion.p>
+            </p>
 
             <div className="flex flex-col items-start gap-3">
               <a
                 href="/cv"
-                className="inline-flex min-h-11 items-center gap-2 border border-foreground/25 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control border border-foreground/25 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
               >
                 {contact.cvButton}
               </a>
@@ -130,9 +124,9 @@ export function ContactFoot() {
             </div>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             {status === "success" ? (
-              <div role="status" className="page-intro flex h-full flex-col justify-center border border-border bg-card p-8">
+              <div role="status" className="page-intro flex h-full flex-col justify-center rounded-panel border border-border bg-card p-8">
                 <div className="mb-2 label-mono text-accent">
                   {contact.success.heading}
                 </div>
@@ -211,7 +205,7 @@ export function ContactFoot() {
                   aria-hidden="true"
                 />
 
-                <div className="md:col-span-2">
+                <div className="max-[359px]:-mx-4 md:col-span-2">
                   <HCaptcha
                     ref={captchaRef}
                     sitekey={WEB3FORMS_HCAPTCHA_SITEKEY}
@@ -233,7 +227,7 @@ export function ContactFoot() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="press-feedback bg-accent px-8 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover disabled:opacity-50"
+                    className="press-feedback rounded-control bg-accent px-8 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover disabled:opacity-50"
                   >
                     {status === "sending" ? form.sending : form.submit}
                   </button>
