@@ -10,11 +10,7 @@ generated_from: conversation
 
 # Portfolio design system
 
-Hiring managers, studio leads and clients should be able to see a finished
-piece, understand Stephen's contribution, then explore how he made it. The
-homepage presents work in that order. Each study pairs decisions with their
-visual outcomes. Earlier work has its own historical archive, reached after
-the selected projects. The CV supports a separate reading and printing task.
+The page serves studio leads commissioning creative work, hiring managers evaluating a multidisciplinary role and clients deciding who can take a brief through production. The opening identifies the practice and the person. Selected work gives each visitor a fast route to a relevant deliverable. How I work shows a decision in enough detail to judge Stephen's contribution. Career history establishes responsibility and continuity, and Contact offers a direct enquiry. A visitor ready to act early can reach work, contact or the printable CV from the opening.
 
 ## Visual language
 
@@ -28,7 +24,7 @@ timing lives in `src/styles/motion.css`. Keep site wording in
 | Surfaces | Warm paper for the introduction, career history and study canvas. Ivory for selected work and reading panels. Linen gives process and contact their own bands. Dark ink anchors the result chapter. |
 | Accent | The brand red marks the headline phrase, disciplines on project cards, chapter numbers and career years. Resting arrows and disclosure icons indicate an action on touchscreens. Main homepage section headings accent one word. Study fact labels use red with ink values, and qualification dates use muted ink. |
 | Rhythm | The main sections use 72 to 112 px of responsive padding per edge. Keep a 24 px gutter between project cards and separate study chapters with 28 to 40 px. Hairline rules mark the work collection and separate list entries. |
-| Shape | Use the 10 px panel token for cards and chapter surfaces. Use the 5 px control token for buttons, fields and smaller media. A study banner and its facts share one outer silhouette. Full-screen viewers meet the screen edge squarely. |
+| Shape | Use the 10 px panel token for continuous reading surfaces. Selected work captions sit directly on the page under their images. Use the 5 px control token for buttons, fields and smaller media. A study banner and its facts share one outer silhouette. Full-screen viewers meet the screen edge squarely. |
 
 The site header, main sections, study title bar, lead media and supporting galleries use the shared page frame with a maximum content width of 1,104 px and 24 px gutters. Study prose and chapter panels have a separate maximum width of 960 px.
 
@@ -37,8 +33,8 @@ The site header, main sections, study title bar, lead media and supporting galle
 | Style | Use | Examples |
 | --- | --- | --- |
 | `action-primary` | Solid red for the leading action in a task | See selected work, send an enquiry, print the CV |
-| `action-secondary` | Ink outline for a supporting action | View CV, close a study or gallery |
-| `action-link` | Unboxed red text for a route or list action | Contact in the header, show earlier roles, earlier work archive, open all archive entries |
+| `action-secondary` | Ink outline for a supporting action | Close a study or gallery |
+| `action-link` | Unboxed red text for a route or list action | View CV beneath the masthead, Contact in the header, show earlier roles, earlier work archive, open all archive entries |
 
 Keep ordinary section navigation plain. Give action controls a 44 px minimum
 target and retain the two-pixel keyboard focus ring. Keep primary actions
@@ -68,13 +64,11 @@ form announces success and failure. Social profiles sit together in Contact.
 Brand black: dark grounds (cards, banners, image wells, the result block) use
 the foreground colour `#191714`, not a separate near-black.
 
-The homepage capabilities section pairs source material with the resulting film,
-published post or Figma prototype. A practice selector shows one example at a
-time. Film plates sit beside the edit, publishing assets share a row at their
-native proportions, and Figma boards stack at phone widths. Skills and tools
-expand beneath the examples.
+The masthead pairs the headline with a seeded drawing on a white paper mount. Its square canvas scales to the available width. The compact portrait below uses the same white edge with a slight opposing rotation. This treatment belongs to the personal introduction. Project imagery sits level so visitors can inspect it.
 
-The masthead drawing uses a square canvas beside the introduction, with a compact signature beside the actions on phones. The first three projects have full cards on phones and the remaining six use illustrated rows. The first project spans the tablet grid. A ruled archive link closes the collection. The process selector and explanation sit together beside the examples on desktop and above them at smaller widths.
+Selected work opens on Quiver. Desktop uses a large lead with two studies beside it, tablet uses a horizontal lead, and phones show three full studies before switching to six compact illustrated rows. Each entry names its disciplines at rest. Its cover shows the work itself. The ruled archive link closes the collection and leads to earlier projects.
+
+How I work is one ivory sheet on linen. Three illustrated decisions stay visible in reading order. Each pairs a short method with two annotated samples from the same project. A reader can open either sample, inspect both originals and return to the same place. Tools are named where they explain a decision. The CV carries the fuller inventory.
 
 Career history pairs a dated list of roles with a smaller education column on desktop. The career span sits under the heading and production figures appear beside the employer. Qualification titles and institutions are visible, with details available on expansion. On phones the employment list comes first. On phones the enquiry form follows the invitation, with CV and social links below. Study chapter numbers and titles share a line below desktop widths and use a 200 px side column above.
 
@@ -88,10 +82,10 @@ Career history pairs a dated list of roles with a smaller education column on de
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
 - The masthead lines start 0, 55 and 105 ms after first paint with 11 px of travel.
-  The introduction and actions follow at 125 and 135 ms with 8 and 5 px
-  of travel. Each settles over 650 ms. The availability marker stays still.
+  The drawing mount and work action follow at 80 and 135 ms. Each settles over
+  650 ms. The availability dot has no looping animation.
 - Section titles, project captions, career rows and the contact introduction
-  enter when they reach 73% of the viewport. Each keeps its reading position
+  enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position
   after settling. Study text follows scrolling in either direction as its top
   crosses from 70% to 40% of the study viewport. The printed CV stays static.
 - Reduced motion gives immediate disclosure, dialog and section navigation.

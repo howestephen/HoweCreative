@@ -2,23 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { videoRatio } from "./WorkIndex";
 import { imageRatio } from "./StudyStory";
-import { tileFit } from "../lib/responsive-image";
 import variants from "../data/image-variants.json";
-
-describe("how an image sits in a 16:9 tile", () => {
-  it("shows a square or landscape image whole", () => {
-    // 4:3 and square images are contained, never cropped.
-    expect(tileFit("/case-studies/uncx-video-system/lock-announcement-rise.poster.jpg")).toBe("object-contain");
-  });
-
-  it("fills the tile with an image already close to 16:9", () => {
-    expect(tileFit("/case-studies/uncx-video-system/ethcc-2025.poster.jpg")).toBe("object-cover");
-  });
-
-  it("falls back to filling the tile for an image of unknown size", () => {
-    expect(tileFit("/nowhere/unknown.webp")).toBe("object-cover");
-  });
-});
 
 describe("study images keep their own shape", () => {
   it("reads a square image as square and a wide one as wide", () => {

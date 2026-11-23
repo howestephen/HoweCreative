@@ -5,14 +5,14 @@ import { Plus } from "lucide-react";
 import { archive, gallery } from "../data/site-content.json";
 import { type ProjectMediaItem } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { Lightbox } from "../concept/WorkIndex";
+import { Lightbox } from "../components/Lightbox";
+import { usePageGallery } from "../lib/usePageGallery";
 import { ContactFoot } from "../concept/ContactFoot";
 import { posterUrl } from "../lib/responsive-image";
 import { imageRatio } from "../concept/StudyStory";
 import { usePageMeta } from "../lib/usePageMeta";
 import { navigationScrollBehavior } from "../lib/navigation-scroll";
 
-type Viewer = { title: string; images: ProjectMediaItem[]; index: number } | null;
 
 const eyebrow = "label-mono";
 
@@ -403,13 +403,7 @@ function Row({
 }
 
 export function Archive() {
-  const [viewer, setViewer] = useState<Viewer>(null);
-  // The thumbnail that opened the viewer, so focus returns to it on close.
-  const opener = useRef<HTMLElement | null>(null);
-  const open = useCallback((title: string, images: ProjectMediaItem[], index: number) => {
-    opener.current = document.activeElement as HTMLElement | null;
-    setViewer({ title, images, index });
-  }, []);
+  const { viewer, open, close, step } = usePageGallery();
 
   // Back and Forward (POP) restore the position the visitor left; only a fresh
   // visit starts at the top.
@@ -423,30 +417,6 @@ export function Archive() {
     description: archive.description,
     path: "/archive",
   });
-
-  // The viewer covers the page, so hold the page still behind it. iOS Safari
-  // ignores overflow on body alone, so the root element is locked as well.
-  const isOpen = viewer !== null;
-  useEffect(() => {
-    if (!isOpen) return;
-    const root = document.documentElement;
-    const previous = [root.style.overflow, document.body.style.overflow];
-    root.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    return () => {
-      [root.style.overflow, document.body.style.overflow] = previous;
-    };
-  }, [isOpen]);
-
-  const close = useCallback(() => {
-    setViewer(null);
-    opener.current?.focus();
-  }, []);
-  const step = useCallback(
-    (delta: number) =>
-      setViewer((v) => (v ? { ...v, index: (v.index + delta + v.images.length) % v.images.length } : v)),
-    [],
-  );
 
   // Open all / Close all: the label follows the rows, however they were opened.
   const entries = archive.entries as EarlierEntry[];

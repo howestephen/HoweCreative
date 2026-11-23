@@ -376,7 +376,9 @@ export function PlotterMark() {
       const container = containerRef.current;
       if (!canvas || !container) return;
 
-      const { width, height } = container.getBoundingClientRect();
+      // CSS can rotate the paper mount. Size the bitmap to the unrotated canvas.
+      const width = container.clientWidth;
+      const height = container.clientHeight;
       if (width === 0 || height === 0) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
@@ -470,7 +472,7 @@ export function PlotterMark() {
   const seedLabel = seed.toString(16).toUpperCase().padStart(6, "0");
 
   return (
-    <figure className="mx-auto w-full max-w-[22rem]">
+    <figure className="plotter-print">
       <div
         ref={containerRef}
         className="relative aspect-square w-full"
@@ -482,12 +484,12 @@ export function PlotterMark() {
           aria-label={`${home.plotter.imageLabel} ${seedLabel}`}
         />
       </div>
-      <figcaption className="flex items-center justify-center gap-2 meta-mono text-muted-foreground sm:justify-between sm:border-t sm:border-border">
-        <span className="sr-only sm:not-sr-only">{home.plotter.caption} {seedLabel}</span>
+      <figcaption className="plotter-caption flex items-center justify-between gap-2 border-t border-border text-muted-foreground">
+        <span className="plotter-seed meta-mono">{home.plotter.caption} {seedLabel}</span>
         <button
           type="button"
           onClick={() => setDrawing((prev) => nextDrawing(prev.family))}
-          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-foreground transition-colors hover:text-accent"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-accent"
           title={home.plotter.redrawTitle}
         >
           <RefreshCw className="h-3 w-3" />

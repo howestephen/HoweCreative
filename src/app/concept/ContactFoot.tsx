@@ -178,7 +178,7 @@ export function ContactFoot() {
                   aria-hidden="true"
                 />
 
-                <div className="max-[359px]:-mx-4 md:col-span-2">
+                <div className="max-[359px]:-mx-[16px] md:col-span-2">
                   <HCaptcha
                     ref={captchaRef}
                     sitekey={WEB3FORMS_HCAPTCHA_SITEKEY}
@@ -215,7 +215,7 @@ export function ContactFoot() {
             >
               {contact.cvButton}
             </a>
-            <div className="flex items-center gap-x-4 sm:gap-x-6">
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6">
               {[
                 { label: shared.linkedin, href: profile.linkedinUrl },
                 { label: shared.github, href: profile.githubUrl },

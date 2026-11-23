@@ -30,16 +30,19 @@ describe("WorkIndex", () => {
     renderAt("/");
     expect(cards()).toHaveLength(selectedProjects.length);
     expect(cards()[0]).toHaveTextContent("Quiver");
-    // Every card is the same size, and the studies fill whole rows of three.
-    for (const card of cards()) expect(card.closest("li")!.className).not.toMatch(/lg:col-span-[23]/);
-    expect(selectedProjects.length % 3).toBe(0);
+    expect(cards()[0].closest("li")).toHaveClass("lg:row-span-2");
     expect(portfolioProjects.some((p) => p.slug === "ai-portfolio-system")).toBe(false);
-    // Every card invites the reader in the same way and shows its whole teaser.
+    // A visitor can identify the work and disciplines before opening a study.
     expect(screen.queryByText("Read more")).not.toBeInTheDocument();
     expect(screen.queryByText("Watch the film")).not.toBeInTheDocument();
-    for (const card of cards()) {
-      const teaser = document.getElementById(card.getAttribute("aria-describedby")!)!;
-      expect(teaser.className).not.toMatch(/line-clamp/);
+    for (const project of selectedProjects) {
+      const card = screen.getByRole("button", { name: project.title });
+      const image = card.querySelector(".cover-image");
+      expect(image).toHaveAttribute("src", project.image);
+      expect(project.media?.some((item) => item.src === project.image.split("?")[0])).toBe(true);
+      expect(project.disciplines?.length).toBeGreaterThanOrEqual(2);
+      expect(project.disciplines?.length).toBeLessThanOrEqual(4);
+      project.disciplines?.forEach((value) => expect(card).toHaveTextContent(value));
     }
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
@@ -215,8 +218,8 @@ describe("WorkIndex", () => {
 
   it("gives each card a short accessible name with the teaser as its description", () => {
     renderAt("/");
-    expect(cards()[0]).toHaveAccessibleName("Quiver, Creative Direction, 2026");
-    expect(cards()[0]).toHaveAccessibleDescription(/Four client launch films/);
+    expect(cards()[0]).toHaveAccessibleName("Quiver");
+    expect(cards()[0]).toHaveAccessibleDescription(/Four launch films.+Art direction.+AI filmmaking.+Motion design/);
   });
 
   it("shows every written section of every study, in order", () => {

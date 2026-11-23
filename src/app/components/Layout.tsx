@@ -1,17 +1,9 @@
 import { MotionConfig } from "motion/react";
-import type { MouseEvent } from "react";
 import { Link, Outlet } from "react-router";
 import { navigation, profile } from "../data/site-content.json";
-import { navigationScrollBehavior, scrollToSection } from "../lib/navigation-scroll";
+import { jumpToSection, navigationScrollBehavior } from "../lib/navigation-scroll";
 
 export function Layout() {
-  const jumpTo = (event: MouseEvent<HTMLAnchorElement>, target: string) => {
-    const section = document.getElementById(target);
-    if (!section || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    scrollToSection(section);
-  };
-
   return (
     // reducedMotion="user" makes every motion/react animation respect the
     // OS-level prefers-reduced-motion setting (the plotter mark handles it
@@ -36,7 +28,7 @@ export function Layout() {
         {navigation.skipToMain}
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+      <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
         <div className="page-frame flex h-14 items-center justify-between gap-2 sm:gap-4">
           <Link
             to="/"
@@ -56,13 +48,13 @@ export function Layout() {
               <Link
                 key={item.target}
                 to={`/#${item.target}`}
-                onClick={(e) => jumpTo(e, item.target)}
+                onClick={(e) => jumpToSection(e, item.target)}
                 className={`min-h-11 items-center text-sm text-muted-foreground hover:text-accent ${item.target === "work" ? "inline-flex" : "hidden md:inline-flex"}`}
               >
                 {item.label}
               </Link>
             ))}
-            <Link to="/#contact" onClick={(e) => jumpTo(e, "contact")} className="action-link">
+            <Link to="/#contact" onClick={(e) => jumpToSection(e, "contact")} className="action-link">
               {navigation.contact}
             </Link>
           </nav>

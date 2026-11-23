@@ -1,54 +1,44 @@
-import { home } from "../data/site-content.json";
-import { scrollToSection } from "../lib/navigation-scroll";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { home, profile } from "../data/site-content.json";
+import { jumpToSection } from "../lib/navigation-scroll";
 import { PlotterMark } from "./PlotterMark";
 
-const { hero } = home;
-
 export function Masthead() {
+  const { headline } = home.hero;
   return (
-    <section id="top" className="page-frame scroll-mt-24 pb-9 pt-24 md:py-24 md:pt-32">
-      <div className="masthead-intro">
-        <div className="masthead-availability">
-          <span className="inline-flex items-center gap-2 label-mono text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            {hero.availability}
-          </span>
-        </div>
-
-        <h1 className="text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04] max-[359px]:text-[2.25rem]">
-          <span className="masthead-line"><span className="home-line">{hero.headline.firstLine}</span></span>{" "}
-          <span className="masthead-line"><span className="home-line">{hero.headline.secondLine}</span></span>{" "}
-          <span className="masthead-line text-accent">
-            <span className="home-line"><em className="italic">{hero.headline.accent}</em>{hero.headline.punctuation}</span>
-          </span>
-        </h1>
-
-        <p className="masthead-summary max-w-xl text-lg leading-relaxed text-muted-foreground">
-          {hero.introduction}
+    <section id="top" aria-labelledby="masthead-title" className="page-frame masthead-intro">
+      <p className="masthead-role label-mono">{profile.role}</p>
+      <h1 id="masthead-title">
+        <span className="masthead-line"><span className="home-line">{headline.firstLine}</span></span>{" "}
+        <span className="masthead-line"><span className="home-line">{headline.secondLine}</span></span>{" "}
+        <span className="masthead-line text-accent">
+          <span className="home-line"><em>{headline.accent}</em>{headline.punctuation}</span>
+        </span>
+      </h1>
+      <div className="masthead-actions">
+        <a href="#work" onClick={(event) => jumpToSection(event, "work")} className="action-primary">{home.work.heading}<ArrowDown size={16} aria-hidden /></a>
+        <p className="masthead-availability text-sm text-muted-foreground">
+          <span aria-hidden className="inline-block size-1.5 rounded-full bg-accent" />{" "}
+          {home.hero.availability}
+          <span className="masthead-location">{home.hero.location}</span>
         </p>
+      </div>
+      <div className="masthead-mark"><PlotterMark /></div>
+    </section>
+  );
+}
 
-        <div className="masthead-actions flex flex-wrap items-center gap-3">
-          <a
-            href="#work"
-            onClick={(e) => {
-              e.preventDefault();
-              const work = document.getElementById("work");
-              if (work) scrollToSection(work);
-            }}
-            className="action-primary"
-          >
-            {home.work.heading}
-          </a>
-          <a
-            href="/cv"
-            className="action-secondary"
-          >
-            {hero.cvButton}
-          </a>
-        </div>
-        <div className="masthead-mark">
-          <PlotterMark />
-        </div>
+export function ProfileIntroduction() {
+  const { introduction } = home;
+  return (
+    <section className="page-frame" aria-labelledby="profile-heading">
+      <div className="profile-introduction">
+        <img className="profile-print" src="/profile-photo.webp" width={800} height={947} alt="" />
+        <h2 id="profile-heading" data-home-entry className="profile-name text-[clamp(1.6rem,3vw,2.4rem)] leading-tight">
+          <span className="home-line">{introduction.heading}</span>
+        </h2>
+        <p className="profile-bio max-w-[56ch] leading-relaxed text-muted-foreground">{introduction.body}</p>
+        <a href="/cv" className="profile-cv action-link">{introduction.cvButton}<ArrowRight aria-hidden size={15} /></a>
       </div>
     </section>
   );

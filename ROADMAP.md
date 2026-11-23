@@ -130,25 +130,25 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   On phones, tapping to open an archive row scrolls its title below the
   fixed header. Reduce Motion aligns the title immediately.
   Phone scroll reveals start further into view and hold visible movement
-  through a quick flick. Home statistics reveal on scroll.
+  through a quick flick.
   The phone homepage now opens with a three-line title reveal, followed
-  by the supporting summary and actions.
+  by its work action and drawing.
   The homepage title now fades and rises on desktop and phones. Study
   headings and text fade and move further onto the screen, and reverse as
   the study scroll reverses.
   The preview copy pass covers the case studies and archive. Independent
   editorial review checked ownership, what shipped and which archive assets
-  are shown. The rest of the site uses the wording from before this pass.
+  are shown.
   Site copy is now collected in `src/app/data/site-content.json` for review
   and editing. The migration preserves the text shown in the preview.
   Removed unused draft profile copy and obsolete project and archive fields.
   The earlier work archive follows the selected projects. How I work introduces
   the process examples on a separate linen ground. Career history and Education follow the process examples.
   The lower homepage now shows working materials and outcomes from Quiver,
-  Solana Diary and UNCX App Prototyping. The detailed skills list expands on demand.
+  Solana Diary and UNCX App Prototyping. Each process image opens for inspection.
   Nine studies appear in Selected work. The three unlisted studies retain
   their copy, media and direct links for existing CVs.
-  The masthead coordinates headline, introduction and action entrances.
+  The masthead coordinates headline, drawing and action entrances.
   Controls follow the shared action hierarchy across the homepage, studies,
   archive and CV. Study chapters share the restrained card radius.
   Process images retain their own aspect ratios in layouts suited to each
@@ -168,6 +168,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - The new films have not been watched through on the site.
 
 - [x] Branch preview: responsive masthead drawing, mobile work list, process examples, career and contact alignment, and wider tablet study chapters. The study header and media use the homepage width. Career history pairs attributed role notes with expandable qualifications.
+
+- [x] Homepage hiring journey on the private branch. The redrawable print leads into a portrait introduction, nine evidence-led covers and three illustrated methods. Skills appear alongside the work. The CV leads with creative production and the enquiry reflects the same role focus. Original covers are held in the local media archive. The live release still awaits the copy review.
 
 ## Stephen
 

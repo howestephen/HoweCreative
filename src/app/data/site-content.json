@@ -26,14 +26,24 @@
   },
   "home": {
     "hero": {
-      "availability": "Open to roles & contracts - remote, UK",
       "headline": {
         "firstLine": "I turn complex",
         "secondLine": "briefs into",
         "accent": "creative work",
         "punctuation": "."
       },
-      "introduction": "Stephen Howe - Creative Technologist. I combine design, motion, 3D and AI-assisted development to explore ideas, build prototypes and bring them to life.",
+      "availability": "Open to roles & contracts",
+      "location": "Remote, UK"
+    },
+    "plotter": {
+      "imageLabel": "Generative line drawing, seed",
+      "caption": "Drawing",
+      "redrawTitle": "Draw a new structure",
+      "redraw": "Redraw"
+    },
+    "introduction": {
+      "heading": "I'm Stephen Howe.",
+      "body": "I work across art direction, motion, 3D and AI-assisted development. I make the films and prototypes people see, and build the tools that help teams produce them.",
       "cvButton": "View CV"
     },
     "work": {
@@ -42,12 +52,12 @@
     },
     "capabilities": {
       "heading": "How I work",
-      "detailsLabel": "Skills and tools",
       "examples": [
         {
           "project": "quiver",
           "label": "AI art direction",
-          "caption": "I set the point of impact before generating the shot. One frame shows the empty door and the other puts the arrow exactly where I wanted it.",
+          "title": "Direct the shot between two frames.",
+          "approach": "I wanted the arrow to hit one spot on the door. I set that position in the end frame, paired it with the empty door and used Wan 2.2 in ComfyUI to generate the movement between them.",
           "frames": [
             {
               "label": "Start frame",
@@ -56,22 +66,15 @@
             {
               "label": "End frame",
               "src": "/case-studies/quiver/plate-iron-door-arrow.webp"
-            },
-            {
-              "label": "Launch film",
-              "src": "/case-studies/quiver/basic-with-phone.mp4"
             }
           ]
         },
         {
           "project": "solana-diary",
           "label": "Creative tools",
-          "caption": "I designed the post templates and built the publishing workflow. I could review a story on my phone before it went out as a finished post.",
+          "title": "Automate the layout. Keep the editorial call.",
+          "approach": "I designed templates in Figma and wrote the code to fill them with live data. Each story came to my phone in Telegram so I could check the figures and decide what went out.",
           "frames": [
-            {
-              "label": "Post templates",
-              "src": "/case-studies/solana-diary/Figma Project Components.webp"
-            },
             {
               "label": "Editorial approval",
               "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp"
@@ -85,61 +88,20 @@
         {
           "project": "uncx-app-concepts",
           "label": "Prototyping",
-          "caption": "I mapped the steps for creating a presale, then connected the screens in Figma so the team could walk through the flow before development.",
+          "title": "Try the flow before committing to a build.",
+          "approach": "A written spec can hide a difficult step. I map the route in FigJam, then link screens in Figma so the team can try the flow and decide which ideas are worth building.",
           "frames": [
             {
-              "label": "Presale flow",
-              "src": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp"
+              "label": "Linked minting flow",
+              "src": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp"
             },
             {
-              "label": "Interface components",
-              "src": "/case-studies/uncx-app-concepts/launchpad-components.webp"
-            },
-            {
-              "label": "Linked Figma screens",
-              "src": "/case-studies/uncx-app-concepts/launchpad-prototypes.webp"
+              "label": "Token setup screen",
+              "src": "/case-studies/uncx-app-concepts/blueprint-desktop-token-basics.webp"
             }
           ]
         }
-      ],
-      "practices": [
-        {
-          "title": "Brand & product design",
-          "points": [
-            "UNCX: designed the 2022 rebrand; directed a studio on the 2024 update",
-            "Design systems with variable-driven Figma components",
-            "Wireframes and UI concepts for 10+ UNCX apps; 3-4 shipped",
-            "Interactive prototypes to evaluate ideas before development"
-          ],
-          "tools": "Figma · Prototyping · UI/UX"
-        },
-        {
-          "title": "3D, motion & art direction",
-          "points": [
-            "Quiver launch films from script and art direction to final edit",
-            "200+ videos at UNCX across launches, explainers and education",
-            "Reusable scene, camera, and material libraries",
-            "Experimentation with generative imagery, compositing and sound"
-          ],
-          "tools": "Cinema 4D · Redshift · After Effects"
-        },
-        {
-          "title": "Prototypes & creative tools",
-          "points": [
-            "Personal apps in development: Badger Club and Noticia Lingo",
-            "Product design and working builds using AI-assisted development",
-            "Solana Diary: designed posts from live data, approved by me before publishing",
-            "Reusable tools and automation that support the creative work"
-          ],
-          "tools": "Claude Code · Codex · Node.js"
-        }
       ]
-    },
-    "plotter": {
-      "imageLabel": "Generative line drawing, seed",
-      "caption": "Generative drawing / seed",
-      "redrawTitle": "Draw a new structure",
-      "redraw": "Redraw"
     },
     "experience": {
       "heading": "Career history",
@@ -218,7 +180,7 @@
   "contact": {
     "headline": "Let’s talk",
     "headlinePunctuation": ".",
-    "introduction": "Open to creative technologist, AI designer, and design engineer roles - permanent or contract, remote from the UK with EU and US-East overlap.",
+    "introduction": "I’m open to roles and freelance projects in AI art direction, multidisciplinary design and creative prototyping. I work remotely from the UK with EU and US East Coast overlap.",
     "cvButton": "View CV",
     "success": {
       "heading": "Message sent",
@@ -258,7 +220,7 @@
     "remote": "Remote: UK / EU / US-East",
     "availability": "Open to permanent & contract",
     "summaryHeading": "Professional Summary",
-    "summary": "Creative technologist with 20+ years connecting brand, 3D, motion, product design and front-end development. For the last five years I've been the sole designer at a multi-chain DeFi protocol, owning everything from company rebrands to shipped product UIs. I design and build systems rather than one-off artefacts: AI-assisted development workflows enforced by agent and Git hooks, automated testing and CI, generative video and audio production with local and cloud models, reusable 3D and motion template systems, and automated publishing with human approval.",
+    "summary": "Creative technologist with 20+ years in design and technology. I spent five years as the sole designer at UNCX Network, working across brand, product UI and more than 200 videos. For Quiver, I directed four launch films using locally generated footage. For Solana Diary, I designed the identity and built the publishing workflow, with editorial approval on my phone.",
     "projectsHeading": "Selected Projects",
     "skillsHeading": "Skills",
     "experienceHeading": "Experience",
@@ -371,12 +333,20 @@
     ],
     "skills": [
       {
-        "title": "AI-assisted development",
-        "body": "Claude Code, Codex, Cursor, OpenCode, agentic build workflows, Claude Code hooks (PreToolUse, PostToolUse, SessionStart, Stop), Git hooks (pre-commit, commit-msg, pre-push), multi-agent review and audit, CLAUDE.md and AGENTS.md rule systems, skills and subagents"
+        "title": "Creative production",
+        "body": "Art direction, brand identity, 3D, motion design, Cinema 4D, Redshift, X-Particles, After Effects, Premiere Pro, Photoshop, Illustrator, Ableton Live, Audition"
       },
       {
         "title": "Local and generative AI",
         "body": "LM Studio, Hermes and other local LLMs, ComfyUI (image, video and audio), Wan 2.2, ElevenLabs, AI music generation, automated publishing with human-in-the-loop approval, API integration"
+      },
+      {
+        "title": "Product and interaction design",
+        "body": "UI/UX, user flows, wireframing, rapid prototyping, Figma, FigJam, design systems, component libraries, developer handoff, Agile and Scrum"
+      },
+      {
+        "title": "AI-assisted development",
+        "body": "Claude Code, Codex, Cursor, OpenCode, agentic build workflows, Claude Code hooks (PreToolUse, PostToolUse, SessionStart, Stop), Git hooks (pre-commit, commit-msg, pre-push), multi-agent review and audit, CLAUDE.md and AGENTS.md rule systems, skills and subagents"
       },
       {
         "title": "Development",
@@ -385,14 +355,6 @@
       {
         "title": "Testing, data and CI",
         "body": "Vitest, Jest, Playwright, accessibility testing (axe), property-based and mutation testing, GitHub Actions, CircleCI, Supabase, PostgreSQL, row-level security, Google OAuth, Sentry"
-      },
-      {
-        "title": "Product and interaction design",
-        "body": "UI/UX, user flows, wireframing, rapid prototyping, Figma, FigJam, design systems, component libraries, developer handoff, Agile and Scrum"
-      },
-      {
-        "title": "Creative production",
-        "body": "Art direction, brand identity, 3D, motion design, Cinema 4D, Redshift, X-Particles, After Effects, Premiere Pro, Photoshop, Illustrator, Ableton Live, Audition"
       }
     ],
     "contacts": [
@@ -1305,7 +1267,12 @@
         "category": "Creative Direction",
         "year": "2026",
         "status": "Complete",
-        "shortDescription": "Four client launch films from a sparse brief - concept, art direction, generative experimentation and final edit.",
+        "shortDescription": "Four launch films built around a hooded archer, from the first script to the final cut.",
+        "disciplines": [
+          "Art direction",
+          "AI filmmaking",
+          "Motion design"
+        ],
         "fullDescription": "I made four launch films for Quiver, a separate team that partnered with UNCX. I took the work from an existing logo, product and rough ident reference through art direction, generated footage, motion design and final edit.",
         "tags": [
           "Art Direction",
@@ -1320,7 +1287,7 @@
           "AI Audio",
           "Production Scripting"
         ],
-        "image": "/case-studies/quiver/card.jpg",
+        "image": "/case-studies/quiver/banner-hall.webp?v=b649c3e2",
         "role": "Creative direction, script, AI imagery and footage, motion, edit and audio",
         "client": "Quiver, a UNCX partner",
         "overlaySections": [
@@ -1532,7 +1499,12 @@
         "category": "Launch Films",
         "year": "2025-2026",
         "status": "Complete",
-        "shortDescription": "A launchpad's whole video voice for a UNCX partner - concept, every script and every film, with later shorts built in code.",
+        "shortDescription": "Launch films, feature shorts and tutorials for a new memecoin launchpad.",
+        "disciplines": [
+          "Scriptwriting",
+          "Motion design",
+          "Remotion"
+        ],
         "fullDescription": "I developed the video concept, wrote the scripts and made the social films for Sapien, a memecoin launchpad and UNCX partner. The set included a promo, a launch film, feature shorts, tutorials and a later series of redesigned shorts.",
         "tags": [
           "Concept",
@@ -1543,7 +1515,7 @@
           "Remotion",
           "Claude"
         ],
-        "image": "/case-studies/sapien/card.webp?v=90ab8686",
+        "image": "/case-studies/sapien/promo-phones.webp?v=f98da9d5",
         "role": "Concept, scripts, motion design and edit",
         "client": "Sapien, a UNCX partner",
         "overlaySections": [
@@ -1684,7 +1656,12 @@
         "category": "Automated Publishing",
         "year": "2026",
         "status": "Archived",
-        "shortDescription": "Seven services that turned live Solana data and news into designed posts - every one approved from my phone before it hit X.",
+        "shortDescription": "A daily publishing system that turned live data into posts I could edit and approve from my phone.",
+        "disciplines": [
+          "Design systems",
+          "Data visualisation",
+          "Automation"
+        ],
         "fullDescription": "An automated media pipeline for Solana Diary, a UNCX partner project: seven services that turned live on-chain data and news into on-brand posts for X, each approved by me from Telegram before it published.",
         "tags": [
           "Automation",
@@ -1698,7 +1675,7 @@
           "Figma",
           "Grok"
         ],
-        "image": "/case-studies/solana-diary/card.webp?v=18d0802b",
+        "image": "/case-studies/solana-diary/Figma Project Screenshot.webp?v=f44f9015",
         "media": [
           {
             "type": "image",
@@ -2022,7 +1999,12 @@
         "category": "Brand System",
         "year": "2022-2026",
         "status": "Complete",
-        "shortDescription": "From Unicrypt to UNCX Network in stages - one visual system across 10+ product pages.",
+        "shortDescription": "A new identity for Unicrypt, carried through the UNCX website and its campaigns.",
+        "disciplines": [
+          "Brand identity",
+          "Studio direction",
+          "Web design"
+        ],
         "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing colours. I developed the glass and chrome look in-house through 2023 and 2024, then directed an external studio on the later design system. I finished the outstanding website, Academy and brand designs in-house.",
         "tags": [
           "Figma",
@@ -2035,7 +2017,7 @@
           "Web Design",
           "Art Direction"
         ],
-        "image": "/case-studies/uncx-rebrand/card.webp?v=41b88311",
+        "image": "/case-studies/uncx-rebrand/marketing/design-the-drop.webp?v=53dc54c1",
         "media": [
           {
             "type": "image",
@@ -2556,7 +2538,12 @@
         "category": "Media System",
         "year": "2023",
         "status": "Live",
-        "shortDescription": "The pipeline behind 200+ videos at UNCX - templated 3D and motion production at launch cadence.",
+        "shortDescription": "Reusable scenes and materials for 200+ UNCX launch videos, explainers and tutorials.",
+        "disciplines": [
+          "Cinema 4D",
+          "Redshift",
+          "After Effects"
+        ],
         "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates and a Redshift material library. I used it on launches, explainers, tutorials and partner work. A separate code-based version is in development.",
         "tags": [
           "Cinema 4D",
@@ -2567,7 +2554,8 @@
           "Motion System",
           "Brand Design"
         ],
-        "image": "/case-studies/uncx-video-system/card.webp?v=8a81f975",
+        "image": "/case-studies/uncx-video-system/lock-announcements-all-67.webp?v=005cfb3c",
+        "coverDetail": "/case-studies/uncx-video-system/artwork-lock-solana-2026.webp",
         "media": [
           {
             "type": "image",
@@ -2831,7 +2819,12 @@
         "category": "Platform System",
         "year": "2025",
         "status": "Complete",
-        "shortDescription": "An education platform's brand and design system, fed by the video pipeline.",
+        "shortDescription": "A DeFi learning site that brings articles, films and a glossary into one place.",
+        "disciplines": [
+          "Platform design",
+          "Figma",
+          "Editorial graphics"
+        ],
         "fullDescription": "I wrote the brief for UNCX's DeFi learning site, then designed pages and visuals using the identity and components from an external studio. The Academy brought articles, videos and a glossary together.",
         "tags": [
           "Figma",
@@ -2843,7 +2836,7 @@
           "Content Systems",
           "UI/UX"
         ],
-        "image": "/case-studies/uncx-academy/card.webp?v=7ff901a0",
+        "image": "/case-studies/uncx-academy/main-page-comparison.webp?v=51fcb8dd",
         "media": [
           {
             "type": "image",
@@ -3187,7 +3180,12 @@
         "category": "Product Concepting",
         "year": "2021-2026",
         "status": "Prototype work",
-        "shortDescription": "Product concepts and interactive prototypes at UNCX - helping the team decide what was worth building.",
+        "shortDescription": "Working prototypes that helped UNCX decide which product ideas to build.",
+        "disciplines": [
+          "User flows",
+          "Figma",
+          "Interaction design"
+        ],
         "fullDescription": "Five years of product concepts for UNCX Network: token minting, launchpads, Telegram bots and NFT tooling. Much of the value was deciding early whether a product was worth building at all.",
         "tags": [
           "Figma",
@@ -3197,7 +3195,7 @@
           "Wireframing",
           "Product"
         ],
-        "image": "/case-studies/uncx-app-concepts/card.webp?v=98e33535",
+        "image": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp?v=761f3b2a",
         "media": [
           {
             "type": "image",
@@ -3379,7 +3377,12 @@
         "category": "Music Video",
         "year": "2024",
         "status": "Complete",
-        "shortDescription": "Two music videos for a musician, made entirely from licensed stock footage - chosen, cut to the music and styled to the artist's brand.",
+        "shortDescription": "Two music videos cut from licensed stock, each with its own rhythm and palette.",
+        "disciplines": [
+          "Footage research",
+          "Editing",
+          "Colour grading"
+        ],
         "fullDescription": "I made two music videos for Tombland entirely from licensed stock footage. I chose the shots, gave each film its own palette and cut them to the tracks.",
         "tags": [
           "Music Video",
@@ -3388,7 +3391,7 @@
           "Video Editing",
           "Grading"
         ],
-        "image": "/case-studies/tombland/card.webp?v=fca11b98",
+        "image": "/case-studies/tombland/make-me-want-it-stones.webp?v=8856ebd7",
         "role": "Concept, footage selection, edit and styling",
         "client": "Tombland",
         "overlaySections": [
@@ -3497,7 +3500,12 @@
         "category": "Game Marketing",
         "year": "2018-2021",
         "status": "Released",
-        "shortDescription": "Release films and marketing packs for a suite of blackjack games - studio work from 2018 to 2021.",
+        "shortDescription": "Release films and marketing packs for a family of blackjack games.",
+        "disciplines": [
+          "Promotional films",
+          "Motion design",
+          "Marketing artwork"
+        ],
         "fullDescription": "Promotional films and marketing packs for the Switch Studios blackjack suite. The films open on the Microgaming ident they were released with.",
         "tags": [
           "Motion Design",
@@ -3505,7 +3513,7 @@
           "Marketing Packs",
           "Game Assets"
         ],
-        "image": "/case-studies/switch-studios/card.webp?v=0d377164",
+        "image": "/case-studies/switch-studios/european-devices.webp?v=75b84bf8",
         "role": "Promotional films, marketing packs and in-game logo placement",
         "client": "Switch Studios",
         "overlaySections": [

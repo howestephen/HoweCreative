@@ -32,13 +32,14 @@ describe("responsive images", () => {
   });
 
   it("keeps an image version on every retina candidate", () => {
-    const src = "/case-studies/uncx-rebrand/card.webp?v=7838be0d";
-    expect(imageVariants(src)?.w).toBe(1600);
-    expect(variantUrl(src, 960)).toBe("/case-studies/uncx-rebrand/thumbs/card-960.webp?v=7838be0d");
+    const src = "/case-studies/sapien/promo-phones.webp?v=7838be0d";
+    expect(imageVariants(src)?.w).toBe(1920);
+    expect(variantUrl(src, 960)).toBe("/case-studies/sapien/thumbs/promo-phones-960.webp?v=7838be0d");
     expect(srcSetFor(src)).toBe([
-      "/case-studies/uncx-rebrand/thumbs/card-480.webp?v=7838be0d 480w",
-      "/case-studies/uncx-rebrand/thumbs/card-960.webp?v=7838be0d 960w",
-      `${src} 1600w`,
+      "/case-studies/sapien/thumbs/promo-phones-480.webp?v=7838be0d 480w",
+      "/case-studies/sapien/thumbs/promo-phones-960.webp?v=7838be0d 960w",
+      "/case-studies/sapien/thumbs/promo-phones-1440.webp?v=7838be0d 1440w",
+      `${src} 1920w`,
     ].join(", "));
   });
 

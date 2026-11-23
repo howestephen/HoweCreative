@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Layout } from "./components/Layout";
 import { Capabilities } from "./concept/Capabilities";
 import { ContactFoot } from "./concept/ContactFoot";
-import { Masthead } from "./concept/Masthead";
+import { Masthead, ProfileIntroduction } from "./concept/Masthead";
 import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
 import { imageVariants } from "./lib/responsive-image";
@@ -82,7 +82,7 @@ describe("label styles (R1)", () => {
       expect(text, file).not.toMatch(/font-mono text-\[/);
     }
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getByText(/Open to roles/)).toHaveClass("label-mono");
+    expect(screen.getByText("Creative Technologist")).toHaveClass("label-mono");
     render(<Experience />);
     expect(screen.getByText(home.experience.roles[0].years)).toHaveClass("meta-mono");
   });
@@ -116,39 +116,55 @@ describe("tablet layout", () => {
     expect(document.body.textContent).not.toMatch(/Present/);
   });
 
-  it("keeps the name and section links in the header and the CV in the masthead", () => {
-    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, Component: Masthead }] }]);
+  it("pairs the portrait introduction with the CV and keeps the masthead focused on work", () => {
+    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: <><Masthead /><ProfileIntroduction /></> }] }]);
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: "Stephen Howe" })).toHaveAttribute("href", "/");
     expect(within(header).getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
     expect(within(header).queryByRole("link", { name: /CV/ })).toBeNull();
-    expect(screen.getByRole("link", { name: "View CV" })).toHaveAttribute("href", "/cv");
+    const intro = screen.getByRole("region", { name: home.introduction.heading });
+    expect(within(intro).getByRole("link", { name: "View CV" })).toHaveAttribute("href", "/cv");
+    const masthead = document.getElementById("top")!;
+    expect(masthead.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(masthead).queryByText(home.introduction.body)).toBeNull();
+    expect(within(masthead).getByRole("button", { name: /Redraw/ })).toBeVisible();
   });
 
   it("shows the process behind each practice using media from its named study", () => {
     render(<Capabilities />);
-    const panel = screen.getByRole("region", { name: "Quiver" });
     for (const example of home.capabilities.examples) {
-      const option = screen.getByRole("radio", { name: example.label });
-      fireEvent.click(option);
-      expect(option).toBeChecked();
+      const spread = screen.getByRole("article", { name: example.title });
       const project = portfolioProjects.find((item) => item.slug === example.project)!;
-      expect(panel).toHaveAccessibleName(project.title);
-      expect(within(panel).getByText(example.caption)).toBeVisible();
-      const figures = [...panel.querySelectorAll("figure")];
-      expect(figures).toHaveLength(3);
+      expect(within(spread).getByText(example.approach)).toBeVisible();
+      expect(within(spread).getByText(project.title)).toBeVisible();
+      const samples = within(spread).getAllByRole("img");
+      expect(samples).toHaveLength(2);
       example.frames.forEach((frame, index) => {
         const media = project.media?.find((item) => item.src === frame.src);
-        expect(media).toBeDefined();
-        const element = figures[index].querySelector(media?.type === "video" ? "video" : "img");
-        expect(element).toHaveAttribute("src", frame.src);
-        const dimensions = imageVariants(media!.poster ?? media!.src)!;
-        expect(element).toHaveAttribute("width", String(dimensions.w));
-        expect(element).toHaveAttribute("height", String(dimensions.h));
-        expect(figures[index]).toHaveTextContent(frame.label);
+        expect(samples[index]).toHaveAccessibleName(media?.alt);
+        expect(samples[index]).toHaveAttribute("src", frame.src);
+        const dimensions = imageVariants(frame.src)!;
+        expect(samples[index]).toHaveAttribute("width", String(dimensions.w));
+        expect(samples[index]).toHaveAttribute("height", String(dimensions.h));
+        expect(within(spread).getByText(frame.label)).toBeVisible();
       });
-      expect(panel.querySelector("video") !== null).toBe(example.project === "quiver");
     }
+  });
+
+  it("opens the process evidence in place and returns focus to the chosen example", () => {
+    render(<Capabilities />);
+    const first = home.capabilities.examples[0];
+    const opener = screen.getByRole("button", { name: `View larger: ${first.frames[1].label}` });
+    fireEvent.click(opener);
+    const viewer = screen.getByRole("dialog", { name: "Quiver gallery" });
+    expect(within(viewer).getByRole("img")).toHaveAttribute("src", first.frames[1].src);
+    expect(document.documentElement.style.overflow).toBe("hidden");
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+    expect(within(viewer).getByRole("img")).toHaveAttribute("src", first.frames[0].src);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(opener).toHaveFocus();
+    expect(document.documentElement.style.overflow).not.toBe("hidden");
   });
 
   it("leads the two-column tablet collection with Quiver", () => {
@@ -162,17 +178,6 @@ describe("tablet layout", () => {
 });
 
 describe("refinements", () => {
-  it("keeps the detailed capabilities and tools available on demand", () => {
-    render(<Capabilities />);
-    const detail = screen.getByText(home.capabilities.detailsLabel).closest("details")!;
-    expect(detail.open).toBe(false);
-    fireEvent.click(detail.querySelector("summary")!);
-    expect(detail.open).toBe(true);
-    for (const practice of home.capabilities.practices) {
-      expect(within(detail).getByText(practice.tools)).toBeVisible();
-    }
-  });
-
   it("places the earlier work archive after the selected studies", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
     const studies = screen.getByRole("list");
@@ -190,13 +195,13 @@ describe("refinements", () => {
 
   it("R4: balances h1 and h2 and keeps the place name on one line", () => {
     expect(THEME).toMatch(/h1,\s*h2\s*\{\s*text-wrap:\s*balance;/);
-    renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getByText(/Open to roles/).textContent).toContain("remote, UK");
+    render(<Masthead />);
+    expect(screen.getByText(/Open to roles/).textContent).toContain("Remote, UK");
   });
 
-  it("keeps social links together in Contact and the masthead focused on work and CV", () => {
+  it("keeps social links together in Contact and the masthead focused on work", () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["#work", "/cv"]);
+    expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["#work"]);
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
     const links = ["LinkedIn", "GitHub", "Dribbble"].map(
@@ -204,7 +209,7 @@ describe("refinements", () => {
     );
     const parent = links[0]!.parentElement!;
     for (const link of links) expect(link.parentElement).toBe(parent);
-    expect(parent.className).not.toMatch(has("flex-wrap"));
+    expect(parent.className).toMatch(has("flex-wrap"));
     // 24px gaps overflow a 320px phone; 16px fits.
     expect(parent.className).toMatch(has("gap-x-4"));
     expect(parent.className).toMatch(has("sm:gap-x-6"));
@@ -216,7 +221,7 @@ describe("refinements", () => {
       renderRoutes(`/?study=${project.slug}`, [{ path: "/", Component: WorkIndex }]);
       const dialog = screen.getByRole("dialog", { name: project.title });
       const header =
-        project.media?.[0]?.type === "video" ? dialog.querySelector("video")! : screen.getByTestId("study-banner");
+        project.media?.[0]?.type === "video" ? dialog.querySelector("video")! : screen.getByTestId("study-banner").querySelector<HTMLElement>("[data-cover]")!;
       expect(header.className, project.slug).toMatch(has("aspect-video"));
       expect(header.className, project.slug).toMatch(has("w-full"));
       const facts = within(dialog).getByTestId("study-facts");

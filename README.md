@@ -6,7 +6,7 @@ updated: 2026-11-23
 
 # Howe Creative - Portfolio v2.0
 
-Stephen Howe’s production portfolio for Creative Technologist, AI Designer, and Design Engineer roles. The active experience is a light-first editorial system that foregrounds creative problem-solving, prototypes and delivered work, with systems and automation as supporting strengths. Personal apps in development are identified separately from employer and client work.
+Stephen Howe’s portfolio for AI art direction, creative prototyping and multidisciplinary design roles and commissions. The site pairs finished work with evidence of the production decisions behind it.
 
 ## Stack
 
@@ -20,10 +20,10 @@ Stephen Howe’s production portfolio for Creative Technologist, AI Designer, an
 
 ## Active experience
 
-- `Masthead` - positioning, proof metrics, primary actions, and generative plotter mark
-- `WorkIndex` - twelve outcome-first case studies as an equal card grid; each opens in an overlay addressable as `/?study=<slug>`
-- `Capabilities` - role and service fit
-- `Method` - working principles and full 2005-present career history
+- `Masthead` and `ProfileIntroduction` pair the creative headline and interactive drawing with a short portrait introduction and CV link.
+- `WorkIndex` shows nine selected studies with individual covers and discipline credits. Each opens at `/?study=<slug>`. Three unlisted studies remain accessible by direct link.
+- `Capabilities` presents three working methods with paired, inspectable examples.
+- `Experience` groups roles with their outcomes and qualifications.
 - `ContactFoot` - contact form and conversion links
 - `/cv` - standalone printable CV, loaded as a separate route chunk
 

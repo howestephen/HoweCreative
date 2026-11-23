@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { Layout } from "./components/Layout";
 import { ContactFoot } from "./concept/ContactFoot";
-import { Masthead } from "./concept/Masthead";
+import { Masthead, ProfileIntroduction } from "./concept/Masthead";
 import { WorkIndex } from "./concept/WorkIndex";
 import { CV } from "./pages/CV";
 import { Experience } from "./concept/Experience";
@@ -53,6 +53,7 @@ describe("tap targets on phones (WP-4)", () => {
         element: (
           <>
             <Masthead />
+            <ProfileIntroduction />
             <WorkIndex />
             <Experience />
           </>

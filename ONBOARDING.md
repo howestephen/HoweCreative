@@ -75,19 +75,9 @@ use the server-only variable in client mode.
 | `npm run ci:main` | Same as `ci:pr` (CircleCI on main) |
 | `npm test` | Run Vitest tests |
 
-## Active Content Areas
+## Active content areas
 
-- Solana Diary
-- Noticia Lingo
-- Badger Club
-- UNCX Video & 3D System
-- UNCX Rebrand
-- UNCX Academy
-- UNCX Unified Menu
-- UNCX App Prototyping
-- Sapien
-- Tombland
-- Switch Studios Blackjack
+Selected work features Quiver, Sapien, Solana Diary, UNCX Video & 3D System, UNCX Rebrand, UNCX Academy, UNCX App Prototyping, Tombland and Switch Studios Blackjack. Noticia Lingo, Badger Club and the UNCX Unified Menu remain available by direct study link. Earlier work has its own archive. The homepage and study presentation rules live in DESIGN.md.
 
 ## Notes
 

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
-import { createPortal } from "react-dom";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Lightbox } from "../components/Lightbox";
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { Dialog } from "@base-ui/react/dialog";
 import useEmblaCarousel from "embla-carousel-react";
+import { StudyCard, StudyCover } from "./StudyCard";
 import { factCell, tagChip, type FactWidth } from "./study-styles";
 import { imageRatio, StudyChapters, storyImages } from "./StudyStory";
 
@@ -16,7 +17,7 @@ import {
 } from "../data/portfolio";
 import { gallery, home, profile, study } from "../data/site-content.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { imageVariants, posterUrl, tileFit } from "../lib/responsive-image";
+import { imageVariants, posterUrl } from "../lib/responsive-image";
 import { usePageMeta } from "../lib/usePageMeta";
 
 const { work } = home;
@@ -181,7 +182,7 @@ function StudyDetail({
   return (
     <div className="min-w-0">
       {/* One full-width 16:9 header for every study: the featured film where
-          there is one, otherwise the card's key image on its own dark ground.
+          there is one, otherwise the artwork from the project index.
           The facts sit directly under it, as its caption. */}
       <div>
         {featured ? (
@@ -195,7 +196,9 @@ function StudyDetail({
             className="block aspect-video w-full rounded-t-panel border border-border bg-black"
           />
         ) : (
-          project.image && <StudyBanner src={project.image} />
+          <div data-testid="study-banner" className="overflow-hidden rounded-t-panel border border-border">
+            <StudyCover project={project} />
+          </div>
         )}
         <dl data-testid="study-facts" className="grid grid-cols-2 min-[24rem]:grid-cols-[minmax(0,1fr)_auto_minmax(min-content,.75fr)] md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_auto_auto] rounded-b-panel border-x border-b border-border bg-card">
           {facts.map(([term, value, width]) => (
@@ -278,347 +281,8 @@ function StudyDetail({
 
 type LightboxState = { slug: string; index: number } | null;
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
-
-/** Keep Tab and Shift+Tab cycling inside `container`. */
-function trapTab(e: KeyboardEvent, container: HTMLElement | null) {
-  if (e.key !== "Tab" || !container) return;
-  const focusable = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE));
-  if (focusable.length === 0) return;
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  const active = document.activeElement;
-  if (e.shiftKey && (active === first || !container.contains(active))) {
-    e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && (active === last || !container.contains(active))) {
-    e.preventDefault();
-    first.focus();
-  }
-}
-
-const MAX_ZOOM = 4;
-
-/** An image the viewer can pinch to zoom (up to 4x), pan while zoomed and
- *  double-tap to toggle, using a CSS transform instead of page zoom. */
-function ZoomableImage({ src, alt, onBackdrop }: { src: string; alt: string; onBackdrop: () => void }) {
-  const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const pinch = useRef<{ distance: number; scale: number } | null>(null);
-  const lastTap = useRef(0);
-
-  // iOS Safari fires its own gesture events for pinch; cancel them so the page
-  // never zooms while the viewer is open.
-  useEffect(() => {
-    const block = (e: Event) => e.preventDefault();
-    document.addEventListener("gesturestart", block);
-    document.addEventListener("gesturechange", block);
-    return () => {
-      document.removeEventListener("gesturestart", block);
-      document.removeEventListener("gesturechange", block);
-    };
-  }, []);
-
-  const distance = () => {
-    const [a, b] = [...pointers.current.values()];
-    return Math.hypot(a.x - b.x, a.y - b.y);
-  };
-
-  return (
-    <ImageWithFallback
-      src={src}
-      alt={alt}
-      draggable={false}
-      zoom={view.scale}
-      style={{
-        transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
-        touchAction: "none",
-      }}
-      // The image fills the padded stage and letterboxes inside it, so its
-      // box never depends on which responsive copy has loaded.
-      className="h-full w-full select-none object-contain"
-      onClick={(e) => {
-        // A click on the letterbox beside the picture still closes the viewer.
-        const img = e.currentTarget;
-        if (view.scale !== 1 || !img.naturalWidth) return;
-        const box = img.getBoundingClientRect();
-        const scale = Math.min(box.width / img.naturalWidth, box.height / img.naturalHeight);
-        const w = img.naturalWidth * scale;
-        const h = img.naturalHeight * scale;
-        const x = e.clientX - box.left - (box.width - w) / 2;
-        const y = e.clientY - box.top - (box.height - h) / 2;
-        if (x < 0 || y < 0 || x > w || y > h) onBackdrop();
-      }}
-      onPointerDown={(e) => {
-        e.currentTarget.setPointerCapture?.(e.pointerId);
-        pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (pointers.current.size === 2) pinch.current = { distance: distance(), scale: view.scale };
-      }}
-      onPointerMove={(e) => {
-        const previous = pointers.current.get(e.pointerId);
-        if (!previous) return;
-        pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (pointers.current.size === 2 && pinch.current) {
-          const scale = Math.min(MAX_ZOOM, Math.max(1, (pinch.current.scale * distance()) / pinch.current.distance));
-          setView((v) => (scale === 1 ? { scale: 1, x: 0, y: 0 } : { ...v, scale }));
-        } else if (pointers.current.size === 1 && view.scale > 1) {
-          setView((v) => ({ ...v, x: v.x + e.clientX - previous.x, y: v.y + e.clientY - previous.y }));
-        }
-      }}
-      onPointerUp={(e) => {
-        pointers.current.delete(e.pointerId);
-        if (pointers.current.size < 2) pinch.current = null;
-        if (e.pointerType === "touch" && pointers.current.size === 0) {
-          const now = Date.now();
-          if (now - lastTap.current < 300) setView((v) => (v.scale > 1 ? { scale: 1, x: 0, y: 0 } : { scale: 2.5, x: 0, y: 0 }));
-          lastTap.current = now;
-        }
-      }}
-      onPointerCancel={(e) => {
-        pointers.current.delete(e.pointerId);
-        pinch.current = null;
-      }}
-    />
-  );
-}
-
-/** Full-screen image viewer for a titled set of images. Shared by the study
- *  overlay and the archive page. */
-export function Lightbox({
-  title,
-  images,
-  index,
-  onClose,
-  onStep,
-  container,
-}: {
-  title: string;
-  images: ProjectMediaItem[];
-  index: number;
-  onClose: () => void;
-  onStep: (delta: number) => void;
-  /** Where to portal the viewer. A study's lightbox renders inside the study
-   *  dialog, so the dialog's focus trap and outside-press handling treat it
-   *  as part of the study; elsewhere it goes to <body>. */
-  container?: HTMLElement | null;
-}) {
-  const current = images[index];
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        // Closing the viewer can re-enable the study's Escape handler before
-        // this same event reaches it. Consume the key on the top layer.
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        onClose();
-        return;
-      }
-      if (e.key === "ArrowRight") onStep(1);
-      if (e.key === "ArrowLeft") onStep(-1);
-      // The study overlay stays mounted underneath; keep focus up here.
-      trapTab(e, containerRef.current);
-    };
-    // Scroll locking belongs to whatever opened the lightbox (the study
-    // overlay or the archive page), so the lightbox never touches it.
-    // Capture phase: the study dialog underneath consumes Escape on its way
-    // up, so the lightbox has to hear it first.
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [onClose, onStep]);
-
-  if (!current) return null;
-
-  // Rendered through a portal to <body> so it escapes the `main` element's
-  // stacking context (z-10). Nested inside main, even z-[200] sat below the
-  // fixed site header (z-50), which hid the close button under the menu.
-  return createPortal(
-    <div
-      ref={containerRef}
-      // The browser's own pinch-zoom is disabled here: zooming the whole page
-      // over a full-screen image exhausted memory on iPhones and crashed the
-      // tab. ZoomableImage handles pinch and pan on the image alone.
-      style={{ touchAction: "none" }}
-      className="gallery-entrance fixed inset-0 z-[200] bg-background"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${title} ${gallery.label}`}
-    >
-      {/* Full-viewport centering box with padding that reserves room for the
-          floating controls: because this box has a definite height (inset-0),
-          `max-h-full` on the image resolves correctly and nothing is clipped.
-          Clicking the empty area closes. */}
-      <div
-        className="gallery-stage absolute inset-0 flex items-center justify-center px-4 py-16 sm:px-20"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) onClose();
-        }}
-      >
-        <ZoomableImage
-          key={current.src}
-          src={current.src}
-          alt={current.alt ?? title}
-          onBackdrop={onClose}
-        />
-      </div>
-
-      {/* Controls float above the image and never affect its layout. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-3 sm:p-4">
-        <span className="pointer-events-auto bg-background/80 px-2.5 py-1.5 meta-mono text-muted-foreground">
-          {title} / {index + 1} {gallery.of} {images.length}
-        </span>
-        <button
-          type="button"
-          onClick={onClose}
-          autoFocus
-          className="action-secondary pointer-events-auto shrink-0"
-        >
-          <X className="h-4 w-4" />
-          {gallery.close}
-        </button>
-      </div>
-
-      {images.length > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={() => onStep(-1)}
-            aria-label={gallery.previous}
-            className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-control border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:left-4"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onStep(1)}
-            aria-label={gallery.next}
-            className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-control border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:right-4"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-        </>
-      )}
-
-      {current.alt && (
-        <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent px-5 pb-4 pt-8 text-center text-sm text-muted-foreground">
-          {current.alt}
-        </p>
-      )}
-    </div>,
-    container ?? document.body,
-  );
-}
-
 function indexLabel(index: number) {
   return String(index + 1).padStart(2, "0");
-}
-
-/** Card image, served at the size each screen needs (see ResponsiveImage).
- *  Projects without an image get a quiet typographic panel so the grid
- *  rhythm holds. */
-function CardImage({ project }: { project: PortfolioProject }) {
-  if (!project.image) {
-    return (
-      <div className="flex h-full w-full items-end bg-neutral-900 p-4">
-        <span className="label-mono text-neutral-400">
-          {project.category}
-        </span>
-      </div>
-    );
-  }
-  return (
-    <ImageWithFallback
-      src={project.image}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      // Card art is a logo or key image on its own dark ground, so it is
-      // contained and never cropped.
-      className="study-card-art h-full w-full object-contain"
-    />
-  );
-}
-
-function StudyCard({
-  project,
-  spanTablet = false,
-  onOpen,
-  cardRef,
-}: {
-  project: PortfolioProject;
-  spanTablet?: boolean;
-  onOpen: () => void;
-  cardRef: (el: HTMLButtonElement | null) => void;
-}) {
-  return (
-    <li className={spanTablet ? "sm:col-span-2 lg:col-span-1" : undefined}>
-      <button
-        ref={cardRef}
-        type="button"
-        onClick={onOpen}
-        aria-haspopup="dialog"
-        // A short name for screen readers instead of the whole card's text;
-        // the teaser stays available as its description.
-        aria-label={`${project.title}, ${project.category}, ${project.year}`}
-        aria-describedby={`card-${project.slug}-teaser`}
-        className={
-          spanTablet
-            ? // Side by side while it spans two tablet columns, then stacked
-              // like the rest on desktop.
-              "study-card press-feedback group flex overflow-hidden rounded-panel h-full w-full flex-col border border-border bg-card text-left hover:border-accent sm:grid sm:grid-cols-5 lg:flex"
-            : // Every card is the same size: image above text.
-              "study-card press-feedback group flex overflow-hidden rounded-panel h-full w-full flex-col border border-border bg-card text-left hover:border-accent"
-        }
-      >
-        <div
-          className={
-            // The card art is shown whole at its own 16:10 at every width,
-            // so the UNCX mark stays in its bottom-left corner.
-            `aspect-[16/10] w-full overflow-hidden bg-foreground${spanTablet ? " sm:col-span-3 sm:self-center lg:self-auto" : ""}`
-          }
-        >
-          <CardImage project={project} />
-        </div>
-
-        <div
-          data-home-entry
-          className={`entry-detail flex min-w-0 flex-1 flex-col gap-1 px-4 py-3 sm:gap-2 sm:p-5${spanTablet ? " sm:col-span-2 sm:justify-center lg:justify-start" : ""}`}
-        >
-          <div className="flex items-baseline justify-between gap-3 meta-mono">
-            <span className="min-w-0 truncate text-accent">
-              {project.category}
-            </span>
-            <span className="shrink-0 text-muted-foreground">{project.year}</span>
-          </div>
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="text-xl leading-snug text-foreground">
-              {project.title}
-            </h3>
-            <ArrowUpRight aria-hidden="true" className="study-card-arrow size-4 shrink-0 self-center text-accent" />
-          </div>
-          <p id={`card-${project.slug}-teaser`} className="text-sm leading-snug text-muted-foreground sm:leading-relaxed">
-            {project.shortDescription}
-          </p>
-        </div>
-      </button>
-    </li>
-  );
-}
-
-/** Lead image of a study without a film. When its size is known the banner
- * takes the image's own ratio, capped at the old banner height and centred,
- * so marks drawn into a corner of the art stay in the banner's corner. */
-function StudyBanner({ src }: { src: string }) {
-  return (
-    <div
-      data-testid="study-banner"
-      className="aspect-video w-full overflow-hidden rounded-t-panel border border-border bg-foreground"
-    >
-      <ImageWithFallback src={src} alt="" decoding="async" className={`h-full w-full ${tileFit(src)}`} />
-    </div>
-  );
 }
 
 /** A study opens in a base-ui Dialog: it traps focus, locks the page behind
@@ -801,14 +465,14 @@ export function WorkIndex() {
 
   return (
     <section id="work" className="scroll-mt-14 border-y border-border bg-card">
-      <div className="page-frame pt-12 pb-9 sm:pt-16 sm:pb-12">
-        <HomeSectionTitle title={work.heading} className="mb-8 md:mb-10" />
-        <ol className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="page-frame section-space">
+        <HomeSectionTitle title={work.heading} className="mb-7 sm:mb-10" />
+        <ol className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
           {selectedProjects.map((project, index) => (
             <StudyCard
               key={project.slug}
               project={project}
-              spanTablet={index === 0}
+              lead={index === 0}
               onOpen={() => openStudy(project.slug)}
               cardRef={(el) => {
                 cardRefs.current[project.slug] = el;
@@ -816,8 +480,8 @@ export function WorkIndex() {
             />
           ))}
         </ol>
-        <Link to="/archive" className="action-link mt-6 w-full justify-between border-y border-border py-4 md:mt-8">
-          {work.archiveButton} <ArrowUpRight aria-hidden="true" className="size-4" />
+        <Link to="/archive" className="action-link mt-8 w-full justify-between border-y border-border py-4 sm:mt-12">
+          {work.archiveButton} <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>
 

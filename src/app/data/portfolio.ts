@@ -19,6 +19,10 @@ export type ProjectMediaItem = {
 
 export type PortfolioProject = {
   unlisted?: boolean;
+  /** The few disciplines that identify a piece in the work index. */
+  disciplines?: string[];
+  /** Optional detail paired with the overview on the cover. */
+  coverDetail?: string;
   slug: string;
   title: string;
   category: string;
