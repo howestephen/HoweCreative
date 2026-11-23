@@ -421,7 +421,7 @@ export function Archive() {
   usePageMeta({
     title: "Work archive - Stephen Howe",
     description:
-      "Earlier work by Stephen Howe from 2005 to 2024: brand stages, films, print, hospitality and the early web, with original credits.",
+      "Earlier work by Stephen Howe from 2005 to 2024, including university films, brand identities, training films, event print and websites.",
     path: "/archive",
   });
 
@@ -510,11 +510,12 @@ export function Archive() {
             Earlier work
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Brand stages, films, print, hospitality and the early web, from before the{" "}
+            Films, identities, print and websites from 2005 to 2024, from university
+            projects to freelance and in-house work. For recent projects, see the{" "}
             <Link to="/#work" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent">
               current case studies
             </Link>
-            . Open a project to see its work and credits.
+            .
           </p>
         </div>
         <div className="mt-10 flex items-baseline justify-between gap-4 border-b border-border pb-3">

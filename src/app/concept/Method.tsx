@@ -8,18 +8,18 @@ import { CAREER_START, yearsSince } from "../lib/tenure";
 const PRINCIPLES = [
   {
     index: "01",
-    title: "Explore, then make",
-    body: "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth taking further.",
+    title: "Make the idea testable",
+    body: "I start with what the work needs to achieve. Then I give the team something to react to, whether that's a visual treatment, a prototype or a first edit.",
   },
   {
     index: "02",
-    title: "Trade-offs are the design",
-    body: "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and where senior work earns its keep.",
+    title: "Make decisions early",
+    body: "I surface trade-offs while there's still time to act on them. That could mean testing a shot before production or prototyping a feature before the team commits to a build.",
   },
   {
     index: "03",
-    title: "Tools serve the idea",
-    body: "I build templates, tools and automation where they make the work easier to produce. Creative direction, judgement and approval stay with me.",
+    title: "Make it easy to carry on",
+    body: "I leave teams with files they can pick up, whether that's a Figma library, an After Effects template or a working prototype with a clear handover.",
   },
 ] as const;
 
@@ -27,17 +27,17 @@ const EXPERIENCE = [
   {
     years: "2021-26",
     role: "Lead Designer, UNCX Network",
-    note: "Sole designer at a multi-chain DeFi protocol - brand to product.",
+    note: "Led brand, product design and motion in-house, from the rebrand to shipped interfaces and launch films.",
   },
   {
     years: "2018-21",
     role: "Designer, Switch Studios",
-    note: "30 HTML5 casino games shipped; embedded in the dev team.",
+    note: "Worked inside the development team on design and production for 30 released HTML5 games.",
   },
   {
     years: "2016-18",
     role: "Designer & Animator, howecreative.co.uk",
-    note: "Freelance video, animation, and web for international clients.",
+    note: "Produced films, motion graphics and websites for international clients.",
   },
   {
     years: "2014-16",
@@ -47,17 +47,17 @@ const EXPERIENCE = [
   {
     years: "2012-16",
     role: "Web & Social Media Manager, Burger Theory",
-    note: "Website, social media, and event staffing for a street-food startup, from day one.",
+    note: "Managed the website and social channels and supported events from the business's early pop-ups.",
   },
   {
     years: "2011-12",
     role: "Venue & Promotions Manager, Hot Biscuit",
-    note: "Events, marketing, design and venue management for three popular Brighton music venues.",
+    note: "Ran events, promotion and design across three Brighton music venues.",
   },
   {
     years: "2009-11",
     role: "Brand Manager, 412 Promotions",
-    note: "Website designer and contribution editor, retail and brand manager.",
+    note: "Managed the brand and shop, designed for the web and edited contributions to the publication.",
   },
   {
     years: "2008-09",
@@ -91,7 +91,7 @@ const QUALIFICATIONS = [
     institution: "Tech Educators, 12 weeks intensive",
     year: "2024",
     detail:
-      "A twelve-week intensive covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills daily to ship production software alongside my design work.",
+      "A 12-week course in full-stack development with React, Next.js, Node.js, PostgreSQL and Supabase. I now use those skills to build and test working products alongside my design work.",
   },
 ] as const;
 
@@ -106,9 +106,6 @@ export function Method() {
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <div className="mb-12 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">How I work</motion.h2>
-          <span className="label-mono text-muted-foreground">
-            the short version
-          </span>
         </div>
 
         <div className="grid gap-10 md:grid-cols-3">
@@ -172,9 +169,6 @@ export function Method() {
         <div id="education" className="mt-20 scroll-mt-24 border-t border-border pt-14">
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <h2 className="text-3xl md:text-4xl">Education &amp; recognition</h2>
-            <span className="label-mono text-muted-foreground">
-              degree · bootcamp · certifications
-            </span>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">

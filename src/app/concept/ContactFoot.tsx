@@ -96,11 +96,12 @@ export function ContactFoot() {
               Contact
             </div>
             <motion.h2 {...headingReveal} className="mb-6 text-4xl md:text-5xl">
-              Let&rsquo;s talk<span className="text-accent">.</span>
+              Have a role or a brief<span className="text-accent">?</span>
             </motion.h2>
             <motion.p {...headingReveal} className="mb-8 max-w-md text-base leading-relaxed text-muted-foreground">
-              Open to creative technologist, AI designer, and design engineer roles -
-              permanent or contract, remote from the UK with EU and US-East overlap.
+              Tell me what you&rsquo;re hiring for or what your studio needs to deliver.
+              I&rsquo;m open to permanent roles and freelance projects, working remotely
+              from the UK with EU and US East Coast overlap.
             </motion.p>
 
             <div className="flex flex-col items-start gap-3">
@@ -137,7 +138,7 @@ export function ContactFoot() {
                   Message sent
                 </div>
                 <p className="headline-font text-2xl text-foreground">
-                  Thanks for reaching out. I&rsquo;ll be in touch soon.
+                  Thanks for getting in touch.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   My reply comes from a howecreative.co.uk address. If it hasn&rsquo;t arrived,
@@ -183,7 +184,7 @@ export function ContactFoot() {
                   <input
                     type="text"
                     name="projectType"
-                    placeholder="e.g. Creative technologist role, product concept, motion project"
+                    placeholder="e.g. Design engineer role or launch film"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
                     className={`${inputClasses} placeholder:text-muted-foreground/60`}

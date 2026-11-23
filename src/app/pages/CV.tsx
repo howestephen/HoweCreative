@@ -19,12 +19,12 @@ const EXPERIENCE = [
     company: "UNCX Network",
     sector: "multi-chain DeFi protocol",
     dates: "November 2021 - November 2026 | Remote",
-    context: "The only designer in the company, owning all creative output from brand to product.",
+    context: "In-house lead for brand, product design and motion.",
     bullets: [
-      "Led the 2022 rebrand from Unicrypt to UNCX Network, directed an outside studio on the 2024 rebrand and completed the website, Academy and 10+ pages in-house; designed 5+ sub-brands",
-      "Designed wireframes and UI concepts for 10+ applications, with 3-4 shipped to production; mapped token-tool and Telegram workflows in FigJam and Figma",
-      "Designed a variable-driven Figma design system for cross-product navigation, now live across the product suite",
-      "Produced 200+ tutorials, explainers and launch videos, including 30+ for UNCX Academy, and built the 3D and motion template system behind them",
+      "Designed the 2022 Unicrypt-to-UNCX identity and directed an external studio on the 2024 rebrand. Completed more than 10 website and Academy page designs in-house and designed 5+ sub-brands.",
+      "Designed flows, wireframes and UI concepts for 10+ applications, including 3-4 that shipped. Prototyped token-tool and Telegram workflows in FigJam and Figma.",
+      "Designed the shared navigation component in Figma and worked with developers on its handover. It was implemented across the product suite.",
+      "Produced 200+ tutorials, explainers and launch films, including 30+ for UNCX Academy. Built the reusable 3D and motion templates behind them.",
     ],
   },
   {
@@ -32,11 +32,11 @@ const EXPERIENCE = [
     company: "Switch Studios",
     sector: "HTML5 casino games",
     dates: "July 2018 - June 2021 | Ipswich",
-    context: "Embedded designer in a development team shipping HTML5 casino games to market.",
+    context: "Designer embedded in an HTML5 games development team.",
     bullets: [
-      "Delivered design and production assets for 30 shipped games, 20+ still live in market, as an embedded member of the development team",
-      "Created graphics, animation, 3D and launch marketing packs (50+ videos); built sprite sheets and committed work directly through Git and SVN",
-      "Supported localisation into multiple languages, accessibility adaptations and asset QA across concurrent releases",
+      "Delivered design and production assets for 30 released HTML5 games.",
+      "Created graphics, 3D, animation and marketing packs, including 50+ videos. Built sprite sheets and delivered assets directly through Git and SVN.",
+      "Supported localisation, accessibility adaptations and asset quality checks across concurrent releases.",
     ],
   },
   {
@@ -46,9 +46,9 @@ const EXPERIENCE = [
     dates: "May 2016 - August 2018",
     context: "Ran my own studio, delivering video, animation and web projects for international clients.",
     bullets: [
-      "Delivered video, motion graphics and web projects, including 150+ videos for one corporate-learning client by January 2018",
-      "Filmed, edited and delivered a 6.5-hour chef-training course and website for Chalet Chardons; recipes and operational content by head chef Maciek Dolasinski",
-      "Produced music videos and explainers with rotoscoping and colour grading; improved website UI, content and SEO for international leisure clients",
+      "Delivered video, motion graphics and web projects, including 150+ videos for one corporate-learning client by January 2018.",
+      "Produced a 6.5-hour chef-training course and website for Chalet Chardons, working with head chef Maciek Dolasinski on recipes and training content.",
+      "Produced and graded music videos and explainers. Improved the interface, content and search visibility of websites for international leisure clients.",
     ],
   },
 ] as const;
@@ -59,17 +59,17 @@ const PROJECTS = [
   {
     title: "Quiver launch films",
     dates: "2026 | Client work for a UNCX partner",
-    body: "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude controlling ComfyUI to queue scenes while Codex produced the source images; composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable system.",
+    body: "Led script, art direction, generation, motion, edit and audio on four product launch films. Planned and generated footage locally with ComfyUI and Wan 2.2, then used a reusable After Effects project to deliver four versions from the same production.",
   },
   {
     title: "Solana Diary",
     dates: "2026 | Solo build for a UNCX partner",
-    body: "Designed the identity and built the pipeline: seven Railway services turning live on-chain data and news into on-brand posts for X. A rate-limited data layer on free-tier APIs, a rendering engine filling about fifteen Figma-designed post families with live data, and a Telegram flow where I approved or edited every post before it published.",
+    body: "Designed the identity and built seven services to turn live data and news into about 15 post formats. Used free-tier data APIs and Figma-designed templates. Approved or edited every post in Telegram before publishing.",
   },
   {
     title: "AI development framework",
     dates: "2026 | Own tooling",
-    body: "The system I build with on Mac and Windows: Claude Code, Codex, Cursor and OpenCode working to one shared rule set. Two project templates (product and creative) with lifecycle levels and retrofit procedures. A suite of 48 hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards and roadmap and mutation-test checks; each is pinned and self-tested on install and switchable per rule from a dashboard. Independent audit agents review every change, with CI on GitHub Actions and CircleCI.",
+    body: "Built a shared way of working with AI coding tools across Mac and Windows. Product and creative project templates pair with automated tests, accessibility and publication checks, Git hooks and independent code review.",
   },
 ] as const;
 
@@ -89,7 +89,7 @@ const EARLIER_EXPERIENCE = [
 const SKILLS = [
   {
     title: "AI-assisted development",
-    body: "Claude Code, Codex, Cursor, OpenCode, agentic build workflows, Claude Code hooks (PreToolUse, PostToolUse, SessionStart, Stop), Git hooks (pre-commit, commit-msg, pre-push), multi-agent review and audit, CLAUDE.md and AGENTS.md rule systems, skills and subagents",
+    body: "Claude Code, Codex, Cursor, OpenCode, coding workflows, Git hooks, automated checks and multi-agent code review",
   },
   {
     title: "Local and generative AI",
@@ -230,7 +230,7 @@ export function CV() {
   usePageMeta({
     title: "Stephen Howe - CV",
     description:
-      "Creative technologist with 20+ years connecting brand, 3D, motion, product design and front-end development.",
+      "Stephen Howe's CV. Brand design, 3D and motion production, product design and front-end development.",
     path: "/cv",
   });
 
@@ -308,12 +308,10 @@ export function CV() {
 
         <h2 className={`${SECTION_HEADING} mb-3`}>Professional Summary</h2>
         <p className="mb-6 border-l-2 border-[#d90429] pl-4 text-[14px] leading-relaxed text-neutral-800 print:mb-5 print:leading-normal">
-          Creative technologist with 20+ years connecting brand, 3D, motion, product design and front-end
-          development. For the last five years I've been the sole designer at a multi-chain DeFi protocol, owning
-          everything from company rebrands to shipped product UIs. I design and build systems rather than one-off
-          artefacts: AI-assisted development workflows enforced by agent and Git hooks, automated testing and CI, generative video
-          and audio production with local and cloud models, reusable 3D and motion template systems, and automated
-          publishing with human approval.
+          Creative technologist with experience in brand, 3D and motion, product design and front-end
+          development. I spent five years leading design at UNCX Network, from rebrands and shipped
+          interfaces to a reusable production system for more than 200 videos. I bring that hands-on
+          experience to briefs that need both creative direction and someone who can make the work.
         </p>
 
         {/* Page one in print: what I do now. The projects and skills are the

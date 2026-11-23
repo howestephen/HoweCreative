@@ -133,6 +133,9 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   through a quick flick. Home statistics reveal on scroll.
   The phone homepage now opens with a three-line title reveal, followed
   by the supporting summary and actions.
+  Portfolio copy on the preview now leads with deliverables, explains the
+  role and outcome in each case study, and invites both permanent and
+  freelance enquiries. The archive and CV use the same factual account.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
