@@ -475,7 +475,7 @@ export function PlotterMark() {
     <figure className="plotter-print">
       <div
         ref={containerRef}
-        className="relative aspect-square w-full"
+        className="plotter-field relative w-full"
       >
         <canvas
           ref={canvasRef}

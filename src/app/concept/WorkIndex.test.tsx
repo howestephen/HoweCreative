@@ -68,7 +68,7 @@ describe("WorkIndex", () => {
   it("features the Quiver advanced film with the phone at the top of its study", () => {
     renderAt("/?study=quiver");
     const dialog = screen.getByRole("dialog", { name: "Quiver" });
-    const featured = dialog.querySelector("video.aspect-video");
+    const featured = dialog.querySelector(".film-lead video");
     // The edits with the phone are the primary films; the plain cuts are secondary.
     expect(featured).toHaveAttribute("src", "/case-studies/quiver/advanced-with-phone.mp4");
     // Featured once, not repeated in the strip: the other three finals plus
@@ -81,7 +81,7 @@ describe("WorkIndex", () => {
   it("does not feature a video for studies that lead with an image", () => {
     renderAt("/?study=solana-diary");
     const dialog = screen.getByRole("dialog");
-    expect(dialog.querySelector("video.aspect-video")).toBeNull();
+    expect(dialog.querySelector(".film-lead")).toBeNull();
   });
 
   it("closes on Escape, steps back in history and returns focus to the card", async () => {

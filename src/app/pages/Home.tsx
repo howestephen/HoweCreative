@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Masthead, ProfileIntroduction } from "../concept/Masthead";
+import { Masthead } from "../concept/Masthead";
 import { WorkIndex } from "../concept/WorkIndex";
 import { Capabilities } from "../concept/Capabilities";
 import { Experience } from "../concept/Experience";
@@ -20,7 +20,6 @@ export function Home() {
   return (
     <div ref={root} className="w-full">
       <Masthead />
-      <ProfileIntroduction />
       <WorkIndex />
       <Capabilities />
       <Experience />

@@ -167,7 +167,7 @@ describe("Archive", () => {
   it("runs a lone film the full width of its column", () => {
     renderAt("/archive");
     const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;
-    expect(row.querySelector("video")!.className).toContain("lg:col-span-6");
+    expect(row.querySelector(".film")!.className).toContain("lg:col-span-6");
   });
 
   it("uses one production credit for all three university films and keeps the documentary caption track", () => {

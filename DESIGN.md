@@ -32,9 +32,9 @@ The site header, main sections, study title bar, lead media and supporting galle
 
 | Style | Use | Examples |
 | --- | --- | --- |
-| `action-primary` | Solid red for the leading action in a task | Send an enquiry, print the CV |
-| `action-secondary` | Ink outline for a supporting action | Close a study or gallery |
-| `action-link` | Unboxed red text for a route or list action | View CV below it, Contact in the header, show earlier roles, earlier work archive, open all archive entries |
+| `action-primary` | Solid red for the leading action in a task | Get in touch, send an enquiry, print the CV |
+| `action-secondary` | Ink outline for a supporting action | View CV, close a study or gallery |
+| `action-link` | Unboxed red text for a route or list action | Contact in the header, show earlier roles, earlier work archive, open all archive entries |
 
 Keep ordinary section navigation plain. Give action controls a 44 px minimum
 target and retain the two-pixel keyboard focus ring. Keep primary actions
@@ -57,20 +57,41 @@ form announces success and failure. Social profiles sit together in Contact.
 - Study opening  -  the study headline in Fraunces with closing words in red, followed by a summary up to 65 characters wide per line
 - Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block
 - Fact cell (`factCell`)  -  the role leads the caption. Year and status fit their values, with client on its own row on the narrowest phones.
-- Tag chip (`tagChip`)  -  burgundy text on a pale rose ground for a tool or skill, following the result chapter and before the supporting films and stills
+- Tags (`tag-line`)  -  the study's tools and skills as one burgundy line, following the result chapter and before the supporting films and stills
 - Inside the work  -  every image the chapters do not show, in columns at its own shape
 - Film row (`ScrollStrip`)  -  an Embla carousel of films at one height, with arrows and a position bar
 
 Brand black: dark grounds (cards, banners, image wells, the result block) use
 the foreground colour `#191714`, not a separate near-black.
 
-The masthead pairs the headline with a redrawable print on white paper. Availability sits beneath the headline and the header links to the work collection. The portrait introduction follows with the CV link.
+### Homepage
 
-Selected work opens with three equal covers, followed by six compact illustrated entries. Each names its disciplines beside the artwork. A single editorial order gives the collection its sequence. The earlier work archive follows the nine studies.
+Homepage layout rules live in `src/styles/home.css`. Every section uses the
+same parts: a split-colour title, an optional lede (`section-lede`), then one
+grid or one ruled list. Lists of disciplines, tools and study tags share the
+`tag-line` style: burgundy text separated by slashes, never filled chips.
 
-How I work is a short first-person note on linen, with a product prototype and a reusable film scene as illustrations. The case studies hold the technical breakdowns and project-specific decisions.
+- Masthead: role, headline, a one-paragraph introduction beside a small
+  portrait, two actions (contact in red, CV in outline) and availability. The
+  redrawable drawing sits in a straight white window beside it from 704 px and
+  beneath it on phones. Nothing else belongs here.
+- Selected work: one card for every study, three columns on desktop, two on
+  tablets with the first study across both, one on phones. A card is a 16:9
+  cover of the work, title, one line and its disciplines. The earlier work
+  archive follows as a ruled row.
+- How I work: three practices, each a 4:3 crop of working material that opens
+  full size, a title, two sentences and its tools. Project-specific technique
+  belongs in the case studies.
+- Career history: one dated, ruled list at full width. Education follows in
+  the same list form, with details visible.
+- Contact: the form follows the invitation on phones, with CV and social links
+  below.
 
-Career history pairs a dated list of roles with a smaller education column on desktop. The career span sits under the heading and production figures appear beside the employer. Qualification titles and institutions are visible, with details available on expansion. On phones the employment list comes first. On phones the enquiry form follows the invitation, with CV and social links below. Study chapter numbers and titles share a line below desktop widths and use a 200 px side column above.
+Films (`Film`) rest as their poster with one play button. The browser's
+controls appear once a film has started. An archive entry with a single film
+keeps it at 728 px, and full-length page captures show their first 480 px.
+Study chapter numbers and titles share a line below desktop widths and use a
+200 px side column above.
 
 ### Motion and interaction
 
@@ -81,9 +102,10 @@ Career history pairs a dated list of roles with a smaller education column on de
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The three headline lines rise 11 px at 0, 55 and 105 ms.
-  The drawing mount and availability note follow at 80 and 135 ms. Each settles over
-  650 ms. The availability dot has no looping animation.
+- The page has one opening sequence. The three headline lines fade and rise
+  18 px at 0, 90 and 180 ms, the drawing at 240 ms, then the introduction,
+  actions and availability at 320, 400 and 470 ms. Each settles over 760 ms.
+  The availability dot has no looping animation.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position
   after settling. Study text follows scrolling in either direction as its top

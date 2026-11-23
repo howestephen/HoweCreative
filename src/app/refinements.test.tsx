@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Layout } from "./components/Layout";
 import { Capabilities } from "./concept/Capabilities";
 import { ContactFoot } from "./concept/ContactFoot";
-import { Masthead, ProfileIntroduction } from "./concept/Masthead";
+import { Masthead } from "./concept/Masthead";
 import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
 import { imageVariants } from "./lib/responsive-image";
@@ -102,8 +102,7 @@ describe("tablet layout", () => {
       vi.setSystemTime(new Date(2031, 5, 15));
       render(<Experience />);
       expect(screen.getByText(/26 years in design and technology/)).toBeVisible();
-      const course = screen.getByText(home.experience.qualifications[0].title).closest("summary")!;
-      fireEvent.click(course);
+      expect(screen.getByText(home.experience.qualifications[0].title)).toBeVisible();
       expect(screen.getByText(home.experience.qualifications[0].detail)).toBeVisible();
     } finally {
       vi.useRealTimers();
@@ -116,38 +115,43 @@ describe("tablet layout", () => {
     expect(document.body.textContent).not.toMatch(/Present/);
   });
 
-  it("pairs the portrait introduction with the CV and keeps the masthead focused on work", () => {
-    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: <><Masthead /><ProfileIntroduction /></> }] }]);
+  it("introduces the designer in the masthead beside the drawing, with contact and the CV", () => {
+    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: <Masthead /> }] }]);
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: "Stephen Howe" })).toHaveAttribute("href", "/");
     expect(within(header).getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
     expect(within(header).queryByRole("link", { name: /CV/ })).toBeNull();
-    const intro = screen.getByRole("region", { name: home.introduction.heading });
-    expect(within(intro).getByRole("link", { name: "View CV" })).toHaveAttribute("href", "/cv");
     const masthead = document.getElementById("top")!;
-    expect(masthead.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(within(masthead).queryByText(home.introduction.body)).toBeNull();
+    expect(within(masthead).getByText(home.hero.introduction)).toBeVisible();
+    expect(within(masthead).getByRole("img", { name: home.hero.portraitAlt })).toBeVisible();
+    expect(within(masthead).getByRole("link", { name: home.hero.contactButton })).toHaveAttribute("href", "#contact");
+    expect(within(masthead).getByRole("link", { name: home.hero.cvButton })).toHaveAttribute("href", "/cv");
+    // One opening, no second introduction under it.
+    expect(document.querySelectorAll("main section")).toHaveLength(1);
     expect(within(masthead).getByRole("button", { name: /Redraw/ })).toBeVisible();
   });
 
-  it("pairs the studio approach with actual working materials", () => {
+  it("shows each practice with working material, a description and its tools", () => {
     render(<Capabilities />);
-    for (const paragraph of home.capabilities.paragraphs) expect(screen.getByText(paragraph)).toBeVisible();
+    expect(screen.getByText(home.capabilities.introduction)).toBeVisible();
     const images = screen.getAllByRole("img");
-    expect(images).toHaveLength(home.capabilities.samples.length);
-    home.capabilities.samples.forEach((sample, index) => {
+    expect(images).toHaveLength(home.capabilities.practices.length);
+    expect(images).toHaveLength(3);
+    home.capabilities.practices.forEach((sample, index) => {
       const project = portfolioProjects.find((item) => item.slug === sample.project)!;
       const media = project.media?.find((item) => item.src === sample.src);
       if (!media) throw new Error(`Missing study image: ${sample.src}`);
       expect(images[index]).toHaveAccessibleName(media.alt);
       expect(images[index]).toHaveAttribute("width", String(imageVariants(media.src)!.w));
-      expect(screen.getByText(sample.caption)).toBeVisible();
+      expect(screen.getByRole("heading", { name: sample.title })).toBeVisible();
+      expect(screen.getByText(sample.body)).toBeVisible();
+      for (const tool of sample.tools) expect(screen.getByText(tool)).toBeVisible();
     });
   });
 
   it("opens a working material and returns focus to it on close", () => {
     render(<Capabilities />);
-    const [first, second] = home.capabilities.samples;
+    const [first, second] = home.capabilities.practices;
     const opener = screen.getByRole("button", { name: `View larger: ${second!.caption}` });
     fireEvent.click(opener);
     const viewer = screen.getByRole("dialog", { name: `${home.capabilities.heading} gallery` });
@@ -172,10 +176,13 @@ describe("refinements", () => {
     expect(archive).toHaveAttribute("href", "/archive");
   });
 
-  it("R3: sets the education institution lines at the relaxed body line-height", () => {
+  it("R3: sets career and education in one dated list, with the notes at the relaxed line-height", () => {
     render(<Experience />);
-    for (const name of [/University of Portsmouth/, /Tech Educators/]) {
-      expect(screen.getByText(name).className).toMatch(has("leading-relaxed"));
+    const rows = document.querySelectorAll(".career-row");
+    expect(rows).toHaveLength(3 + home.experience.qualifications.length);
+    for (const qualification of home.experience.qualifications) {
+      expect(screen.getByText(qualification.institution)).toBeVisible();
+      expect(screen.getByText(qualification.detail).className).toMatch(has("leading-relaxed"));
     }
   });
 
@@ -185,10 +192,11 @@ describe("refinements", () => {
     expect(screen.getByText(/Open to roles/).textContent).toContain("Remote, UK");
   });
 
-  it("keeps social links together in Contact and the masthead focused on work", () => {
+  it("keeps social links together in Contact and the masthead to two actions", () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
     const masthead = document.getElementById("top")!;
-    expect(masthead.querySelector("video, a")).toBeNull();
+    expect(masthead.querySelector("video")).toBeNull();
+    expect(within(masthead).getAllByRole("link")).toHaveLength(2);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
@@ -209,7 +217,7 @@ describe("refinements", () => {
       renderRoutes(`/?study=${project.slug}`, [{ path: "/", Component: WorkIndex }]);
       const dialog = screen.getByRole("dialog", { name: project.title });
       const header =
-        project.media?.[0]?.type === "video" ? dialog.querySelector("video")! : screen.getByTestId("study-banner").querySelector<HTMLElement>("[data-cover]")!;
+        project.media?.[0]?.type === "video" ? dialog.querySelector<HTMLElement>(".film")! : screen.getByTestId("study-banner").querySelector<HTMLElement>("[data-cover]")!;
       expect(header.className, project.slug).toMatch(has("aspect-video"));
       expect(header.className, project.slug).toMatch(has("w-full"));
       const facts = within(dialog).getByTestId("study-facts");

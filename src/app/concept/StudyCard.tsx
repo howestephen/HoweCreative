@@ -56,12 +56,9 @@ export function StudyCard({ project, onOpen, cardRef }: {
           <p id={`${captionId}-teaser`} className="work-summary mt-2 max-w-[51ch] text-[15px] leading-relaxed text-muted-foreground">
             {project.shortDescription}
           </p>
-          <p id={`${captionId}-disciplines`} className="work-disciplines mt-2.5 flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5 overflow-hidden text-[13px] font-medium leading-relaxed text-secondary">
+          <p id={`${captionId}-disciplines`} className="tag-line mt-2.5">
             {project.disciplines?.map((discipline, index) => (
-              <span key={discipline} className="relative">
-                {index > 0 && <><span className="sr-only">, </span><span aria-hidden="true" className="absolute -left-[.55rem] text-muted-foreground">·</span></>}
-                {discipline}
-              </span>
+              <span key={discipline}>{index > 0 && <span className="sr-only">, </span>}{discipline}</span>
             ))}
           </p>
         </div>

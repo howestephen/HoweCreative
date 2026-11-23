@@ -1,40 +1,37 @@
-import { ArrowRight } from "lucide-react";
 import { home, profile } from "../data/site-content.json";
+import { jumpToSection } from "../lib/navigation-scroll";
 import { PlotterMark } from "./PlotterMark";
 
 export function Masthead() {
-  const { headline } = home.hero;
+  const { hero } = home;
+  const { headline } = hero;
   return (
-    <section id="top" aria-labelledby="masthead-title" className="page-frame masthead-intro">
-      <p className="masthead-role label-mono">{profile.role}</p>
-      <h1 id="masthead-title">
-        <span className="masthead-line"><span className="home-line">{headline.firstLine}</span></span>{" "}
-        <span className="masthead-line"><span className="home-line">{headline.secondLine}</span></span>{" "}
-        <span className="masthead-line text-accent">
-          <span className="home-line"><em>{headline.accent}</em>{headline.punctuation}</span>
-        </span>
-      </h1>
-      <p className="masthead-availability text-sm text-muted-foreground">
-        <span aria-hidden className="inline-block size-1.5 rounded-full bg-accent" />{" "}
-        {home.hero.availability} <span className="masthead-location">{home.hero.location}</span>
-      </p>
-      <div className="masthead-mark"><PlotterMark /></div>
-    </section>
-  );
-}
-
-export function ProfileIntroduction() {
-  const { introduction } = home;
-  return (
-    <section className="page-frame" aria-labelledby="profile-heading">
-      <div className="profile-introduction">
-        <img className="profile-print" src="/profile-photo.webp" width={800} height={947} alt="" />
-        <h2 id="profile-heading" data-home-entry className="profile-name text-[clamp(1.6rem,3vw,2.4rem)] leading-tight">
-          <span className="home-line">{introduction.heading}</span>
-        </h2>
-        <p className="profile-bio max-w-[56ch] leading-relaxed text-muted-foreground">{introduction.body}</p>
-        <a href="/cv" className="profile-cv action-link">{introduction.cvButton}<ArrowRight aria-hidden size={15} /></a>
+    <section id="top" aria-labelledby="masthead-title" className="page-frame masthead">
+      <div className="masthead-copy">
+        <p className="masthead-role label-mono">{profile.role}</p>
+        <h1 id="masthead-title">
+          <span className="masthead-line"><span className="home-line">{headline.firstLine}</span></span>{" "}
+          <span className="masthead-line"><span className="home-line">{headline.secondLine}</span></span>{" "}
+          <span className="masthead-line text-accent">
+            <span className="home-line"><em>{headline.accent}</em>{headline.punctuation}</span>
+          </span>
+        </h1>
+        <div className="masthead-about masthead-follow">
+          <img className="masthead-portrait" src="/profile-photo.webp" width={800} height={947} alt={hero.portraitAlt} />
+          <p className="leading-relaxed text-muted-foreground">{hero.introduction}</p>
+        </div>
+        <div className="masthead-actions masthead-follow">
+          <a href="#contact" onClick={(event) => jumpToSection(event, "contact")} className="action-primary">
+            {hero.contactButton}
+          </a>
+          <a href="/cv" className="action-secondary">{hero.cvButton}</a>
+        </div>
+        <p className="masthead-availability masthead-follow text-sm text-muted-foreground">
+          <span aria-hidden className="inline-block size-1.5 rounded-full bg-accent" />{" "}
+          {hero.availability} <span className="masthead-location">{hero.location}</span>
+        </p>
       </div>
+      <div className="masthead-mark"><PlotterMark /></div>
     </section>
   );
 }

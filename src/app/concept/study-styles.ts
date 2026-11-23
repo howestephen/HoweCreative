@@ -12,6 +12,3 @@ export const factCell = cva("min-w-0 border-border px-2.5 py-2 sm:px-4 sm:py-3",
     },
   },
 });
-
-/** A tool or skill listed at the end of the project story. */
-export const tagChip = cva("rounded-control bg-accent/[0.06] px-2.5 py-1 meta-mono text-secondary");

@@ -1,0 +1,238 @@
+/* Homepage layout. Tokens and actions live in theme.css, timing in motion.css. */
+
+.home-line,
+.masthead-line {
+  display: block;
+}
+
+/* Shared text under a section title, and the quiet list of disciplines or tools. */
+.section-lede {
+  margin-top: 1rem;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.tag-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .5rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+.tag-line > * + *::before {
+  content: "/";
+  margin-right: .5rem;
+  font-weight: 400;
+  color: rgba(25, 23, 20, .28);
+}
+
+/* Masthead: headline, introduction and actions beside the drawing window. */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  padding-block: 5.75rem 3rem;
+}
+.masthead-role { color: var(--secondary); }
+.masthead h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.5rem, 11.6vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+.masthead-about {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  max-width: 35rem;
+}
+.masthead-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: .25rem;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.masthead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+.masthead-availability { margin-top: 1.25rem; line-height: 1.45; }
+.masthead-availability > [aria-hidden] { margin-inline-end: .2rem; vertical-align: .12em; }
+.masthead-location { display: inline-block; margin-inline-start: .55em; }
+.masthead-location::before { content: "/"; margin-inline-end: .55em; color: rgba(25, 23, 20, .28); }
+
+.plotter-print {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: #fff;
+}
+.plotter-field { aspect-ratio: 4 / 3; }
+.plotter-caption { padding-inline: .9rem; }
+.plotter-seed { color: var(--muted-foreground); }
+
+@media (max-width: 22.5rem) {
+  .masthead-about { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .8rem; }
+  .masthead-location { display: block; margin-inline-start: .8rem; }
+  .masthead-location::before { content: none; }
+}
+
+@media (min-width: 44rem) {
+  .masthead {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(6.5rem, 9.5vw, 8.25rem) clamp(3.5rem, 6vw, 5rem);
+  }
+  .masthead h1 { font-size: clamp(2.9rem, 6.3vw, 5.4rem); }
+  .masthead-about { margin-top: 1.75rem; }
+  .plotter-field { aspect-ratio: 1; }
+}
+
+/* Selected work: one card for every study. */
+.work-collection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 1.5rem;
+}
+@media (min-width: 40rem) {
+  .work-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; }
+  .work-collection > li:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 62rem) {
+  .work-collection { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-collection > li:first-child { grid-column: auto; }
+}
+
+/* Editorial crops share a source with the study gallery, where the original is shown whole. */
+.study-cover[data-cover="solana-diary"] .cover-image {
+  position: absolute; width: 168%; max-width: none; height: auto; left: -35.5%; top: -8.6%;
+}
+.study-cover[data-cover="uncx-academy"] .cover-image {
+  position: absolute; width: 210%; max-width: none; height: auto; left: -3%; top: -15%;
+}
+.study-cover[data-cover="uncx-app-concepts"] .cover-image {
+  position: absolute; width: 135%; max-width: none; height: auto; left: 0; top: 0;
+}
+/* One render at detail scale alongside all 67 frames from the lock films. */
+.study-cover:has(.cover-detail) .study-card-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.12fr);
+  align-items: center;
+  background: #000;
+}
+.study-cover .cover-detail, .study-cover:has(.cover-detail) .cover-image {
+  width: 100%; height: auto;
+}
+
+/* How I work: three practices, each led by working material. */
+.practice-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 48rem) {
+  .practice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Two-line titles at tablet widths keep the three descriptions level. */
+@media (min-width: 48rem) and (max-width: 61.999rem) {
+  .practice-grid h3 { min-height: 2.24em; }
+}
+.practice-sample {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--foreground);
+  cursor: zoom-in;
+}
+.practice-sample img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+/* Career history and education share one dated list. */
+.career-list {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--border);
+}
+.career-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .4rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.career-subheading {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  line-height: 1.15;
+}
+.career-subheading + .career-list { margin-top: 1.5rem; }
+@media (min-width: 48rem) {
+  .career-row {
+    grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+/* Films rest as a poster with one play button; controls appear once started. */
+.film {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: #000;
+}
+.film-lead { border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
+.film-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.film-play > span {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: rgba(25, 23, 20, .72);
+  color: #fff;
+  transition: background-color var(--motion-press) ease, scale var(--motion-press) var(--motion-ease-out);
+}
+.film-play:hover > span, .film-play:focus-visible > span { background: var(--accent); }
+.film-play:focus-visible { outline-offset: -4px; outline-color: #fff; }
+.film-play svg { width: .8rem; height: .8rem; }
+/* A film shown alone in an archive entry stays at a reading width. */
+.archive-panel .film:only-child { max-width: 45.5rem; }
+/* Full-length page captures show their first screen; the viewer has the rest. */
+.archive-still { max-height: 30rem; }
+.film-lead .film-play > span, .archive-panel .film:only-child .film-play > span { width: 4.25rem; height: 4.25rem; }
+.archive-panel .film:only-child .film-play svg { width: 1.35rem; height: 1.35rem; }
+.film-lead .film-play svg { width: 1.35rem; height: 1.35rem; }
+
+/* Use the reader's text size as well as the device width when choosing a layout. */
+.site-header { container-type: inline-size; }
+@container (max-width: 16rem) {
+  .site-header .page-frame { padding-inline: 12px; }
+  .site-header nav { gap: .25rem; }
+}

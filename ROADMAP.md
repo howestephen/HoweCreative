@@ -173,6 +173,16 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Simplified the private preview to a headline and redrawable print, nine curated studies in one sequence, and a short account of the working approach across briefs. Project-specific film techniques are covered in the case studies.
 
+- [x] Whole-page design pass on the private branch, 23 November 2026. The
+  homepage follows one system (DESIGN.md, Homepage): a masthead with the
+  headline, introduction, two actions and the drawing window; nine equal
+  study cards; three practices with working material; one dated list for
+  career and education. Films rest as posters with a play button across the
+  studies and archive, study tags are one line, lone archive films and
+  full-length page captures are capped. The three practice descriptions are
+  draft wording for the owner's copy review. Checked at 1365, 820, 393 and
+  320 px; 182 tests, typecheck and lint pass.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to

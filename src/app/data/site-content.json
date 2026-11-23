@@ -32,6 +32,10 @@
         "accent": "creative work",
         "punctuation": "."
       },
+      "introduction": "I work across art direction, motion, 3D and AI-assisted development. I make the films and prototypes people see, and build the tools that help teams produce them.",
+      "portraitAlt": "Stephen Howe",
+      "contactButton": "Get in touch",
+      "cvButton": "View CV",
       "availability": "Open to roles & contracts",
       "location": "Remote, UK"
     },
@@ -41,31 +45,37 @@
       "redrawTitle": "Draw a new structure",
       "redraw": "Redraw"
     },
-    "introduction": {
-      "heading": "I'm Stephen Howe.",
-      "body": "I work across art direction, motion, 3D and AI-assisted development. I make the films and prototypes people see, and build the tools that help teams produce them.",
-      "cvButton": "View CV"
-    },
     "work": {
       "heading": "Selected work",
       "archiveButton": "Earlier work archive"
     },
     "capabilities": {
       "heading": "How I work",
-      "paragraphs": [
-        "I like to give people something they can react to while the idea is still easy to change. For a film, that might be a rough cut to judge the pace. For a product, it’s a prototype the team can try before deciding whether to build it.",
-        "The brief guides my choice of tools. I cut the Tombland music videos from licensed footage, choosing each shot for the track. At UNCX, a regular stream of films called for a different approach. I built a library of 3D scenes and materials I could reuse, then gave each film its own edit."
-      ],
-      "samples": [
+      "introduction": "I like to give people something they can react to while the idea is still easy to change. For a film, that is a rough cut to judge the pace. For a product, it is a prototype the team can try before deciding whether to build it.",
+      "practices": [
         {
-          "project": "uncx-app-concepts",
-          "src": "/case-studies/uncx-app-concepts/launchpad-prototypes.webp",
-          "caption": "Trying the launchpad journey in Figma"
+          "title": "Brand & product design",
+          "body": "I design identities and the interfaces that carry them. At UNCX I designed the 2022 rebrand, directed a studio on the 2024 update, and drew wireframes and UI concepts for more than ten apps.",
+          "tools": ["Figma", "Design systems", "UI and UX"],
+          "project": "uncx-rebrand",
+          "src": "/case-studies/uncx-rebrand/brand-designs.webp",
+          "caption": "UNCX marketing graphics in Figma"
         },
         {
+          "title": "3D, motion & film",
+          "body": "I take films from script and art direction to the final edit. At UNCX, reusable scenes, cameras and materials carried 200+ videos across launches, explainers and education.",
+          "tools": ["Cinema 4D", "Redshift", "After Effects"],
           "project": "uncx-video-system",
-          "src": "/case-studies/uncx-video-system/cinema4d-viewport.webp",
-          "caption": "A reusable UNCX scene in Cinema 4D"
+          "src": "/case-studies/uncx-video-system/after-effects-ui.webp",
+          "caption": "A UNCX lock announcement in After Effects"
+        },
+        {
+          "title": "Prototypes & creative tools",
+          "body": "I build working prototypes so a team can try an idea before committing to it, and tools that take repeat production work off the desk, using AI-assisted development.",
+          "tools": ["Claude Code", "Codex", "Node.js"],
+          "project": "uncx-app-concepts",
+          "src": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp",
+          "caption": "A token minter prototype linked in Figma"
         }
       ]
     },
@@ -160,7 +170,6 @@
       "projectType": "Role or project",
       "projectPlaceholder": "e.g. Creative technologist role, product concept, motion project",
       "message": "Message",
-      "hint": "Tell me what you're building",
       "sending": "Sending…",
       "submit": "Send message",
       "errors": {
@@ -1183,7 +1192,8 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "dribbble": "Dribbble",
-    "loadingCv": "Loading CV…"
+    "loadingCv": "Loading CV…",
+    "playFilm": "Play"
   },
   "errors": {
     "imageFallback": "Error loading image",

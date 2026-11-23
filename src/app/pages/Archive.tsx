@@ -8,7 +8,7 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Lightbox } from "../components/Lightbox";
 import { usePageGallery } from "../lib/usePageGallery";
 import { ContactFoot } from "../concept/ContactFoot";
-import { posterUrl } from "../lib/responsive-image";
+import { Film as FilmPlayer } from "../components/Film";
 import { imageRatio } from "../concept/StudyStory";
 import { usePageMeta } from "../lib/usePageMeta";
 import { navigationScrollBehavior } from "../lib/navigation-scroll";
@@ -32,17 +32,13 @@ type EarlierEntry = {
 
 function Film({ video, title, className = "" }: { video: ProjectMediaItem; title: string; className?: string }) {
   return (
-    <video
-      src={video.src}
-      poster={posterUrl(video.poster, 480)}
-      controls
-      playsInline
-      preload="none"
-      aria-label={video.alt ?? title}
-      className={`aspect-video w-full rounded-control border border-border bg-black object-contain ${className}`}
-    >
-      {video.captions && <track kind="captions" src={video.captions} srcLang="en" label={archive.captionLanguage} default />}
-    </video>
+    <FilmPlayer
+      media={video}
+      label={video.alt ?? title}
+      posterWidth={480}
+      captionLabel={archive.captionLanguage}
+      className={`aspect-video w-full ${className}`}
+    />
   );
 }
 
@@ -63,7 +59,7 @@ function Still({
       onClick={onOpen}
       aria-label={`${gallery.viewLarger} ${media.alt ?? title}`}
       style={{ aspectRatio: String(Math.max(0.5, imageRatio(media.src))) }}
-      className={`group/thumb block w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent ${className}`}
+      className={`archive-still group/thumb block w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent ${className}`}
     >
       <ImageWithFallback
         src={media.src}

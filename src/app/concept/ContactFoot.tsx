@@ -191,11 +191,7 @@ export function ContactFoot() {
 
                 <div className="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center md:justify-between">
                   <span className="meta-mono text-muted-foreground">
-                    {status === "error" ? (
-                      <span role="alert" className="text-accent">{errorMsg}</span>
-                    ) : (
-                      form.hint
-                    )}
+                    {status === "error" && <span role="alert" className="text-accent">{errorMsg}</span>}
                   </span>
                   <button
                     type="submit"

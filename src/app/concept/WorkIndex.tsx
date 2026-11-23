@@ -6,7 +6,7 @@ import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { Dialog } from "@base-ui/react/dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { StudyCard, StudyCover } from "./StudyCard";
-import { factCell, tagChip, type FactWidth } from "./study-styles";
+import { factCell, type FactWidth } from "./study-styles";
 import { imageRatio, StudyChapters, storyImages } from "./StudyStory";
 
 import {
@@ -17,7 +17,8 @@ import {
 } from "../data/portfolio";
 import { gallery, home, profile, study } from "../data/site-content.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { imageVariants, posterUrl } from "../lib/responsive-image";
+import { imageVariants } from "../lib/responsive-image";
+import { Film } from "../components/Film";
 import { usePageMeta } from "../lib/usePageMeta";
 
 const { work } = home;
@@ -134,15 +135,13 @@ function VideoStrip({ videos }: { videos: ProjectMediaItem[] }) {
       {/* The same height as the images; each film keeps its own shape. */}
       <div className="flex items-start gap-2">
         {videos.map((media) => (
-          <video
+          <Film
             key={media.src}
-            src={media.src}
-            poster={posterUrl(media.poster, 480)}
-            controls
-            preload="none"
-            aria-label={media.alt}
+            media={media}
+            label={media.alt ?? study.filmStrip.label}
+            posterWidth={480}
             style={{ aspectRatio: String(videoRatio(media)) }}
-            className={`w-auto shrink-0 rounded-control border border-border bg-black object-contain ${ROW_HEIGHT}`}
+            className={`w-auto shrink-0 ${ROW_HEIGHT}`}
           />
         ))}
       </div>
@@ -186,14 +185,11 @@ function StudyDetail({
           The facts sit directly under it, as its caption. */}
       <div>
         {featured ? (
-          <video
-            src={featured.src}
-            poster={posterUrl(featured.poster, 1440)}
-            controls
-            playsInline
-            preload="none"
-            aria-label={featured.alt ?? project.title}
-            className="block aspect-video w-full rounded-t-panel border border-border bg-black"
+          <Film
+            media={featured}
+            label={featured.alt ?? project.title}
+            posterWidth={1440}
+            className="film-lead aspect-video w-full"
           />
         ) : (
           <div data-testid="study-banner" className="overflow-hidden rounded-t-panel border border-border">
@@ -226,12 +222,8 @@ function StudyDetail({
         <StudyChapters project={project} onOpenImage={openBySrc} viewport={viewport} />
 
         {project.tags.length > 0 && (
-          <ul aria-label={study.toolsLabel} className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li key={tag} className={tagChip()}>
-                {tag}
-              </li>
-            ))}
+          <ul aria-label={study.toolsLabel} className="tag-line mt-6">
+            {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
         )}
       </div>

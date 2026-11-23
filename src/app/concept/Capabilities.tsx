@@ -6,12 +6,12 @@ import { gallery, home } from "../data/site-content.json";
 import { usePageGallery } from "../lib/usePageGallery";
 
 const { capabilities } = home;
-const samples = capabilities.samples.flatMap(({ project, src, caption }) => {
-  const study = portfolioProjects.find((item) => item.slug === project);
-  const image = study?.media?.find((item) => item.type === "image" && item.src === src);
-  return image ? [{ image, caption }] : [];
+const practices = capabilities.practices.flatMap((practice) => {
+  const study = portfolioProjects.find((item) => item.slug === practice.project);
+  const image = study?.media?.find((item) => item.type === "image" && item.src === practice.src);
+  return image ? [{ ...practice, image }] : [];
 });
-const images = samples.map(({ image }) => image);
+const images = practices.map(({ image }) => image);
 
 export function Capabilities() {
   const { viewer, open, close, step } = usePageGallery();
@@ -19,23 +19,25 @@ export function Capabilities() {
     <section id="capabilities" aria-labelledby="capabilities-title" className="scroll-mt-14 bg-linen">
       <div className="page-frame section-space">
         <HomeSectionTitle id="capabilities-title" title={capabilities.heading} accentFirst />
-        <div className="practice-layout mt-6 sm:mt-9">
-          <div className="practice-copy leading-relaxed">
-            {capabilities.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-          <div className="practice-samples">
-            {samples.map(({ caption, image }, index) => (
-              <figure key={image.src}>
-                <button type="button" className="practice-sample" aria-haspopup="dialog"
-                  aria-label={`${gallery.viewLarger} ${caption}`}
-                  onClick={(event) => open(capabilities.heading, images, index, event.currentTarget)}>
-                  <ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" />
-                </button>
-                <figcaption className="practice-caption">{caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
+        <p data-home-entry className="entry-detail section-lede">{capabilities.introduction}</p>
+        <ul className="practice-grid">
+          {practices.map(({ title, body, tools, caption, image }, index) => (
+            <li key={title} className="min-w-0">
+              <button type="button" className="practice-sample" aria-haspopup="dialog"
+                aria-label={`${gallery.viewLarger} ${caption}`}
+                onClick={(event) => open(capabilities.heading, images, index, event.currentTarget)}>
+                <ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+              </button>
+              <div data-home-entry className="entry-detail pt-4">
+                <h3 className="text-2xl leading-[1.12]">{title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{body}</p>
+                <p className="tag-line mt-2.5">
+                  {tools.map((tool) => <span key={tool}>{tool}</span>)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
       {viewer && <Lightbox {...viewer} onClose={close} onStep={step} />}
     </section>
