@@ -151,6 +151,10 @@ Fix layout problems inside that system, never by removing the blocks.
 Brand black: dark grounds (cards, banners, image wells, the result block) use
 the foreground colour `#191714`, not a separate near-black.
 
+The homepage capabilities section pairs source material with the resulting film,
+published post or Figma prototype. A practice selector shows one example at a
+time. Skills and tools expand beneath the examples.
+
 ### Motion and interaction
 
 - Archive rows travel at one CSS pixel per millisecond, using each row's

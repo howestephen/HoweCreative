@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, type RouteObject } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -10,6 +10,7 @@ import { ContactFoot } from "./concept/ContactFoot";
 import { Masthead } from "./concept/Masthead";
 import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
+import { home } from "./data/site-content.json";
 import { portfolioProjects } from "./data/portfolio";
 import { CV } from "./pages/CV";
 
@@ -124,16 +125,26 @@ describe("tablet layout", () => {
     expect(suffix.className).not.toMatch(/(^|\s)(sm|md):inline/);
   });
 
-  it("L3 and R6: keeps What I do in one column until lg and lets the tool line wrap", () => {
+  it("shows the process behind each practice using media from its named study", () => {
     render(<Capabilities />);
-    const headings = screen.getAllByRole("heading", { level: 3 });
-    const grid = headings[0]!.parentElement!.parentElement!;
-    expect(grid.className).toMatch(has("lg:grid-cols-3"));
-    expect(grid.className).not.toMatch(/(^|\s)(sm|md):grid-cols-/);
-    for (const h3 of headings) {
-      expect(h3.className).toMatch(has("lg:min-h-[2.75em]"));
-      expect(h3.className).not.toMatch(/(^|\s)min-h-/);
-      expect(h3.parentElement!.lastElementChild!.className).not.toMatch(has("whitespace-nowrap"));
+    const panel = screen.getByRole("region", { name: "Quiver" });
+    for (const example of home.capabilities.examples) {
+      const option = screen.getByRole("radio", { name: example.label });
+      fireEvent.click(option);
+      expect(option).toBeChecked();
+      const project = portfolioProjects.find((item) => item.slug === example.project)!;
+      expect(panel).toHaveAccessibleName(project.title);
+      expect(within(panel).getByText(example.caption)).toBeVisible();
+      const figures = [...panel.querySelectorAll("figure")];
+      expect(figures).toHaveLength(3);
+      example.frames.forEach((frame, index) => {
+        const media = project.media?.find((item) => item.src === frame.src);
+        expect(media).toBeDefined();
+        const element = figures[index].querySelector(media?.type === "video" ? "video" : "img");
+        expect(element).toHaveAttribute("src", frame.src);
+        expect(figures[index]).toHaveTextContent(frame.label);
+      });
+      expect(panel.querySelector("video") !== null).toBe(example.project === "quiver");
     }
   });
 
@@ -163,13 +174,16 @@ describe("tablet layout", () => {
 });
 
 describe("refinements", () => {
-  it("puts the capabilities examples before the supporting text", () => {
+  it("keeps the detailed capabilities and tools available on demand", () => {
     render(<Capabilities />);
-    const capabilities = screen.getByRole("heading", { name: "What I do" }).closest("section")!;
-    const firstPractice = screen.getByRole("heading", { level: 3, name: "Brand & product design" });
-    const note = capabilities.lastElementChild?.lastElementChild;
-    expect(note).toHaveClass("mt-7");
-    expect(firstPractice.compareDocumentPosition(note!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const detail = screen.getByText(home.capabilities.detailsLabel).closest("details")!;
+    expect(detail.open).toBe(false);
+    fireEvent.click(detail.querySelector("summary")!);
+    expect(detail.open).toBe(true);
+    expect(within(detail).getByText(home.capabilities.introduction)).toBeVisible();
+    for (const practice of home.capabilities.practices) {
+      expect(within(detail).getByText(practice.tools)).toBeVisible();
+    }
   });
 
   it("gives the work introduction space before the case-study cards", () => {

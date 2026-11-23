@@ -71,7 +71,66 @@
     },
     "capabilities": {
       "heading": "What I do",
-      "kicker": "three practices · one mindset",
+      "detailsLabel": "Skills and tools",
+      "examples": [
+        {
+          "project": "quiver",
+          "label": "AI art direction",
+          "caption": "I set the point of impact before generating the shot. One frame shows the empty door and the other puts the arrow exactly where I wanted it.",
+          "frames": [
+            {
+              "label": "Start frame",
+              "src": "/case-studies/quiver/plate-iron-door-empty.webp"
+            },
+            {
+              "label": "End frame",
+              "src": "/case-studies/quiver/plate-iron-door-arrow.webp"
+            },
+            {
+              "label": "Launch film",
+              "src": "/case-studies/quiver/basic-with-phone.mp4"
+            }
+          ]
+        },
+        {
+          "project": "solana-diary",
+          "label": "Creative tools",
+          "caption": "I designed the post templates and built the publishing workflow. I could review a story on my phone before it went out as a finished post.",
+          "frames": [
+            {
+              "label": "Post templates",
+              "src": "/case-studies/solana-diary/Figma Project Components.webp"
+            },
+            {
+              "label": "Editorial approval",
+              "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp"
+            },
+            {
+              "label": "Published story",
+              "src": "/case-studies/solana-diary/news_cards__2026-05-22__id5201__USDF-STABLECOIN-LAUNCHES-ON-SOLANA-WITH-COIN__POSTED.webp"
+            }
+          ]
+        },
+        {
+          "project": "uncx-app-concepts",
+          "label": "Prototyping",
+          "caption": "I mapped the steps for creating a presale, then connected the screens in Figma so the team could walk through the flow before development.",
+          "frames": [
+            {
+              "label": "Presale flow",
+              "src": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp"
+            },
+            {
+              "label": "Interface components",
+              "src": "/case-studies/uncx-app-concepts/launchpad-components.webp"
+            },
+            {
+              "label": "Linked Figma screens",
+              "src": "/case-studies/uncx-app-concepts/launchpad-prototypes.webp"
+            }
+          ]
+        }
+      ],
       "introduction": "Start with the brief, explore what could work, then make it tangible. Design, motion, 3D and code give me different ways to solve the problem.",
       "practices": [
         {

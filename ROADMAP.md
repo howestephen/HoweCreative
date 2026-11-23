@@ -144,6 +144,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   Removed unused draft profile copy and obsolete project and archive fields.
   Homepage capabilities lead with the work examples, then give way to
   Experience and Education. The trade-offs note sits with the case studies.
+  The lower homepage now shows working materials and outcomes from Quiver,
+  Solana Diary and UNCX App Prototyping. The detailed skills list expands on demand.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
