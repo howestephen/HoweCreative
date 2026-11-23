@@ -1,6 +1,7 @@
-import rawContent from "../../../site-content.json";
+import { caseStudies, profile } from "./site-content.json";
 
 export type PortfolioSection = {
+  id: "context" | "problem" | "constraints" | "decisions" | "compromises" | "outcome" | "learning";
   title: string;
   body: string;
 };
@@ -57,38 +58,9 @@ export type StudyStory = {
   result?: StoryChapter;
 };
 
-const content = rawContent as {
-  profile: {
-    displayName: string;
-    brandPrefix: string;
-    brandSuffix: string;
-    role: string;
-    headline: string;
-    summary: string;
-    navVersion: string;
-    githubUrl: string;
-    linkedinUrl: string;
-    dribbbleUrl: string;
-    repoUrl: string;
-  };
-  caseStudies: {
-    projects: Array<PortfolioProject & { media?: ProjectMediaItem[] }>;
-  };
-};
-
 export const siteProfile = {
-  name: content.profile.displayName,
-  displayName: content.profile.displayName,
-  brandPrefix: content.profile.brandPrefix,
-  brandSuffix: content.profile.brandSuffix,
-  role: content.profile.role,
-  headline: content.profile.headline,
-  summary: content.profile.summary,
-  navVersion: content.profile.navVersion,
-  githubUrl: content.profile.githubUrl,
-  linkedinUrl: content.profile.linkedinUrl,
-  dribbbleUrl: content.profile.dribbbleUrl,
-  repoUrl: content.profile.repoUrl,
+  name: profile.displayName,
+  ...profile,
 };
 
-export const portfolioProjects: PortfolioProject[] = content.caseStudies.projects;
+export const portfolioProjects = caseStudies.projects as PortfolioProject[];

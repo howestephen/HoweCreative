@@ -4,6 +4,7 @@ import {
   lazy,
   type ComponentType,
 } from "react";
+import { shared } from "./data/site-content.json";
 
 type CVModule = { CV: ComponentType };
 type CVImporter = () => Promise<CVModule>;
@@ -18,7 +19,7 @@ function CVRouteFallback() {
     createElement(
       "p",
       { className: "label-mono", role: "status" },
-      "Loading CV…",
+      shared.loadingCv,
     ),
   );
 }

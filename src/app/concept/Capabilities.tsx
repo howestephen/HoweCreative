@@ -1,38 +1,8 @@
 import { motion } from "motion/react";
+import { home } from "../data/site-content.json";
 import { useScrollReveal } from "../lib/scroll-reveal";
 
-const PRACTICES = [
-  {
-    title: "Brand & product design",
-    points: [
-      "UNCX: designed the 2022 rebrand; directed a studio on the 2024 update",
-      "Design systems with variable-driven Figma components",
-      "Wireframes and UI concepts for 10+ UNCX apps; 3-4 shipped",
-      "Interactive prototypes to evaluate ideas before development",
-    ],
-    tools: "Figma · Prototyping · UI/UX",
-  },
-  {
-    title: "3D, motion & art direction",
-    points: [
-      "Quiver launch films from script and art direction to final edit",
-      "200+ videos at UNCX across launches, explainers and education",
-      "Reusable scene, camera, and material libraries",
-      "Experimentation with generative imagery, compositing and sound",
-    ],
-    tools: "Cinema 4D · Redshift · After Effects",
-  },
-  {
-    title: "Prototypes & creative tools",
-    points: [
-      "Personal apps in development: Badger Club and Noticia Lingo",
-      "Product design and working builds using AI-assisted development",
-      "Solana Diary: designed posts from live data, approved by me before publishing",
-      "Reusable tools and automation that support the creative work",
-    ],
-    tools: "Claude Code · Codex · Node.js",
-  },
-] as const;
+const { capabilities } = home;
 
 export function Capabilities() {
   const headingReveal = useScrollReveal();
@@ -42,18 +12,17 @@ export function Capabilities() {
     <section id="capabilities" className="scroll-mt-24 border-t border-border bg-card/60">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">What I do</motion.h2>
+          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">{capabilities.heading}</motion.h2>
           <span className="label-mono text-muted-foreground">
-            three practices · one mindset
+            {capabilities.kicker}
           </span>
         </div>
         <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Start with the brief, explore what could work, then make it tangible.
-          Design, motion, 3D and code give me different ways to solve the problem.
+          {capabilities.introduction}
         </motion.p>
 
         <div className="grid gap-px border border-border bg-border lg:grid-cols-3">
-          {PRACTICES.map((practice, i) => (
+          {capabilities.practices.map((practice, i) => (
             <motion.div
               key={practice.title}
               {...cardReveal}

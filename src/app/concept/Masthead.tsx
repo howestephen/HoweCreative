@@ -2,10 +2,13 @@ import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
 import { siteProfile } from "../data/portfolio";
+import { home, shared } from "../data/site-content.json";
 import { scrollToSection } from "../lib/navigation-scroll";
 import { useScrollReveal } from "../lib/scroll-reveal";
 import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
 import { PlotterMark } from "./PlotterMark";
+
+const { hero } = home;
 
 // Every figure names where it came from: a stat with no employer attached
 // reads like current work, which is misleading across a 21-year career.
@@ -14,10 +17,10 @@ import { PlotterMark } from "./PlotterMark";
 function buildMetrics() {
   const now = new Date();
   return [
-    { value: `${yearsSince(CAREER_START, now)} yrs`, label: "in design & tech" },
-    { value: tenureSince(UNCX_START, UNCX_END), label: "lead designer, UNCX" },
-    { value: "30", label: "games at Switch Studios" },
-    { value: "200+", label: "videos at UNCX" },
+    { value: `${yearsSince(CAREER_START, now)} ${hero.metrics.yearsUnit}`, label: hero.metrics.career },
+    { value: tenureSince(UNCX_START, UNCX_END), label: hero.metrics.uncxTenure },
+    hero.metrics.games,
+    hero.metrics.videos,
   ] as const;
 }
 
@@ -33,21 +36,20 @@ export function Masthead() {
             <div>
               <span className="inline-flex items-center gap-2 border border-border bg-card px-3 py-1.5 label-mono text-muted-foreground">
                 <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-accent" />
-                Open to roles &amp; contracts - remote,&nbsp;UK
+                {hero.availability}
               </span>
             </div>
 
             <h1 className="text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04] max-[359px]:text-[2.25rem] sm:max-w-[14ch]">
-              <span className="masthead-line"><span>I turn complex</span></span>{" "}
-              <span className="masthead-line"><span>briefs into</span></span>{" "}
+              <span className="masthead-line"><span>{hero.headline.firstLine}</span></span>{" "}
+              <span className="masthead-line"><span>{hero.headline.secondLine}</span></span>{" "}
               <span className="masthead-line text-accent">
-                <span><em className="italic">creative work</em>.</span>
+                <span><em className="italic">{hero.headline.accent}</em>{hero.headline.punctuation}</span>
               </span>
             </h1>
 
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Stephen Howe - Creative Technologist. I combine design, motion, 3D and
-              AI-assisted development to explore ideas, build prototypes and bring them to life.
+              {hero.introduction}
             </p>
 
             <div className="masthead-actions flex flex-wrap items-center gap-3">
@@ -60,13 +62,13 @@ export function Masthead() {
                 }}
                 className="press-feedback inline-flex items-center gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
               >
-                Get in touch
+                {hero.contactButton}
               </a>
               <a
                 href="/cv"
                 className="press-feedback inline-flex items-center gap-2 border border-foreground/25 px-6 py-3.5 text-sm font-medium text-foreground hover:border-foreground"
               >
-                View CV
+                {hero.cvButton}
               </a>
               <span className="flex items-center gap-4 sm:pl-2">
                 <a
@@ -75,7 +77,7 @@ export function Masthead() {
                   rel="noreferrer"
                   className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
                 >
-                  LinkedIn <ArrowUpRight className="h-3 w-3" />
+                  {shared.linkedin} <ArrowUpRight className="h-3 w-3" />
                 </a>
                 <a
                   href={siteProfile.githubUrl}
@@ -83,7 +85,7 @@ export function Masthead() {
                   rel="noreferrer"
                   className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
                 >
-                  GitHub <ArrowUpRight className="h-3 w-3" />
+                  {shared.github} <ArrowUpRight className="h-3 w-3" />
                 </a>
               </span>
             </div>

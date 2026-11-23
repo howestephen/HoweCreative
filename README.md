@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-10-12
+updated: 2026-11-23
 ---
 
 # Howe Creative - Portfolio v2.0
@@ -65,14 +65,10 @@ Run all four verification commands before deployment. Use `vercel dev` only when
 
 ## Content and structure
 
-Content ownership is intentionally split:
-
-- `site-content.json` owns profile, project facts, project media, and detailed case-study copy.
-- `src/app/concept/WorkIndex.tsx` owns concise editorial teasers derived from those projects.
-- `src/app/concept/Method.tsx` owns the homepage career summary.
-- `src/app/pages/CV.tsx` owns the application-focused CV and complete export content.
-
-Career dates, titles, and metrics repeated across these files must be reviewed together. `src/app/data/portfolio.ts` exposes the structured JSON content to the UI.
+Edit `src/app/data/site-content.json` to update the site copy. It contains the
+homepage, case studies, archive, CV, contact form and metadata. Each case
+study's `shortDescription` is also its homepage card summary. Section IDs
+control chapter placement and can stay fixed when headings change.
 
 ```text
 api/                         Vercel contact fallback and rate limiting
@@ -80,14 +76,14 @@ public/                      Fonts, social assets, case-study media
 src/app/concept/             Active editorial homepage
 src/app/components/          Shared components (layout, error boundary, images)
 src/app/data/portfolio.ts    Typed content adapter
-src/app/pages/               Home and standalone CV
+src/app/data/site-content.json Single source for editable site copy
+src/app/pages/               Home, archive and standalone CV
 src/app/routes.ts            Route composition and code splitting
-site-content.json            Primary structured content
 docs/plans/                  Historical and current planning records
 ```
 
 ## Deployment
 
 - Vercel must provide `EMAIL_ACCESS_KEY` at build time for the free Web3Forms flow.
-- Confirm every media path in `site-content.json` exists under `public/`.
+- Confirm every media path in `src/app/data/site-content.json` exists under `public/`.
 - Run tests, typecheck, lint, and production build before merging or deploying.

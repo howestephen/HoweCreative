@@ -13,37 +13,13 @@ import {
   type PortfolioProject,
   type ProjectMediaItem,
 } from "../data/portfolio";
+import { gallery, home, profile, study } from "../data/site-content.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { imageVariants, posterUrl, tileFit } from "../lib/responsive-image";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useScrollReveal } from "../lib/scroll-reveal";
 
-/** Outcome-first teasers - the one line a hiring manager reads. */
-const TEASERS: Record<string, string> = {
-  quiver:
-    "Four client launch films from a sparse brief - concept, art direction, generative experimentation and final edit.",
-  "solana-diary":
-    "Seven services that turned live Solana data and news into designed posts - every one approved from my phone before it hit X.",
-  "uncx-rebrand":
-    "From Unicrypt to UNCX Network in stages - one visual system across 10+ product pages.",
-  "uncx-video-system":
-    "The pipeline behind 200+ videos at UNCX - templated 3D and motion production at launch cadence.",
-  "badger-club":
-    "Personal project in development: a badge-tracking app I am designing and building with AI-assisted tools.",
-  "uncx-menu":
-    "One navigation system for an entire product suite - researched, variable-driven, signed off and built.",
-  "uncx-academy": "An education platform's brand and design system, fed by the video pipeline.",
-  "uncx-app-concepts":
-    "Product concepts and interactive prototypes at UNCX - helping the team decide what was worth building.",
-  "noticia-lingo": "Personal project in development: a language-learning app that turns real news into interactive lessons.",
-  sapien:
-    "A launchpad's whole video voice for a UNCX partner - concept, every script and every film, with later shorts built in code.",
-  tombland:
-    "Two music videos for a musician, made entirely from licensed stock footage - chosen, cut to the music and styled to the artist's brand.",
-  "switch-studios":
-    "Release films and marketing packs for a suite of blackjack games - studio work from 2018 to 2021.",
-};
-
+const { work } = home;
 
 /** A labelled carousel row on Embla, shared by the images and the films so
  *  both behave the same: drag or swipe freely, or step with the arrows,
@@ -97,7 +73,7 @@ function ScrollStrip({
               type="button"
               onClick={() => embla?.scrollPrev()}
               disabled={!ends.prev}
-              aria-label={`Scroll ${label.toLowerCase()} left`}
+              aria-label={study.scrollLeft.replace("{section}", () => label.toLowerCase())}
               className={arrow}
             >
               <ChevronLeft className="h-3.5 w-3.5" />
@@ -106,7 +82,7 @@ function ScrollStrip({
               type="button"
               onClick={() => embla?.scrollNext()}
               disabled={!ends.next}
-              aria-label={`Scroll ${label.toLowerCase()} right`}
+              aria-label={study.scrollRight.replace("{section}", () => label.toLowerCase())}
               className={arrow}
             >
               <ChevronRight className="h-3.5 w-3.5" />
@@ -153,7 +129,7 @@ export function videoRatio(media: ProjectMediaItem): number {
 
 function VideoStrip({ videos }: { videos: ProjectMediaItem[] }) {
   return (
-    <ScrollStrip label="Films" count={videos.length} unit="film">
+    <ScrollStrip label={study.filmStrip.label} count={videos.length} unit={study.filmStrip.unit}>
       {/* The same height as the images; each film keeps its own shape. */}
       <div className="flex items-start gap-2">
         {videos.map((media) => (
@@ -187,10 +163,10 @@ function StudyDetail({
   const featured = media[0]?.type === "video" ? media[0] : undefined;
   const videos = media.filter((m) => m.type === "video" && m !== featured);
   const facts: [string, string, FactWidth][] = [
-    ["Role", project.role, "role"],
-    ["Client", project.client, "client"],
-    ["Year", project.year, "short"],
-    ["Status", project.status, "short"],
+    [study.facts.role, project.role, "role"],
+    [study.facts.client, project.client, "client"],
+    [study.facts.year, project.year, "short"],
+    [study.facts.status, project.status, "short"],
   ];
   // The lightbox steps through every image of the study, in media order.
   const openBySrc = (src: string) => onOpenImage(Math.max(0, images.findIndex((m) => m.src === src)));
@@ -230,7 +206,7 @@ function StudyDetail({
           ))}
         </dl>
         {project.tags.length > 0 && (
-          <ul aria-label="Tools and skills" className="mt-4 flex flex-wrap gap-2">
+          <ul aria-label={study.toolsLabel} className="mt-4 flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <li key={tag} className={tagChip()}>
                 {tag}
@@ -269,11 +245,11 @@ function StudyDetail({
       )}
 
       {rest.length > 0 && (
-        <section aria-label="Inside the work" className="mt-14">
+        <section aria-label={study.additionalImages} className="mt-14">
           <div className="flex items-baseline justify-between border-b border-border pb-3">
-            <h3 className="text-2xl">Inside the work</h3>
+            <h3 className="text-2xl">{study.additionalImages}</h3>
             <span className="meta-mono text-muted-foreground">
-              {rest.length} more {rest.length === 1 ? "image" : "images"}
+              {rest.length} {study.more} {rest.length === 1 ? gallery.image : gallery.images}
             </span>
           </div>
           {/* Columns that keep every image at its own shape. */}
@@ -283,7 +259,7 @@ function StudyDetail({
                 key={item.src}
                 type="button"
                 onClick={() => openBySrc(item.src)}
-                aria-label={`View larger: ${item.alt ?? project.title}`}
+                aria-label={`${gallery.viewLarger} ${item.alt ?? project.title}`}
                 style={{ aspectRatio: String(Math.max(0.5, imageRatio(item.src))) }}
                 className="group/thumb mb-2 block w-full break-inside-avoid overflow-hidden border border-border bg-foreground transition-colors hover:border-accent"
               >
@@ -471,7 +447,7 @@ export function Lightbox({
       className="gallery-entrance fixed inset-0 z-[200] bg-background"
       role="dialog"
       aria-modal="true"
-      aria-label={`${title} gallery`}
+      aria-label={`${title} ${gallery.label}`}
     >
       {/* Full-viewport centering box with padding that reserves room for the
           floating controls: because this box has a definite height (inset-0),
@@ -494,7 +470,7 @@ export function Lightbox({
       {/* Controls float above the image and never affect its layout. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-3 sm:p-4">
         <span className="pointer-events-auto bg-background/80 px-2.5 py-1.5 meta-mono text-muted-foreground">
-          {title} / {index + 1} of {images.length}
+          {title} / {index + 1} {gallery.of} {images.length}
         </span>
         <button
           type="button"
@@ -503,7 +479,7 @@ export function Lightbox({
           className="press-feedback pointer-events-auto inline-flex shrink-0 items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground shadow-lg hover:bg-accent-hover"
         >
           <X className="h-4 w-4" />
-          Close
+          {gallery.close}
         </button>
       </div>
 
@@ -512,7 +488,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={() => onStep(-1)}
-            aria-label="Previous image"
+            aria-label={gallery.previous}
             className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:left-4"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -520,7 +496,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={() => onStep(1)}
-            aria-label="Next image"
+            aria-label={gallery.next}
             className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-border bg-card/90 text-foreground shadow-md transition-colors hover:border-accent hover:text-accent sm:right-4"
           >
             <ChevronRight className="h-5 w-5" />
@@ -585,8 +561,6 @@ function StudyCard({
   onOpen: () => void;
   cardRef: (el: HTMLButtonElement | null) => void;
 }) {
-  const teaser = TEASERS[project.slug] ?? project.shortDescription;
-
   return (
     <li className={spanTablet ? "sm:col-span-2 lg:col-span-1" : undefined}>
       <button
@@ -630,12 +604,12 @@ function StudyCard({
             {project.title}
           </h3>
           <p id={`card-${project.slug}-teaser`} className="text-sm leading-snug text-muted-foreground sm:leading-relaxed">
-            {teaser}
+            {project.shortDescription}
           </p>
           <span
             className="mt-auto inline-flex items-center gap-1.5 self-end pt-0.5 label-mono text-foreground transition-colors group-hover:text-accent sm:pt-2"
           >
-            Read more
+            {work.cardAction}
             <ArrowUpRight className="study-card-arrow h-3.5 w-3.5" />
           </span>
         </div>
@@ -745,7 +719,7 @@ function StudyOverlay({
                   className="press-feedback inline-flex shrink-0 items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover"
                 >
                   <X className="h-4 w-4" />
-                  Close
+                  {gallery.close}
                 </Dialog.Close>
               </div>
             </div>
@@ -780,8 +754,8 @@ export function WorkIndex() {
   const displayedProject = portfolioProjects[displayedIndex];
 
   usePageMeta(openProject && {
-    title: `${openProject.title} - Stephen Howe`,
-    description: TEASERS[openProject.slug] ?? openProject.shortDescription,
+    title: `${openProject.title} - ${profile.displayName}`,
+    description: openProject.shortDescription,
     path: `/?study=${openProject.slug}`,
   });
 
@@ -840,14 +814,13 @@ export function WorkIndex() {
     <section id="work" className="scroll-mt-24 border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">Selected work</motion.h2>
+          <motion.h2 {...headingReveal} className="text-3xl md:text-4xl">{work.heading}</motion.h2>
           <span className="label-mono text-muted-foreground">
-            2018-2026 · {portfolioProjects.length} projects
+            {work.period} · {portfolioProjects.length} {work.projectCount}
           </span>
         </div>
         <motion.p {...headingReveal} className="mb-12 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Delivered work for employers and clients, alongside personal projects in development.
-          Open a study for the brief, creative decisions and current outcome.
+          {work.introduction}
         </motion.p>
 
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -869,13 +842,13 @@ export function WorkIndex() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Earlier work from 2005 to 2024: brand stages, films, print, hospitality and the early web.
+            {work.archiveIntroduction}
           </p>
           <Link
             to="/archive"
             className="press-feedback inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start border border-foreground/25 px-4 py-2 label-mono text-foreground hover:border-accent hover:text-accent sm:self-auto"
           >
-            Full archive <ArrowUpRight className="h-3.5 w-3.5" />
+            {work.archiveButton} <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigationType } from "react-router";
 import { Plus } from "lucide-react";
 
-import earlierWork from "../data/earlier-work.json";
+import { archive, gallery } from "../data/site-content.json";
 import { type ProjectMediaItem } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { Lightbox } from "../concept/WorkIndex";
@@ -41,7 +41,7 @@ function Film({ video, title, className = "" }: { video: ProjectMediaItem; title
       aria-label={video.alt ?? title}
       className={`aspect-video w-full border border-border bg-black object-contain ${className}`}
     >
-      {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}
+      {video.captions && <track kind="captions" src={video.captions} srcLang="en" label={archive.captionLanguage} default />}
     </video>
   );
 }
@@ -61,7 +61,7 @@ function Still({
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`View larger: ${media.alt ?? title}`}
+      aria-label={`${gallery.viewLarger} ${media.alt ?? title}`}
       style={{ aspectRatio: String(Math.max(0.5, imageRatio(media.src))) }}
       className={`group/thumb block w-full overflow-hidden border border-border bg-foreground transition-colors hover:border-accent ${className}`}
     >
@@ -184,7 +184,7 @@ function MediaGrid({
             key={media.src}
             type="button"
             onClick={openOf(media)}
-            aria-label={`View larger: ${media.alt ?? title}`}
+            aria-label={`${gallery.viewLarger} ${media.alt ?? title}`}
             className={`group/thumb block aspect-video overflow-hidden border border-border bg-foreground transition-colors hover:border-accent ${fillSpan(videos.length + i, count)}`}
           >
             <ImageWithFallback
@@ -419,9 +419,8 @@ export function Archive() {
   }, [navigationType]);
 
   usePageMeta({
-    title: "Work archive - Stephen Howe",
-    description:
-      "Earlier work by Stephen Howe from 2005 to 2024, including university films, brand identities, training films, event print and websites.",
+    title: archive.title,
+    description: archive.description,
     path: "/archive",
   });
 
@@ -450,7 +449,7 @@ export function Archive() {
   );
 
   // Open all / Close all: the label follows the rows, however they were opened.
-  const entries = earlierWork as EarlierEntry[];
+  const entries = archive.entries as EarlierEntry[];
   const listRef = useRef<HTMLDivElement>(null);
   const [allOpen, setAllOpen] = useState(false);
   const rows = useCallback(() => [...(listRef.current?.querySelectorAll("details") ?? [])], []);
@@ -505,22 +504,20 @@ export function Archive() {
     <div className="w-full">
       <section aria-labelledby="earlier-title" className="mx-auto max-w-6xl px-6 pb-16 pt-32 md:pb-24 md:pt-40">
         <div className="page-intro">
-          <p className={`${eyebrow} mb-4 text-accent`}>Archive</p>
+          <p className={`${eyebrow} mb-4 text-accent`}>{archive.label}</p>
           <h1 id="earlier-title" className="text-4xl leading-tight md:text-6xl">
-            Earlier work
+            {archive.heading}
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-            University films, freelance projects and earlier in-house work. Open a project
-            to see the work and my role. For recent projects, see the{" "}
+            {archive.introduction}{" "}
             <Link to="/#work" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent">
-              current case studies
-            </Link>
-            .
+              {archive.recentWorkLink}
+            </Link>{archive.introductionPunctuation}
           </p>
         </div>
         <div className="mt-10 flex items-baseline justify-between gap-4 border-b border-border pb-3">
           <span className={`${eyebrow} text-muted-foreground`}>
-            {entries.length} projects / 2005 to 2024
+            {entries.length} {archive.projectCount}
           </span>
           <button
             type="button"
@@ -528,7 +525,7 @@ export function Archive() {
             aria-pressed={allOpen}
             className={`${eyebrow} press-feedback inline-flex min-h-11 items-center text-foreground hover:text-accent`}
           >
-            {allOpen ? "Close all" : "Open all"}
+            {allOpen ? archive.closeAll : archive.openAll}
           </button>
         </div>
         <div

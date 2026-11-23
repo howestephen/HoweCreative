@@ -4,11 +4,13 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import earlierWork from "../data/earlier-work.json";
+import { archive } from "../data/site-content.json";
 import { imageVariants, variantUrl } from "../lib/responsive-image";
 import { portfolioProjects } from "../data/portfolio";
 import { WorkIndex } from "../concept/WorkIndex";
 import { Archive, columnWaste, fillSpan, rowSizes } from "./Archive";
+
+const earlierWork = archive.entries;
 
 function renderAt(url: string) {
   const router = createMemoryRouter(

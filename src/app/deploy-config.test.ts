@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import siteContent from "../../site-content.json";
+import siteContent from "./data/site-content.json";
 
 const root = resolve(__dirname, "../..");
 const vercel = JSON.parse(readFileSync(resolve(root, "vercel.json"), "utf8")) as {

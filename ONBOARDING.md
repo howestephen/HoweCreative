@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 project_kind: product
-updated: 2026-11-20
+updated: 2026-11-23
 ---
 
 # ONBOARDING
@@ -18,7 +18,8 @@ updated: 2026-11-20
 ## Current State
 
 - `Home.tsx` composes the editorial experience from `src/app/concept/`.
-- Site content is sourced from `site-content.json` through `src/app/data/portfolio.ts`.
+- Site copy lives in `src/app/data/site-content.json`. Pages import their
+  sections, and the build reads the same source for search and share metadata.
 - `/cv` is a standalone, lazy-loaded, printable route.
 - The contact form uses browser-side Web3Forms delivery on the free plan, behind an hCaptcha widget.
 
@@ -90,7 +91,7 @@ use the server-only variable in client mode.
 
 ## Notes
 
-- Primary content source: `site-content.json`
+- Primary content source: `src/app/data/site-content.json`
 - Local media source: `/public/case-studies/*`
 - Deployment target: Vercel (`vercel.json` with `dist` output); only `main` builds (`git.deploymentEnabled`)
 - Code checks: declared as `code_checks` in `scripts/validate.config.json`; the project keeps its own `tsconfig.json` and `eslint.config.js`; matching the kit's strictness is the first open ROADMAP item

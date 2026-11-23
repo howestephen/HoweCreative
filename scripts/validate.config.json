@@ -144,7 +144,6 @@
           "src/**",
           "api/**",
           "public/**",
-          "site-content.json",
           "index.html",
           "vercel.json",
           "vite.config.ts",

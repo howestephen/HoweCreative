@@ -2,18 +2,17 @@ import type { ReactNode } from "react";
 import { motion } from "motion/react";
 
 import type { PortfolioProject, PortfolioSection, ProjectMediaItem, StoryChapter } from "../data/portfolio";
+import { gallery, study } from "../data/site-content.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { imageVariants } from "../lib/responsive-image";
 import { useScrollReveal } from "../lib/scroll-reveal";
 
 /** The seven sections, told as three chapters. */
 const CHAPTERS = [
-  { key: "brief", number: "01", title: "The brief", sections: ["Context and role", "Problem", "Constraints"] },
-  { key: "approach", number: "02", title: "The approach", sections: ["Key decisions", "Compromises"] },
-  { key: "result", number: "03", title: "The result", sections: ["Outcome", "What I learned"] },
+  { key: "brief", number: "01", sections: ["context", "problem", "constraints"] },
+  { key: "approach", number: "02", sections: ["decisions", "compromises"] },
+  { key: "result", number: "03", sections: ["outcome", "learning"] },
 ] as const;
-
-type ChapterKey = (typeof CHAPTERS)[number]["key"];
 
 /** An image's own width over height, so nothing is cropped to fit a slot. */
 export function imageRatio(src: string): number {
@@ -83,7 +82,7 @@ function ImageRow({
               key={src}
               type="button"
               onClick={() => onOpen(src)}
-              aria-label={`View larger: ${alt}`}
+              aria-label={`${gallery.viewLarger} ${alt}`}
               style={{ flex: `${ratio} 1 0%`, aspectRatio: String(ratio) }}
               className="group/img min-w-0 overflow-hidden border border-border bg-foreground transition-colors hover:border-accent"
             >
@@ -136,7 +135,7 @@ function Feature({
       <button
         type="button"
         onClick={() => onOpen(src)}
-        aria-label={`View larger: ${alt}`}
+        aria-label={`${gallery.viewLarger} ${alt}`}
         style={{ aspectRatio: String(ratio) }}
         className="group/img w-full overflow-hidden border border-border bg-foreground transition-colors hover:border-accent"
       >
@@ -155,7 +154,7 @@ function Feature({
 function Chapter({
   number,
   title,
-  sectionTitles,
+  sectionIds,
   sections,
   plan,
   media,
@@ -164,7 +163,7 @@ function Chapter({
 }: {
   number: string;
   title: string;
-  sectionTitles: readonly string[];
+  sectionIds: readonly PortfolioSection["id"][];
   sections: PortfolioSection[];
   plan: StoryChapter | undefined;
   media: ProjectMediaItem[];
@@ -172,8 +171,8 @@ function Chapter({
   dark: boolean;
 }) {
   const chapterReveal = useScrollReveal(14, 0.35);
-  const mine = sectionTitles
-    .map((name) => sections.find((s) => s.title === name))
+  const mine = sectionIds
+    .map((id) => sections.find((section) => section.id === id))
     .filter((s): s is PortfolioSection => Boolean(s));
   if (mine.length === 0) return null;
   // With a feature image, the last section moves beside it.
@@ -257,10 +256,10 @@ export function StudyChapters({
         <Chapter
           key={chapter.key}
           number={chapter.number}
-          title={chapter.title}
-          sectionTitles={chapter.sections}
+          title={study.chapters[chapter.key]}
+          sectionIds={chapter.sections}
           sections={project.overlaySections}
-          plan={project.story?.[chapter.key as ChapterKey]}
+          plan={project.story?.[chapter.key]}
           media={media}
           onOpen={onOpenImage}
           dark={chapter.key === "result"}
@@ -274,7 +273,7 @@ export function StudyChapters({
 export function storyImages(project: PortfolioProject): Set<string> {
   const used = new Set<string>();
   for (const chapter of CHAPTERS) {
-    const plan = project.story?.[chapter.key as ChapterKey];
+    const plan = project.story?.[chapter.key];
     for (const src of plan?.images ?? []) used.add(src);
     if (plan?.feature) used.add(plan.feature);
   }

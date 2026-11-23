@@ -136,6 +136,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   The preview copy pass covers the case studies and archive. Independent
   editorial review checked ownership, what shipped and which archive assets
   are shown. The rest of the site uses the wording from before this pass.
+  Site copy is now collected in `src/app/data/site-content.json` for review
+  and editing. The migration preserves the text shown in the preview.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up
@@ -373,7 +375,7 @@ the kit's text with the project's own rules kept under headed sections.
    controls, forced white background; lazy chunk + fallback confirmed).
    Remaining: a manual print preview in Chromium and Safari before merge.
 3. ✓ Career claims, dates, and metrics reviewed for consistency across
-   `site-content.json`, `Method.tsx`, `Masthead.tsx`, and `CV.tsx`.
+   the homepage, case studies and CV sections of `src/app/data/site-content.json`.
 4. Test the production contact flow on the next Vercel deploy (the build now
    embeds `EMAIL_ACCESS_KEY`, already present in all Vercel environments;
    requires an SSO-authenticated visit to a preview, or production after merge).
@@ -504,7 +506,7 @@ the kit's text with the project's own rules kept under headed sections.
   gives the archive, CV and each open study their own title, description,
   canonical and Open Graph tags, `trailingSlash` is off, and an Apple touch
   icon, PNG favicon and web manifest are linked. Add a study to the sitemap
-  when adding it to `site-content.json` (a test checks).
+  when adding it to `src/app/data/site-content.json` (a test checks).
 - ✓ Audit fixes, 5 October 2026 (WP-9): the contact form and API reject malformed or over-long input with a clear message, and a hung send times out after 15 seconds.
 - ✓ Audit fixes, 5 October 2026 (WP-8): Fraunces, Instrument Sans and IBM Plex Mono
   are bundled from Fontsource packages instead of Google Fonts, with the body and

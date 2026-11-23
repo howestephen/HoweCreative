@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
+import { home } from "../data/site-content.json";
 
 /**
  * A seeded, plotter-style line drawing that sketches itself on mount.
@@ -478,19 +479,19 @@ export function PlotterMark() {
           ref={canvasRef}
           className="absolute inset-0 h-full w-full"
           role="img"
-          aria-label={`Generative line drawing, seed ${seedLabel}`}
+          aria-label={`${home.plotter.imageLabel} ${seedLabel}`}
         />
       </div>
       <figcaption className="flex items-center justify-between gap-3 border-x border-b border-border bg-card px-3 py-2 meta-mono text-muted-foreground">
-        <span>Generative drawing / seed {seedLabel}</span>
+        <span>{home.plotter.caption} {seedLabel}</span>
         <button
           type="button"
           onClick={() => setDrawing((prev) => nextDrawing(prev.family))}
           className="-my-3 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-foreground transition-colors hover:text-accent"
-          title="Draw a new structure"
+          title={home.plotter.redrawTitle}
         >
           <RefreshCw className="h-3 w-3" />
-          Redraw
+          {home.plotter.redraw}
         </button>
       </figcaption>
     </figure>

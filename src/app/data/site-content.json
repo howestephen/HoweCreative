@@ -12,6 +12,1301 @@
     "dribbbleUrl": "https://dribbble.com/howestephen",
     "repoUrl": "https://github.com/howestephen/HoweCreative"
   },
+  "navigation": {
+    "skipToMain": "Skip to main content",
+    "brandSuffix": " - Creative Technologist",
+    "sections": [
+      {
+        "label": "Work",
+        "target": "work"
+      },
+      {
+        "label": "Capabilities",
+        "target": "capabilities"
+      },
+      {
+        "label": "Method",
+        "target": "method"
+      },
+      {
+        "label": "Contact",
+        "target": "contact"
+      }
+    ],
+    "cv": "CV",
+    "contact": "Contact"
+  },
+  "home": {
+    "hero": {
+      "availability": "Open to roles & contracts - remote, UK",
+      "headline": {
+        "firstLine": "I turn complex",
+        "secondLine": "briefs into",
+        "accent": "creative work",
+        "punctuation": "."
+      },
+      "introduction": "Stephen Howe - Creative Technologist. I combine design, motion, 3D and AI-assisted development to explore ideas, build prototypes and bring them to life.",
+      "contactButton": "Get in touch",
+      "cvButton": "View CV",
+      "metrics": {
+        "yearsUnit": "yrs",
+        "career": "in design & tech",
+        "uncxTenure": "lead designer, UNCX",
+        "games": {
+          "value": "30",
+          "label": "games at Switch Studios"
+        },
+        "videos": {
+          "value": "200+",
+          "label": "videos at UNCX"
+        }
+      }
+    },
+    "work": {
+      "heading": "Selected work",
+      "period": "2018-2026",
+      "projectCount": "projects",
+      "introduction": "Delivered work for employers and clients, alongside personal projects in development. Open a study for the brief, creative decisions and current outcome.",
+      "cardAction": "Read more",
+      "archiveIntroduction": "Earlier work from 2005 to 2024: brand stages, films, print, hospitality and the early web.",
+      "archiveButton": "Full archive"
+    },
+    "capabilities": {
+      "heading": "What I do",
+      "kicker": "three practices · one mindset",
+      "introduction": "Start with the brief, explore what could work, then make it tangible. Design, motion, 3D and code give me different ways to solve the problem.",
+      "practices": [
+        {
+          "title": "Brand & product design",
+          "points": [
+            "UNCX: designed the 2022 rebrand; directed a studio on the 2024 update",
+            "Design systems with variable-driven Figma components",
+            "Wireframes and UI concepts for 10+ UNCX apps; 3-4 shipped",
+            "Interactive prototypes to evaluate ideas before development"
+          ],
+          "tools": "Figma · Prototyping · UI/UX"
+        },
+        {
+          "title": "3D, motion & art direction",
+          "points": [
+            "Quiver launch films from script and art direction to final edit",
+            "200+ videos at UNCX across launches, explainers and education",
+            "Reusable scene, camera, and material libraries",
+            "Experimentation with generative imagery, compositing and sound"
+          ],
+          "tools": "Cinema 4D · Redshift · After Effects"
+        },
+        {
+          "title": "Prototypes & creative tools",
+          "points": [
+            "Personal apps in development: Badger Club and Noticia Lingo",
+            "Product design and working builds using AI-assisted development",
+            "Solana Diary: designed posts from live data, approved by me before publishing",
+            "Reusable tools and automation that support the creative work"
+          ],
+          "tools": "Claude Code · Codex · Node.js"
+        }
+      ]
+    },
+    "method": {
+      "heading": "How I work",
+      "kicker": "the short version",
+      "experienceHeading": "Experience",
+      "experiencePeriod": "2005 to today",
+      "yearsUnit": "years",
+      "showRecent": "Show recent roles only",
+      "showEarlier": "Show {count} earlier roles",
+      "educationHeading": "Education & recognition",
+      "educationKicker": "degree · bootcamp · certifications",
+      "principles": [
+        {
+          "index": "01",
+          "title": "Explore, then make",
+          "body": "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth taking further."
+        },
+        {
+          "index": "02",
+          "title": "Trade-offs are the design",
+          "body": "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and where senior work earns its keep."
+        },
+        {
+          "index": "03",
+          "title": "Tools serve the idea",
+          "body": "I build templates, tools and automation where they make the work easier to produce. Creative direction, judgement and approval stay with me."
+        }
+      ],
+      "experience": [
+        {
+          "years": "2021-26",
+          "role": "Lead Designer, UNCX Network",
+          "note": "Sole designer at a multi-chain DeFi protocol - brand to product."
+        },
+        {
+          "years": "2018-21",
+          "role": "Designer, Switch Studios",
+          "note": "30 HTML5 casino games shipped; embedded in the dev team."
+        },
+        {
+          "years": "2016-18",
+          "role": "Designer & Animator, howecreative.co.uk",
+          "note": "Freelance video, animation, and web for international clients."
+        },
+        {
+          "years": "2014-16",
+          "role": "2nd Line Support Technician, Qtac Solutions",
+          "note": "Senior support for HMRC payroll software; trained apprentices, rebuilt the company website."
+        },
+        {
+          "years": "2012-16",
+          "role": "Web & Social Media Manager, Burger Theory",
+          "note": "Website, social media, and event staffing for a street-food startup, from day one."
+        },
+        {
+          "years": "2011-12",
+          "role": "Venue & Promotions Manager, Hot Biscuit",
+          "note": "Events, marketing, design and venue management for three popular Brighton music venues."
+        },
+        {
+          "years": "2009-11",
+          "role": "Brand Manager, 412 Promotions",
+          "note": "Website designer and contribution editor, retail and brand manager."
+        },
+        {
+          "years": "2008-09",
+          "role": "Junior Helpdesk Technician, Right Click Computers",
+          "note": "Remote support for media servers in ~150 UK universities."
+        },
+        {
+          "years": "2007-08",
+          "role": "Database Technician, BBC",
+          "note": "Core-database migration and cleansing at BBC Television Centre."
+        },
+        {
+          "years": "2005-06",
+          "role": "Web Manager & Graphic Designer, Good Salon Guide",
+          "note": "Office network admin, graphic design, and building websites for clients."
+        }
+      ],
+      "qualifications": [
+        {
+          "title": "BSc (Hons) Entertainment Technology, First Class",
+          "institution": "University of Portsmouth",
+          "year": "2007",
+          "detail": "The only First Class Honours on the course, and winner of the IBM Prize for Best Creative Technologies Project. My final dissertation received a grade of 90%, the highest in the department that year."
+        },
+        {
+          "title": "Full Stack Coding Bootcamp",
+          "institution": "Tech Educators, 12 weeks intensive",
+          "year": "2024",
+          "detail": "A twelve-week intensive covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills daily to ship production software alongside my design work."
+        }
+      ]
+    },
+    "plotter": {
+      "imageLabel": "Generative line drawing, seed",
+      "caption": "Generative drawing / seed",
+      "redrawTitle": "Draw a new structure",
+      "redraw": "Redraw"
+    }
+  },
+  "contact": {
+    "label": "Contact",
+    "headline": "Let’s talk",
+    "headlinePunctuation": ".",
+    "introduction": "Open to creative technologist, AI designer, and design engineer roles - permanent or contract, remote from the UK with EU and US-East overlap.",
+    "cvButton": "View CV",
+    "success": {
+      "heading": "Message sent",
+      "message": "Thanks for reaching out. I’ll be in touch soon.",
+      "replyHint": "My reply comes from a howecreative.co.uk address. If it hasn’t arrived, please check your spam folder.",
+      "sendAnother": "Send another"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "projectType": "Role or project",
+      "projectPlaceholder": "e.g. Creative technologist role, product concept, motion project",
+      "message": "Message",
+      "hint": "Tell me what you're building",
+      "sending": "Sending…",
+      "submit": "Send message",
+      "errors": {
+        "captcha": "Please complete the captcha.",
+        "submission": "Something went wrong.",
+        "unconfigured": "Contact form is not configured.",
+        "timeout": "That took too long. Please try again.",
+        "network": "Network error. Please try again."
+      }
+    },
+    "footer": {
+      "copyright": "© 2026 Stephen Howe · Norwich, UK - remote worldwide",
+      "buildCredit": "Designed and built with AI-assisted tools"
+    }
+  },
+  "cv": {
+    "title": "Stephen Howe - CV",
+    "description": "Creative technologist with 20+ years connecting brand, 3D, motion, product design and front-end development.",
+    "actionsLabel": "CV actions",
+    "print": "Print / Save as PDF",
+    "back": "← Back to portfolio",
+    "location": "Norwich, UK",
+    "remote": "Remote: UK / EU / US-East",
+    "availability": "Open to permanent & contract",
+    "summaryHeading": "Professional Summary",
+    "summary": "Creative technologist with 20+ years connecting brand, 3D, motion, product design and front-end development. For the last five years I've been the sole designer at a multi-chain DeFi protocol, owning everything from company rebrands to shipped product UIs. I design and build systems rather than one-off artefacts: AI-assisted development workflows enforced by agent and Git hooks, automated testing and CI, generative video and audio production with local and cloud models, reusable 3D and motion template systems, and automated publishing with human approval.",
+    "projectsHeading": "Selected Projects",
+    "skillsHeading": "Skills",
+    "experienceHeading": "Experience",
+    "earlierExperienceHeading": "Earlier Experience",
+    "earlierExperienceDates": "2005 - 2016",
+    "educationHeading": "Education & Certifications",
+    "degree": {
+      "title": "BSc (Hons) Entertainment Technology, First Class",
+      "detail": "- University of Portsmouth, 2007.",
+      "recognition": "Only First Class Honours on the course; IBM Prize for Best Creative Technologies Project; dissertation graded 90% - highest in the department that year."
+    },
+    "bootcamp": {
+      "title": "Full Stack Coding Bootcamp",
+      "detail": "- Tech Educators, March 2024. 12-week intensive covering React, Next.js, Node.js, PostgreSQL and Supabase."
+    },
+    "languagesHeading": "Languages",
+    "languages": "English: native. Spanish: working proficiency.",
+    "experience": [
+      {
+        "title": "Lead Designer",
+        "company": "UNCX Network",
+        "sector": "multi-chain DeFi protocol",
+        "dates": "November 2021 - November 2026 | Remote",
+        "context": "The only designer in the company, owning all creative output from brand to product.",
+        "bullets": [
+          "Led the 2022 rebrand from Unicrypt to UNCX Network, directed an outside studio on the 2024 rebrand and completed the website, Academy and 10+ pages in-house; designed 5+ sub-brands",
+          "Designed wireframes and UI concepts for 10+ applications, with 3-4 shipped to production; mapped token-tool and Telegram workflows in FigJam and Figma",
+          "Designed a variable-driven Figma design system for cross-product navigation, now live across the product suite",
+          "Produced 200+ tutorials, explainers and launch videos, including 30+ for UNCX Academy, and built the 3D and motion template system behind them"
+        ]
+      },
+      {
+        "title": "Designer",
+        "company": "Switch Studios",
+        "sector": "HTML5 casino games",
+        "dates": "July 2018 - June 2021 | Ipswich",
+        "context": "Embedded designer in a development team shipping HTML5 casino games to market.",
+        "bullets": [
+          "Delivered design and production assets for 30 shipped games, 20+ still live in market, as an embedded member of the development team",
+          "Created graphics, animation, 3D and launch marketing packs (50+ videos); built sprite sheets and committed work directly through Git and SVN",
+          "Supported localisation into multiple languages, accessibility adaptations and asset QA across concurrent releases"
+        ]
+      },
+      {
+        "title": "Designer & Animator",
+        "company": "Howe Creative",
+        "sector": "freelance",
+        "dates": "May 2016 - August 2018",
+        "context": "Ran my own studio, delivering video, animation and web projects for international clients.",
+        "bullets": [
+          "Delivered video, motion graphics and web projects, including 150+ videos for one corporate-learning client by January 2018",
+          "Filmed, edited and delivered a 6.5-hour chef-training course and website for Chalet Chardons; recipes and operational content by head chef Maciek Dolasinski",
+          "Produced music videos and explainers with rotoscoping and colour grading; improved website UI, content and SEO for international leisure clients"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Quiver launch films",
+        "dates": "2026 | Client work for a UNCX partner",
+        "body": "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude controlling ComfyUI to queue scenes while Codex produced the source images; composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable system."
+      },
+      {
+        "title": "Solana Diary",
+        "dates": "2026 | Solo build for a UNCX partner",
+        "body": "Designed the identity and built the pipeline: seven Railway services turning live on-chain data and news into on-brand posts for X. A rate-limited data layer on free-tier APIs, a rendering engine filling about fifteen Figma-designed post families with live data, and a Telegram flow where I approved or edited every post before it published."
+      },
+      {
+        "title": "AI development framework",
+        "dates": "2026 | Own tooling",
+        "body": "The system I build with on Mac and Windows: Claude Code, Codex, Cursor and OpenCode working to one shared rule set. Two project templates (product and creative) with lifecycle levels and retrofit procedures. A suite of 48 hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards and roadmap and mutation-test checks; each is pinned and self-tested on install and switchable per rule from a dashboard. Independent audit agents review every change, with CI on GitHub Actions and CircleCI."
+      }
+    ],
+    "earlierExperience": [
+      {
+        "role": "2nd Line Support Technician & website redesign",
+        "company": "Qtac Solutions",
+        "dates": "2014 - 2016"
+      },
+      {
+        "role": "Web & Social Media Manager (concurrent)",
+        "company": "Burger Theory",
+        "dates": "2012 - 2016"
+      },
+      {
+        "role": "Venue & Promotions Manager",
+        "company": "Hot Biscuit",
+        "dates": "2011 - 2012"
+      },
+      {
+        "role": "Brand Manager",
+        "company": "412 Promotions",
+        "dates": "2009 - 2011"
+      },
+      {
+        "role": "Junior Helpdesk Technician",
+        "company": "Right Click Computers",
+        "dates": "2008 - 2009"
+      },
+      {
+        "role": "Database Technician",
+        "company": "BBC",
+        "dates": "2007 - 2008"
+      },
+      {
+        "role": "Web Manager & Graphic Designer",
+        "company": "Good Salon Guide",
+        "dates": "2005 - 2006"
+      }
+    ],
+    "skills": [
+      {
+        "title": "AI-assisted development",
+        "body": "Claude Code, Codex, Cursor, OpenCode, agentic build workflows, Claude Code hooks (PreToolUse, PostToolUse, SessionStart, Stop), Git hooks (pre-commit, commit-msg, pre-push), multi-agent review and audit, CLAUDE.md and AGENTS.md rule systems, skills and subagents"
+      },
+      {
+        "title": "Local and generative AI",
+        "body": "LM Studio, Hermes and other local LLMs, ComfyUI (image, video and audio), Wan 2.2, ElevenLabs, AI music generation, automated publishing with human-in-the-loop approval, API integration"
+      },
+      {
+        "title": "Development",
+        "body": "React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Node.js, Three.js / React Three Fiber, GSAP, Git, Bash, Vercel"
+      },
+      {
+        "title": "Testing, data and CI",
+        "body": "Vitest, Jest, Playwright, accessibility testing (axe), property-based and mutation testing, GitHub Actions, CircleCI, Supabase, PostgreSQL, row-level security, Google OAuth, Sentry"
+      },
+      {
+        "title": "Product and interaction design",
+        "body": "UI/UX, user flows, wireframing, rapid prototyping, Figma, FigJam, design systems, component libraries, developer handoff, Agile and Scrum"
+      },
+      {
+        "title": "Creative production",
+        "body": "Art direction, brand identity, 3D, motion design, Cinema 4D, Redshift, X-Particles, After Effects, Premiere Pro, Photoshop, Illustrator, Ableton Live, Audition"
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Email",
+        "value": "contact@howecreative.co.uk",
+        "href": "mailto:contact@howecreative.co.uk"
+      },
+      {
+        "label": "Web",
+        "value": "howecreative.co.uk",
+        "href": "https://howecreative.co.uk"
+      },
+      {
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/howestephen",
+        "href": "https://www.linkedin.com/in/howestephen"
+      },
+      {
+        "label": "GitHub",
+        "value": "github.com/howestephen",
+        "href": "https://github.com/howestephen"
+      }
+    ]
+  },
+  "archive": {
+    "label": "Archive",
+    "heading": "Earlier work",
+    "title": "Work archive - Stephen Howe",
+    "description": "Earlier work by Stephen Howe from 2005 to 2024, including university films, brand identities, training films, event print and websites.",
+    "introduction": "University films, freelance projects and earlier in-house work. Open a project to see the work and my role. For recent projects, see the",
+    "recentWorkLink": "current case studies",
+    "introductionPunctuation": ".",
+    "projectCount": "projects / 2005 to 2024",
+    "openAll": "Open all",
+    "closeAll": "Close all",
+    "captionLanguage": "English",
+    "entries": [
+      {
+        "slug": "kaleio",
+        "title": "Kaleio",
+        "era": "2024",
+        "disciplines": "Motion / 3D / Video",
+        "summary": "A promotional film for Kaleio. The client rejected the video.",
+        "credit": "Film by Stephen Howe. The Kaleio logo and brand are the client's own.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/kaleio/kaleio-promo.mp4",
+            "poster": "/earlier-work/kaleio/kaleio-promo.poster.jpg",
+            "alt": "Kaleio promotional film"
+          }
+        ],
+        "cover": "/earlier-work/kaleio/kaleio-promo.poster.jpg"
+      },
+      {
+        "slug": "x-trending",
+        "title": "X-Trending",
+        "era": "2024",
+        "disciplines": "Logo design / Brand / 3D / Motion",
+        "summary": "A UNCX sub-brand that helped projects trend on X. I designed both of its identities: X-Trending, with a logo built from the X mark, and xTrend, with a liquid pink-to-green look.",
+        "credit": "Logo, brand, 3D and motion by Stephen Howe at UNCX Network.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/x-trending/glass-loop.mp4",
+            "poster": "/earlier-work/x-trending/glass-loop.poster.jpg",
+            "alt": "X-Trending glass loop film"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/x-trending/competition-promo.mp4",
+            "poster": "/earlier-work/x-trending/competition-promo.poster.jpg",
+            "alt": "X-Trending competition promo film"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/logo.webp",
+            "alt": "X-Trending logo"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/reasons-to-ape.webp",
+            "alt": "Reasons to ape X-Trending: growth, exposure, community"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/liquid-background.webp",
+            "alt": "xTrend liquid pink-and-green background artwork"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/xtrend-mark-3d.webp",
+            "alt": "xTrend 3D logomark"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/xtrend-mark-lines.webp",
+            "alt": "xTrend logomark in pink-to-green lines"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/brand-logos.webp",
+            "alt": "xTrend brand sheet: logo set"
+          }
+        ],
+        "cover": "/earlier-work/x-trending/glass-loop.poster.jpg"
+      },
+      {
+        "slug": "uncx-first-rebrand",
+        "title": "First UNCX rebrand",
+        "era": "2023 - 2024",
+        "disciplines": "Brand / 3D / Motion",
+        "summary": "After the rename, I developed the UNCX look through 2023 and 2024 with glass and chrome 3D and heavier type. This was the in-house refresh before the later studio rebrand.",
+        "credit": "I handled the brand design, 3D, motion and editing as sole designer at UNCX Network.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/v3-promo.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg",
+            "alt": "Lockers v3 promo film, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.poster.jpg",
+            "alt": "Product spotlight film: liquidity lockers, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/staking-and-farming.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/staking-and-farming.poster.jpg",
+            "alt": "Product spotlight film: staking and farming, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/roadmap-timeline.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/roadmap-timeline.poster.jpg",
+            "alt": "Roadmap film with 3D product icons, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/v2-teaser.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/v2-teaser.poster.jpg",
+            "alt": "UNCX v2 teaser film, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/telos-integration.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/telos-integration.poster.jpg",
+            "alt": "Telos integration film, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/the-graph-partnership.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/the-graph-partnership.poster.jpg",
+            "alt": "The Graph partnership announcement film, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/token-minter-announcement.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/token-minter-announcement.poster.jpg",
+            "alt": "Token minter launch announcement film, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.poster.jpg",
+            "alt": "Stealth launch app announcement film, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/glass-lock-ad.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/glass-lock-ad.poster.jpg",
+            "alt": "Glass lock advert, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/glass-emblem-ad.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/glass-emblem-ad.poster.jpg",
+            "alt": "Rotating glass emblem advert, square format, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/ethcc-2024.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/ethcc-2024.poster.jpg",
+            "alt": "EthCC 2024 glitch animation, square format, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/erc404.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/erc404.poster.jpg",
+            "alt": "ERC-404 chrome coin loop, square format, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.poster.jpg",
+            "alt": "Time To Lock Liquidity: an early experiment in AI animation, made in ComfyUI"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/glass-cubes.webp",
+            "alt": "Glass cube composition, 3D render, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/nft-minter-3d.webp",
+            "alt": "3D NFT minter illustration, UNCX Network, 2023"
+          }
+        ],
+        "cover": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg"
+      },
+      {
+        "slug": "early-unicrypt-uncx",
+        "title": "Early Unicrypt / UNCX Network",
+        "era": "2021 - 2023",
+        "disciplines": "Brand / 3D / Motion",
+        "summary": "I made launch films, announcements and a staking and farming promo for Unicrypt Network. For the late-2022 rename, I designed the UNCX logo and kept the existing green, purple and blue palette.",
+        "credit": "I handled the brand design, 3D, motion and editing as sole designer.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/staking-services-promo.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/staking-services-promo.poster.jpg",
+            "alt": "Staking and farming services promo film, green 3D on purple and blue, Unicrypt Network, 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.poster.jpg",
+            "alt": "Avalanche launch announcement film, Unicrypt Network, 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/staking-promo.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/staking-promo.poster.jpg",
+            "alt": "Staking launch teaser film, Unicrypt Network, 2021 to 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.poster.jpg",
+            "alt": "Dogechain launch teaser film, Unicrypt Network, 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/v2-migration-promo.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/v2-migration-promo.poster.jpg",
+            "alt": "Lockers v2 migration promo film, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/token2049.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/token2049.poster.jpg",
+            "alt": "Token2049 event film, first UNCX Network brand, 2023"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/eoy-statistics.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/eoy-statistics.poster.jpg",
+            "alt": "2023 end of year statistics film, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/staking-rewards-in-uncx.webp",
+            "alt": "Staking rewards announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/the-graph-marketplace.webp",
+            "alt": "The Graph marketplace announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/goerli-testnet-unicrypt.webp",
+            "alt": "Goerli testnet integration graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/dogechain-presale.webp",
+            "alt": "Dogechain presale announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/ama-cheesus.webp",
+            "alt": "AMA announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/ethcc-paris-2023.webp",
+            "alt": "EthCC Paris event graphic, first UNCX Network brand, 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/consensus.webp",
+            "alt": "Consensus 2023 event graphic, first UNCX Network brand, 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/arbitrum-launch.webp",
+            "alt": "Arbitrum launch announcement graphic, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/roadmap-cover.webp",
+            "alt": "UNCX roadmap cover graphic, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/ethprague-web3berlin-2023.webp",
+            "alt": "ETH Prague and Web3 Berlin event graphic, first UNCX Network brand, 2023"
+          }
+        ],
+        "cover": "/earlier-work/uncx-unicrypt/staking-services-promo.poster.jpg"
+      },
+      {
+        "slug": "streamm",
+        "title": "StreAMM",
+        "era": "2022",
+        "disciplines": "Logo design / 3D",
+        "summary": "Logo design and 3D logo renders for StreAMM, a brand UNCX worked with.",
+        "credit": "Logo and 3D renders by Stephen Howe. Final marks only.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-hexagon.webp",
+            "alt": "StreAMM logo as a 3D hexagon"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-button.webp",
+            "alt": "StreAMM logo as a 3D button"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-circle.webp",
+            "alt": "StreAMM logo cut into a 3D disc on a mesh backing"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-s.webp",
+            "alt": "StreAMM S mark as a free-standing 3D form"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-s-2.webp",
+            "alt": "StreAMM S mark as a free-standing 3D form, smoother finish"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-stacked.webp",
+            "alt": "StreAMM stacked logo",
+            "aside": true
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-horizontal.webp",
+            "alt": "StreAMM horizontal logo",
+            "aside": true
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-icon.webp",
+            "alt": "StreAMM icon on its own",
+            "aside": true
+          }
+        ],
+        "cover": "/earlier-work/streamm/logo-3d-hexagon.webp"
+      },
+      {
+        "slug": "mide-video",
+        "title": "Míde Houlihan - Scarecrow video",
+        "era": "2019 - 2020",
+        "disciplines": "Filming / Editing / Music video",
+        "summary": "I filmed and edited this short-notice promo for musician Míde Houlihan.",
+        "credit": "Shown here as stills from the finished film.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/mide-video/frame-01.webp",
+            "alt": "Mide video frame, opening"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/mide-video/frame-05.webp",
+            "alt": "Mide video frame, second scene"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/mide-video/frame-03.webp",
+            "alt": "Mide video frame"
+          }
+        ],
+        "cover": "/earlier-work/mide-video/frame-03.webp"
+      },
+      {
+        "slug": "chalet-chardons-host-training",
+        "title": "Chalet Chardons host training",
+        "era": "2018",
+        "disciplines": "Video production / Digital training",
+        "summary": "Three films for chalet hosts on cleaning bedrooms and bathrooms, making beds and preparing rooms for guests. The films are shown in full.",
+        "credit": "A member of the Chalet Chardons host team demonstrates each task. I handled filming, editing and motion graphics.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.mp4",
+            "poster": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.poster.jpg",
+            "alt": "Host training film: the daily bedroom clean, from the cleaning kit to a finished room"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons-host-training/daily-bathroom-clean.mp4",
+            "poster": "/earlier-work/chalet-chardons-host-training/daily-bathroom-clean.poster.jpg",
+            "alt": "Host training film: the daily bathroom clean, shower, basin, toilet and floor"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons-host-training/how-to-make-a-bed.mp4",
+            "poster": "/earlier-work/chalet-chardons-host-training/how-to-make-a-bed.poster.jpg",
+            "alt": "Host training film: how to make a bed properly, finished with rolled towels"
+          }
+        ],
+        "cover": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.poster.jpg"
+      },
+      {
+        "slug": "book-your-wellness",
+        "title": "Book Your Wellness",
+        "era": "2016 - 2018",
+        "disciplines": "Web / User experience / Visual design",
+        "summary": "My freelance work covered page layouts and interface graphics for this wellness marketplace. Shown here are the animated logo, a booking walkthrough from search to a retreat page, and the sign-up page design.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/book-your-wellness/animated-logo.mp4",
+            "poster": "/earlier-work/book-your-wellness/animated-logo.poster.jpg",
+            "alt": "Book Your Wellness animated logo"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/book-your-wellness/booking-walkthrough.mp4",
+            "poster": "/earlier-work/book-your-wellness/booking-walkthrough.poster.jpg",
+            "alt": "Book Your Wellness booking walkthrough, from search to a retreat page"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/book-your-wellness/signup-page.webp",
+            "alt": "Book Your Wellness sign-up page design"
+          }
+        ],
+        "cover": "/earlier-work/book-your-wellness/signup-page.webp"
+      },
+      {
+        "slug": "a-walk-to-stoke-park",
+        "title": "A Walk To Stoke Park",
+        "era": "2017",
+        "disciplines": "Filming / Editing",
+        "summary": "A short travel film, shot and edited as a personal project.",
+        "credit": "Filmed and edited by Stephen Howe.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/stoke-park/a-walk-to-stoke-park.mp4",
+            "poster": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg",
+            "alt": "A Walk To Stoke Park, travel film, 2017"
+          }
+        ],
+        "cover": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg"
+      },
+      {
+        "slug": "chalet-chardons",
+        "title": "Chalet Chardons chef training",
+        "era": "2017",
+        "disciplines": "Video production / Digital training",
+        "summary": "I turned a week of kitchen operations into a digital training course for chalet chefs. This selection includes course excerpts and a retrospective.",
+        "credit": "Head chef Maciek 'Magic' Dolasinski provided the recipes and training content. I handled filming, editing, motion graphics and the website.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/chef-training.mp4",
+            "poster": "/earlier-work/chalet-chardons/chef-training-poster.jpg",
+            "alt": "Chef training project retrospective, 2017"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/clip-head-chef.mp4",
+            "poster": "/earlier-work/chalet-chardons/clip-head-chef.poster.jpg",
+            "alt": "Clip from the course introduction: head chef Maciek talking to the camera"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/clip-store-room.mp4",
+            "poster": "/earlier-work/chalet-chardons/clip-store-room.poster.jpg",
+            "alt": "Clip from the stores and fridges film: the store room shelves, with on-screen store room advice"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/clip-cake-mix.mp4",
+            "poster": "/earlier-work/chalet-chardons/clip-cake-mix.poster.jpg",
+            "alt": "Clip from the course: making the cake mix"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/christmas-banner.webp",
+            "alt": "Website carousel banner: a white Christmas at Chardons"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/late-season-bargains.webp",
+            "alt": "Website carousel banner: late season bargains"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/january-offer-banner.webp",
+            "alt": "Website carousel banner: January sale"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/summer-banner.webp",
+            "alt": "Website carousel banner: summer in Tignes"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/chalet-page-banner.webp",
+            "alt": "Website carousel banner: chalets from budget to luxury"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/tripadvisor-carousel.webp",
+            "alt": "Website carousel banner: TripAdvisor rankings"
+          }
+        ],
+        "cover": "/earlier-work/chalet-chardons/chef-training-poster.jpg"
+      },
+      {
+        "slug": "qtac",
+        "title": "Qtac",
+        "era": "2015 - 2016",
+        "disciplines": "Web design / Technical implementation",
+        "summary": "Supporting users of Qtac's payroll software gave me the product knowledge to redesign the company website.",
+        "credit": "I redesigned and built the site in-house. The images come from archived captures.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/qtac/homepage.webp",
+            "alt": "Qtac website redesign, archived homepage"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/qtac/accountants.webp",
+            "alt": "Qtac accountants page"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/qtac/payroll.webp",
+            "alt": "Qtac payroll product page"
+          }
+        ],
+        "cover": "/earlier-work/qtac/homepage.webp"
+      },
+      {
+        "slug": "burger-theory",
+        "title": "Burger Theory",
+        "era": "2012 - 2016",
+        "disciplines": "Web development / Promotion / Events",
+        "summary": "From early pop-ups to festival trading: website implementation in HTML and CSS, promotional materials and an ongoing web and social presence for a growing street-food business.",
+        "credit": "Core brand identity and supplied website visual design by the founder's father. Website implementation, promotional graphics and web/social management by Stephen Howe.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/about.webp",
+            "alt": "Burger Theory website: about"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/booking.webp",
+            "alt": "Burger Theory website: booking"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/events.webp",
+            "alt": "Burger Theory website: events"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/locations.webp",
+            "alt": "Burger Theory website: locations"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/menu.webp",
+            "alt": "Burger Theory website: menu"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/homepage.webp",
+            "alt": "Burger Theory website: home"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/happiness-poster.webp",
+            "alt": "Burger Theory promotional poster: Happiness"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/cows-poster.webp",
+            "alt": "Burger Theory promotional poster: Cows"
+          }
+        ],
+        "cover": "/earlier-work/burger-theory/homepage.webp"
+      },
+      {
+        "slug": "hot-biscuit",
+        "density": "dense",
+        "title": "Hot Biscuit",
+        "era": "2011 - 2012",
+        "disciplines": "Graphic design / Music / Events",
+        "summary": "Programming, promotion and design across three Brighton music venues. The work connected posters and event listings with artist liaison and live-event delivery.",
+        "credit": "Promotional design by Stephen Howe as Venue & Promotions Manager. Historical print work, shown as originally made.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/turin-brakes.webp",
+            "alt": "Turin Brakes concert poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/xuma-listings.webp",
+            "alt": "Xuma August event listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-flyer.webp",
+            "alt": "Sidewinder promotional flyer"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-listings.webp",
+            "alt": "Sidewinder December event listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/hot-biscuit-fridays.webp",
+            "alt": "Hot Biscuit Fridays poster for Sidewinder, with a cartoon biscuit character"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-july-listings.webp",
+            "alt": "Sidewinder July listings in black and white"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/xuma-july-listings.webp",
+            "alt": "Xuma July event listings in a gilt frame on red wallpaper"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/jazzman.webp",
+            "alt": "Jazzman Gerald poster for The Fortune Of War, with a photo collage of records"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-september-listings.webp",
+            "alt": "Sidewinder September listings with ink drawings of birds"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/derriere.webp",
+            "alt": "Derriere live night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/fip-djs-from-paris.webp",
+            "alt": "FIP DJs from Paris poster for Sidewinder and The Fortune Of War"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/ice-cream-beats.webp",
+            "alt": "Ice Cream Beats launch night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-october-listings.webp",
+            "alt": "Sidewinder October listings with a fox drawing"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/halloween.webp",
+            "alt": "Halloween at the Sidewinder poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-november-listings.webp",
+            "alt": "Sidewinder November listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/stac-wah-wah-45s.webp",
+            "alt": "Wah Wah 45s label showcase poster featuring Stac"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/bbe-records-night.webp",
+            "alt": "BBE Records night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/turin-brakes-early-version.webp",
+            "alt": "Earlier version of the Turin Brakes concert poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-christmas-opening-times.webp",
+            "alt": "Sidewinder festive season opening times"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/new-years-eve.webp",
+            "alt": "Sidewinder New Year's Eve residents party poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-january-listings.webp",
+            "alt": "Sidewinder January listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/happy-mondays.webp",
+            "alt": "Happy Mondays drinks offer poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/spotify-saturdays.webp",
+            "alt": "Spotify Saturdays playlist competition poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/retro-games-night.webp",
+            "alt": "Old school games night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/weekly-events.webp",
+            "alt": "Sidewinder weekly events, four nights on one sheet"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-weekly-programme.webp",
+            "alt": "Sidewinder weekly programme, Monday to Sunday"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/mothers-day.webp",
+            "alt": "Mother's Day Sunday roast menu poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/st-patricks-day.webp",
+            "alt": "Sidewinder St Patrick's Day poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/open-mic-nights.webp",
+            "alt": "Sidewinder open mic nights poster with a drawing of two guitarists"
+          }
+        ],
+        "cover": "/earlier-work/hot-biscuit/turin-brakes.webp"
+      },
+      {
+        "slug": "412-promotions",
+        "title": "412 Promotions",
+        "era": "2009 - 2011",
+        "disciplines": "Editorial / Graphic design / Culture",
+        "summary": "Design and brand management for an independent shop and online culture publication: web graphics, editorial, event photography, promotional design and managing contributing writers.",
+        "credit": "Design and editorial work by Stephen Howe as Brand Manager. This selection shows surviving print and promotional material.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/412-promotions/amar-graffiti.mp4",
+            "poster": "/earlier-work/412-promotions/amar-graffiti.poster.jpg",
+            "alt": "Amar graffiti film for 412 Promotions"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/hope-and-glory.webp",
+            "alt": "Hope and Glory flyer, reverse"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/412-sessions.webp",
+            "alt": "412 Sessions event flyer"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/kung-fu.webp",
+            "alt": "Kung Fu vs 412 poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/play-and-display.webp",
+            "alt": "Play and Display promotional design"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/shop-flyer.webp",
+            "alt": "412 shop flyer: get fashion, get music, get art, with the online shop features"
+          }
+        ],
+        "cover": "/earlier-work/412-promotions/play-and-display.webp"
+      },
+      {
+        "slug": "early-films",
+        "title": "Early films",
+        "era": "2005 - 2009",
+        "disciplines": "Direction / Audio / Editing",
+        "summary": "Stephen Howe worked across directing, audio and editing on all three university films.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/early-films/one-mans-work.mp4",
+            "poster": "/earlier-work/early-films/one-mans-work.poster.jpg",
+            "captions": "/earlier-work/early-films/one-mans-work.en.vtt",
+            "alt": "One Man's Work, Another Man's Play, university documentary"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/early-films/explosion-museum.mp4",
+            "poster": "/earlier-work/early-films/explosion-museum.poster.jpg",
+            "alt": "Explosion Museum, university film"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/early-films/portsmouth-library.mp4",
+            "poster": "/earlier-work/early-films/portsmouth-library.poster.jpg",
+            "alt": "New Portsmouth University Library, university film"
+          }
+        ],
+        "cover": "/earlier-work/early-films/explosion-museum.poster.jpg"
+      }
+    ]
+  },
+  "study": {
+    "facts": {
+      "role": "Role",
+      "client": "Client",
+      "year": "Year",
+      "status": "Status"
+    },
+    "toolsLabel": "Tools and skills",
+    "additionalImages": "Inside the work",
+    "more": "more",
+    "filmStrip": {
+      "label": "Films",
+      "unit": "film"
+    },
+    "scrollLeft": "Scroll {section} left",
+    "scrollRight": "Scroll {section} right",
+    "chapters": {
+      "brief": "The brief",
+      "approach": "The approach",
+      "result": "The result"
+    }
+  },
+  "gallery": {
+    "label": "gallery",
+    "viewLarger": "View larger:",
+    "previous": "Previous image",
+    "next": "Next image",
+    "of": "of",
+    "image": "image",
+    "images": "images",
+    "close": "Close"
+  },
+  "shared": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "dribbble": "Dribbble",
+    "loadingCv": "Loading CV…"
+  },
+  "errors": {
+    "imageFallback": "Error loading image",
+    "interfaceTitle": "Interface Error",
+    "renderFailure": "The page failed while rendering.",
+    "portfolioFailure": "Something went wrong while rendering the portfolio.",
+    "recovery": "Interface Recovery",
+    "backToPortfolio": "Back to the portfolio",
+    "reload": "Reload"
+  },
+  "metadata": {
+    "title": "Stephen Howe · Creative Technologist - Design, Motion, 3D & Prototypes",
+    "description": "Creative technologist combining design, motion, 3D and AI-assisted development to turn complex briefs into prototypes and creative work. Norwich, UK.",
+    "socialTitle": "Stephen Howe · Creative Technologist",
+    "siteName": "Stephen Howe · Creative Technologist",
+    "person": {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Stephen Howe",
+      "jobTitle": "Creative Technologist",
+      "url": "https://howecreative.co.uk/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Norwich",
+        "addressCountry": "GB"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/howestephen/",
+        "https://github.com/howestephen",
+        "https://dribbble.com/howestephen"
+      ],
+      "knowsAbout": [
+        "Creative technology",
+        "AI-assisted development",
+        "Generative asset pipelines",
+        "Brand systems",
+        "Product design",
+        "3D and motion design"
+      ]
+    }
+  },
   "caseStudies": {
     "projects": [
       {
@@ -21,7 +1316,7 @@
         "category": "Creative Direction / Generative Production / Motion Systems",
         "year": "2026",
         "status": "Complete",
-        "shortDescription": "Four product launch films developed from a sparse brief: creative direction, constrained generative production, motion design, editing, AI-generated music and reusable production tooling.",
+        "shortDescription": "Four client launch films from a sparse brief - concept, art direction, generative experimentation and final edit.",
         "fullDescription": "I made four launch films for Quiver, a separate team that partnered with UNCX. I took the work from an existing logo, product and rough ident reference through art direction, generated footage, motion design and final edit.",
         "tags": [
           "Art Direction",
@@ -42,30 +1337,37 @@
         "client": "Quiver, a UNCX partner",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "Quiver was the client. I developed the concept and script from its existing product, logo and rough ident reference. I handled art direction, the generation workflow, motion design, editing and audio."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "The film had to feel like one intentional world across generated footage, product messages, motion graphics and music. The risk was reliability: the bowstring had to make physical sense, and the model kept adding a face to a hidden character."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- Each scene needed several attempts, too costly on cloud subscription services\n- Local inference on one RTX 4090, with the preparation and storage that brings\n- Product messages had to stay legible over dark, atmospheric footage"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Generate the shots locally with Wan 2.2 in ComfyUI, allowing three to five attempts per scene\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- Time instead of money: several local renders per usable scene\n- Retries for easily missed details, such as finger position and depth ordering"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "Four finished 16:9 films at 1920 x 1080 and 24 fps: a 42-second basic and a 58-second advanced explanation, each with and without phone imagery, plus a structured footage library and a reusable After Effects production system."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Keeping the model's job small, one element at a time in a black-and-white style, made generation dependable. The failures that remained, mainly bowstring logic and unwanted faces, were predictable enough to catch and re-render."
           }
@@ -243,7 +1545,7 @@
         "category": "Launch Films / Social Video / Scriptwriting",
         "year": "2025-2026",
         "status": "Complete",
-        "shortDescription": "Launch film, promo, social shorts and tutorials for Sapien, a memecoin launchpad and UNCX partner: concept, scripts and every video.",
+        "shortDescription": "A launchpad's whole video voice for a UNCX partner - concept, every script and every film, with later shorts built in code.",
         "fullDescription": "I developed the video concept, wrote the scripts and made the social films for Sapien, a memecoin launchpad and UNCX partner. The set included a promo, a launch film, feature shorts, tutorials and a later series of redesigned shorts.",
         "tags": [
           "Concept",
@@ -260,30 +1562,37 @@
         "client": "Sapien, a UNCX partner",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "I developed and produced the video series from concept through to edit. The product and brand mark were Sapien's."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "The launchpad had no social media presence. It needed video to argue the idea, show the product and teach people to use it."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- No existing social media assets or video style to build on\n- A new product, so every script had to explain as well as persuade"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Lead with the argument: the problem with memecoin launches before the product\n- One short per product feature, so one message fits one post\n- Rebuild the later shorts in code with Claude and Remotion"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- The feature shorts share one layout, trading variety for steady output"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "A complete video set, from promo to tutorials, in one dark and mint visual language."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Writing the scripts as well as the films keeps them short: a line that does not earn its place is cut before it is animated."
           }
@@ -390,7 +1699,7 @@
         "category": "Automated Publishing / Media Pipeline",
         "year": "2026",
         "status": "Archived",
-        "shortDescription": "An automated Solana-media pipeline for X: seven services that turned live on-chain data and news into designed, on-brand posts - each one approved by me from Telegram before it published, all running on free-tier APIs.",
+        "shortDescription": "Seven services that turned live Solana data and news into designed posts - every one approved from my phone before it hit X.",
         "fullDescription": "An automated media pipeline for Solana Diary, a UNCX partner project: seven services that turned live on-chain data and news into on-brand posts for X, each approved by me from Telegram before it published.",
         "tags": [
           "Automation",
@@ -563,30 +1872,37 @@
         "client": "Solana Diary, a UNCX partner",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "The project aimed to gain traction in Solana marketing on X. I built the code and graphics systems and designed every asset: the identity, post templates, backend and approval flow."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "The project needed fresh market data and news several times a day. Every post needed an editorial check for unreliable figures or risky token promotions."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- Free-tier APIs only, with no budget for paid data\n- The name and positioning were fixed before I joined\n- X as the single distribution channel"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Review and approve every post in Telegram before publication\n- Use code to fill Figma-designed templates with live data\n- Choose APIs with per-second limits and pace calls to stay within the free tiers"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- Human approval on every post capped throughput in exchange for safety\n- The magazine-style web front end was paused during the backend rewrite"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "Seven Railway services ran the daily publishing workflow across roughly 15 post formats. X later permanently suspended the account, citing impersonation. The project name was close to that of an established brand."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Platform risk is a design constraint from day one. When you automate publishing, the identity you publish under needs the same scrutiny as the code."
           }
@@ -599,7 +1915,7 @@
         "category": "Interface System / Design System",
         "year": "2026",
         "status": "Implemented",
-        "shortDescription": "Cross-product navigation component system with variable-driven Figma prototypes, research-backed hierarchy, and scalable state logic.",
+        "shortDescription": "One navigation system for an entire product suite - researched, variable-driven, signed off and built.",
         "fullDescription": "I designed a shared Figma navigation component for the UNCX homepage, Academy and product suite. It gave the development team one hierarchy and component structure to implement across the products.",
         "tags": [
           "Figma",
@@ -681,30 +1997,37 @@
         "client": "UNCX Network",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "At UNCX Network, I researched the navigation, defined the hierarchy, designed the Figma component and wrote the implementation specification."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "Users moving between EVM tools, Solana products, the Academy and the homepage met a different menu every time. One system had to work across many products and sub-brands."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- Specialised products: the menu had to explain each one without slowing experts down\n- Some products earned far more and needed priority without devaluing the rest"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Definitive hierarchy levels, with revenue-generating products given visual priority\n- Mildly educational: short descriptions teach newcomers while experts scan past\n- Configurable content slots, so every product context uses the same component"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- Non-value-generating menu options were de-prioritised\n- The design kept evolving in build; developers have since adapted the mobile version"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "The development team implemented the menu across the product suite using the shared hierarchy and structure."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Navigation hierarchy is a business decision as much as a UX one. In a developer-led team the structure and reasoning outlast the details, so make them clearest in the handoff."
           }
@@ -717,7 +2040,7 @@
         "category": "Brand System / Visual Infrastructure",
         "year": "2022-2026",
         "status": "Complete",
-        "shortDescription": "The rebrand of Unicrypt Network into UNCX Network: a logo, brand, marketing and website rebuild from 2022, then a full new design system, website and Academy from 2024, built by an outside studio to my brief and direction and finished in-house.",
+        "shortDescription": "From Unicrypt to UNCX Network in stages - one visual system across 10+ product pages.",
         "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing colours. I developed the glass and chrome look in-house through 2023 and 2024, then directed an external studio on the later design system. I finished the outstanding website, Academy and brand designs in-house.",
         "tags": [
           "Figma",
@@ -1042,30 +2365,37 @@
         "client": "UNCX Network",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "As UNCX's in-house designer, I designed the logo and updated the marketing and website for the rename. I developed the next look myself, then wrote the brief and directed the outside studio for the later rebrand."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "The brand had to move from Unicrypt to UNCX, then mature: inconsistent product treatments, no systemised colour or typography, and marketing that did not match the product UI."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- 2022: a short-notice name change with minimal runway\n- 2024: a studio without deep knowledge of the brand or products\n- Several development subteams had to implement consistently"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Design the 2022 logo around the existing palette and work with a developer on the website\n- Introduce glass and chrome 3D and heavier type in the in-house refresh\n- Brief and direct the external studio on the later system, then finish the remaining brand, website and Academy designs in-house"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- The 2022 change favoured speed over a complete system, which the 2024 phase delivered\n- Consistent implementation across subteams took longer than the design itself"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "A modern system across the website, Academy and marketing: guidelines, Figma component libraries, 10+ website page designs, marketing templates and motion style references."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "I would specify which screens and assets must be ready for development when the studio hands over its work."
           }
@@ -1078,7 +2408,7 @@
         "category": "Product System / Operational Platform",
         "year": "2026",
         "status": "In Development",
-        "shortDescription": "Personal project in development: a badge-tracking app for group leaders, designed and built with AI-assisted tools.",
+        "shortDescription": "Personal project in development: a badge-tracking app I am designing and building with AI-assisted tools.",
         "fullDescription": "A personal project in development: a badge-tracking app for group leaders, which I am designing and building. Leaders manage progress and messages; families see progress and contact the leader without an account.",
         "tags": [
           "React",
@@ -1204,30 +2534,37 @@
         "client": "Personal Project",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "I cover product design, React frontend, Supabase data model, Google authentication, Resend email and Cloudflare security."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "Badge tracking relied on spreadsheets, paper records and patchy contact with parents, with leaders carrying the whole admin burden."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- Legal and complexity limits on accounts for parents and children\n- A solo build, so scope had to stay controllable"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Leader-only accounts: families see progress through shareable links, with no sign-up\n- Messaging by audience: leaders get an in-app inbox, parents get email\n- Atomised build phases, so AI-assisted development did not drift"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- The original multi-user platform was dropped\n- A fully mirrored inbox was simplified to reduce Resend complexity"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "Feedback on an earlier version informed the redesign. The current version remains in development, including the work needed before launch."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Removing accounts was the strongest product decision: fewer barriers for families mattered more than more features."
           }
@@ -1240,7 +2577,7 @@
         "category": "Media System / Motion Pipeline",
         "year": "2023",
         "status": "Live",
-        "shortDescription": "End-to-end video production pipeline spanning Cinema 4D, After Effects, and Redshift - built for repeatable, high-frequency output.",
+        "shortDescription": "The pipeline behind 200+ videos at UNCX - templated 3D and motion production at launch cadence.",
         "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates and a Redshift material library. I used it on launches, explainers, tutorials and partner work. A separate code-based version is in development.",
         "tags": [
           "Cinema 4D",
@@ -1474,30 +2811,37 @@
         "client": "UNCX Network",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "In-house at UNCX Network. I designed and ran the whole pipeline alongside other responsibilities."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "Video production was split across separate project files. With no shared scene library or templates, each video repeated setup work."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- Long scripts from the marketing team and tight delivery timelines\n- Many formats, from short launch trailers to long-form Academy content"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Agree script lengths early so each film fits the available production time\n- Reuse Cinema 4D scenes, camera rigs and Redshift materials for recurring visuals\n- Develop a separate code-based version with ElevenLabs, Remotion and Blender"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "I reused recurring shots to limit production time. For the code-based version, I plan to make the 3D shots in Blender."
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "Cinema 4D scene templates, After Effects project structures, Redshift material libraries and thumbnail templates, used for 200+ videos at UNCX Network, including EthCC 2025 and Avalanche Summit event films."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Manual 3D, finding a visual analogy for every line of script, led to creative burnout. Automating everything around it taught me to spend creative energy only where it is needed."
           }
@@ -1510,7 +2854,7 @@
         "category": "Platform System / Education Product",
         "year": "2025",
         "status": "Complete",
-        "shortDescription": "Educational platform brand and design system - logotype, component library, article system, video pages, and glossary for DeFi learning.",
+        "shortDescription": "An education platform's brand and design system, fed by the video pipeline.",
         "fullDescription": "I wrote the brief for UNCX's DeFi learning site, then designed pages and visuals using the identity and components from an external studio. The Academy brought articles, videos and a glossary together.",
         "tags": [
           "Figma",
@@ -1701,30 +3045,37 @@
         "client": "UNCX Network",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "I wrote the brief and specification. An external studio delivered the logotype, identity and component library. I completed the page designs, hero graphics and article covers."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "DeFi education was scattered across blog posts, YouTube and documentation, with no unified platform, visual language or learning structure."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- The external team lacked the product context for content-specific designs\n- The platform had to align with the parent UNCX brand"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- A tighter handoff than the rebrand: external foundations, in-house content design\n- Platform and video content built from the same brand specification"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "The Academy launched with static hero images. My other hero concepts were left unbuilt."
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "An in-house developer built and launched the Academy from my Figma page designs. These covered the homepage, articles, videos, glossary, integrations and about page. I also made the article covers."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Lessons from one external engagement carried straight into the next: the handoff process mattered as much as the design."
           }
@@ -1737,7 +3088,7 @@
         "category": "Product System / Operational Platform",
         "year": "2026",
         "status": "In Development",
-        "shortDescription": "Personal project in development: a language-learning app that turns real news into interactive lessons, designed and built with AI-assisted tools.",
+        "shortDescription": "Personal project in development: a language-learning app that turns real news into interactive lessons.",
         "fullDescription": "A personal project in development: a language-learning app that turns real news into lessons, starting with English speakers learning Spanish.",
         "tags": [
           "React",
@@ -1819,30 +3170,37 @@
         "client": "Personal Project",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "I'm designing and building the app myself with AI-assisted tools. My work covers the React interface, the lesson interactions and the data behind them."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "Language apps rely on decontextualised flashcards and drills, and learners lose motivation when content feels disconnected from real usage."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- Lessons have to work against any news article, not fixed question-and-answer pairs\n- Launching legally in the US and EU requires compliance work first\n- Hosting costs need to stay low now and scale later"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Multilingual from the start: new languages need grammar and tooling, not a rewrite\n- Lessons as reusable puzzle logic that works against any article\n- Move from Supabase and Vercel to Neon, and potentially Cloudflare, to cut costs"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- More time up front in exchange for a simpler path once there are users"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "The lesson types and difficulty levels are built. Personalised news is still being specified. The app is in development."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Architecture, compliance and hosting are cheap to decide before launch and expensive after it. This project and Badger Club both feed my AI product template."
           }
@@ -1855,7 +3213,7 @@
         "category": "Product Concepting / UX Prototyping",
         "year": "2021-2026",
         "status": "Prototype work",
-        "shortDescription": "Rapid prototyping across token minting, launchpad flows, Telegram bots, NFT minting, and full launchpad concepts - from wireframes to interactive concepts.",
+        "shortDescription": "Product concepts and interactive prototypes at UNCX - helping the team decide what was worth building.",
         "fullDescription": "Five years of product concepts for UNCX Network: token minting, launchpads, Telegram bots and NFT tooling. Much of the value was deciding early whether a product was worth building at all.",
         "tags": [
           "Figma",
@@ -2006,30 +3364,37 @@
         "client": "UNCX Network",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "In-house at UNCX Network, 2021 to 2026. I produced route layouts, flow diagrams, wireframes and interactive Figma prototypes so features could be judged before development committed."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "Without prototypes, developers built from text specifications that drifted from intent."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- Requirements arrived gradually as projects developed\n- Novel DeFi processes with no established UX conventions to reference\n- Every product had unique abilities, so UI could rarely be reused"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Start from the route layout, then work out interactions in FigJam flow diagrams\n- Show stakeholders a system's limits and depth early, so they could judge the build\n- Keep standard colours and fonts, but design UI elements fresh for each product"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- Many projects never started: concepting showed the time cost outweighed a small product\n- Approved concepts often had to be rebuilt in a proper design system"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "I designed flows, wireframes or prototypes for 10+ app concepts at UNCX, including token minting, launchpads, Telegram flows, NFT minting and stealth launch admin. Some reached production. Others stopped at the concept stage."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "Product design systems only become useful once you know you are building. Before that, accept that a concept may never leave the first stage."
           }
@@ -2042,7 +3407,7 @@
         "category": "Music Video / Editing / Art Direction",
         "year": "2024",
         "status": "Complete",
-        "shortDescription": "Two music videos for the artist Tombland, made entirely from licensed stock footage, chosen and stylised to fit the artist's brand.",
+        "shortDescription": "Two music videos for a musician, made entirely from licensed stock footage - chosen, cut to the music and styled to the artist's brand.",
         "fullDescription": "I made two music videos for Tombland entirely from licensed stock footage. I chose the shots, gave each film its own palette and cut them to the tracks.",
         "tags": [
           "Music Video",
@@ -2057,30 +3422,37 @@
         "client": "Tombland",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "Client work: I set each concept, chose the footage for it, cut it and styled the picture. The Tombland logo and the music are the artist's own."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "Footage from different sources had to feel like one film and fit the character of the track. There was no original shoot."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- No original footage, and every shot had to be licensed\n- Footage from many sources had to read as one film"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- Red light on black for Perfect Words; black and white for Make Me Want It\n- Cut picture to the music, so the edit carries the rhythm, and keep it dark"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- Each concept was shaped around the stock footage that could be found"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "Two finished music videos, each over three minutes, delivered in 4K."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "A strict palette does most of the work of making unrelated footage belong to one film."
           }
@@ -2155,7 +3527,7 @@
         "category": "Game Marketing / Motion / Production",
         "year": "2018-2021",
         "status": "Released",
-        "shortDescription": "Promotional films and marketing packs for the Switch Studios blackjack games, with the game logos placed into each title.",
+        "shortDescription": "Release films and marketing packs for a suite of blackjack games - studio work from 2018 to 2021.",
         "fullDescription": "Promotional films and marketing packs for the Switch Studios blackjack suite. The films open on the Microgaming ident they were released with.",
         "tags": [
           "Motion Design",
@@ -2169,30 +3541,37 @@
         "client": "Switch Studios",
         "overlaySections": [
           {
+            "id": "context",
             "title": "Context and role",
             "body": "As an in-house designer at Switch Studios from July 2018 to June 2021, I made the blackjack release films and marketing packs. I placed the in-game logos, which were designed by the studio's design lead."
           },
           {
+            "id": "problem",
             "title": "Problem",
             "body": "The games had to launch as one family: each title with its own name and colour, sharing the same features and promise."
           },
           {
+            "id": "constraints",
             "title": "Constraints",
             "body": "- The logos had to be used as designed\n- Only publicly released material can be shown here"
           },
           {
+            "id": "decisions",
             "title": "Key decisions",
             "body": "- One film structure across the suite, so every game is introduced the same way\n- Show the game on desktop, tablet and phone in every film"
           },
           {
+            "id": "compromises",
             "title": "Compromises",
             "body": "- Each title differs mainly in its colour, logo and features"
           },
           {
+            "id": "outcome",
             "title": "Outcome",
             "body": "Released promotional films and marketing packs across the suite. The first film here plays a scene from six of them side by side, without sound."
           },
           {
+            "id": "learning",
             "title": "What I learned",
             "body": "A shared format makes a suite quicker to launch and easier to recognise as one family."
           }

@@ -1,13 +1,7 @@
 import { MotionConfig } from "motion/react";
 import { Link, Outlet, useNavigate } from "react-router";
+import { navigation, profile } from "../data/site-content.json";
 import { navigationScrollBehavior, scrollToSection } from "../lib/navigation-scroll";
-
-const NAV = [
-  { label: "Work", target: "work" },
-  { label: "Capabilities", target: "capabilities" },
-  { label: "Method", target: "method" },
-  { label: "Contact", target: "contact" },
-] as const;
 
 export function Layout() {
   const navigate = useNavigate();
@@ -38,7 +32,7 @@ export function Layout() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:bg-accent focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-accent-foreground"
       >
-        Skip to main content
+        {navigation.skipToMain}
       </a>
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
@@ -53,13 +47,13 @@ export function Layout() {
             }}
             className="min-h-11 label-mono leading-[44px] text-foreground"
           >
-            Stephen Howe
-            <span className="hidden text-muted-foreground lg:inline"> - Creative Technologist</span>
+            {profile.displayName}
+            <span className="hidden text-muted-foreground lg:inline">{navigation.brandSuffix}</span>
           </Link>
 
           <nav className="flex items-center gap-5">
             <div className="hidden items-center gap-5 md:flex">
-              {NAV.map((item) => (
+              {navigation.sections.map((item) => (
                 <button
                   key={item.target}
                   type="button"
@@ -74,14 +68,14 @@ export function Layout() {
               href="/cv"
               className="press-feedback hidden min-h-11 items-center border border-foreground/25 px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-foreground sm:inline-flex"
             >
-              CV
+              {navigation.cv}
             </a>
             <button
               type="button"
               onClick={() => jumpTo("contact")}
               className="press-feedback min-h-11 bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground hover:bg-accent-hover"
             >
-              Contact
+              {navigation.contact}
             </button>
           </nav>
         </div>

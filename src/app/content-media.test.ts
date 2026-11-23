@@ -4,8 +4,9 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 
-import siteContent from "../../site-content.json";
-import earlierWork from "./data/earlier-work.json";
+import siteContent from "./data/site-content.json";
+
+const earlierWork = siteContent.archive.entries;
 import { imageVariants, variantUrl } from "./lib/responsive-image";
 
 const root = resolve(__dirname, "../..");

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import earlierWork from "./earlier-work.json";
+import { archive } from "./site-content.json";
 import { portfolioProjects } from "./portfolio";
+
+const earlierWork = archive.entries;
 
 const study = (slug: string) => {
   const project = portfolioProjects.find((item) => item.slug === slug);

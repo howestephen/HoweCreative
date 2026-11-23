@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { isRouteErrorResponse, useRouteError } from "react-router";
+import { errors } from "../data/site-content.json";
 
 export function AppErrorBoundary() {
   const error = useRouteError();
@@ -17,19 +18,19 @@ export function AppErrorBoundary() {
 
   const title = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
-    : "Interface Error";
+    : errors.interfaceTitle;
   const message =
     isRouteErrorResponse(error)
-      ? error.data?.message || "The page failed while rendering."
+      ? error.data?.message || errors.renderFailure
       : error instanceof Error
         ? error.message
-        : "Something went wrong while rendering the portfolio.";
+        : errors.portfolioFailure;
 
   return (
     <div className="min-h-screen bg-background px-6 py-16 text-foreground/90">
       <div className="mx-auto max-w-3xl border border-accent/38 bg-card/95 p-8">
         <div className="mb-4 label-mono text-accent">
-          Interface Recovery
+          {errors.recovery}
         </div>
         <h1 className="text-3xl text-foreground">{title}</h1>
         <p className="mt-4 font-mono text-sm leading-relaxed text-muted-foreground">{message}</p>
@@ -38,7 +39,7 @@ export function AppErrorBoundary() {
             href="/"
             className="mt-6 inline-flex min-h-11 items-center border border-accent bg-accent px-4 py-3 label-mono text-accent-foreground transition-colors hover:bg-accent-hover"
           >
-            Back to the portfolio
+            {errors.backToPortfolio}
           </a>
         ) : (
           <button
@@ -46,7 +47,7 @@ export function AppErrorBoundary() {
             onClick={() => window.location.reload()}
             className="mt-6 min-h-11 border border-accent bg-accent px-4 py-3 label-mono text-accent-foreground transition-colors hover:bg-accent-hover"
           >
-            Reload
+            {errors.reload}
           </button>
         )}
       </div>

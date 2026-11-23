@@ -250,10 +250,12 @@ describe("WorkIndex", () => {
   it("renders a section written as '- ' lines as a list", () => {
     const project = portfolioProjects.find((p) => p.overlaySections.length > 0)!;
     const original = project.overlaySections;
-    project.overlaySections = [{ title: "Constraints", body: "- First limit\n- Second limit" }];
+    project.overlaySections = [{ id: "constraints", title: "Project limits", body: "- First limit\n- Second limit" }];
     try {
       renderAt(`/?study=${project.slug}`);
-      const items = within(screen.getByRole("dialog")).getAllByRole("listitem");
+      const dialog = within(screen.getByRole("dialog"));
+      expect(dialog.getByRole("region", { name: "Project limits" })).toBeInTheDocument();
+      const items = dialog.getAllByRole("listitem");
       expect(items.map((item) => item.textContent)).toEqual(
         expect.arrayContaining(["First limit", "Second limit"]),
       );
