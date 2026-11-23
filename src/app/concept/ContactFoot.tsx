@@ -3,8 +3,7 @@ import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
-import { siteProfile } from "../data/portfolio";
-import { contact, shared } from "../data/site-content.json";
+import { contact, profile, shared } from "../data/site-content.json";
 import { useScrollReveal } from "../lib/scroll-reveal";
 import {
   MAX_BRIEF_LENGTH,
@@ -113,9 +112,9 @@ export function ContactFoot() {
               </a>
               <div className="flex items-center gap-x-4 sm:gap-x-6">
                 {[
-                  { label: shared.linkedin, href: siteProfile.linkedinUrl },
-                  { label: shared.github, href: siteProfile.githubUrl },
-                  { label: shared.dribbble, href: siteProfile.dribbbleUrl },
+                  { label: shared.linkedin, href: profile.linkedinUrl },
+                  { label: shared.github, href: profile.githubUrl },
+                  { label: shared.dribbble, href: profile.dribbbleUrl },
                 ].map((link) => (
                   <a
                     key={link.label}

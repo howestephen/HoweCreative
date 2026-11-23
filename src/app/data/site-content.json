@@ -1,16 +1,10 @@
 {
   "profile": {
     "displayName": "Stephen Howe",
-    "brandPrefix": "HOWE",
-    "brandSuffix": "_CREATIVE",
     "role": "Creative Technologist",
-    "headline": "I turn complex briefs into prototypes and creative work, combining design, motion, 3D and AI-assisted development.",
-    "summary": "This portfolio was designed and built with Figma Make, Codex, and Claude Code - driven by a custom prompt system that walks a phased roadmap, executing build and QA tasks in an iterative loop.",
-    "navVersion": "v2.0",
     "githubUrl": "https://github.com/howestephen",
     "linkedinUrl": "https://www.linkedin.com/in/howestephen/",
-    "dribbbleUrl": "https://dribbble.com/howestephen",
-    "repoUrl": "https://github.com/howestephen/HoweCreative"
+    "dribbbleUrl": "https://dribbble.com/howestephen"
   },
   "navigation": {
     "skipToMain": "Skip to main content",
@@ -440,8 +434,7 @@
             "poster": "/earlier-work/kaleio/kaleio-promo.poster.jpg",
             "alt": "Kaleio promotional film"
           }
-        ],
-        "cover": "/earlier-work/kaleio/kaleio-promo.poster.jpg"
+        ]
       },
       {
         "slug": "x-trending",
@@ -493,8 +486,7 @@
             "src": "/earlier-work/x-trending/brand-logos.webp",
             "alt": "xTrend brand sheet: logo set"
           }
-        ],
-        "cover": "/earlier-work/x-trending/glass-loop.poster.jpg"
+        ]
       },
       {
         "slug": "uncx-first-rebrand",
@@ -598,8 +590,7 @@
             "src": "/earlier-work/uncx-first-rebrand/nft-minter-3d.webp",
             "alt": "3D NFT minter illustration, UNCX Network, 2023"
           }
-        ],
-        "cover": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg"
+        ]
       },
       {
         "slug": "early-unicrypt-uncx",
@@ -701,8 +692,7 @@
             "src": "/earlier-work/uncx-first-rebrand/ethprague-web3berlin-2023.webp",
             "alt": "ETH Prague and Web3 Berlin event graphic, first UNCX Network brand, 2023"
           }
-        ],
-        "cover": "/earlier-work/uncx-unicrypt/staking-services-promo.poster.jpg"
+        ]
       },
       {
         "slug": "streamm",
@@ -755,8 +745,7 @@
             "alt": "StreAMM icon on its own",
             "aside": true
           }
-        ],
-        "cover": "/earlier-work/streamm/logo-3d-hexagon.webp"
+        ]
       },
       {
         "slug": "mide-video",
@@ -781,8 +770,7 @@
             "src": "/earlier-work/mide-video/frame-03.webp",
             "alt": "Mide video frame"
           }
-        ],
-        "cover": "/earlier-work/mide-video/frame-03.webp"
+        ]
       },
       {
         "slug": "chalet-chardons-host-training",
@@ -810,8 +798,7 @@
             "poster": "/earlier-work/chalet-chardons-host-training/how-to-make-a-bed.poster.jpg",
             "alt": "Host training film: how to make a bed properly, finished with rolled towels"
           }
-        ],
-        "cover": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.poster.jpg"
+        ]
       },
       {
         "slug": "book-your-wellness",
@@ -837,8 +824,7 @@
             "src": "/earlier-work/book-your-wellness/signup-page.webp",
             "alt": "Book Your Wellness sign-up page design"
           }
-        ],
-        "cover": "/earlier-work/book-your-wellness/signup-page.webp"
+        ]
       },
       {
         "slug": "a-walk-to-stoke-park",
@@ -854,8 +840,7 @@
             "poster": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg",
             "alt": "A Walk To Stoke Park, travel film, 2017"
           }
-        ],
-        "cover": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg"
+        ]
       },
       {
         "slug": "chalet-chardons",
@@ -919,8 +904,7 @@
             "src": "/earlier-work/chalet-chardons/tripadvisor-carousel.webp",
             "alt": "Website carousel banner: TripAdvisor rankings"
           }
-        ],
-        "cover": "/earlier-work/chalet-chardons/chef-training-poster.jpg"
+        ]
       },
       {
         "slug": "qtac",
@@ -945,8 +929,7 @@
             "src": "/earlier-work/qtac/payroll.webp",
             "alt": "Qtac payroll product page"
           }
-        ],
-        "cover": "/earlier-work/qtac/homepage.webp"
+        ]
       },
       {
         "slug": "burger-theory",
@@ -996,8 +979,7 @@
             "src": "/earlier-work/burger-theory/cows-poster.webp",
             "alt": "Burger Theory promotional poster: Cows"
           }
-        ],
-        "cover": "/earlier-work/burger-theory/homepage.webp"
+        ]
       },
       {
         "slug": "hot-biscuit",
@@ -1153,8 +1135,7 @@
             "src": "/earlier-work/hot-biscuit/open-mic-nights.webp",
             "alt": "Sidewinder open mic nights poster with a drawing of two guitarists"
           }
-        ],
-        "cover": "/earlier-work/hot-biscuit/turin-brakes.webp"
+        ]
       },
       {
         "slug": "412-promotions",
@@ -1195,8 +1176,7 @@
             "src": "/earlier-work/412-promotions/shop-flyer.webp",
             "alt": "412 shop flyer: get fashion, get music, get art, with the online shop features"
           }
-        ],
-        "cover": "/earlier-work/412-promotions/play-and-display.webp"
+        ]
       },
       {
         "slug": "early-films",
@@ -1224,8 +1204,7 @@
             "poster": "/earlier-work/early-films/portsmouth-library.poster.jpg",
             "alt": "New Portsmouth University Library, university film"
           }
-        ],
-        "cover": "/earlier-work/early-films/explosion-museum.poster.jpg"
+        ]
       }
     ]
   },
@@ -1310,10 +1289,9 @@
   "caseStudies": {
     "projects": [
       {
-        "id": 10,
         "slug": "quiver",
         "title": "Quiver",
-        "category": "Creative Direction / Generative Production / Motion Systems",
+        "category": "Creative Direction",
         "year": "2026",
         "status": "Complete",
         "shortDescription": "Four client launch films from a sparse brief - concept, art direction, generative experimentation and final edit.",
@@ -1332,7 +1310,6 @@
           "Production Scripting"
         ],
         "image": "/case-studies/quiver/card.jpg",
-        "gradient": "from-[#101113] to-[#44484b]",
         "role": "Creative direction, script, AI imagery and footage, motion, edit and audio",
         "client": "Quiver, a UNCX partner",
         "overlaySections": [
@@ -1539,10 +1516,9 @@
         }
       },
       {
-        "id": 11,
         "slug": "sapien",
         "title": "Sapien",
-        "category": "Launch Films / Social Video / Scriptwriting",
+        "category": "Launch Films",
         "year": "2025-2026",
         "status": "Complete",
         "shortDescription": "A launchpad's whole video voice for a UNCX partner - concept, every script and every film, with later shorts built in code.",
@@ -1557,7 +1533,6 @@
           "Claude"
         ],
         "image": "/case-studies/sapien/card.webp?v=90ab8686",
-        "gradient": "from-[#0b1512] to-[#2fd3a0]",
         "role": "Concept, scripts, motion design and edit",
         "client": "Sapien, a UNCX partner",
         "overlaySections": [
@@ -1693,10 +1668,9 @@
         }
       },
       {
-        "id": 1,
         "slug": "solana-diary",
         "title": "Solana Diary",
-        "category": "Automated Publishing / Media Pipeline",
+        "category": "Automated Publishing",
         "year": "2026",
         "status": "Archived",
         "shortDescription": "Seven services that turned live Solana data and news into designed posts - every one approved from my phone before it hit X.",
@@ -1867,7 +1841,6 @@
             "caption": "Three post families: a token spotlight, a posted leaderboard and a posted news card."
           }
         },
-        "gradient": "from-[#8b0020] to-[#ff003c]",
         "role": "Solo build - brand, design system & engineering",
         "client": "Solana Diary, a UNCX partner",
         "overlaySections": [
@@ -1909,10 +1882,9 @@
         ]
       },
       {
-        "id": 5,
         "slug": "uncx-menu",
         "title": "UNCX Unified Menu",
-        "category": "Interface System / Design System",
+        "category": "Interface System",
         "year": "2026",
         "status": "Implemented",
         "shortDescription": "One navigation system for an entire product suite - researched, variable-driven, signed off and built.",
@@ -1992,7 +1964,6 @@
             "caption": "Menu prototypes, open and closed."
           }
         },
-        "gradient": "from-[#f6f3f4] to-[#ff003c]",
         "role": "Systems Designer / Design Engineer",
         "client": "UNCX Network",
         "overlaySections": [
@@ -2034,10 +2005,9 @@
         ]
       },
       {
-        "id": 2,
         "slug": "uncx-rebrand",
         "title": "UNCX Company Rebrand",
-        "category": "Brand System / Visual Infrastructure",
+        "category": "Brand System",
         "year": "2022-2026",
         "status": "Complete",
         "shortDescription": "From Unicrypt to UNCX Network in stages - one visual system across 10+ product pages.",
@@ -2360,7 +2330,6 @@
             "caption": "The system on the website homepage and a marketing post from 2026."
           }
         },
-        "gradient": "from-[#ffffff] to-[#780015]",
         "role": "Creative Director / Brand Lead",
         "client": "UNCX Network",
         "overlaySections": [
@@ -2402,10 +2371,9 @@
         ]
       },
       {
-        "id": 7,
         "slug": "badger-club",
         "title": "Badger Club App",
-        "category": "Product System / Operational Platform",
+        "category": "Product System",
         "year": "2026",
         "status": "In Development",
         "shortDescription": "Personal project in development: a badge-tracking app I am designing and building with AI-assisted tools.",
@@ -2529,7 +2497,6 @@
             "caption": "Leader home and a child's progress page, dark theme."
           }
         },
-        "gradient": "from-[#ff4466] to-[#4f0012]",
         "role": "Product Designer / Developer",
         "client": "Personal Project",
         "overlaySections": [
@@ -2571,10 +2538,9 @@
         ]
       },
       {
-        "id": 3,
         "slug": "uncx-video-system",
         "title": "UNCX Video & 3D System",
-        "category": "Media System / Motion Pipeline",
+        "category": "Media System",
         "year": "2023",
         "status": "Live",
         "shortDescription": "The pipeline behind 200+ videos at UNCX - templated 3D and motion production at launch cadence.",
@@ -2806,7 +2772,6 @@
             "caption": "One frame from each of 67 lock announcement films, and the YouTube thumbnail designs."
           }
         },
-        "gradient": "from-[#8b0020] to-[#ff003c]",
         "role": "Creative Technologist / Motion Lead",
         "client": "UNCX Network",
         "overlaySections": [
@@ -2848,10 +2813,9 @@
         ]
       },
       {
-        "id": 4,
         "slug": "uncx-academy",
         "title": "UNCX Academy Brand & Platform",
-        "category": "Platform System / Education Product",
+        "category": "Platform System",
         "year": "2025",
         "status": "Complete",
         "shortDescription": "An education platform's brand and design system, fed by the video pipeline.",
@@ -3040,7 +3004,6 @@
             "caption": "Articles overview page."
           }
         },
-        "gradient": "from-[#ffa2b5] to-[#520012]",
         "role": "Brand & Product Designer",
         "client": "UNCX Network",
         "overlaySections": [
@@ -3082,10 +3045,9 @@
         ]
       },
       {
-        "id": 8,
         "slug": "noticia-lingo",
         "title": "Noticia Lingo App",
-        "category": "Product System / Operational Platform",
+        "category": "Product System",
         "year": "2026",
         "status": "In Development",
         "shortDescription": "Personal project in development: a language-learning app that turns real news into interactive lessons.",
@@ -3165,7 +3127,6 @@
             "caption": "The signed-out landing, and settings for reminder time, languages and learning level."
           }
         },
-        "gradient": "from-[#ff003c] to-[#7a001c]",
         "role": "Product Designer / Developer",
         "client": "Personal Project",
         "overlaySections": [
@@ -3207,10 +3168,9 @@
         ]
       },
       {
-        "id": 6,
         "slug": "uncx-app-concepts",
         "title": "UNCX App Prototyping",
-        "category": "Product Concepting / UX Prototyping",
+        "category": "Product Concepting",
         "year": "2021-2026",
         "status": "Prototype work",
         "shortDescription": "Product concepts and interactive prototypes at UNCX - helping the team decide what was worth building.",
@@ -3359,7 +3319,6 @@
             "caption": "NFT minting app designs and the stealth launch admin prototype."
           }
         },
-        "gradient": "from-[#8b0020] to-[#ff003c]",
         "role": "Systems Designer / Product Prototyper",
         "client": "UNCX Network",
         "overlaySections": [
@@ -3401,10 +3360,9 @@
         ]
       },
       {
-        "id": 12,
         "slug": "tombland",
         "title": "Tombland",
-        "category": "Music Video / Editing / Art Direction",
+        "category": "Music Video",
         "year": "2024",
         "status": "Complete",
         "shortDescription": "Two music videos for a musician, made entirely from licensed stock footage - chosen, cut to the music and styled to the artist's brand.",
@@ -3417,7 +3375,6 @@
           "Grading"
         ],
         "image": "/case-studies/tombland/card.webp?v=fca11b98",
-        "gradient": "from-[#050505] to-[#7a1414]",
         "role": "Concept, footage selection, edit and styling",
         "client": "Tombland",
         "overlaySections": [
@@ -3521,10 +3478,9 @@
         }
       },
       {
-        "id": 13,
         "slug": "switch-studios",
         "title": "Switch Studios Blackjack",
-        "category": "Game Marketing / Motion / Production",
+        "category": "Game Marketing",
         "year": "2018-2021",
         "status": "Released",
         "shortDescription": "Release films and marketing packs for a suite of blackjack games - studio work from 2018 to 2021.",
@@ -3536,7 +3492,6 @@
           "Game Assets"
         ],
         "image": "/case-studies/switch-studios/card.webp?v=0d377164",
-        "gradient": "from-[#06101c] to-[#1f7a5c]",
         "role": "Promotional films, marketing packs and in-game logo placement",
         "client": "Switch Studios",
         "overlaySections": [

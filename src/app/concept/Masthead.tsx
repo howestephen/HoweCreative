@@ -1,8 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
-import { siteProfile } from "../data/portfolio";
-import { home, shared } from "../data/site-content.json";
+import { home, profile, shared } from "../data/site-content.json";
 import { scrollToSection } from "../lib/navigation-scroll";
 import { useScrollReveal } from "../lib/scroll-reveal";
 import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
@@ -72,7 +71,7 @@ export function Masthead() {
               </a>
               <span className="flex items-center gap-4 sm:pl-2">
                 <a
-                  href={siteProfile.linkedinUrl}
+                  href={profile.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
@@ -80,7 +79,7 @@ export function Masthead() {
                   {shared.linkedin} <ArrowUpRight className="h-3 w-3" />
                 </a>
                 <a
-                  href={siteProfile.githubUrl}
+                  href={profile.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"

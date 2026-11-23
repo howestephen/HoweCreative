@@ -138,6 +138,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   are shown. The rest of the site uses the wording from before this pass.
   Site copy is now collected in `src/app/data/site-content.json` for review
   and editing. The migration preserves the text shown in the preview.
+  Removed unused draft profile copy and obsolete project and archive fields.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up

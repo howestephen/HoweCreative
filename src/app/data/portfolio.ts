@@ -1,4 +1,4 @@
-import { caseStudies, profile } from "./site-content.json";
+import { caseStudies } from "./site-content.json";
 
 export type PortfolioSection = {
   id: "context" | "problem" | "constraints" | "decisions" | "compromises" | "outcome" | "learning";
@@ -18,7 +18,6 @@ export type ProjectMediaItem = {
 };
 
 export type PortfolioProject = {
-  id: number;
   slug: string;
   title: string;
   category: string;
@@ -28,7 +27,6 @@ export type PortfolioProject = {
   fullDescription: string;
   tags: string[];
   image: string;
-  gradient: string;
   role: string;
   client: string;
   overlaySections: PortfolioSection[];
@@ -56,11 +54,6 @@ export type StudyStory = {
   brief?: StoryChapter;
   approach?: StoryChapter;
   result?: StoryChapter;
-};
-
-export const siteProfile = {
-  name: profile.displayName,
-  ...profile,
 };
 
 export const portfolioProjects = caseStudies.projects as PortfolioProject[];

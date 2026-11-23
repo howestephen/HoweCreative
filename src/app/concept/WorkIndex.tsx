@@ -518,10 +518,6 @@ function indexLabel(index: number) {
   return String(index + 1).padStart(2, "0");
 }
 
-function shortCategory(project: PortfolioProject) {
-  return project.category.split("/")[0].trim();
-}
-
 /** Card image, served at the size each screen needs (see ResponsiveImage).
  *  Projects without an image get a quiet typographic panel so the grid
  *  rhythm holds. */
@@ -530,7 +526,7 @@ function CardImage({ project }: { project: PortfolioProject }) {
     return (
       <div className="flex h-full w-full items-end bg-neutral-900 p-4">
         <span className="label-mono text-neutral-400">
-          {shortCategory(project)}
+          {project.category}
         </span>
       </div>
     );
@@ -570,7 +566,7 @@ function StudyCard({
         aria-haspopup="dialog"
         // A short name for screen readers instead of the whole card's text;
         // the teaser stays available as its description.
-        aria-label={`${project.title}, ${shortCategory(project)}, ${project.year}`}
+        aria-label={`${project.title}, ${project.category}, ${project.year}`}
         aria-describedby={`card-${project.slug}-teaser`}
         className={
           spanTablet
@@ -596,7 +592,7 @@ function StudyCard({
         >
           <div className="flex items-baseline justify-between gap-3 meta-mono">
             <span className="min-w-0 truncate text-accent">
-              {indexLabel(index)} · {shortCategory(project)}
+              {indexLabel(index)} · {project.category}
             </span>
             <span className="shrink-0 text-muted-foreground">{project.year}</span>
           </div>
@@ -710,7 +706,7 @@ function StudyOverlay({
               <div className="mx-auto flex max-w-5xl items-start justify-between gap-4 px-5 py-4 sm:px-8">
                 <div className="min-w-0">
                   <div className="meta-mono text-accent">
-                    {indexLabel(index)} · {shortCategory(project)}
+                    {indexLabel(index)} · {project.category}
                   </div>
                   <Dialog.Title className="mt-1 text-2xl md:text-3xl">{project.title}</Dialog.Title>
                 </div>
