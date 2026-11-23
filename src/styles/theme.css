@@ -240,3 +240,44 @@
 .masthead-line {
   display: block;
 }
+
+/* The grid allocates widths; each piece keeps its own intrinsic height. */
+.practice-frames {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+  grid-template-areas: "first" "second" "result";
+}
+
+.practice-frames > :first-child { grid-area: first; }
+.practice-frames > :nth-child(2) { grid-area: second; }
+.practice-frames > :last-child { grid-area: result; }
+
+.practice-frames[data-project="quiver"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "first second" "result result";
+}
+
+.practice-frames[data-project="solana-diary"] {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  grid-template-areas: "first first" "second result";
+}
+
+@media (min-width: 48rem) {
+  .practice-frames { gap: 1rem 1.5rem; }
+
+  .practice-frames:is([data-project="quiver"], [data-project="uncx-app-concepts"]) {
+    grid-template-areas: "first result" "second result";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  }
+
+  .practice-frames[data-project="quiver"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  }
+
+  /* A landscape template board, portrait review screen and square post. */
+  .practice-frames[data-project="solana-diary"] {
+    grid-template-columns: minmax(0, 1.87fr) minmax(0, .8fr) minmax(0, 1fr);
+    grid-template-areas: "first second result";
+  }
+}

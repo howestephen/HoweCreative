@@ -18,10 +18,10 @@ function cards() {
 }
 
 describe("WorkIndex", () => {
-  it("gives the heading its own reveal target and keeps the introduction stationary", () => {
+  it("gives the heading its own reveal target and keeps the card description stationary", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { name: "Selected work" })).toHaveAttribute("data-home-entry");
-    expect(document.querySelector("#work p")).not.toHaveAttribute("data-home-entry");
+    expect(document.querySelector("#work ol p")).not.toHaveAttribute("data-home-entry");
   });
 
   it("shows every listed study as a card, with Quiver first", () => {

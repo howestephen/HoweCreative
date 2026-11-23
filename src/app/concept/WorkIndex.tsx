@@ -805,16 +805,12 @@ export function WorkIndex() {
   return (
     <section id="work" className="scroll-mt-20 bg-card/60">
       <div className="mx-auto max-w-6xl px-6 pb-8 pt-14 md:pb-12 md:pt-20">
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 data-home-entry className="home-section-title"><span className="home-line">{work.heading}</span></h2>
-          <span className="label-mono text-muted-foreground">
-            {work.period} · {selectedProjects.length} {work.projectCount}
-          </span>
+          <Link to="/archive" className="press-feedback inline-flex min-h-11 items-center gap-1.5 rounded-control text-sm font-medium text-accent underline-offset-4 hover:underline">
+            {work.archiveButton} <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
         </div>
-        <p className="mb-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          {work.introduction}
-        </p>
-
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {selectedProjects.map((project, index) => (
             <StudyCard
@@ -830,19 +826,6 @@ export function WorkIndex() {
             />
           ))}
         </ol>
-
-        <div className="mt-8 grid gap-6 border-t border-border pt-6 md:mt-10 md:grid-cols-2 md:gap-16">
-          <aside className="max-w-prose">
-            <h3 className="text-lg">{work.approachNote.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{work.approachNote.body}</p>
-          </aside>
-          <div className="flex flex-col items-start gap-2">
-            <Link to="/archive" className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-control border border-border px-4 text-sm font-medium hover:border-accent">
-              {work.archiveButton} <ArrowUpRight className="size-4" />
-            </Link>
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{work.archiveIntroduction}</p>
-          </div>
-        </div>
       </div>
 
       {displayedProject && (

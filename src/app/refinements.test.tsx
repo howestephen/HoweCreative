@@ -10,6 +10,7 @@ import { ContactFoot } from "./concept/ContactFoot";
 import { Masthead } from "./concept/Masthead";
 import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
+import { imageVariants } from "./lib/responsive-image";
 import { home } from "./data/site-content.json";
 import { portfolioProjects, selectedProjects } from "./data/portfolio";
 import { CV } from "./pages/CV";
@@ -142,6 +143,9 @@ describe("tablet layout", () => {
         expect(media).toBeDefined();
         const element = figures[index].querySelector(media?.type === "video" ? "video" : "img");
         expect(element).toHaveAttribute("src", frame.src);
+        const dimensions = imageVariants(media!.poster ?? media!.src)!;
+        expect(element).toHaveAttribute("width", String(dimensions.w));
+        expect(element).toHaveAttribute("height", String(dimensions.h));
         expect(figures[index]).toHaveTextContent(frame.label);
       });
       expect(panel.querySelector("video") !== null).toBe(example.project === "quiver");
@@ -180,16 +184,18 @@ describe("refinements", () => {
     expect(detail.open).toBe(false);
     fireEvent.click(detail.querySelector("summary")!);
     expect(detail.open).toBe(true);
-    expect(within(detail).getByText(home.capabilities.introduction)).toBeVisible();
     for (const practice of home.capabilities.practices) {
       expect(within(detail).getByText(practice.tools)).toBeVisible();
     }
   });
 
-  it("gives the work introduction space before the case-study cards", () => {
+  it("puts archive navigation beside the heading and ends the section with the studies", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
-    const work = screen.getByRole("heading", { name: "Selected work" }).closest("section");
-    expect(work?.querySelector("p")).toHaveClass("mb-8");
+    const header = screen.getByRole("heading", { name: "Selected work" }).parentElement!;
+    expect(within(header).getByRole("link", { name: "Full archive" })).toHaveAttribute("href", "/archive");
+    const studies = screen.getByRole("list");
+    expect(header.nextElementSibling).toBe(studies);
+    expect(studies.nextElementSibling).toBeNull();
   });
 
   it("R3: sets the education institution lines at the relaxed body line-height", () => {

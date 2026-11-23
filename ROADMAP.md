@@ -142,14 +142,16 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   Site copy is now collected in `src/app/data/site-content.json` for review
   and editing. The migration preserves the text shown in the preview.
   Removed unused draft profile copy and obsolete project and archive fields.
-  Homepage capabilities lead with the work examples, then give way to
-  Experience and Education. The trade-offs note sits with the case studies.
+  Selected work leads straight into How I work. The archive link sits beside
+  the collection heading. Experience and Education follow the process examples.
   The lower homepage now shows working materials and outcomes from Quiver,
   Solana Diary and UNCX App Prototyping. The detailed skills list expands on demand.
   Nine studies appear in Selected work. The three unlisted studies retain
   their copy, media and direct links for existing CVs.
   The homepage now groups work and process on one surface, uses rounded
   cards and controls, and reveals headings as they enter the reading area.
+  Process images retain their own aspect ratios in layouts suited to each
+  example. Career dates and the earlier-roles control carry the red accent.
 - [x] Book Your Wellness: four films added (animated logo, search bar
   animation, booking walkthrough, host registration), all with test
   accounts only. The full sign-up recording and the accommodation set-up

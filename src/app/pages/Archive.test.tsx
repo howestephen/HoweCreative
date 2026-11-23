@@ -209,7 +209,7 @@ describe("Archive", () => {
     expect(document.documentElement.style.overflow).toBe("");
   });
 
-  it("is reached from a Full archive link under the selected work", () => {
+  it("is reached from a Full archive link beside the Selected work heading", () => {
     const router = renderAt("/");
     fireEvent.click(screen.getByRole("link", { name: /full archive/i }));
     expect(router.state.location.pathname).toBe("/archive");

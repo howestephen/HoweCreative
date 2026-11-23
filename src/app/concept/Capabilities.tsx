@@ -3,27 +3,42 @@ import { ChevronDown } from "lucide-react";
 
 import { portfolioProjects, type ProjectMediaItem } from "../data/portfolio";
 import { home } from "../data/site-content.json";
-import { posterUrl, srcSetFor } from "../lib/responsive-image";
+import { imageVariants, posterUrl, srcSetFor } from "../lib/responsive-image";
 
 const { capabilities } = home;
 
-function ProcessFrame({ media, label, result }: { media: ProjectMediaItem; label: string; result: boolean }) {
-  const box = result ? "aspect-video md:h-full md:min-h-0" : "aspect-video";
+function ProcessFrame({ media, label }: { media: ProjectMediaItem; label: string }) {
+  const size = imageVariants(media.poster ?? media.src);
+  const mediaClass = "process-figure block h-auto w-full rounded-control";
   return (
-    <figure className={result ? "col-span-2 flex min-w-0 flex-col md:col-start-2 md:col-span-1 md:row-start-1 md:row-span-2" : "min-w-0 md:col-start-1"}>
-      <div className={`process-figure grid place-items-center overflow-hidden rounded-control bg-foreground ${box}`}>
-        {media.type === "video" ? (
-          <video className="block h-full w-full object-contain" src={media.src} poster={posterUrl(media.poster, 960)}
-            controls playsInline preload="none" aria-label={media.alt}>
-            {media.captions && <track src={media.captions} kind="captions" srcLang="en" default />}
-          </video>
-        ) : (
-          <img className="block h-full min-h-0 w-full object-contain" src={media.src} srcSet={srcSetFor(media.src)}
-            sizes={result ? "(min-width: 1152px) 720px, (min-width: 768px) 63vw, 100vw" : "(min-width: 1152px) 350px, (min-width: 768px) 31vw, 45vw"}
-            alt={media.alt ?? label} loading="lazy" />
-        )}
-      </div>
-      <figcaption className="meta-mono py-2 text-muted-foreground">{label}</figcaption>
+    <figure className="min-w-0">
+      {media.type === "video" ? (
+        <video
+          className={mediaClass}
+          src={media.src}
+          poster={posterUrl(media.poster, 960)}
+          width={size?.w}
+          height={size?.h}
+          controls
+          playsInline
+          preload="none"
+          aria-label={media.alt}
+        >
+          {media.captions && <track src={media.captions} kind="captions" srcLang="en" default />}
+        </video>
+      ) : (
+        <img
+          className={mediaClass}
+          src={media.src}
+          srcSet={srcSetFor(media.src)}
+          sizes="auto, (min-width: 1152px) 720px, (min-width: 768px) 65vw, 100vw"
+          width={size?.w}
+          height={size?.h}
+          alt={media.alt ?? label}
+          loading="lazy"
+        />
+      )}
+      <figcaption className="meta-mono pt-2 text-muted-foreground">{label}</figcaption>
     </figure>
   );
 }
@@ -51,10 +66,10 @@ export function Capabilities() {
         </div>
 
         <div className="rounded-panel bg-linen p-3 sm:p-5 md:p-6" id="practice-example" role="region" aria-labelledby="practice-project">
-          <div className="grid grid-cols-2 gap-x-3 gap-y-2 md:grid-cols-[1fr_2fr] md:gap-x-6">
-            {selected.frames.map((frame, i) => {
+          <div className="practice-frames" data-project={selected.project}>
+            {selected.frames.map((frame) => {
               const media = project?.media?.find((item) => item.src === frame.src);
-              return media && <ProcessFrame key={media.src} media={media} label={frame.label} result={i === 2} />;
+              return media && <ProcessFrame key={media.src} media={media} label={frame.label} />;
             })}
           </div>
           <div className="mt-3 flex max-w-4xl flex-col gap-1 sm:mt-4 sm:flex-row sm:items-baseline sm:gap-4">
@@ -69,7 +84,6 @@ export function Capabilities() {
             <ChevronDown aria-hidden="true" className="size-4 text-muted-foreground group-open:rotate-180" />
           </summary>
           <div className="border-t border-border py-5">
-            <p className="mb-6 max-w-prose text-sm leading-relaxed">{capabilities.introduction}</p>
             <div className="grid gap-6 lg:grid-cols-3">
               {capabilities.practices.map((practice) => (
                 <div key={practice.title}>

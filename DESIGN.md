@@ -139,7 +139,9 @@ The homepage uses 18 px corners for cards and artwork, 10 px for controls
 and fields. Warm paper holds the page together. The project grid and process
 examples share an ivory ground; linen groups the working materials and closes
 the page at Contact. Red identifies the headline accent, primary actions and
-interaction feedback. Dates and categories use muted ink. The study interiors
+interaction feedback. Career and qualification dates use red to mark the
+chronology. The Full archive link sits beside Selected work, and the project
+grid leads directly into the visual examples under How I work. The study interiors
 keep their chapter structure and dark Outcome block.
 
 ### Component inventory
@@ -156,7 +158,9 @@ the foreground colour `#191714`, not a separate near-black.
 
 The homepage capabilities section pairs source material with the resulting film,
 published post or Figma prototype. A practice selector shows one example at a
-time. Skills and tools expand beneath the examples.
+time. Film plates sit beside the edit, publishing assets share a row at their
+native proportions, and Figma boards stack at phone widths. Skills and tools
+expand beneath the examples.
 
 ### Motion and interaction
 

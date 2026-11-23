@@ -15,7 +15,7 @@
         "target": "work"
       },
       {
-        "label": "Capabilities",
+        "label": "Process",
         "target": "capabilities"
       },
       {
@@ -53,18 +53,10 @@
     },
     "work": {
       "heading": "Selected work",
-      "period": "2018-2026",
-      "projectCount": "projects",
-      "introduction": "Delivered work for employers and clients, alongside personal projects in development. Open a study for the brief, creative decisions and current outcome.",
-      "archiveIntroduction": "Earlier work from 2005 to 2024: brand stages, films, print, hospitality and the early web.",
-      "archiveButton": "Full archive",
-      "approachNote": {
-        "title": "Trade-offs are the design",
-        "body": "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and where senior work earns its keep."
-      }
+      "archiveButton": "Full archive"
     },
     "capabilities": {
-      "heading": "What I do",
+      "heading": "How I work",
       "detailsLabel": "Skills and tools",
       "examples": [
         {
@@ -125,7 +117,6 @@
           ]
         }
       ],
-      "introduction": "Start with the brief, explore what could work, then make it tangible. Design, motion, 3D and code give me different ways to solve the problem.",
       "practices": [
         {
           "title": "Brand & product design",

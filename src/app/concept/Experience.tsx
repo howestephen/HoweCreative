@@ -27,7 +27,7 @@ export function Experience() {
                 key={entry.role}
                 className="grid gap-1 border-b border-border py-4 md:grid-cols-[7rem_1fr_1fr] md:gap-6"
               >
-                <span className="meta-mono text-muted-foreground">{entry.years}</span>
+                <span className="meta-mono text-accent">{entry.years}</span>
                 <span className="font-medium text-foreground">{entry.role}</span>
                 <span className="text-sm text-muted-foreground">{entry.note}</span>
               </div>
@@ -39,7 +39,7 @@ export function Experience() {
               type="button"
               onClick={() => setShowAllRoles((value) => !value)}
               aria-expanded={showAllRoles}
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control border border-foreground/25 px-4 py-2.5 label-mono text-foreground transition-colors hover:border-foreground hover:text-accent"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control border border-accent/40 px-4 py-2.5 label-mono text-accent transition-colors hover:border-accent hover:bg-card"
             >
               {showAllRoles ? (
                 <>
@@ -62,7 +62,7 @@ export function Experience() {
               <div key={item.title} className="rounded-panel bg-card p-5 md:p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <h4 className="text-lg leading-snug text-foreground">{item.title}</h4>
-                  <span className="shrink-0 meta-mono text-muted-foreground">
+                  <span className="shrink-0 meta-mono text-accent">
                     {item.year}
                   </span>
                 </div>
