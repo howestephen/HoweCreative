@@ -71,14 +71,15 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: role, headline, a one-paragraph introduction beside a small
-  portrait, two actions (contact in red, CV in outline) and availability, then
-  the showreel across the full frame. From 832 px the introduction sits beside
-  the headline; below that the reel follows the headline directly. The reel
-  (`Showreel`) is silent, loops, plays on arrival, rests off screen and has one
-  pause control; with reduced motion it waits on its poster. It is the
-  public-safe short reel without its name and contact cards, served at
-  1600 px and 960 px. Nothing else belongs here.
+- Masthead: three things only. The headline, one sentence that gives the
+  role, the practice and availability, and the showreel across the full
+  frame. From 832 px the sentence sits beside the headline. No label above
+  the headline, no buttons and no portrait: the CV and Contact are in the
+  header, and the portrait sits with the invitation in Contact. The reel
+  (`Showreel`) is silent, loops, plays on arrival, rests off screen and has
+  one small pause control; with reduced motion it waits on its poster. It is
+  the public-safe short reel as a wide strip: no name or contact cards and no
+  captions, so the page carries all the type. Phones crop it to 2:1.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work

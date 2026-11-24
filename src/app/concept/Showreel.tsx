@@ -57,7 +57,7 @@ export function Showreel() {
         preload="metadata"
         poster="/showreel-poster.jpg"
         width={1600}
-        height={900}
+        height={608}
         aria-label={showreel.label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -66,9 +66,11 @@ export function Showreel() {
         <source src="/showreel.mp4" type="video/mp4" />
       </video>
       <button type="button" className="reel-toggle" onClick={toggle} aria-label={playing ? showreel.pause : showreel.play}>
-        {playing
-          ? <Pause aria-hidden="true" className="size-4 fill-current" />
-          : <Play aria-hidden="true" className="size-4 translate-x-px fill-current" />}
+        <span>
+          {playing
+            ? <Pause aria-hidden="true" className="size-3.5 fill-current" />
+            : <Play aria-hidden="true" className="size-3.5 translate-x-px fill-current" />}
+        </span>
       </button>
     </figure>
   );

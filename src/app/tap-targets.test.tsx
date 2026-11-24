@@ -60,7 +60,7 @@ describe("tap targets on phones (WP-4)", () => {
       },
     ]);
     const main = document.body;
-    for (const name of ["View CV", "Earlier work archive"]) {
+    for (const name of ["Earlier work archive"]) {
       for (const link of within(main).getAllByRole("link", { name })) expect(link.className, name).toMatch(MIN_44);
     }
     expect(screen.getByRole("button", { name: /earlier/ }).className).toMatch(MIN_44);
@@ -94,12 +94,6 @@ describe("tap targets on phones (WP-4)", () => {
     expect(label.className).not.toMatch(/text-\[8px\]/);
     expect(label.className).toMatch(/text-\[10px\]/);
     expect(label.className).toMatch(/text-neutral-500/);
-  });
-
-  it("keeps the availability indicator still", () => {
-    renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    const dot = screen.getByText(/Open to roles/).querySelector("span")!;
-    expect(dot.className).not.toContain("animate-pulse");
   });
 
   it("sets concept eyebrows at 11px on phones and 10px from sm up", () => {

@@ -92,9 +92,10 @@ export function ContactFoot() {
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <div className="min-w-0">
             <HomeSectionTitle title={contact.headline + contact.headlinePunctuation} className="mb-4" />
-            <p data-home-entry className="entry-detail max-w-md text-base leading-relaxed text-muted-foreground">
-              {contact.introduction}
-            </p>
+            <div data-home-entry className="entry-detail contact-invite">
+              <img src="/profile-photo.webp" width={800} height={947} alt={contact.portraitAlt} loading="lazy" decoding="async" />
+              <p className="text-base leading-relaxed text-muted-foreground">{contact.introduction}</p>
+            </div>
           </div>
 
           <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">

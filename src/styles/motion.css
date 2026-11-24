@@ -76,7 +76,7 @@
 
   /* One opening sequence: the headline line by line, then what supports it. */
   .masthead h1 .home-line,
-  .masthead :is(.masthead-role, .masthead-follow, .masthead-reel) {
+  .masthead :is(.masthead-follow, .masthead-reel) {
     animation: masthead-arrive 760ms cubic-bezier(.2, .65, .3, 1) var(--line-delay, 0ms) backwards;
   }
 
@@ -87,8 +87,7 @@
 
   .masthead-line:nth-child(2) { --line-delay: 90ms; }
   .masthead-line:nth-child(3) { --line-delay: 180ms; }
-  .masthead-role { --entry-offset: 6px; }
-  .masthead-side { --entry-offset: 12px; --line-delay: 300ms; }
+  .masthead-summary { --entry-offset: 12px; --line-delay: 300ms; }
   .masthead-reel { --entry-offset: 28px; --line-delay: 420ms; animation-duration: 900ms; }
 
   .entry-detail[data-arrived] {

@@ -53,6 +53,9 @@ export function Layout() {
                 {item.label}
               </Link>
             ))}
+            <Link to="/cv" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-accent">
+              {navigation.cv}
+            </Link>
             <Link to="/#contact" onClick={(e) => jumpToSection(e, "contact")} className="action-link">
               {navigation.contact}
             </Link>

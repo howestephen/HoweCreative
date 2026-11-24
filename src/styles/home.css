@@ -29,95 +29,94 @@
   color: rgba(25, 23, 20, .28);
 }
 
-/* Masthead: the headline, then the showreel, with the introduction and
-   actions beside the headline on wide screens and under the reel on phones. */
+/* Masthead: three things only. The headline, one line of who and what,
+   and the reel. Contact and the CV are in the header. */
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "head" "reel" "side";
-  gap: 1.75rem;
-  padding-block: 5.75rem 3rem;
+  gap: 1.25rem;
+  padding-block: 6.5rem 3rem;
 }
-.masthead-head { grid-area: head; }
-.masthead-side { grid-area: side; }
-.masthead-reel { grid-area: reel; }
-.masthead-role { color: var(--secondary); }
 .masthead h1 {
-  margin-top: 1rem;
   font-size: clamp(2.5rem, 11.6vw, 3.5rem);
   line-height: 1.02;
   letter-spacing: -.035em;
 }
-.masthead-about {
-  display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start;
-  max-width: 35rem;
+.masthead-summary {
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
 }
-.masthead-portrait {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  margin-top: .25rem;
-  border-radius: var(--radius-control);
-  object-fit: cover;
-  object-position: 50% 20%;
-}
-.masthead-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-top: 1.5rem;
-}
-.masthead-availability { margin-top: 1.25rem; line-height: 1.45; }
-.masthead-availability > [aria-hidden] { margin-inline-end: .2rem; vertical-align: .12em; }
-.masthead-location { display: inline-block; margin-inline-start: .55em; }
-.masthead-location::before { content: "/"; margin-inline-end: .55em; color: rgba(25, 23, 20, .28); }
+.masthead-reel { margin-top: .75rem; }
 
+/* The reel is a wide strip of moving work with no text of its own. */
 .reel {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1600 / 608;
   border-radius: var(--radius-panel);
   background: var(--foreground);
 }
 .reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Phones crop the strip's dark margins so the work reads larger. */
+@media (max-width: 40rem) {
+  .reel { aspect-ratio: 2 / 1; }
+}
+/* A 44px target around a smaller, quieter disc. */
 .reel-toggle {
   position: absolute;
-  right: .75rem;
-  bottom: .75rem;
+  right: .25rem;
+  bottom: .25rem;
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 999px;
-  background: rgba(25, 23, 20, .6);
   color: #fff;
   cursor: pointer;
+}
+.reel-toggle > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: rgba(25, 23, 20, .55);
   backdrop-filter: blur(6px);
   transition: background-color var(--motion-press) ease;
 }
-.reel-toggle:hover { background: var(--accent); }
-.reel-toggle:focus-visible { outline-color: #fff; }
-
-@media (max-width: 22.5rem) {
-  .masthead-about { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .8rem; }
-  .masthead-location { display: block; margin-inline-start: .8rem; }
-  .masthead-location::before { content: none; }
-}
+.reel-toggle:hover > span { background: var(--accent); }
+.reel-toggle:focus-visible { outline-color: #fff; outline-offset: -4px; }
 
 @media (min-width: 52rem) {
   .masthead {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    grid-template-areas: "head side" "reel reel";
     align-items: end;
-    gap: clamp(2rem, 3.6vw, 3rem) clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(2rem, 3.4vw, 2.75rem) clamp(2rem, 5vw, 4.5rem);
     padding-block: clamp(6.5rem, 8.5vw, 7.75rem) clamp(3.5rem, 6vw, 5rem);
   }
   .masthead h1 { font-size: clamp(3.1rem, 6.3vw, 5.4rem); }
-  /* The last line of the introduction column sits on the headline's baseline. */
-  .masthead-side { padding-bottom: .6rem; }
+  /* The line ends on the headline's last baseline. */
+  .masthead-summary { padding-bottom: .7rem; font-size: 1.125rem; }
+  .masthead-reel { grid-column: 1 / -1; margin-top: 0; }
+}
+
+/* Contact: the person you would be talking to, beside the invitation. */
+.contact-invite {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  max-width: 30rem;
+}
+.contact-invite img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: .2rem;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+  object-position: 50% 20%;
 }
 
 /* Selected work: one card for every study. */

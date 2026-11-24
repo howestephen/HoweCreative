@@ -81,8 +81,6 @@ describe("label styles (R1)", () => {
       expect(text, file).not.toMatch(/tracking-\[/);
       expect(text, file).not.toMatch(/font-mono text-\[/);
     }
-    renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getByText("Creative Technologist")).toHaveClass("label-mono");
     render(<Experience />);
     expect(screen.getByText(home.experience.roles[0].years)).toHaveClass("meta-mono");
   });
@@ -115,17 +113,19 @@ describe("tablet layout", () => {
     expect(document.body.textContent).not.toMatch(/Present/);
   });
 
-  it("introduces the designer in the masthead beside the drawing, with contact and the CV", () => {
+  it("keeps the masthead to a headline, one line and the showreel, with the CV and contact in the header", () => {
     renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: <Masthead /> }] }]);
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: "Stephen Howe" })).toHaveAttribute("href", "/");
     expect(within(header).getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
-    expect(within(header).queryByRole("link", { name: /CV/ })).toBeNull();
+    expect(within(header).getByRole("link", { name: "CV" })).toHaveAttribute("href", "/cv");
+    expect(within(header).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
     const masthead = document.getElementById("top")!;
-    expect(within(masthead).getByText(home.hero.introduction)).toBeVisible();
-    expect(within(masthead).getByRole("img", { name: home.hero.portraitAlt })).toBeVisible();
-    expect(within(masthead).getByRole("link", { name: home.hero.contactButton })).toHaveAttribute("href", "#contact");
-    expect(within(masthead).getByRole("link", { name: home.hero.cvButton })).toHaveAttribute("href", "/cv");
+    // Three children and no more: heading, summary, reel.
+    expect([...masthead.children].map((child) => child.tagName)).toEqual(["H1", "P", "DIV"]);
+    expect(within(masthead).getByText(home.hero.summary)).toBeVisible();
+    expect(within(masthead).queryByRole("link")).toBeNull();
+    expect(within(masthead).queryByRole("img")).toBeNull();
     // One opening, no second introduction under it.
     expect(document.querySelectorAll("main section")).toHaveLength(1);
     expect(within(masthead).getByLabelText(home.showreel.label)).toBeVisible();
@@ -189,19 +189,21 @@ describe("refinements", () => {
   it("R4: balances h1 and h2 and keeps the place name on one line", () => {
     expect(THEME).toMatch(/h1,\s*h2\s*\{\s*text-wrap:\s*balance;/);
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getByText(/Open to roles/).textContent).toContain("Remote, UK");
+    // Role, practice and availability are one sentence, not three labels.
+    expect(screen.getByText(home.hero.summary).textContent).toMatch(/Creative technologist.*Open to roles and contracts, remote from the UK\./);
   });
 
-  it("keeps social links together in Contact and the masthead to two actions", () => {
+  it("keeps social links and the portrait together in Contact, and actions out of the masthead", () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
     const masthead = document.getElementById("top")!;
     // One film, the showreel, with a single control of its own.
     expect(masthead.querySelectorAll("video")).toHaveLength(1);
     expect(masthead.querySelector("video")).not.toHaveAttribute("controls");
-    expect(within(masthead).getAllByRole("link")).toHaveLength(2);
+    expect(within(masthead).queryAllByRole("link")).toHaveLength(0);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
+    expect(within(contact).getByRole("img", { name: "Stephen Howe" })).toHaveAttribute("src", "/profile-photo.webp");
     const links = ["LinkedIn", "GitHub", "Dribbble"].map(
       (name) => [...contact.querySelectorAll("a")].find((a) => a.textContent?.includes(name))!,
     );
