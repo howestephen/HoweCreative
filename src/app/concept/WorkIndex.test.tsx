@@ -22,11 +22,12 @@ describe("WorkIndex", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { name: "Selected work" })).toHaveAttribute("data-home-entry");
     for (const card of cards()) {
-      expect(card.parentElement).toHaveAttribute("data-home-entry");
+      expect(card.parentElement).toHaveAttribute("data-work-card");
+      expect(card.parentElement).not.toHaveAttribute("data-home-entry");
       expect(card).toHaveClass("entry-card");
       expect(card).toContainElement(card.querySelector("img"));
       expect(card.querySelector("h3")).toBeInTheDocument();
-      expect(card.querySelector("[data-home-entry], .entry-media, .entry-detail")).toBeNull();
+      expect(card.querySelector("[data-work-card], [data-home-entry], .entry-media, .entry-detail")).toBeNull();
     }
   });
 

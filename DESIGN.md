@@ -119,11 +119,16 @@ Study chapter numbers and titles share a line below desktop widths and use a
 - On the homepage, archive and in open studies, entrances begin when the
   stationary item reaches 78% of the scrollport height and settle at 40%.
   Scrolling back reverses the movement. Titles have 40 px of travel, details
-  have 26 px, and standalone images settle within their frames. Each study or
-  practice card moves as a single object with up to 52 px of lift and 6% scale.
+  have 26 px, and standalone images settle within their frames. A practice
+  card moves with up to 52 px of lift and 6% scale.
   A career, education or archive row owns its rule, text and control, sharing
   one 24 px lift and 3.2% scale from the leading edge. Reduced motion, keyboard
   focus and print keep the material in its reading position.
+- Selected work uses a timed entrance. When a row reaches 72% of the
+  viewport height, its whole cards rise into place over 480 ms, with 145 ms
+  between columns. Each phone card enters independently, with alternating
+  lateral travel. Scrolling back past 86% resets the entrance. Keyboard
+  focus settles the card immediately, and reduced motion keeps it in place.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.
 - On phone widths, the study slides up 44 px over 360 ms. Browsers without

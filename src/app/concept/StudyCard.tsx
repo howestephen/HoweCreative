@@ -36,7 +36,7 @@ export function StudyCard({ project, onOpen, cardRef }: {
 }) {
   const captionId = `card-${project.slug}`;
   return (
-    <li data-home-entry className="min-w-0">
+    <li data-work-card className="min-w-0">
       <button
         ref={cardRef} type="button" onClick={onOpen} aria-haspopup="dialog"
         aria-labelledby={`${captionId}-title`}

@@ -80,9 +80,44 @@
   :is([data-home-entry], [data-study-entry]) {
     --remaining: calc(1 - var(--reading-progress, 1));
   }
-  /* Measure the stationary list item or disclosure. Move its complete visual
-     face, including its hit area and rules, around one shared origin. */
-  .entry-card {
+  /* Each button settles on the clock once its stationary list item crosses
+     the reading line. Column delays repeat with each real grid row. */
+  [data-work-card] {
+    --card-delay: 0ms;
+    --card-x: -14px;
+  }
+  [data-work-card]:nth-child(even) { --card-x: 14px; }
+  @media (min-width: 40rem) {
+    [data-work-card]:nth-child(n) { --card-x: 0px; }
+    .work-collection > :nth-child(2n + 3) { --card-delay: 145ms; }
+  }
+  @media (min-width: 62rem) {
+    .work-collection > :nth-child(n) { --card-delay: 0ms; }
+    .work-collection > :nth-child(3n + 2) { --card-delay: 145ms; }
+    .work-collection > :nth-child(3n) { --card-delay: 290ms; }
+  }
+  [data-card-state] > .entry-card {
+    transform-origin: 50% 72%;
+    transition: translate 480ms cubic-bezier(.18,.77,.26,1),
+      scale 480ms cubic-bezier(.18,.77,.26,1);
+  }
+  [data-card-state="waiting"] > .entry-card {
+    translate: var(--card-x) clamp(3.5rem, 7svh, 5.25rem);
+    scale: .965;
+    transition-duration: 270ms;
+  }
+  [data-card-state="shown"] > .entry-card {
+    translate: 0 0;
+    scale: 1;
+    transition-delay: var(--card-delay);
+  }
+  [data-card-state="pinned"] > .entry-card,
+  [data-work-card] > .entry-card:focus-visible {
+    translate: none;
+    scale: none;
+    transition: none;
+  }
+  #capabilities [data-home-entry] > .entry-card {
     transform-origin: 50% 0;
     translate: 0 calc(3.25rem * var(--remaining));
     scale: calc(1 - .06 * var(--remaining));

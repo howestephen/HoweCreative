@@ -240,6 +240,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Recut both masthead films around the kneeling Quiver take and timber impact. Show the original Solana Diary tables and editorial covers, the connected Launchpad board and a composition of freestanding UNCX models.
 
+- [x] Stagger all nine Selected work cards within their responsive rows. The entrance completes when scrolling stops, and keyboard focus settles each card immediately.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to
