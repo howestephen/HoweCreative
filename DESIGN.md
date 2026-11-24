@@ -71,9 +71,12 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: a full-viewport opening with the website cut of the short
-  showreel. The existing headline and summary sit over a dark scrim. The
-  brand red marks the headline accent, rail icons and playback progress.
+- Masthead: a full-viewport opening with a 28-second website reel.
+  The edit moves from AI-directed film into a travelling UNCX wall of
+  launch and lock videos, then from 3D production into the Solana Diary
+  publishing workflow and Figma prototypes. Music video and character work
+  close the montage before it settles on a finished Quiver image. The
+  headline and summary sit over a dark scrim. The brand red marks the headline accent, rail icons and playback progress.
   The rail pairs the work anchor with the reel control. The fixed header
   shares the masthead's dark treatment until it reaches the editorial page.
   Selected work follows on ivory, using the same gutter and a shorter lead-in.

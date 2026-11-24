@@ -213,6 +213,12 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   Selected work, with the heading brought closer to the transition.
   Uses separate landscape and portrait website cuts. Awaiting owner review.
 
+- [x] Recut the homepage reel from source for desktop and phone. Launch
+  films and lock announcements share one travelling wall. The Solana Diary
+  sequence assembles approval, code and publishing outputs, then a short
+  Figma beat shows interactive product work. A finished Quiver image serves
+  as the poster and closing frame. Owner review remains open.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to
