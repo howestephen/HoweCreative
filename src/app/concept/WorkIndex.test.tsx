@@ -18,14 +18,16 @@ function cards() {
 }
 
 describe("WorkIndex", () => {
-  it("reveals the work heading and card captions independently of the artwork", () => {
+  it("reveals each complete study card from its own stationary list item", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { name: "Selected work" })).toHaveAttribute("data-home-entry");
-    const first = cards()[0];
-    expect(first.querySelector("p")?.closest("[data-home-entry]")).toContainElement(first.querySelector("h3"));
-    const artwork = first.querySelector("img")?.closest("[data-home-entry]");
-    expect(artwork).toHaveClass("entry-media");
-    expect(artwork).not.toContainElement(first.querySelector("h3"));
+    for (const card of cards()) {
+      expect(card.parentElement).toHaveAttribute("data-home-entry");
+      expect(card).toHaveClass("entry-card");
+      expect(card).toContainElement(card.querySelector("img"));
+      expect(card.querySelector("h3")).toBeInTheDocument();
+      expect(card.querySelector("[data-home-entry], .entry-media, .entry-detail")).toBeNull();
+    }
   });
 
   it("shows the editorial sequence even on legacy discipline links", () => {

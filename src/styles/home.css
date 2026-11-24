@@ -255,8 +255,9 @@
 /* Career history and education share one dated list. */
 .career-list {
   margin-top: clamp(2rem, 4vw, 2.75rem);
-  border-top: 1px solid var(--border);
 }
+.career-list > li:first-child > .career-row { border-top: 1px solid var(--border); }
+.archive-row:last-child > summary { border-bottom: 1px solid var(--border); }
 .career-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

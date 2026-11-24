@@ -236,6 +236,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Recut the responsive hero around the Quiver release and its matching return. The Solana Diary spread, Figma pan and mixed UNCX film wall have independent desktop and phone framing. Playback holds on the opening pose for eight seconds.
 
+- [x] Give each portfolio card and each ruled list entry a single scroll entrance. Use the standard outlined controls for earlier work and earlier roles.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to

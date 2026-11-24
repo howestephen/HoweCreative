@@ -234,6 +234,11 @@ describe("refinements", () => {
     render(<Experience />);
     const rows = document.querySelectorAll(".career-row");
     expect(rows).toHaveLength(3 + home.experience.qualifications.length);
+    for (const row of rows) {
+      expect(row).toHaveClass("entry-row");
+      expect(row.parentElement).toHaveAttribute("data-home-entry");
+      expect(row.querySelector("[data-home-entry], .entry-detail")).toBeNull();
+    }
     for (const qualification of home.experience.qualifications) {
       expect(screen.getByText(qualification.institution)).toBeVisible();
       expect(screen.getByText(qualification.detail).className).toMatch(has("leading-relaxed"));

@@ -80,6 +80,20 @@
   :is([data-home-entry], [data-study-entry]) {
     --remaining: calc(1 - var(--reading-progress, 1));
   }
+  /* Measure the stationary list item or disclosure. Move its complete visual
+     face, including its hit area and rules, around one shared origin. */
+  .entry-card {
+    transform-origin: 50% 0;
+    translate: 0 calc(3.25rem * var(--remaining));
+    scale: calc(1 - .06 * var(--remaining));
+    opacity: calc(1 - .58 * var(--remaining));
+  }
+  .entry-row {
+    transform-origin: 0 0;
+    translate: 0 calc(1.5rem * var(--remaining));
+    scale: calc(1 - .032 * var(--remaining));
+    opacity: calc(1 - .48 * var(--remaining));
+  }
   .home-line, .entry-title > * {
     opacity: calc(1 - .89 * var(--remaining));
     translate: 0 calc(2.5rem * var(--remaining));
@@ -93,7 +107,7 @@
     scale: calc(1 + .065 * var(--remaining));
     transform-origin: 50% 46%;
   }
-  :is([data-home-entry], [data-study-entry]):focus-within,
+  :is([data-home-entry], [data-study-entry]):is(:focus-visible, :has(:focus-visible)),
   :focus-visible :is([data-home-entry], [data-study-entry]) { --remaining: 0; }
 
   @keyframes page-intro {

@@ -85,7 +85,7 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work
-  archive follows as a ruled row.
+  archive follows as an outlined navigation button.
 - How I work: three practices, each a 4:3 crop of working material that opens
   full size, a title, two sentences and its tools. Project-specific technique
   belongs in the case studies.
@@ -116,7 +116,10 @@ Study chapter numbers and titles share a line below desktop widths and use a
 - On the homepage, archive and in open studies, entrances begin when the
   stationary item reaches 78% of the scrollport height and settle at 40%.
   Scrolling back reverses the movement. Titles have 40 px of travel, details
-  have 26 px, and images settle within their frames. Reduced motion, keyboard
+  have 26 px, and standalone images settle within their frames. Each study or
+  practice card moves as a single object with up to 52 px of lift and 6% scale.
+  A career, education or archive row owns its rule, text and control, sharing
+  one 24 px lift and 3.2% scale from the leading edge. Reduced motion, keyboard
   focus and print keep the material in its reading position.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.

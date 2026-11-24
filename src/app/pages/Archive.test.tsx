@@ -34,6 +34,17 @@ describe("Archive", () => {
     expect(screen.queryByRole("link", { name: /read the full case study/i })).not.toBeInTheDocument();
   });
 
+  it("keeps the archive rule, date, title and indicator on one moving summary", () => {
+    renderAt("/archive");
+    const heading = screen.getByRole("heading", { name: earlierWork[0].title });
+    const face = heading.closest("summary")!;
+    expect(face).toHaveClass("entry-row", "border-t");
+    expect(face).toContainElement(within(face).getByText(earlierWork[0].era));
+    expect(face.querySelector(".archive-indicator")).toBeInTheDocument();
+    expect(face.parentElement).toHaveAttribute("data-home-entry");
+    expect(face.querySelector("[data-home-entry]")).toBeNull();
+  });
+
   it("opens and closes every project at once", () => {
     renderAt("/archive");
     const rows = () => [...document.querySelectorAll("details")];
@@ -68,8 +79,8 @@ describe("Archive", () => {
       const second = screen.getByRole("heading", { name: "Early films" });
       const firstScroll = vi.fn();
       const secondScroll = vi.fn();
-      Object.assign(first.closest("summary")!, { scrollIntoView: firstScroll });
-      Object.assign(second.closest("summary")!, { scrollIntoView: secondScroll });
+      Object.assign(first.closest("details")!, { scrollIntoView: firstScroll });
+      Object.assign(second.closest("details")!, { scrollIntoView: secondScroll });
 
       fireEvent.click(first);
       frames.shift()?.(0);

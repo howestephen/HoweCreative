@@ -472,7 +472,7 @@ export function WorkIndex() {
             />
           ))}
         </ol>
-        <Link to="/archive" className="action-link mt-8 w-full justify-between border-y border-border py-4 sm:mt-12">
+        <Link to="/archive" className="action-secondary mt-8 sm:mt-12">
           {work.archiveButton} <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>

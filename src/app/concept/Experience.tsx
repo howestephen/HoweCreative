@@ -11,13 +11,15 @@ const qualifications = [...experience.qualifications].sort((a, b) => Number(b.ye
 
 function Row({ years, title, sub, note }: { years: string; title: string; sub?: string; note: string }) {
   return (
-    <li data-home-entry className="entry-detail career-row">
-      <span className="meta-mono pt-1 text-accent">{years}</span>
-      <div>
-        <h3 className="text-balance text-xl leading-snug">{title}</h3>
-        {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
+    <li data-home-entry>
+      <div className="entry-row career-row">
+        <span className="meta-mono pt-1 text-accent">{years}</span>
+        <div>
+          <h3 className="text-balance text-xl leading-snug">{title}</h3>
+          {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
+        </div>
+        <p className="max-w-prose text-[15px] leading-relaxed text-muted-foreground">{note}</p>
       </div>
-      <p className="max-w-prose text-[15px] leading-relaxed text-muted-foreground">{note}</p>
     </li>
   );
 }
@@ -46,7 +48,7 @@ export function Experience() {
             aria-controls="career-roles"
             aria-expanded={showAllRoles}
             onClick={() => setShowAllRoles((value) => !value)}
-            className="action-link w-full justify-between border-b border-border py-4"
+            className="action-secondary mt-4"
           >
             {showAllRoles ? experience.showRecent : experience.showEarlier.replace("{count}", String(experience.roles.length - RECENT_ROLE_COUNT))}
             {showAllRoles ? <Minus aria-hidden="true" className="size-4" /> : <Plus aria-hidden="true" className="size-4" />}

@@ -22,18 +22,20 @@ export function Capabilities() {
         <div data-home-entry className="entry-detail"><p className="section-lede">{capabilities.introduction}</p></div>
         <ul className="practice-grid">
           {practices.map(({ title, body, tools, caption, image }, index) => (
-            <li key={title} className="min-w-0">
-              <button type="button" data-home-entry className="entry-media practice-sample" aria-haspopup="dialog"
-                aria-label={`${gallery.viewLarger} ${caption}`}
-                onClick={(event) => open(capabilities.heading, images, index, event.currentTarget)}>
-                <ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" />
-              </button>
-              <div data-home-entry className="entry-detail pt-4">
-                <h3 className="text-2xl leading-[1.12]">{title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{body}</p>
-                <p className="tag-line mt-2.5">
-                  {tools.map((tool) => <span key={tool}>{tool}</span>)}
-                </p>
+            <li key={title} data-home-entry className="min-w-0">
+              <div className="entry-card">
+                <button type="button" className="practice-sample" aria-haspopup="dialog"
+                  aria-label={`${gallery.viewLarger} ${caption}`}
+                  onClick={(event) => open(capabilities.heading, images, index, event.currentTarget)}>
+                  <ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                </button>
+                <div className="pt-4">
+                  <h3 className="text-2xl leading-[1.12]">{title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{body}</p>
+                  <p className="tag-line mt-2.5">
+                    {tools.map((tool) => <span key={tool}>{tool}</span>)}
+                  </p>
+                </div>
               </div>
             </li>
           ))}
