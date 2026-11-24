@@ -1,5 +1,6 @@
 ---
-status: active
+status: superseded
+superseded_by: DESIGN.md#homepage
 author: stephen+claude
 DECISION_ID: D001
 DATE: 2026-11-24
@@ -8,6 +9,10 @@ updated: 2026-11-24
 ---
 
 # Decision: Remotion Player for the homepage masthead
+
+The full-screen reel replaces the live Remotion experiment on the redesign
+branch. The accepted opening uses a native muted video element with separate
+portrait and landscape crops, theme colours, and regular HTML text over it.
 
 ## Context
 

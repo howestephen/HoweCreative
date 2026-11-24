@@ -71,15 +71,12 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: the headline, one sentence about the practice and a live Remotion
-  composition on the page's paper. The opening pair of UNCX films makes
-  room for more films until the wall contains 49. On phones the work passes
-  through in smaller groups. The wall clears for a Quiver shot and four
-  supporting frames. The headline lines and summary move on the same
-  timeline as the artwork. A single atlas supplies the UNCX wall and the
-  composition decodes at most one film at a time. It plays once, pauses
-  off screen and offers a replay. Reduced motion gets a settled wall.
-  The navigation remains still throughout.
+- Masthead: a full-viewport opening with the website cut of the short
+  showreel. The existing headline and summary sit over a dark scrim. The
+  brand red marks the headline accent, rail icons and playback progress.
+  The rail pairs the work anchor with the reel control. The fixed header
+  shares the masthead's dark treatment until it reaches the editorial page.
+  Selected work follows on ivory, using the same gutter and a shorter lead-in.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work
@@ -107,10 +104,9 @@ Study chapter numbers and titles share a line below desktop widths and use a
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The masthead opens with overlapping soft entrances for each headline line.
-  The red line shifts as the UNCX wall grows, changes direction when Quiver
-  enters and settles with the rest of the type. The opening begins when the
-  artwork is in view. The heading and summary are regular page text.
+- The masthead reel plays once, muted, with one pause and replay control.
+  It loads the landscape or portrait composition when in view. Reduced
+  motion and Save-Data start on the poster. Playback pauses off screen.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position
   after settling. Study text follows scrolling in either direction as its top

@@ -29,68 +29,119 @@
   color: rgba(25, 23, 20, .28);
 }
 
-/* Masthead: the headline, one line of who and what, and the work arriving on
-   the page. The work is a live composition with no frame of its own (see
-   concept/masthead). On wide screens it wraps a clear area at the top left
-   where the headline sits; on phones it follows the headline. */
+/* The reel and the editorial page share an edge and the same content frame. */
 .masthead {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  padding-block: 5.25rem 2.5rem;
+  min-height: 100svh;
+  overflow: clip;
+  background: #080a09;
+  color: var(--background);
+}
+.masthead-film,
+.masthead-film :is(picture, img, video),
+.masthead-film::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.masthead-film { z-index: -1; }
+.masthead-film :is(img, video) {
+  display: block;
+  object-fit: cover;
+  object-position: 67% center;
+}
+.masthead-film video { opacity: 0; transition: opacity 480ms ease; }
+.masthead-film video[data-visible="true"] { opacity: 1; }
+.masthead-film::after {
+  content: "";
+  background:
+    linear-gradient(90deg, #080a09ed, #080a09e0 33%, #080a0961 63%, transparent 90%),
+    linear-gradient(0deg, #080a09f5, #080a0999 27%, transparent 58%, transparent 75%, #080a09b3);
+}
+.masthead-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.masthead-copy {
+  flex: 1;
+  display: grid;
+  align-content: end;
+  min-height: 29rem;
+  padding-block: clamp(6rem, 11svh, 9rem) clamp(2rem, 6svh, 4.5rem);
 }
 .masthead h1 {
-  font-size: clamp(2.5rem, 11.6vw, 3.5rem);
-  line-height: 1.02;
-  letter-spacing: -.035em;
+  max-width: 11em;
+  font-size: clamp(2.75rem, 7.35vw, 7.6rem);
+  line-height: .97;
+  letter-spacing: -.048em;
+  text-wrap: pretty;
 }
 .masthead-summary {
-  margin-top: 1.1rem;
-  max-width: 34rem;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  color: var(--muted-foreground);
+  margin-top: clamp(.8rem, 2.5svh, 1.65rem);
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.52;
 }
-.stage { position: relative; width: 100%; }
-/* Holds the space of the tall layout until the composition has loaded. */
-.stage-waiting { aspect-ratio: 360 / 251; }
-[data-masthead-cue] { transform-origin: left center; }
-/* A 44px target around a smaller, quieter disc. */
-.reel-toggle {
-  position: absolute;
-  right: .25rem;
-  bottom: -.5rem;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  color: #fff;
+.masthead-rail {
+  min-height: 3.65rem;
+  border-top: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  font-size: .9rem;
+}
+.masthead-work, .reel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
   cursor: pointer;
 }
-.reel-toggle > span {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  background: rgba(25, 23, 20, .55);
-  backdrop-filter: blur(6px);
-  transition: background-color var(--motion-press) ease;
+.masthead-work:hover, .reel-toggle:hover { text-decoration: underline; text-underline-offset: .25em; }
+.masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--reel-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
 }
-.reel-toggle:hover > span { background: var(--accent); }
-.reel-toggle:focus-visible { outline-color: var(--accent); outline-offset: 1px; }
+.site-header[data-over-reel] {
+  background: linear-gradient(180deg, #080a09e0, #080a099e);
+  border-color: color-mix(in srgb, var(--background) 22%, transparent);
+  color: var(--background);
+}
+.site-header[data-over-reel] a { color: inherit; }
+.site-header[data-over-reel] a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.site-header[data-over-reel] .action-link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
+.masthead + #work > .page-frame { padding-block-start: clamp(2.75rem, 5vw, 4.75rem); }
 
-@media (min-width: 48rem) {
-  .masthead {
-    padding-block: clamp(6rem, 8vw, 7.25rem) clamp(2.5rem, 4vw, 3.5rem);
+@media (max-width: 700px) {
+  .masthead-film :is(img, video) { object-position: center; }
+  .masthead-film::after {
+    background: linear-gradient(0deg, #080a09fa, #080a09eb 28%, #080a0977 53%, transparent 72%, #080a0966);
   }
-  /* Copy reserves its own height; the composition plays behind it. */
-  .masthead-copy, .masthead-reel { grid-area: 1 / 1; }
-  .masthead-copy { z-index: 1; align-self: start; width: 47.1%; padding-right: 1.5rem; }
-  .masthead h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
-  .masthead-summary { font-size: clamp(.95rem, 1.35vw, 1.125rem); }
-  .stage-waiting { aspect-ratio: 1104 / 600; }
+  .masthead-copy { min-height: 26.75rem; padding-block: 6rem 1.75rem; }
+  .masthead h1 { font-size: clamp(2.4rem, 11.65vw, 4.75rem); }
+  .masthead-rail { min-height: 3.4rem; font-size: .83rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead-film video { transition: none; }
 }
 
 /* Contact: the person you would be talking to, beside the invitation. */

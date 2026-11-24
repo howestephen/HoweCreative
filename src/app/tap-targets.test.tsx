@@ -66,7 +66,7 @@ describe("tap targets on phones (WP-4)", () => {
     expect(screen.getByRole("button", { name: /earlier/ }).className).toMatch(MIN_44);
     // 2.75rem is 44px; the size is set in home.css.
     expect((await screen.findByRole("button", { name: /showreel/ })).className).toContain("reel-toggle");
-    expect(readFileSync(join(process.cwd(), "src/styles/home.css"), "utf8")).toMatch(/\.reel-toggle \{[^}]*width: 2\.75rem;\s*height: 2\.75rem;/);
+    expect(readFileSync(join(process.cwd(), "src/styles/home.css"), "utf8")).toMatch(/\.reel-toggle \{[^}]*min-height: 2\.75rem;\s*min-width: 2\.75rem;/);
     vi.unstubAllGlobals();
   });
 

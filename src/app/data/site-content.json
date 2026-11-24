@@ -38,7 +38,8 @@
     "showreel": {
       "label": "Work in motion",
       "play": "Play showreel",
-      "pause": "Pause showreel"
+      "pause": "Pause showreel",
+      "replay": "Replay showreel"
     },
     "work": {
       "heading": "Selected work",

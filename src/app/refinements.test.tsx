@@ -113,7 +113,7 @@ describe("tablet layout", () => {
     expect(document.body.textContent).not.toMatch(/Present/);
   });
 
-  it("keeps the masthead to a headline, one line and the live composition, with the CV and contact in the header", async () => {
+  it("lays the title and summary over the reel, with routes to the work and contact", () => {
     renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: <Masthead /> }] }]);
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: "Stephen Howe" })).toHaveAttribute("href", "/");
@@ -121,13 +121,12 @@ describe("tablet layout", () => {
     expect(within(header).getByRole("link", { name: "CV" })).toHaveAttribute("href", "/cv");
     expect(within(header).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
     const masthead = document.getElementById("top")!;
-    // Two parts and no more: the copy (heading and summary) and the composition.
-    expect([...masthead.children].map((child) => child.className)).toEqual(["masthead-copy", "masthead-reel"]);
-    expect([...masthead.querySelector(".masthead-copy")!.children].map((child) => child.tagName)).toEqual(["H1", "P"]);
+    expect(within(masthead).getByRole("heading", { level: 1 })).toBeVisible();
     expect(within(masthead).getByText(home.hero.summary)).toBeVisible();
-    expect(within(masthead).queryByRole("link")).toBeNull();
-    // The composition is one labelled image of moving work, with one control.
-    expect(await within(masthead).findByRole("img", { name: new RegExp(home.showreel.label) })).toBeVisible();
+    expect(within(masthead).getByRole("link", { name: home.work.heading })).toHaveAttribute("href", "/#work");
+    expect(masthead.querySelector("video")).toHaveAttribute("aria-label", home.showreel.label);
+    expect(masthead.querySelector("video")).toHaveAttribute("playsinline");
+    expect(masthead.querySelector("picture source")).toHaveAttribute("srcset", "/masthead/reel-hero-phone.jpg");
     // One opening, no second introduction under it.
     expect(document.querySelectorAll("main section")).toHaveLength(1);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
@@ -195,13 +194,13 @@ describe("refinements", () => {
     expect(screen.getByText(home.hero.summary).textContent).toMatch(/Creative technologist.*Open to roles and contracts, remote from the UK\./);
   });
 
-  it("keeps social links and the portrait together in Contact, and actions out of the masthead", async () => {
+  it("keeps the social links and portrait together and the masthead to two actions", async () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
     const masthead = document.getElementById("top")!;
     expect(await within(masthead).findByRole("button", { name: /showreel/ })).toBeVisible();
-    expect(within(masthead).queryAllByRole("link")).toHaveLength(0);
+    expect(within(masthead).getAllByRole("link")).toHaveLength(1);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
-    // No film in the masthead brings browser controls with it.
+    // The custom reel control lives in the masthead rail.
     expect(masthead.querySelector("video[controls]")).toBeNull();
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;

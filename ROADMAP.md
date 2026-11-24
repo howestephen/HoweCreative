@@ -207,6 +207,12 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   and reduced motion holds a still. Owner preview and copy review precede
   the main merge.
 
+- [x] Integrate the full-screen reel preview and the existing brand red
+  on the case-study chapters branch. The homepage header sits over the reel
+  and returns to paper below it. The masthead rail links directly to
+  Selected work, with the heading brought closer to the transition.
+  Uses separate landscape and portrait website cuts. Awaiting owner review.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to

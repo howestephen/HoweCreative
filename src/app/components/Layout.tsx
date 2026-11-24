@@ -1,9 +1,25 @@
 import { MotionConfig } from "motion/react";
-import { Link, Outlet } from "react-router";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Link, Outlet, useLocation } from "react-router";
 import { navigation, profile } from "../data/site-content.json";
 import { jumpToSection, navigationScrollBehavior } from "../lib/navigation-scroll";
 
 export function Layout() {
+  const { pathname } = useLocation();
+  const header = useRef<HTMLElement>(null);
+  const [overReel, setOverReel] = useState(false);
+
+  useLayoutEffect(() => {
+    const masthead = pathname === "/" ? document.getElementById("top") : null;
+    const height = header.current?.offsetHeight ?? 56;
+    if (!masthead) return;
+    setOverReel(masthead.getBoundingClientRect().bottom > height);
+    const observer = new IntersectionObserver(([entry]) => setOverReel(entry?.isIntersecting ?? false),
+      { rootMargin: `-${height}px 0px 0px 0px` });
+    observer.observe(masthead);
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
     // reducedMotion="user" makes every motion/react animation respect the
     // OS-level prefers-reduced-motion setting.
@@ -27,7 +43,7 @@ export function Layout() {
         {navigation.skipToMain}
       </a>
 
-      <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+      <header ref={header} data-over-reel={pathname === "/" && overReel ? "" : undefined} className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
         <div className="page-frame flex h-14 items-center justify-between gap-2 sm:gap-4">
           <Link
             to="/"
