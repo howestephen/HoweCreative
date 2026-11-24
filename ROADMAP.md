@@ -216,8 +216,11 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Recut the homepage reel from source for desktop and phone. Launch
   films and lock announcements share one travelling wall. The Solana Diary
   sequence assembles approval, code and publishing outputs, then a short
-  Figma beat shows interactive product work. A finished Quiver image serves
-  as the poster and closing frame. Owner review remains open.
+  Figma beat shows interactive product work. Reviewed revisions mix Academy,
+  launch and lock films in one steady pan that carries through the transition.
+  Source-sized imagery and separate layouts for Solana Diary and Figma
+  improve readability. The poster matches the opening frame and the closing
+  frame stays on screen. Owner review remains open.
 
 ## Stephen
 

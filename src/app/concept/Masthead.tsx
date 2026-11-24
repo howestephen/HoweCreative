@@ -8,7 +8,7 @@ import { jumpToSection } from "../lib/navigation-scroll";
 const PORTRAIT = "(max-width: 700px), (max-aspect-ratio: 1/1)";
 const MOTION = "(prefers-reduced-motion: reduce)";
 const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
-  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}`;
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=3`;
 
 export function Masthead() {
   const { headline, summary } = home.hero;
@@ -85,6 +85,7 @@ export function Masthead() {
     if (!video.current) return;
     if (video.current.paused) {
       preference.current = "play";
+      if (restart.current) setStatus("poster");
       startVideo(video.current);
     } else {
       preference.current = "pause";
@@ -103,7 +104,7 @@ export function Masthead() {
           <img src={reelFile(false, "jpg")} alt="" fetchPriority="high" />
         </picture>
         <video ref={video} aria-label={label} muted playsInline preload="none"
-          data-visible={status === "playing" || status === "paused"}
+          data-visible={status !== "poster"}
           onPlaying={() => setStatus("playing")}
           onPause={() => setStatus((previous) => previous === "playing" ? "paused" : previous)}
           onEnded={() => { restart.current = true; setStatus("ended"); }}

@@ -71,9 +71,9 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: a full-viewport opening with a 28-second website reel.
-  The edit moves from AI-directed film into a travelling UNCX wall of
-  launch and lock videos, then from 3D production into the Solana Diary
+- Masthead: a full-viewport opening with a 31-second website reel.
+  The edit moves from AI-directed film into a steady, travelling UNCX wall that
+  mixes launch films, lock announcements and Academy explainers, then from 3D production into the Solana Diary
   publishing workflow and Figma prototypes. Music video and character work
   close the montage before it settles on a finished Quiver image. The
   headline and summary sit over a dark scrim. The brand red marks the headline accent, rail icons and playback progress.
@@ -109,7 +109,9 @@ Study chapter numbers and titles share a line below desktop widths and use a
   the originating card or thumbnail on close.
 - The masthead reel plays once, muted, with one pause and replay control.
   It loads the landscape or portrait composition when in view. Reduced
-  motion and Save-Data start on the poster. Playback pauses off screen.
+  motion and Save-Data show the first encoded frame as the poster. The
+  finished closing frame stays visible after playback. Playback pauses
+  off screen.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position
   after settling. Study text follows scrolling in either direction as its top

@@ -53,7 +53,7 @@
   object-fit: cover;
   object-position: 67% center;
 }
-.masthead-film video { opacity: 0; transition: opacity 480ms ease; }
+.masthead-film video { opacity: 0; }
 .masthead-film video[data-visible="true"] { opacity: 1; }
 .masthead-film::after {
   content: "";
@@ -139,9 +139,6 @@
   .masthead-copy { min-height: 26.75rem; padding-block: 6rem 1.75rem; }
   .masthead h1 { font-size: clamp(2.4rem, 11.65vw, 4.75rem); }
   .masthead-rail { min-height: 3.4rem; font-size: .83rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .masthead-film video { transition: none; }
 }
 
 /* Contact: the person you would be talking to, beside the invitation. */

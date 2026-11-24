@@ -126,7 +126,14 @@ describe("tablet layout", () => {
     expect(within(masthead).getByRole("link", { name: home.work.heading })).toHaveAttribute("href", "/#work");
     expect(masthead.querySelector("video")).toHaveAttribute("aria-label", home.showreel.label);
     expect(masthead.querySelector("video")).toHaveAttribute("playsinline");
-    expect(masthead.querySelector("picture source")).toHaveAttribute("srcset", "/masthead/reel-hero-phone.jpg");
+    expect(masthead.querySelector("picture source")).toHaveAttribute("srcset", expect.stringMatching(/^\/masthead\/reel-hero-phone\.jpg\?v=/));
+    const reel = masthead.querySelector("video")!;
+    expect(reel).toHaveAttribute("data-visible", "false");
+    fireEvent.playing(reel);
+    expect(reel).toHaveAttribute("data-visible", "true");
+    fireEvent.ended(reel);
+    expect(reel).toHaveAttribute("data-visible", "true");
+    expect(within(masthead).getByRole("button", { name: home.showreel.replay })).toBeVisible();
     // One opening, no second introduction under it.
     expect(document.querySelectorAll("main section")).toHaveLength(1);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
