@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-11-23
+updated: 2026-11-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -71,19 +71,15 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: the headline, one sentence that gives the role, the practice
-  and availability, and the work arriving on the page. The work is a live
-  Remotion composition (`concept/masthead`, decision D001), not a film: five
-  slots of prints with no frame or ground of their own, so the page's paper
-  shows between them. Each print lands over the last one; two slots hold
-  moving clips and three hold stills, and every slot's prints add up to one
-  22 second cycle, so the loop has no seam. From 768 px the prints wrap a
-  clear area at the top left where the headline sits; below that they follow
-  the headline in three full-width rows. It rests off screen, has one small
-  pause control and holds a settled frame under reduced motion. No label
-  above the headline, no buttons and no portrait: the CV and Contact are in
-  the header, and the portrait sits with the invitation in Contact. Tile
-  media live in `public/masthead`; clips are cut from the showreel project.
+- Masthead: the headline, one sentence about the practice and a live Remotion
+  composition on the page's paper. The opening pair of UNCX films makes
+  room for more films until the wall contains 49. On phones the work passes
+  through in smaller groups. The wall clears for a Quiver shot and four
+  supporting frames. The headline lines and summary move on the same
+  timeline as the artwork. A single atlas supplies the UNCX wall and the
+  composition decodes at most one film at a time. It plays once, pauses
+  off screen and offers a replay. Reduced motion gets a settled wall.
+  The navigation remains still throughout.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work
@@ -111,10 +107,10 @@ Study chapter numbers and titles share a line below desktop widths and use a
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The page has one opening sequence. The three headline lines fade and rise
-  18 px at 0, 90 and 180 ms, the summary at 300 ms and the composition
-  fades in from 380 ms. Each settles over 760 to 900 ms.
-  The availability dot has no looping animation.
+- The masthead opens with overlapping soft entrances for each headline line.
+  The red line shifts as the UNCX wall grows, changes direction when Quiver
+  enters and settles with the rest of the type. The opening begins when the
+  artwork is in view. The heading and summary are regular page text.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position
   after settling. Study text follows scrolling in either direction as its top

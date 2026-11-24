@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useRef } from "react";
 
 import { home } from "../data/site-content.json";
 
@@ -9,21 +9,22 @@ const MastheadStage = lazy(() => import("./masthead/MastheadStage"));
  *  around them. Contact and the CV are in the header; the portrait is with Contact. */
 export function Masthead() {
   const { headline, summary } = home.hero;
+  const copy = useRef<HTMLDivElement>(null);
   return (
     <section id="top" aria-labelledby="masthead-title" className="page-frame masthead">
-      <div className="masthead-copy">
+      <div className="masthead-copy" ref={copy}>
         <h1 id="masthead-title">
-          <span className="masthead-line"><span className="home-line">{headline.firstLine}</span></span>{" "}
-          <span className="masthead-line"><span className="home-line">{headline.secondLine}</span></span>{" "}
+          <span className="masthead-line"><span className="home-line" data-masthead-cue>{headline.firstLine}</span></span>{" "}
+          <span className="masthead-line"><span className="home-line" data-masthead-cue>{headline.secondLine}</span></span>{" "}
           <span className="masthead-line text-accent">
-            <span className="home-line"><em>{headline.accent}</em>{headline.punctuation}</span>
+            <span className="home-line" data-masthead-cue><em>{headline.accent}</em>{headline.punctuation}</span>
           </span>
         </h1>
-        <p className="masthead-summary masthead-follow">{summary}</p>
+        <p className="masthead-summary" data-masthead-cue>{summary}</p>
       </div>
       <div className="masthead-reel">
         <Suspense fallback={<div className="stage stage-waiting" />}>
-          <MastheadStage />
+          <MastheadStage copy={copy} />
         </Suspense>
       </div>
     </section>

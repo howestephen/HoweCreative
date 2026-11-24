@@ -37,7 +37,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
-  padding-block: 6.5rem 3rem;
+  padding-block: 5.25rem 2.5rem;
 }
 .masthead h1 {
   font-size: clamp(2.5rem, 11.6vw, 3.5rem);
@@ -53,12 +53,13 @@
 }
 .stage { position: relative; width: 100%; }
 /* Holds the space of the tall layout until the composition has loaded. */
-.stage-waiting { aspect-ratio: 690 / 1047; }
+.stage-waiting { aspect-ratio: 360 / 251; }
+[data-masthead-cue] { transform-origin: left center; }
 /* A 44px target around a smaller, quieter disc. */
 .reel-toggle {
   position: absolute;
   right: .25rem;
-  bottom: .25rem;
+  bottom: -.5rem;
   z-index: 2;
   display: grid;
   place-items: center;
@@ -78,19 +79,18 @@
   transition: background-color var(--motion-press) ease;
 }
 .reel-toggle:hover > span { background: var(--accent); }
-.reel-toggle:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.reel-toggle:focus-visible { outline-color: var(--accent); outline-offset: 1px; }
 
 @media (min-width: 48rem) {
   .masthead {
-    padding-block: clamp(6rem, 8vw, 7.25rem) clamp(3.5rem, 6vw, 5rem);
+    padding-block: clamp(6rem, 8vw, 7.25rem) clamp(2.5rem, 4vw, 3.5rem);
   }
-  /* The copy and the composition share one cell. The copy keeps to the clear
-     area the composition leaves: 520 of its 1104 units wide. */
+  /* Copy reserves its own height; the composition plays behind it. */
   .masthead-copy, .masthead-reel { grid-area: 1 / 1; }
   .masthead-copy { z-index: 1; align-self: start; width: 47.1%; padding-right: 1.5rem; }
   .masthead h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
   .masthead-summary { font-size: clamp(.95rem, 1.35vw, 1.125rem); }
-  .stage-waiting { aspect-ratio: 1104 / 654; }
+  .stage-waiting { aspect-ratio: 1104 / 600; }
 }
 
 /* Contact: the person you would be talking to, beside the invitation. */

@@ -51,7 +51,11 @@ the site and any future reel on one source.
   companies of three or fewer people; a company licence is needed above that
   (remotion.dev/docs/license, read 24 November 2026).
 - Risk: a source-available licence could change terms for later versions; the
-  pinned version keeps its terms. The composition has at most two clips
-  decoding at once, pauses off screen and holds a still under reduced motion.
+  pinned version keeps its terms. The composition plays once, with at most
+  one clip decoding. The 49 UNCX tiles share one image atlas. It pauses off
+  screen and holds a still under reduced motion. React listens to the player
+  clock to choreograph the semantic HTML headline and summary. The atlas
+  uses one clean frame per source segment from the public short reel’s
+  `bd_short` edit decision list, in the same order as the reel.
 - Exit: the composition is plain React and CSS transforms driven by a frame
   number, so it can move to a small timeline hook if the dependency has to go.

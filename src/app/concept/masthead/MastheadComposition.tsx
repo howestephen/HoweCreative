@@ -1,61 +1,96 @@
 import type { CSSProperties } from "react";
-import { AbsoluteFill, Easing, Html5Video, Img, Loop, Sequence, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Html5Video, Img, Sequence, useCurrentFrame } from "remotion";
 
-import { FPS, OVERLAP, SLOTS, layoutFor, schedule, type Print, type Rect, type SlotId, type Variant } from "./layout";
+import { FILM_START, TOTAL_FRAMES, ease, films, uncxPose, type Variant } from "./layout";
 
-const file = (name: string, extension: string) => `/masthead/${name}.${extension}`;
-const fill: CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" };
+const fill: CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" };
+const shots = [
+  "/case-studies/quiver/archer-full-draw-close.webp",
+  "/case-studies/quiver/archer-portrait.webp",
+  "/case-studies/quiver/plate-palisade-arrow.webp",
+  "/case-studies/quiver/bow-detail.webp",
+];
 
-/** One piece of work, laid on the page over the one before it. */
-function Landing({ print }: { print: Print }) {
+/** All 49 films travel as separate objects, using one source image. */
+function UncxWall({ variant, still }: MastheadCompositionProps) {
   const frame = useCurrentFrame();
-  const settle = interpolate(frame, [0, OVERLAP], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const opacity = interpolate(frame, [0, 7], [0, 1], { extrapolateRight: "clamp" });
-  const still = print.kind === "still" ? file(print.name, "webp") : file(print.name, "jpg");
-  const film = <Html5Video src={file(print.name, "mp4")} muted style={fill} />;
-  return (
-    <div
-      style={{
-        position: "absolute",
-        inset: 0,
-        overflow: "hidden",
-        borderRadius: 6,
-        opacity,
-        transform: `translateY(${(1 - settle) * 20}px) scale(${1.04 - 0.04 * settle})`,
-        boxShadow: `0 ${10 - 8 * settle}px ${28 - 20 * settle}px rgba(25, 23, 20, ${0.26 - 0.16 * settle})`,
-        background: "#191714",
-      }}
-    >
-      {/* The still shows first and stays under the film while it loads. */}
-      <Img src={still} alt="" style={fill} />
-      {print.kind === "clip" && film}
-      {print.kind === "loop" && <Loop durationInFrames={3 * FPS} layout="none">{film}</Loop>}
-    </div>
-  );
-}
-
-function Slot({ id, rect }: { id: SlotId; rect: Rect }) {
-  return (
-    <div style={{ position: "absolute", left: rect.x, top: rect.y, width: rect.w, height: rect.h }}>
-      {schedule(id).map(({ print, from, frames }) => (
-        <Sequence key={`${print.name}:${from}`} from={from} durationInFrames={frames} layout="none">
-          <Landing print={print} />
-        </Sequence>
-      ))}
-    </div>
-  );
-}
-
-export type MastheadCompositionProps = { variant: Variant };
-
-/** Work arriving on the page: no frame and no ground of its own, so the paper
- *  behind it is the site's. */
-export function MastheadComposition({ variant }: MastheadCompositionProps) {
-  const { rects } = layoutFor(variant);
-  const ids = Object.keys(SLOTS) as SlotId[];
   return (
     <AbsoluteFill>
-      {ids.map((id) => <Slot key={id} id={id} rect={rects[id]} />)}
+      {films.map((film, index) => {
+        const { x, y, width, opacity, rotate } = uncxPose(frame, index, variant);
+        if (opacity <= 0) return null;
+        return (
+          <div
+            key={index}
+            data-film={index}
+            style={{
+              position: "absolute", width: film.width, height: film.height,
+              transform: `translate3d(${x}px, ${y}px, 0) rotate(${rotate}deg) scale(${width / film.width})`,
+              transformOrigin: "0 0", opacity, borderRadius: 2, overflow: "hidden",
+              backgroundImage: "url(/masthead/uncx-film-atlas.webp)",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: `-${film.x}px -${film.y}px`,
+            }}
+          >
+            {!still && index === 0 && frame < 49 && (
+              <Html5Video src="/masthead/uncx-token-minter.mp4" muted
+                style={{ ...fill, objectFit: "cover", opacity: 1 - ease(frame, 29, 48) }} />
+            )}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+}
+
+function Quiver({ variant, still }: MastheadCompositionProps) {
+  const frame = useCurrentFrame();
+  const wide = variant === "wide";
+  const flight = ease(frame, 0, 25);
+  const leadWidth = wide ? 459 : 305;
+  const leadX = wide ? 618 : 23;
+  const leadY = wide ? 21 : 1;
+  const stripY = wide ? 400 : 182;
+  const stripW = wide ? 216 : 77;
+  const stripStart = wide ? 76 : 14;
+  return (
+    <AbsoluteFill>
+      <div data-quiver-lead="" style={{
+        position: "absolute", width: leadWidth, aspectRatio: "16 / 9", opacity: flight,
+        transform: `translate3d(${leadX + 132 * (1 - flight)}px, ${leadY + 20 * (1 - flight)}px, 0) rotate(${-3 * (1 - flight)}deg)`,
+        borderRadius: 4, overflow: "hidden", background: "#191714",
+      }}>
+        <Img src="/masthead/quiver.jpg" alt="" style={fill} />
+        {!still && <Sequence from={8} durationInFrames={105} layout="none">
+          <Html5Video src="/masthead/quiver.mp4" muted style={{ ...fill, opacity: ease(frame, 8, 16) * (1 - ease(frame, 99, 110)) }} />
+        </Sequence>}
+      </div>
+      {shots.map((shot, index) => {
+        const progress = ease(frame, 14 + index * 7, 44 + index * 5);
+        const x = stripStart + index * (stripW + (wide ? 21 : 8));
+        return <div key={shot} data-quiver-shot="" style={{
+          position: "absolute", width: stripW, aspectRatio: "16 / 9", opacity: progress,
+          transform: `translate3d(${x + 88 * (1 - progress)}px, ${stripY + 18 * (1 - progress)}px, 0)`,
+          overflow: "hidden", borderRadius: 3, background: "#191714",
+        }}>
+          <Img src={shot} alt="" style={{ ...fill, objectFit: "cover" }} />
+        </div>;
+      })}
+    </AbsoluteFill>
+  );
+}
+
+export type MastheadCompositionProps = { variant: Variant; still: boolean };
+
+export function MastheadComposition(props: MastheadCompositionProps) {
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Sequence durationInFrames={FILM_START + 9} layout="none">
+        <UncxWall {...props} />
+      </Sequence>
+      <Sequence from={FILM_START} durationInFrames={TOTAL_FRAMES - FILM_START} layout="none">
+        <Quiver {...props} />
+      </Sequence>
     </AbsoluteFill>
   );
 }

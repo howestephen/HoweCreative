@@ -1,131 +1,105 @@
-/** The masthead composition's geometry and timing. Pure data and arithmetic,
- *  so the layout can be checked without a browser. */
+import atlas from "./uncx-film-atlas.json";
 
 export const FPS = 30;
-/** One full cycle. Every slot's prints add up to this, so the loop has no seam. */
-export const TOTAL_FRAMES = 660;
-/** A new print lands over the last one for this many frames. */
-export const OVERLAP = 18;
+export const TOTAL_FRAMES = 360;
+export const RESTING_FRAME = 167;
+export const PHONE_RESTING_FRAME = 136;
+export const FILM_START = 226;
+export const BANK_START = 88;
+const BANK_LENGTH = 35;
+const PHONE_BANK_SIZE = 13;
 
 export type Variant = "wide" | "tall";
-export type SlotId = "lead" | "loops" | "posts" | "films" | "renders";
-export type Rect = { x: number; y: number; w: number; h: number };
+type Pose = { x: number; y: number; width: number; opacity: number; rotate: number };
 
-export type Print = {
-  /** File name under /masthead, without extension. */
-  name: string;
-  kind: "clip" | "loop" | "still";
-  /** Frames this print stays on top. */
-  frames: number;
-  label: string;
-};
+export const layoutFor = (variant: Variant) => variant === "wide"
+  ? { width: 1104, height: 600 }
+  : { width: 360, height: 251 };
 
-const clip = (name: string, frames: number, label: string): Print => ({ name, kind: "clip", frames, label });
-const loop = (name: string, label: string): Print => ({ name, kind: "loop", frames: 165, label });
-const still = (name: string, frames: number, label: string): Print => ({ name, kind: "still", frames, label });
+export const films = atlas.map(([x, y, width, height]) => ({ x: x!, y: y!, width: width!, height: height! }));
 
-/** Only the first two slots hold moving clips, so two films decode at once. */
-export const SLOTS: Record<SlotId, { aspect: number; offset: number; prints: Print[] }> = {
-  lead: {
-    aspect: 16 / 9,
-    offset: 0,
-    prints: [
-      clip("quiver", 150, "Quiver launch film"),
-      clip("uncx-token-minter", 190, "UNCX Token Minter launch film"),
-      clip("tombland", 190, "Tombland music video"),
-      clip("dancing-robot", 130, "Dancing Robot character animation"),
-    ],
-  },
-  loops: {
-    aspect: 1,
-    offset: 40,
-    prints: [0, 1, 2, 3].map((n) => loop(`loop-${n}`, "UNCX 3D motion library loop")),
-  },
-  posts: {
-    aspect: 3 / 4,
-    offset: 85,
-    prints: [
-      still("solana-flows", 132, "Solana Diary liquidity flows post"),
-      still("sapien-chart", 132, "Sapien chart design"),
-      still("solana-trending", 132, "Solana Diary trending tokens post"),
-      still("sapien-graduation", 132, "Sapien graduation design"),
-      still("solana-holders", 132, "Solana Diary holder growth post"),
-    ],
-  },
-  films: {
-    aspect: 16 / 9,
-    offset: 120,
-    prints: [
-      still("film-pancakeswap-infinity", 165, "UNCX PancakeSwap Infinity film"),
-      still("film-eoy-2025-roundup", 165, "UNCX 2025 roundup film"),
-      still("film-aerodrome-update", 165, "UNCX Aerodrome update film"),
-      still("film-disperser-app-release", 165, "UNCX Disperser release film"),
-    ],
-  },
-  renders: {
-    aspect: 1,
-    offset: 20,
-    prints: [
-      still("render-lock-solana-2026", 165, "UNCX Solana lock render"),
-      still("render-token-tower", 165, "UNCX token tower render"),
-      still("render-vesting-wallet", 165, "UNCX vesting wallet render"),
-      still("render-future-of-fundraising", 165, "UNCX fundraising render"),
-    ],
-  },
-};
-
-/** A row of prints that fills `width` exactly at one height. */
-function row(ids: SlotId[], x: number, y: number, width: number, gap: number): [number, Partial<Record<SlotId, Rect>>] {
-  const height = (width - gap * (ids.length - 1)) / ids.reduce((sum, id) => sum + SLOTS[id].aspect, 0);
-  const rects: Partial<Record<SlotId, Rect>> = {};
-  let left = x;
-  for (const id of ids) {
-    const w = height * SLOTS[id].aspect;
-    rects[id] = { x: left, y, w, h: height };
-    left += w + gap;
-  }
-  return [height, rects];
+export function ease(frame: number, from: number, to: number) {
+  const progress = Math.max(0, Math.min(1, (frame - from) / (to - from)));
+  return progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
 }
 
-export type Layout = { width: number; height: number; rects: Record<SlotId, Rect>; copy: Rect | null };
+const pose = (x: number, y: number, width: number, rotate = 0, opacity = 1): Pose => ({ x, y, width, rotate, opacity });
 
-/** Wide: the prints wrap a clear area at the top left, where the page sets the
- *  headline. Tall: three full-width rows under the headline. */
-export function layoutFor(variant: Variant): Layout {
-  if (variant === "wide") {
-    const width = 1104, gap = 12, copyWidth = 520;
-    const rightX = copyWidth + gap, rightWidth = width - rightX;
-    const [leadHeight, lead] = row(["lead"], rightX, 0, rightWidth, gap);
-    const [pairHeight, pair] = row(["loops", "posts"], rightX, leadHeight + gap, rightWidth, gap);
-    const height = leadHeight + gap + pairHeight;
-    const [baseHeight, base] = row(["films", "renders"], 0, 0, copyWidth, gap);
-    const baseY = height - baseHeight;
-    const rects = { ...lead, ...pair, ...base } as Record<SlotId, Rect>;
-    rects.films = { ...rects.films, y: baseY };
-    rects.renders = { ...rects.renders, y: baseY };
-    return { width, height, rects, copy: { x: 0, y: 0, w: copyWidth, h: baseY - gap } };
-  }
-  const width = 690, gap = 16;
-  const [leadHeight, lead] = row(["lead"], 0, 0, width, gap);
-  const [pairHeight, pair] = row(["loops", "posts"], 0, leadHeight + gap, width, gap);
-  const [baseHeight, base] = row(["films", "renders"], 0, leadHeight + pairHeight + gap * 2, width, gap);
-  return { width, height: leadHeight + pairHeight + baseHeight + gap * 2, rects: { ...lead, ...pair, ...base } as Record<SlotId, Rect>, copy: null };
+function mix(from: Pose, to: Pose, amount: number): Pose {
+  const lerp = (start: number, end: number) => start + (end - start) * amount;
+  return {
+    x: lerp(from.x, to.x), y: lerp(from.y, to.y), width: lerp(from.width, to.width),
+    rotate: lerp(from.rotate, to.rotate), opacity: lerp(from.opacity, to.opacity),
+  };
 }
 
-export type Showing = { print: Print; from: number; frames: number };
+function fittedCell(index: number, x: number, y: number, width: number, height: number): Pose {
+  const film = films[index]!;
+  const fit = Math.min(width, height * film.width / film.height);
+  return pose(x + (width - fit) / 2, y + (height - fit * film.height / film.width) / 2, fit);
+}
 
-/** When each print of a slot lands and how long it lasts. A print that runs
- *  past the end of the cycle is listed twice, so the loop restarts with it
- *  already in place and under the first new arrival. */
-export function schedule(id: SlotId): Showing[] {
-  const { prints, offset } = SLOTS[id];
-  const out: Showing[] = [];
-  let start = offset;
-  for (const print of prints) {
-    const from = start % TOTAL_FRAMES, frames = print.frames + OVERLAP;
-    if (from + frames > TOTAL_FRAMES) out.push({ print, from: from - TOTAL_FRAMES, frames });
-    out.push({ print, from, frames });
-    start += print.frames;
+function wideWall(index: number): Pose {
+  // The top two rows live beside the copy. Three wider rows gather beneath it.
+  if (index < 16) return fittedCell(index, 552 + index % 8 * 68, 47 + Math.floor(index / 8) * 59, 62, 53);
+  const lower = index - 16;
+  return fittedCell(index, 12 + lower % 11 * 99, 400 + Math.floor(lower / 11) * 65, 93, 59);
+}
+
+function phoneWall(frame: number, index: number): Pose {
+  const bank = Math.floor(index / PHONE_BANK_SIZE);
+  const cell = index % PHONE_BANK_SIZE;
+  const start = BANK_START + bank * BANK_LENGTH;
+  const entry = ease(frame, start - 14 + cell % 4 * 2, start + 4 + cell % 4 * 2);
+  const exit = ease(frame, start + BANK_LENGTH - 11 + cell % 3, start + BANK_LENGTH + 2 + cell % 3);
+  const x = 4 + cell % 5 * 71;
+  const y = 26 + Math.floor(cell / 5) * 61;
+  const cellPose = fittedCell(index, x, y, 66, 53);
+  return { ...cellPose, x: cellPose.x + 56 * (1 - entry) - 70 * exit,
+    y: cellPose.y + 9 * (1 - entry), opacity: entry * (1 - exit) };
+}
+
+export function uncxPose(frame: number, index: number, variant: Variant): Pose {
+  const wide = variant === "wide";
+  const firstTwo = index < 2;
+  const entrance = (index % 4) * 2 + Math.floor(index / 4) * 2;
+  const leadPose = wide
+    ? pose(560 + index * 241, 43 + index * 115, 284 - index * 29, index === 0 ? -3 : 3)
+    : pose(15 + index * 174, 33 + index * 37, 165, index === 0 ? -4 : 3);
+  const burst = wide
+    ? pose(565 + index % 4 * 132 - Math.floor(index / 4) * 65, 42 + Math.floor(index / 4) * 99, 124, index % 3 - 1)
+    : pose(8 + index % 4 * 88, 24 + Math.floor(index / 4) * 87, 81, index % 3 - 1);
+  const firstPosition = firstTwo ? leadPose : burst;
+  const enter = ease(frame, (firstTwo ? 0 : 34) + entrance, (firstTwo ? 33 : 66) + entrance);
+  const assemble = ease(frame, 32 + entrance, 69 + entrance);
+  const expand = ease(frame, 70 + entrance, (wide ? 113 : 102) + entrance);
+  const target = wide ? wideWall(index) : phoneWall(frame, index);
+  const leaving = wide ? ease(frame, 198 + index % 8, 226 + index % 8) : 0;
+
+  if (index >= 8) {
+    if (!wide) return target;
+    return { ...target, x: target.x + (1 - expand) * 165 - leaving * 202, y: target.y + (1 - expand) * 30,
+      opacity: expand * (1 - leaving) };
   }
-  return out.sort((a, b) => a.from - b.from);
+
+  const opening = mix({ ...firstPosition, x: firstPosition.x + 96, y: firstPosition.y + 26, opacity: 0 }, firstPosition, enter);
+  const gathered = mix(opening, burst, assemble);
+  const expanded = mix(gathered, target, expand);
+  return { ...expanded, x: expanded.x - leaving * 202, opacity: expanded.opacity * (1 - leaving) };
+}
+
+export function copyPose(frame: number, line: number, variant: Variant) {
+  const start = [0, 4, 11, 17][line] ?? 0;
+  const arrival = 1 - ease(frame, start, start + 27);
+  const lift = ease(frame, 62 + line * 2, 100 + line * 2) - ease(frame, 174, 204);
+  const turn = ease(frame, 200 + line * 2, 232 + line * 2) - ease(frame, 269, 312);
+  const accent = line === 2;
+  const summary = line === 3;
+  const narrow = variant === "tall";
+  return {
+    x: arrival * (accent ? -4 : 5) + lift * (accent ? (narrow ? 10 : 34) : -3) + turn * (accent ? (narrow ? -6 : -14) : 2),
+    y: arrival * (summary ? 10 : 19) - lift * (accent ? 4 : 2) + turn * (accent ? 8 : 3),
+    rotate: arrival * (accent ? -3 : 1) - lift * (accent ? (narrow ? 2.5 : 4) : 0) + turn * (accent ? 2 : 0),
+    opacity: 1 - arrival * (summary ? 0.07 : 0.4),
+  };
 }

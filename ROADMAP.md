@@ -200,6 +200,13 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   not yet open their studies. 187 tests, typecheck and lint pass; checked in
   Chrome at 1365, 820 and 393 px and in the Safari engine at phone size.
 
+- [x] Choreographed masthead for the private branch, 24 November 2026.
+  The Remotion sequence grows a pair of UNCX films into a 49-film wall
+  and transitions to a Quiver shot sequence. The headline moves line by
+  line on the same clock, the phone shows smaller groups in succession,
+  and reduced motion holds a still. Owner preview and copy review precede
+  the main merge.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to
