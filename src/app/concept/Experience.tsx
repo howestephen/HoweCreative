@@ -6,6 +6,8 @@ import { CAREER_START, yearsSince } from "../lib/tenure";
 
 const { experience } = home;
 const RECENT_ROLE_COUNT = 3;
+// Newest first, like the roles above.
+const qualifications = [...experience.qualifications].sort((a, b) => Number(b.year) - Number(a.year));
 
 function Row({ years, title, sub, note }: { years: string; title: string; sub?: string; note: string }) {
   return (
@@ -54,7 +56,7 @@ export function Experience() {
         <div id="education" className="scroll-mt-24">
           <h3 className="career-subheading">{experience.educationHeading}</h3>
           <ul className="career-list">
-            {experience.qualifications.map((item) => (
+            {qualifications.map((item) => (
               <Row key={item.title} years={item.year} title={item.title} sub={item.institution} note={item.detail} />
             ))}
           </ul>

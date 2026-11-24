@@ -134,15 +134,21 @@ export function CV() {
   });
 
   return (
-    <div className="cv-page relative min-h-screen w-full bg-white text-neutral-900">
+    <div className="cv-page min-h-screen w-full bg-background pb-16 text-neutral-900 print:pb-0">
       <style>{CV_STYLES}</style>
 
-      {/* Set on the right edge of the CV column, above the masthead, so the
-          controls scroll with the page and never cover the CV's dates. */}
+      {/* The controls sit in their own row above the sheet, on the site's
+          paper, so they never cover the CV and never print. */}
       <nav
         aria-label={cv.actionsLabel}
-        className="no-print absolute inset-x-0 top-4 z-50 mx-auto flex max-w-[780px] justify-end gap-2 px-6 max-[359px]:gap-1.5 max-[359px]:px-3 print:hidden"
+        className="no-print mx-auto flex max-w-[828px] flex-wrap items-center justify-between gap-2 px-3 py-4 sm:px-6 max-[359px]:[&>*]:px-3 print:hidden"
       >
+        <Link
+          to="/"
+          className="action-secondary whitespace-nowrap"
+        >
+          {cv.back}
+        </Link>
         <button
           type="button"
           onClick={() => window.print()}
@@ -150,15 +156,9 @@ export function CV() {
         >
           {cv.print}
         </button>
-        <Link
-          to="/"
-          className="action-secondary whitespace-nowrap"
-        >
-          {cv.back}
-        </Link>
       </nav>
 
-      <main className="mx-auto max-w-[780px] px-6 pb-16 pt-20 sm:pt-14 print:max-w-none print:px-0 print:pb-0 print:pt-0">
+      <main className="mx-3 max-w-[780px] rounded-panel border border-border bg-white px-5 py-8 sm:mx-auto sm:px-12 sm:py-12 print:mx-0 print:max-w-none print:rounded-none print:border-0 print:p-0">
         {/* Masthead: name set large in the site's display serif, with a heavy
             accent rule beneath it. One strong graphic gesture, no ornament. */}
         <header className="page-intro mb-5 break-inside-avoid print:mb-4">

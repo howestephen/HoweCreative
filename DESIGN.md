@@ -26,7 +26,7 @@ timing lives in `src/styles/motion.css`. Keep site wording in
 | Rhythm | The main sections use 72 to 112 px of responsive padding per edge. Keep a 24 px gutter between project cards and separate study chapters with 28 to 40 px. Hairline rules mark the work collection and separate list entries. |
 | Shape | Use the 10 px panel token for continuous reading surfaces. Selected work captions sit directly on the page under their images. Use the 5 px control token for buttons, fields and smaller media. A study banner and its facts share one outer silhouette. Full-screen viewers meet the screen edge squarely. |
 
-The site header, main sections, study title bar, lead media and supporting galleries use the shared page frame with a maximum content width of 1,104 px and 24 px gutters. Study prose and chapter panels have a separate maximum width of 960 px.
+The site header, main sections, study title bar, lead media and supporting galleries use the shared page frame with a maximum content width of 1,104 px and 24 px gutters. Study prose and chapter panels use the same frame, so a study lines up with the page it opened from. The archive title follows the homepage section titles. The CV shows on screen as a white sheet on the site's paper, with its two controls in a row above it; print output is unchanged.
 
 ## Actions
 

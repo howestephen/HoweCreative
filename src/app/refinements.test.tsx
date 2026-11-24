@@ -262,13 +262,13 @@ describe("refinements", () => {
     renderRoutes("/cv", [{ path: "/cv", Component: CV }]);
     const nav = screen.getByRole("navigation", { name: "CV actions" });
     const main = document.querySelector(".cv-page main")!;
-    // Same width and padding as the column, so the buttons end on its edge.
-    for (const cls of ["absolute", "inset-x-0", "mx-auto", "max-w-[780px]", "px-6", "justify-end", "print:hidden"]) {
+    // A row of its own above the sheet, ending on the sheet's edges.
+    for (const cls of ["mx-auto", "max-w-[828px]", "sm:px-6", "justify-between", "print:hidden"]) {
       expect(nav.className, cls).toMatch(has(cls));
     }
-    for (const cls of ["max-w-[780px]", "px-6", "mx-auto"]) expect(main.className, cls).toMatch(has(cls));
-    // Fixed controls covered the CV's right-aligned dates when scrolled.
-    expect(nav.className).not.toMatch(has("fixed"));
-    expect(nav.parentElement!.className).toMatch(has("relative"));
+    for (const cls of ["max-w-[780px]", "sm:mx-auto", "print:border-0", "print:p-0"]) expect(main.className, cls).toMatch(has(cls));
+    // Fixed or overlaid controls covered the CV's name and dates.
+    for (const cls of ["fixed", "absolute", "sticky"]) expect(nav.className).not.toMatch(has(cls));
+    expect(nav.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

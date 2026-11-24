@@ -206,7 +206,7 @@ function StudyDetail({
         </dl>
       </div>
 
-      <div className="mx-auto max-w-[60rem]">
+      <div>
         <div className="mb-10 mt-10 space-y-4 sm:mb-12 sm:mt-14">
           {headline && (
             <h3 className="max-w-[24ch] text-balance text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.4rem]">

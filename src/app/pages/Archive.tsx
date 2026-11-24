@@ -468,13 +468,15 @@ export function Archive() {
 
   return (
     <div className="w-full">
-      <section aria-labelledby="earlier-title" className="page-frame pb-16 pt-32 md:pb-24 md:pt-40">
+      <section aria-labelledby="earlier-title" className="page-frame pb-16 pt-28 md:pb-24 md:pt-36">
         <div className="page-intro">
-          <p className={`${eyebrow} mb-4 text-accent`}>{archive.label}</p>
-          <h1 id="earlier-title" className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-tight">
-            {archive.heading}
+          <p className={`${eyebrow} mb-4 text-secondary`}>{archive.label}</p>
+          {/* The same split-colour title as the homepage sections. */}
+          <h1 id="earlier-title" className="home-section-title">
+            {archive.heading.slice(0, archive.heading.lastIndexOf(" ") + 1)}
+            <span className="text-accent">{archive.heading.slice(archive.heading.lastIndexOf(" ") + 1)}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+          <p className="section-lede">
             {archive.introduction}{" "}
             <Link to="/#work" className="text-accent underline underline-offset-4">
               {archive.recentWorkLink}
