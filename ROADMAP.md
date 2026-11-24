@@ -191,6 +191,14 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   system. The other three reels stay with the job applications: they include
   work the short reel leaves out for public use. 187 tests, typecheck and
   lint pass; autoplay checked in Chrome and the Safari engine.
+- [x] Live masthead composition, 24 November 2026 (private branch). The
+  masthead film is replaced by a Remotion composition played in the page
+  (decision D001, `specs/decisions/2026-11-24-remotion-masthead.md`): prints
+  of the work land on the page's own paper around the headline, with a wide
+  layout and a phone layout from one composition. The earlier boxed film and
+  its files are removed. This is an example for the owner's review; tiles do
+  not yet open their studies. 187 tests, typecheck and lint pass; checked in
+  Chrome at 1365, 820 and 393 px and in the Safari engine at phone size.
 
 ## Stephen
 

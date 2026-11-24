@@ -71,15 +71,19 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: three things only. The headline, one sentence that gives the
-  role, the practice and availability, and the showreel across the full
-  frame. From 832 px the sentence sits beside the headline. No label above
-  the headline, no buttons and no portrait: the CV and Contact are in the
-  header, and the portrait sits with the invitation in Contact. The reel
-  (`Showreel`) is silent, loops, plays on arrival, rests off screen and has
-  one small pause control; with reduced motion it waits on its poster. It is
-  the public-safe short reel as a wide strip: no name or contact cards and no
-  captions, so the page carries all the type. Phones crop it to 2:1.
+- Masthead: the headline, one sentence that gives the role, the practice
+  and availability, and the work arriving on the page. The work is a live
+  Remotion composition (`concept/masthead`, decision D001), not a film: five
+  slots of prints with no frame or ground of their own, so the page's paper
+  shows between them. Each print lands over the last one; two slots hold
+  moving clips and three hold stills, and every slot's prints add up to one
+  22 second cycle, so the loop has no seam. From 768 px the prints wrap a
+  clear area at the top left where the headline sits; below that they follow
+  the headline in three full-width rows. It rests off screen, has one small
+  pause control and holds a settled frame under reduced motion. No label
+  above the headline, no buttons and no portrait: the CV and Contact are in
+  the header, and the portrait sits with the invitation in Contact. Tile
+  media live in `public/masthead`; clips are cut from the showreel project.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work
@@ -108,8 +112,8 @@ Study chapter numbers and titles share a line below desktop widths and use a
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
 - The page has one opening sequence. The three headline lines fade and rise
-  18 px at 0, 90 and 180 ms, the introduction and actions at 300 ms and the
-  showreel at 420 ms. Each settles over 760 to 900 ms.
+  18 px at 0, 90 and 180 ms, the summary at 300 ms and the composition
+  fades in from 380 ms. Each settles over 760 to 900 ms.
   The availability dot has no looping animation.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position

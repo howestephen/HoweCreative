@@ -113,7 +113,7 @@ describe("tablet layout", () => {
     expect(document.body.textContent).not.toMatch(/Present/);
   });
 
-  it("keeps the masthead to a headline, one line and the showreel, with the CV and contact in the header", () => {
+  it("keeps the masthead to a headline, one line and the live composition, with the CV and contact in the header", async () => {
     renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: <Masthead /> }] }]);
     const header = screen.getByRole("banner");
     expect(within(header).getByRole("link", { name: "Stephen Howe" })).toHaveAttribute("href", "/");
@@ -121,14 +121,16 @@ describe("tablet layout", () => {
     expect(within(header).getByRole("link", { name: "CV" })).toHaveAttribute("href", "/cv");
     expect(within(header).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
     const masthead = document.getElementById("top")!;
-    // Three children and no more: heading, summary, reel.
-    expect([...masthead.children].map((child) => child.tagName)).toEqual(["H1", "P", "DIV"]);
+    // Two parts and no more: the copy (heading and summary) and the composition.
+    expect([...masthead.children].map((child) => child.className)).toEqual(["masthead-copy", "masthead-reel"]);
+    expect([...masthead.querySelector(".masthead-copy")!.children].map((child) => child.tagName)).toEqual(["H1", "P"]);
     expect(within(masthead).getByText(home.hero.summary)).toBeVisible();
     expect(within(masthead).queryByRole("link")).toBeNull();
-    expect(within(masthead).queryByRole("img")).toBeNull();
+    // The composition is one labelled image of moving work, with one control.
+    expect(await within(masthead).findByRole("img", { name: new RegExp(home.showreel.label) })).toBeVisible();
     // One opening, no second introduction under it.
     expect(document.querySelectorAll("main section")).toHaveLength(1);
-    expect(within(masthead).getByLabelText(home.showreel.label)).toBeVisible();
+    expect(within(masthead).getAllByRole("button")).toHaveLength(1);
   });
 
   it("shows each practice with working material, a description and its tools", () => {
@@ -193,14 +195,14 @@ describe("refinements", () => {
     expect(screen.getByText(home.hero.summary).textContent).toMatch(/Creative technologist.*Open to roles and contracts, remote from the UK\./);
   });
 
-  it("keeps social links and the portrait together in Contact, and actions out of the masthead", () => {
+  it("keeps social links and the portrait together in Contact, and actions out of the masthead", async () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
     const masthead = document.getElementById("top")!;
-    // One film, the showreel, with a single control of its own.
-    expect(masthead.querySelectorAll("video")).toHaveLength(1);
-    expect(masthead.querySelector("video")).not.toHaveAttribute("controls");
+    expect(await within(masthead).findByRole("button", { name: /showreel/ })).toBeVisible();
     expect(within(masthead).queryAllByRole("link")).toHaveLength(0);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
+    // No film in the masthead brings browser controls with it.
+    expect(masthead.querySelector("video[controls]")).toBeNull();
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
     expect(within(contact).getByRole("img", { name: "Stephen Howe" })).toHaveAttribute("src", "/profile-photo.webp");

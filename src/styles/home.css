@@ -29,12 +29,14 @@
   color: rgba(25, 23, 20, .28);
 }
 
-/* Masthead: three things only. The headline, one line of who and what,
-   and the reel. Contact and the CV are in the header. */
+/* Masthead: the headline, one line of who and what, and the work arriving on
+   the page. The work is a live composition with no frame of its own (see
+   concept/masthead). On wide screens it wraps a clear area at the top left
+   where the headline sits; on phones it follows the headline. */
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  gap: 1.75rem;
   padding-block: 6.5rem 3rem;
 }
 .masthead h1 {
@@ -43,31 +45,21 @@
   letter-spacing: -.035em;
 }
 .masthead-summary {
+  margin-top: 1.1rem;
   max-width: 34rem;
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--muted-foreground);
 }
-.masthead-reel { margin-top: .75rem; }
-
-/* The reel has no text of its own. Desktop gets the wide cut; phones get the
-   4:3 cut with fewer, larger tiles. The poster shows until the film paints. */
-.reel {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 12 / 5;
-  border-radius: var(--radius-panel);
-  background: var(--foreground) url("/showreel-poster.jpg") center / cover no-repeat;
-}
-.reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 40rem) {
-  .reel { aspect-ratio: 4 / 3; background-image: url("/showreel-poster-small.jpg"); }
-}
+.stage { position: relative; width: 100%; }
+/* Holds the space of the tall layout until the composition has loaded. */
+.stage-waiting { aspect-ratio: 690 / 1047; }
 /* A 44px target around a smaller, quieter disc. */
 .reel-toggle {
   position: absolute;
   right: .25rem;
   bottom: .25rem;
+  z-index: 2;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -88,17 +80,17 @@
 .reel-toggle:hover > span { background: var(--accent); }
 .reel-toggle:focus-visible { outline-color: #fff; outline-offset: -4px; }
 
-@media (min-width: 52rem) {
+@media (min-width: 48rem) {
   .masthead {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    align-items: end;
-    gap: clamp(2rem, 3.4vw, 2.75rem) clamp(2rem, 5vw, 4.5rem);
-    padding-block: clamp(6.5rem, 8.5vw, 7.75rem) clamp(3.5rem, 6vw, 5rem);
+    padding-block: clamp(6rem, 8vw, 7.25rem) clamp(3.5rem, 6vw, 5rem);
   }
-  .masthead h1 { font-size: clamp(3.1rem, 6.3vw, 5.4rem); }
-  /* The line ends on the headline's last baseline. */
-  .masthead-summary { padding-bottom: .7rem; font-size: 1.125rem; }
-  .masthead-reel { grid-column: 1 / -1; margin-top: 0; }
+  /* The copy and the composition share one cell. The copy keeps to the clear
+     area the composition leaves: 520 of its 1104 units wide. */
+  .masthead-copy, .masthead-reel { grid-area: 1 / 1; }
+  .masthead-copy { z-index: 1; align-self: start; width: 47.1%; padding-right: 1.5rem; }
+  .masthead h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
+  .masthead-summary { font-size: clamp(.95rem, 1.35vw, 1.125rem); }
+  .stage-waiting { aspect-ratio: 1104 / 654; }
 }
 
 /* Contact: the person you would be talking to, beside the invitation. */

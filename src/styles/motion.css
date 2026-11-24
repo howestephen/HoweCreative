@@ -88,7 +88,7 @@
   .masthead-line:nth-child(2) { --line-delay: 90ms; }
   .masthead-line:nth-child(3) { --line-delay: 180ms; }
   .masthead-summary { --entry-offset: 12px; --line-delay: 300ms; }
-  .masthead-reel { --entry-offset: 28px; --line-delay: 420ms; animation-duration: 900ms; }
+  .masthead-reel { --entry-offset: 0px; --line-delay: 380ms; animation-duration: 900ms; }
 
   .entry-detail[data-arrived] {
     transition: translate 520ms var(--motion-ease-out);
