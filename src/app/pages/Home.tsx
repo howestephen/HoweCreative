@@ -6,10 +6,10 @@ import { Experience } from "../concept/Experience";
 import { ContactFoot } from "../concept/ContactFoot";
 import { scrollToSection } from "../lib/navigation-scroll";
 
-import { useHomeReveals } from "../lib/scroll-reveal";
+import { useReadingMotion } from "../lib/scroll-reveal";
 
 export function Home() {
-  const root = useHomeReveals();
+  const root = useReadingMotion();
   // Arriving from another page with #section (the header links on the
   // archive), scroll to it once the page has rendered.
   useEffect(() => {

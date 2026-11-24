@@ -58,14 +58,28 @@
 .masthead-film::after {
   content: "";
   background:
-    linear-gradient(90deg, #080a09ed, #080a09e0 33%, #080a0961 63%, transparent 90%),
+    linear-gradient(90deg, #080a09ef, #080a09e8 30%, #080a09be 47%, #080a092a 63%, transparent 80%),
     linear-gradient(0deg, #080a09f5, #080a0999 27%, transparent 58%, transparent 75%, #080a09b3);
 }
 .masthead-inner {
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
 }
+.masthead-credit {
+  position: absolute;
+  inset-block-start: clamp(4.75rem, 11svh, 7rem);
+  margin: 0;
+  max-width: min(27rem, 90%);
+  padding-inline-start: .8rem;
+  border-inline-start: 2px solid var(--accent);
+  color: #fff;
+  text-shadow: 0 1px 5px #0009;
+}
+.masthead-credit strong, .masthead-credit span { display: block; }
+.masthead-credit strong { font-size: 1rem; font-weight: 600; line-height: 1.24; }
+.masthead-credit span { margin-top: .18rem; font-size: .81rem; line-height: 1.35; }
 .masthead-copy {
   flex: 1;
   display: grid;
@@ -104,15 +118,14 @@
   cursor: pointer;
 }
 .masthead-work:hover, .reel-toggle:hover { text-decoration: underline; text-underline-offset: .25em; }
-.masthead::after {
-  content: "";
+.masthead-progress {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 2px;
   background: var(--accent);
-  transform: scaleX(var(--reel-progress, 0));
+  transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
 }
@@ -131,12 +144,23 @@
 }
 .masthead + #work > .page-frame { padding-block-start: clamp(2.75rem, 5vw, 4.75rem); }
 
-@media (max-width: 700px) {
-  .masthead-film :is(img, video) { object-position: center; }
+@media (max-aspect-ratio: 1/1) {
+  .masthead-film :is(img, video) { object-position: center 24%; }
   .masthead-film::after {
-    background: linear-gradient(0deg, #080a09fa, #080a09eb 28%, #080a0977 53%, transparent 72%, #080a0966);
+    background: linear-gradient(180deg, #080a09b8 0, #080a09d1 5.8rem, transparent 10.5rem),
+      linear-gradient(0deg, #080a09fb, #080a09f0 22%, #080a096f 45%, transparent 61%, transparent 76%, #080a09d6 94%);
   }
+  .masthead-credit { inset-block-start: 4.5rem; max-width: calc(100% - 3rem); }
   .masthead-copy { min-height: 26.75rem; padding-block: 6rem 1.75rem; }
+  .masthead-words { position: relative; isolation: isolate; }
+  .masthead-words::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -4.5rem calc(50% - 50vw) -5.5rem;
+    background: linear-gradient(transparent, #080a09d9 4.9rem, #080a09e8 76%, #080a09fe);
+  }
   .masthead h1 { font-size: clamp(2.4rem, 11.65vw, 4.75rem); }
   .masthead-rail { min-height: 3.4rem; font-size: .83rem; }
 }

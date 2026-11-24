@@ -39,7 +39,18 @@
       "label": "Work in motion",
       "play": "Play showreel",
       "pause": "Pause showreel",
-      "replay": "Replay showreel"
+      "replay": "Replay showreel",
+      "cues": [
+        { "at": 0, "project": "Quiver", "detail": "AI-directed launch films" },
+        { "at": 3.28, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
+        { "at": 12.08, "project": "UNCX", "detail": "A reusable library of 3D motion assets" },
+        { "at": 14.80, "project": "Solana Diary", "detail": "Reviewing story suggestions in Telegram" },
+        { "at": 17.76, "project": "Solana Diary", "detail": "Turning on-chain data into publishable graphics" },
+        { "at": 21.08, "project": "UNCX", "detail": "Mapping the token minter in Figma" },
+        { "at": 25.36, "project": "Tombland", "detail": "Music video edit" },
+        { "at": 28.08, "project": "Dancing Robot", "detail": "3D character animation" },
+        { "at": 31.00, "project": "Quiver", "detail": "AI-directed launch films" }
+      ]
     },
     "work": {
       "heading": "Selected work",

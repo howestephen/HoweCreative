@@ -59,31 +59,42 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  .masthead-line, .masthead-summary {
+    animation: masthead-arrival 780ms cubic-bezier(.2,.65,.32,1) backwards;
+  }
+  .masthead-line:nth-child(2) { animation-delay: 85ms; }
+  .masthead-line:nth-child(3) { animation-delay: 150ms; }
+  .masthead-summary { animation-delay: 185ms; }
+  .masthead-credit { animation: credit-arrival 240ms ease-out; }
+  @keyframes masthead-arrival {
+    from { opacity: 0; translate: 0 .38em; }
+  }
+  @keyframes credit-arrival { from { opacity: .25; } }
+
   .page-intro {
     animation: page-intro var(--motion-panel) var(--motion-ease-out) both;
   }
 
-  [data-home-entry][data-arrived] .home-line {
-    transition: opacity 620ms ease-out, translate 670ms cubic-bezier(.2, .65, .3, 1);
-    transition-delay: var(--line-delay, 0ms);
+  /* By default every element is fully visible. The measured value exists
+     only while normal-motion rendering is active. The parent never moves. */
+  :is([data-home-entry], [data-study-entry]) {
+    --remaining: calc(1 - var(--reading-progress, 1));
   }
-
-  [data-home-entry][data-arrived="false"] .home-line {
-    opacity: .70;
-    translate: 0 10px;
-    transition-delay: 0ms;
+  .home-line, .entry-title > * {
+    opacity: calc(1 - .89 * var(--remaining));
+    translate: 0 calc(2.5rem * var(--remaining));
   }
-
-  .entry-detail[data-arrived] {
-    transition: translate 520ms var(--motion-ease-out);
+  .entry-detail > :not(svg) {
+    opacity: calc(1 - .58 * var(--remaining));
+    translate: 0 calc(1.6rem * var(--remaining));
   }
-
-  .entry-detail[data-arrived="false"]:not(:focus-within) {
-    translate: 0 10px;
+  .entry-media > :first-child {
+    opacity: calc(1 - .27 * var(--remaining));
+    scale: calc(1 + .065 * var(--remaining));
+    transform-origin: 50% 46%;
   }
-
-  .entry-detail[data-arrived="true"] { animation: detail-arrives 520ms ease-out; }
-  @keyframes detail-arrives { from { opacity: .78; } }
+  :is([data-home-entry], [data-study-entry]):focus-within,
+  :focus-visible :is([data-home-entry], [data-study-entry]) { --remaining: 0; }
 
   @keyframes page-intro {
     from {

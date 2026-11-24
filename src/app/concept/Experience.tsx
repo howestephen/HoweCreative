@@ -32,7 +32,7 @@ export function Experience() {
       <div className="page-frame section-space">
         <div id="experience" className="scroll-mt-24">
           <HomeSectionTitle id="experience-heading" title={experience.heading} />
-          <p data-home-entry className="entry-detail section-lede">{tenure}</p>
+          <div data-home-entry className="entry-detail"><p className="section-lede">{tenure}</p></div>
         </div>
 
         <ol id="career-roles" className="career-list">

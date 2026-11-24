@@ -1,13 +1,9 @@
-import type { ReactNode, RefObject } from "react";
-import { motion } from "motion/react";
+import type { ReactNode } from "react";
 
 import type { PortfolioProject, PortfolioSection, ProjectMediaItem, StoryChapter } from "../data/portfolio";
 import { gallery, study } from "../data/site-content.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { imageVariants } from "../lib/responsive-image";
-import { useStudyScrollReveal } from "../lib/scroll-reveal";
-
-type StudyViewportRef = RefObject<HTMLDivElement | null>;
 
 /** The seven sections, told as three chapters. */
 const CHAPTERS = [
@@ -41,15 +37,13 @@ function Body({ text, dark }: { text: string; dark: boolean }) {
   return <p className={`mt-2 text-[15px] leading-relaxed sm:text-base ${tone}`}>{text}</p>;
 }
 
-function Section({ section, dark, viewport, large = false }: {
+function Section({ section, dark, large = false }: {
   section: PortfolioSection;
   dark: boolean;
-  viewport: StudyViewportRef;
   large?: boolean;
 }) {
-  const reveal = useStudyScrollReveal<HTMLElement>(viewport, 18, 0.6);
   return (
-    <motion.section {...reveal} aria-label={section.title}>
+    <section data-study-entry className="entry-detail" aria-label={section.title}>
       <div className={`label-mono ${dark ? "text-background/60" : "text-accent"}`}>{section.title}</div>
       {large ? (
         <p className="mt-3 font-[family-name:var(--font-headline)] text-xl leading-snug text-background sm:text-2xl">
@@ -58,7 +52,7 @@ function Section({ section, dark, viewport, large = false }: {
       ) : (
         <Body text={section.body} dark={dark} />
       )}
-    </motion.section>
+    </section>
   );
 }
 
@@ -87,11 +81,12 @@ function ImageRow({
           return (
             <button
               key={src}
+              data-study-entry
               type="button"
               onClick={() => onOpen(src)}
               aria-label={`${gallery.viewLarger} ${alt}`}
               style={{ flex: `${ratio} 1 0%`, aspectRatio: String(ratio) }}
-              className="group/img min-w-0 overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
+              className="entry-media group/img min-w-0 overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
             >
               <ImageWithFallback
                 src={src}
@@ -121,7 +116,6 @@ function Feature({
   onOpen,
   dark,
   large,
-  viewport,
 }: {
   section: PortfolioSection;
   src: string;
@@ -130,7 +124,6 @@ function Feature({
   dark: boolean;
   /** The result's reflection keeps its larger serif beside an image too. */
   large: boolean;
-  viewport: StudyViewportRef;
 }) {
   const ratio = imageRatio(src);
   const alt = media.find((m) => m.src === src)?.alt ?? "";
@@ -140,13 +133,14 @@ function Feature({
     <div
       className={`mt-8 grid items-start gap-6 border-t pt-7 ${column} ${dark ? "border-background/15" : "border-border"}`}
     >
-      <Section section={section} dark={dark} large={large} viewport={viewport} />
+      <Section section={section} dark={dark} large={large} />
       <button
+        data-study-entry
         type="button"
         onClick={() => onOpen(src)}
         aria-label={`${gallery.viewLarger} ${alt}`}
         style={{ aspectRatio: String(ratio) }}
-        className="group/img w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
+        className="entry-media group/img w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
       >
         <ImageWithFallback
           src={src}
@@ -160,21 +154,19 @@ function Feature({
   );
 }
 
-function ChapterHeading({ number, title, dark, viewport }: {
+function ChapterHeading({ number, title, dark }: {
   number: string;
   title: string;
   dark: boolean;
-  viewport: StudyViewportRef;
 }) {
-  const reveal = useStudyScrollReveal<HTMLDivElement>(viewport, 40, 0.35);
 
   return (
-    <motion.div {...reveal} className="chapter-heading flex items-baseline gap-4 lg:block">
+    <div data-study-entry className="entry-title chapter-heading flex items-baseline gap-4 lg:block">
       <div className={`font-[family-name:var(--font-headline)] text-5xl leading-none sm:text-6xl ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>
         {number}
       </div>
       <h3 className="text-2xl sm:text-3xl lg:mt-4">{title}</h3>
-    </motion.div>
+    </div>
   );
 }
 
@@ -187,7 +179,6 @@ function Chapter({
   media,
   onOpen,
   dark,
-  viewport,
 }: {
   number: string;
   title: string;
@@ -197,7 +188,6 @@ function Chapter({
   media: ProjectMediaItem[];
   onOpen: (src: string) => void;
   dark: boolean;
-  viewport: StudyViewportRef;
 }) {
   const mine = sectionIds
     .map((id) => sections.find((section) => section.id === id))
@@ -214,7 +204,7 @@ function Chapter({
     body = (
       <div className="space-y-8">
         {above.map((section, index) => (
-          <Section key={section.title} section={section} dark={dark} large={index > 0} viewport={viewport} />
+          <Section key={section.title} section={section} dark={dark} large={index > 0} />
         ))}
       </div>
     );
@@ -223,13 +213,13 @@ function Chapter({
       <>
         <div className={pairs ? "grid gap-6 sm:grid-cols-2" : "space-y-6"}>
           {above.slice(0, pairs ? 2 : above.length).map((section) => (
-            <Section key={section.title} section={section} dark={dark} viewport={viewport} />
+            <Section key={section.title} section={section} dark={dark} />
           ))}
         </div>
         {pairs &&
           above.slice(2).map((section) => (
             <div key={section.title} className="mt-6">
-              <Section section={section} dark={dark} viewport={viewport} />
+              <Section section={section} dark={dark} />
             </div>
           ))}
       </>
@@ -244,7 +234,7 @@ function Chapter({
       }`}
     >
       <div className={`px-6 pt-7 pb-2 sm:px-9 lg:border-r lg:px-6 lg:py-8 ${dark ? "border-background/15" : "border-border"}`}>
-        <ChapterHeading number={number} title={title} dark={dark} viewport={viewport} />
+        <ChapterHeading number={number} title={title} dark={dark} />
       </div>
       <div className="min-w-0 px-6 pt-4 pb-8 sm:px-9 sm:py-8">
         {body}
@@ -257,7 +247,6 @@ function Chapter({
             onOpen={onOpen}
             dark={dark}
             large={number === "03"}
-            viewport={viewport}
           />
         )}
       </div>
@@ -269,11 +258,9 @@ function Chapter({
 export function StudyChapters({
   project,
   onOpenImage,
-  viewport,
 }: {
   project: PortfolioProject;
   onOpenImage: (src: string) => void;
-  viewport: StudyViewportRef;
 }) {
   const media = project.media ?? [];
   return (
@@ -289,7 +276,6 @@ export function StudyChapters({
           media={media}
           onOpen={onOpenImage}
           dark={chapter.key === "result"}
-          viewport={viewport}
         />
       ))}
     </div>

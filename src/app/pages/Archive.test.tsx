@@ -56,7 +56,8 @@ describe("Archive", () => {
   it("scrolls each newly opened phone row to the top and respects reduced motion", () => {
     let phone = true;
     let reduced = false;
-    vi.stubGlobal("matchMedia", (query: string) => ({
+    const mediaQuery = window.matchMedia;
+    vi.stubGlobal("matchMedia", (query: string) => ({ ...mediaQuery(query),
       matches: query === "(max-width: 639px)" ? phone : query === "(prefers-reduced-motion: reduce)" && reduced,
     }));
     const frames: FrameRequestCallback[] = [];
@@ -95,7 +96,8 @@ describe("Archive", () => {
 
   it("paces short and tall rows by their measured height in both directions", () => {
     vi.stubGlobal("CSS", { supports: () => true });
-    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(prefers-reduced-motion: no-preference)" }));
+    const mediaQuery = window.matchMedia;
+    vi.stubGlobal("matchMedia", (query: string) => ({ ...mediaQuery(query), matches: query === "(prefers-reduced-motion: no-preference)" }));
     try {
       renderAt("/archive");
       for (const [title, height] of [["Kaleio", 320], ["Early films", 720]] as const) {
@@ -131,7 +133,8 @@ describe("Archive", () => {
 
   it("releases a closing panel so the browser can reveal it again", () => {
     vi.stubGlobal("CSS", { supports: () => true });
-    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(prefers-reduced-motion: no-preference)" }));
+    const mediaQuery = window.matchMedia;
+    vi.stubGlobal("matchMedia", (query: string) => ({ ...mediaQuery(query), matches: query === "(prefers-reduced-motion: no-preference)" }));
     try {
       renderAt("/archive");
       const row = screen.getByRole("heading", { name: "Kaleio" }).closest("details")!;

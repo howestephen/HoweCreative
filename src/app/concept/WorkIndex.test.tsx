@@ -23,7 +23,9 @@ describe("WorkIndex", () => {
     expect(screen.getByRole("heading", { name: "Selected work" })).toHaveAttribute("data-home-entry");
     const first = cards()[0];
     expect(first.querySelector("p")?.closest("[data-home-entry]")).toContainElement(first.querySelector("h3"));
-    expect(first.querySelector("img")?.closest("[data-home-entry]")).toBeNull();
+    const artwork = first.querySelector("img")?.closest("[data-home-entry]");
+    expect(artwork).toHaveClass("entry-media");
+    expect(artwork).not.toContainElement(first.querySelector("h3"));
   });
 
   it("shows the editorial sequence even on legacy discipline links", () => {

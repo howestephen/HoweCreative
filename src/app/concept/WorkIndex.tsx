@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useReadingMotion } from "../lib/scroll-reveal";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { Lightbox } from "../components/Lightbox";
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -152,12 +153,11 @@ function VideoStrip({ videos }: { videos: ProjectMediaItem[] }) {
 function StudyDetail({
   project,
   onOpenImage,
-  viewport,
 }: {
   project: PortfolioProject;
   onOpenImage: (index: number) => void;
-  viewport: RefObject<HTMLDivElement | null>;
 }) {
+  const reading = useReadingMotion();
   const media = project.media ?? [];
   const images = media.filter((m) => m.type === "image");
   // A study that leads with a video (Quiver's launch film) features it at full
@@ -179,7 +179,7 @@ function StudyDetail({
   const plain = headline && accent && headline.endsWith(accent) ? headline.slice(0, -accent.length) : headline;
 
   return (
-    <div className="min-w-0">
+    <div ref={reading} className="min-w-0">
       {/* One full-width 16:9 header for every study: the featured film where
           there is one, otherwise the artwork from the project index.
           The facts sit directly under it, as its caption. */}
@@ -207,7 +207,7 @@ function StudyDetail({
       </div>
 
       <div>
-        <div className="mb-10 mt-10 space-y-4 sm:mb-12 sm:mt-14">
+        <div data-study-entry className="entry-detail mb-10 mt-10 space-y-4 sm:mb-12 sm:mt-14">
           {headline && (
             <h3 className="max-w-[24ch] text-balance text-4xl leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.4rem]">
               {plain}
@@ -219,7 +219,7 @@ function StudyDetail({
           </p>
         </div>
 
-        <StudyChapters project={project} onOpenImage={openBySrc} viewport={viewport} />
+        <StudyChapters project={project} onOpenImage={openBySrc} />
 
         {project.tags.length > 0 && (
           <ul aria-label={study.toolsLabel} className="tag-line mt-6">
@@ -253,7 +253,8 @@ function StudyDetail({
                 onClick={() => openBySrc(item.src)}
                 aria-label={`${gallery.viewLarger} ${item.alt ?? project.title}`}
                 style={{ aspectRatio: String(Math.max(0.5, imageRatio(item.src))) }}
-                className="group/thumb mb-2 block w-full break-inside-avoid overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
+                data-study-entry
+                className="entry-media group/thumb mb-2 block w-full break-inside-avoid overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
               >
                 <ImageWithFallback
                   src={item.src}
@@ -369,7 +370,7 @@ function StudyOverlay({
               </div>
             </div>
             <div className="page-frame py-5 sm:py-8">
-              <StudyDetail project={project} onOpenImage={onOpenImage} viewport={viewportRef} />
+              <StudyDetail project={project} onOpenImage={onOpenImage} />
             </div>
             {renderLightbox(popup)}
           </Dialog.Popup>

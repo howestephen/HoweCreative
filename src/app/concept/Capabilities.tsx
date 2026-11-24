@@ -19,11 +19,11 @@ export function Capabilities() {
     <section id="capabilities" aria-labelledby="capabilities-title" className="scroll-mt-14 bg-linen">
       <div className="page-frame section-space">
         <HomeSectionTitle id="capabilities-title" title={capabilities.heading} accentFirst />
-        <p data-home-entry className="entry-detail section-lede">{capabilities.introduction}</p>
+        <div data-home-entry className="entry-detail"><p className="section-lede">{capabilities.introduction}</p></div>
         <ul className="practice-grid">
           {practices.map(({ title, body, tools, caption, image }, index) => (
             <li key={title} className="min-w-0">
-              <button type="button" className="practice-sample" aria-haspopup="dialog"
+              <button type="button" data-home-entry className="entry-media practice-sample" aria-haspopup="dialog"
                 aria-label={`${gallery.viewLarger} ${caption}`}
                 onClick={(event) => open(capabilities.heading, images, index, event.currentTarget)}>
                 <ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" />

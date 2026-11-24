@@ -1,14 +1,20 @@
 import { ArrowDown, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
+import { portfolioProjects } from "../data/portfolio";
 
 import { home } from "../data/site-content.json";
 import { jumpToSection } from "../lib/navigation-scroll";
 
-const PORTRAIT = "(max-width: 700px), (max-aspect-ratio: 1/1)";
+const PORTRAIT = "(max-aspect-ratio: 1/1)";
 const MOTION = "(prefers-reduced-motion: reduce)";
 const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
-  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=3`;
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=4`;
+
+function cueForTime(seconds: number): number {
+  const next = home.showreel.cues.findIndex((cue) => cue.at > seconds);
+  return next < 0 ? home.showreel.cues.length - 1 : Math.max(0, next - 1);
+}
 
 export function Masthead() {
   const { headline, summary } = home.hero;
@@ -19,16 +25,41 @@ export function Masthead() {
   // survives scrolling out of view and returning to the reel.
   const preference = useRef<"automatic" | "play" | "pause">("automatic");
   const restart = useRef(false);
+  const restoreTime = useRef<number | null>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const [changingSource, setChangingSource] = useState(false);
+  const [params] = useSearchParams();
+  const studyOpen = portfolioProjects.some((project) => project.slug === params.get("study"));
   const [status, setStatus] = useState<"poster" | "playing" | "paused" | "ended">("poster");
 
-  function startVideo(element: HTMLVideoElement) {
-    const source = reelFile(window.matchMedia(PORTRAIT).matches, "mp4");
-    if (element.getAttribute("src") !== source) {
-      const time = element.currentTime;
-      element.src = source;
-      element.currentTime = time;
+  const lastCue = useRef(0);
+  const [cueIndex, setCueIndex] = useState(0);
+  const cue = home.showreel.cues[status === "poster" ? 0 : cueIndex];
+
+  function position(seconds: number, duration: number) {
+    const next = cueForTime(seconds);
+    if (next !== lastCue.current) {
+      lastCue.current = next;
+      setCueIndex(next);
     }
+    if (progress.current && Number.isFinite(duration) && duration > 0) {
+      progress.current.style.transform = `scaleX(${Math.min(1, seconds / duration)})`;
+    }
+  }
+
+  function selectSource(element: HTMLVideoElement) {
+    const source = reelFile(window.matchMedia(PORTRAIT).matches, "mp4");
+    if (element.getAttribute("src") === source) return;
+    restoreTime.current ??= element.currentTime;
+    setChangingSource(true);
+    element.preload = "auto";
+    element.src = source;
+  }
+
+  function startVideo(element: HTMLVideoElement) {
+    selectSource(element);
     if (restart.current) {
+      if (restoreTime.current !== null) restoreTime.current = 0;
       element.currentTime = 0;
       restart.current = false;
     }
@@ -46,15 +77,21 @@ export function Masthead() {
     const portrait = window.matchMedia(PORTRAIT);
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     let visible = false;
+    if (studyOpen) element.pause();
 
     const syncPlayback = () => {
       const allowed = preference.current === "play" ||
         (preference.current === "automatic" && !motion.matches && !connection?.saveData);
-      if (!visible || document.hidden || !allowed) element.pause();
+      if (!visible || document.hidden || studyOpen) {
+        element.pause();
+        return;
+      }
+      if (element.hasAttribute("src") && (allowed || preference.current === "pause")) selectSource(element);
+      if (!allowed) element.pause();
       else if (!restart.current) startVideo(element);
     };
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false;
+      visible = (entry?.isIntersecting ?? false) && (entry?.intersectionRatio ?? 0) >= .18;
       syncPlayback();
     }, { threshold: 0.18 });
     const onMotionChange = () => {
@@ -65,21 +102,26 @@ export function Masthead() {
       }
       syncPlayback();
     };
-    const onPortraitChange = () => {
-      if (!element.paused) startVideo(element);
+
+    let frameId: number | undefined;
+    const onFrame: VideoFrameRequestCallback = (_, frame) => {
+      position(frame.mediaTime, element.duration);
+      frameId = element.requestVideoFrameCallback(onFrame);
     };
+    if (typeof element.requestVideoFrameCallback === "function") frameId = element.requestVideoFrameCallback(onFrame);
 
     observer.observe(section);
     motion.addEventListener("change", onMotionChange);
-    portrait.addEventListener("change", onPortraitChange);
+    portrait.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
     return () => {
+      if (frameId !== undefined) element.cancelVideoFrameCallback(frameId);
       observer.disconnect();
       motion.removeEventListener("change", onMotionChange);
-      portrait.removeEventListener("change", onPortraitChange);
+      portrait.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
     };
-  }, []);
+  }, [studyOpen]);
 
   const toggle = () => {
     if (!video.current) return;
@@ -104,27 +146,47 @@ export function Masthead() {
           <img src={reelFile(false, "jpg")} alt="" fetchPriority="high" />
         </picture>
         <video ref={video} aria-label={label} muted playsInline preload="none"
-          data-visible={status !== "poster"}
+          data-visible={!changingSource && status !== "poster"}
+          onLoadedMetadata={(event) => {
+            const element = event.currentTarget;
+            const time = restoreTime.current ?? 0;
+            restoreTime.current = null;
+            if (time > 0 && Number.isFinite(element.duration)) {
+              // The final sample remains seekable in a paused replacement source.
+              element.currentTime = Math.min(time, Math.max(0, element.duration - .018));
+            } else {
+              setChangingSource(false);
+            }
+          }}
+          onSeeked={(event) => {
+            setChangingSource(false);
+            position(event.currentTarget.currentTime, event.currentTarget.duration);
+          }}
           onPlaying={() => setStatus("playing")}
           onPause={() => setStatus((previous) => previous === "playing" ? "paused" : previous)}
           onEnded={() => { restart.current = true; setStatus("ended"); }}
           onError={() => setStatus("poster")}
           onTimeUpdate={(event) => {
             const { currentTime, duration } = event.currentTarget;
-            if (Number.isFinite(duration) && duration > 0) {
-              hero.current?.style.setProperty("--reel-progress", String(currentTime / duration));
-            }
+            if (typeof event.currentTarget.requestVideoFrameCallback !== "function") position(currentTime, duration);
           }}
         />
       </div>
       <div className="page-frame masthead-inner">
+        {cue && (
+          <p key={cue.at} className="masthead-credit">
+            <strong>{cue.project}</strong><span>{cue.detail}</span>
+          </p>
+        )}
         <div className="masthead-copy">
-          <h1 id="masthead-title">
-            <span className="masthead-line">{headline.firstLine}</span>{" "}
-            <span className="masthead-line">{headline.secondLine}</span>{" "}
-            <span className="masthead-line text-accent"><em>{headline.accent}</em>{headline.punctuation}</span>
-          </h1>
-          <p className="masthead-summary">{summary}</p>
+          <div className="masthead-words">
+            <h1 id="masthead-title">
+              <span className="masthead-line">{headline.firstLine}</span>{" "}
+              <span className="masthead-line">{headline.secondLine}</span>{" "}
+              <span className="masthead-line text-accent"><em>{headline.accent}</em>{headline.punctuation}</span>
+            </h1>
+            <p className="masthead-summary">{summary}</p>
+          </div>
         </div>
         <div className="masthead-rail">
           <Link to="/#work" onClick={(event) => jumpToSection(event, "work")} className="masthead-work">
@@ -135,6 +197,7 @@ export function Masthead() {
           </button>
         </div>
       </div>
+      <span ref={progress} className="masthead-progress" aria-hidden="true" />
     </section>
   );
 }

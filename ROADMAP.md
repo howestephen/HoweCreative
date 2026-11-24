@@ -222,12 +222,20 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   improve readability. The poster matches the opening frame and the closing
   frame stays on screen. Owner review remains open.
 
+- [x] Integrate the source-paced website film and its responsive credits. The
+  landscape and portrait cuts share a 33.48-second edit. A moving camera
+  connects the mixed-format UNCX films. Solana Diary pairs editorial review
+  with published graphics, and a single Figma canvas shows the prototype
+  connections. Reading motion now follows the actual page and study
+  scrollports in both directions, with independent artwork and caption movement.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to
   change, including the marketing stills chosen for the rebrand study.
 - [S] Review the responsive homepage, study layout and motion on the preview and confirm when the full website
   copy review is complete, before the case-study chapters branch is merged.
+  The preview now includes the new desktop and phone masthead edits.
 - [S] Set a Deployment Retention policy in the Vercel project settings
   before the films are pushed, so old deployments are deleted automatically.
 - [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in

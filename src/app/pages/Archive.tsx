@@ -1,3 +1,4 @@
+import { useReadingMotion } from "../lib/scroll-reveal";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigationType } from "react-router";
 import { Plus } from "lucide-react";
@@ -380,7 +381,7 @@ function Row({
         onToggle();
       }}
     >
-      <summary className="group/summary grid cursor-pointer list-none scroll-mt-[calc(3.5rem+1px)] grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 md:gap-x-6 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
+      <summary data-home-entry className="entry-detail group/summary grid cursor-pointer list-none scroll-mt-[calc(3.5rem+1px)] grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 md:gap-x-6 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
         {/* On phones a two-line date spans both lines, so the disciplines sit tight under the title. */}
         <span className={`${eyebrow} row-span-2 text-muted-foreground sm:row-span-1`}>{year}</span>
         <h3 className="text-lg leading-snug text-foreground transition-colors group-hover/summary:text-accent sm:text-xl">{title}</h3>
@@ -399,6 +400,7 @@ function Row({
 }
 
 export function Archive() {
+  const reading = useReadingMotion();
   const { viewer, open, close, step } = usePageGallery();
 
   // Back and Forward (POP) restore the position the visitor left; only a fresh
@@ -467,7 +469,7 @@ export function Archive() {
   };
 
   return (
-    <div className="w-full">
+    <div ref={reading} className="w-full">
       <section aria-labelledby="earlier-title" className="page-frame pb-16 pt-28 md:pb-24 md:pt-36">
         <div className="page-intro">
           <p className={`${eyebrow} mb-4 text-secondary`}>{archive.label}</p>

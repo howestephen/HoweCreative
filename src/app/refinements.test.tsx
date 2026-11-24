@@ -130,6 +130,12 @@ describe("tablet layout", () => {
     const reel = masthead.querySelector("video")!;
     expect(reel).toHaveAttribute("data-visible", "false");
     fireEvent.playing(reel);
+    reel.currentTime = 16;
+    fireEvent.timeUpdate(reel);
+    expect(within(masthead).getByText("Reviewing story suggestions in Telegram")).toBeVisible();
+    reel.currentTime = 19;
+    fireEvent.timeUpdate(reel);
+    expect(within(masthead).getByText("Turning on-chain data into publishable graphics")).toBeVisible();
     expect(reel).toHaveAttribute("data-visible", "true");
     fireEvent.ended(reel);
     expect(reel).toHaveAttribute("data-visible", "true");

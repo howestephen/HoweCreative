@@ -43,7 +43,7 @@ export function StudyCard({ project, onOpen, cardRef }: {
         aria-describedby={`${captionId}-teaser ${captionId}-disciplines`}
         className="study-card block w-full text-left"
       >
-        <div className="overflow-hidden rounded-control">
+        <div data-home-entry className="entry-media overflow-hidden rounded-control">
           <StudyCover project={project} decorative />
         </div>
         <div data-home-entry className="entry-detail pt-3.5 sm:pt-4">

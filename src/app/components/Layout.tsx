@@ -1,4 +1,3 @@
-import { MotionConfig } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 import { navigation, profile } from "../data/site-content.json";
@@ -21,9 +20,6 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    // reducedMotion="user" makes every motion/react animation respect the
-    // OS-level prefers-reduced-motion setting.
-    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
       {/* paper grain */}
       <div
@@ -83,6 +79,5 @@ export function Layout() {
         <Outlet />
       </main>
     </div>
-    </MotionConfig>
   );
 }

@@ -49,7 +49,7 @@ form announces success and failure. Social profiles sit together in Contact.
 | Dialogs | Base UI manages the study dialog's focus trap, scroll lock and exit. The image viewer restores focus to its thumbnail. |
 | Carousels | Embla handles dragging and navigation in study media strips. |
 | Variants | Class Variance Authority defines study facts and tags in `src/app/concept/study-styles.ts`. |
-| Motion | CSS handles entrances and archive disclosure. Motion for React ties chapter content to scroll progress in the study viewport. |
+| Motion | CSS handles entrances and archive disclosure. A shared scroll listener measures stationary elements in the page or study dialog and drives CSS transforms on their children. |
 | Icons | Lucide supplies navigation, disclosure and media controls. |
 
 ### Component inventory
@@ -71,15 +71,17 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: a full-viewport opening with a 31-second website reel.
-  The edit moves from AI-directed film into a steady, travelling UNCX wall that
-  mixes launch films, lock announcements and Academy explainers, then from 3D production into the Solana Diary
-  publishing workflow and Figma prototypes. Music video and character work
-  close the montage before it settles on a finished Quiver image. The
-  headline and summary sit over a dark scrim. The brand red marks the headline accent, rail icons and playback progress.
-  The rail pairs the work anchor with the reel control. The fixed header
-  shares the masthead's dark treatment until it reaches the editorial page.
-  Selected work follows on ivory, using the same gutter and a shorter lead-in.
+- Masthead: the 33.48-second silent film has independently composed landscape
+  and portrait editions. Quiver opens on the archer. A camera pulls back and
+  travels across launch films, lock announcements and Academy explainers playing
+  at source speed. Three turntables show the underlying 3D library. Solana
+  Diary moves from a story review in Telegram to an edition of published cards.
+  A pullback in Figma reveals the links between screens. Tombland and character
+  animation lead back to the Quiver portrait. A small HTML credit identifies
+  the work and contribution on the video clock.
+  The headline and summary sit on a local scrim. Brand red marks the headline,
+  rail icons and playback progress. The rail pairs the work anchor with the
+  reel control. Selected work follows on ivory.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work
@@ -112,10 +114,11 @@ Study chapter numbers and titles share a line below desktop widths and use a
   motion and Save-Data show the first encoded frame as the poster. The
   finished closing frame stays visible after playback. Playback pauses
   off screen.
-- Section titles, project captions, career rows and the contact introduction
-  enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position
-  after settling. Study text follows scrolling in either direction as its top
-  crosses from 70% to 40% of the study viewport. The printed CV stays static.
+- On the homepage, archive and in open studies, entrances begin when the
+  stationary item reaches 78% of the scrollport height and settle at 40%.
+  Scrolling back reverses the movement. Titles have 40 px of travel, details
+  have 26 px, and images settle within their frames. Reduced motion, keyboard
+  focus and print keep the material in its reading position.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
   Card artwork and arrow movement on hover require a fine pointer.
 - On phone widths, the study slides up 44 px over 360 ms. Browsers without
