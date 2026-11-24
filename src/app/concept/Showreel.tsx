@@ -7,7 +7,9 @@ const { showreel } = home;
 
 /** The masthead reel: silent, looping, and playing on arrival unless the
  *  visitor prefers reduced motion. One control pauses and resumes it, and it
- *  rests while scrolled out of view. */
+ *  rests while scrolled out of view. Two cuts are built for the page from the
+ *  showreel project (src/site_cut.py there): a wide strip, and a 4:3 phone cut
+ *  with fewer, larger tiles. Each has its own poster, set in home.css. */
 export function Showreel() {
   const video = useRef<HTMLVideoElement>(null);
   const pausedByVisitor = useRef(false);
@@ -55,9 +57,6 @@ export function Showreel() {
         loop
         playsInline
         preload="metadata"
-        poster="/showreel-poster.jpg"
-        width={1600}
-        height={608}
         aria-label={showreel.label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}

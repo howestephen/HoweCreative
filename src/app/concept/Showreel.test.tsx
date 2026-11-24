@@ -1,4 +1,4 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -14,21 +14,24 @@ afterEach(() => {
 });
 
 describe("Showreel", () => {
-  it("is a silent, looping, inline film with a poster and a phone-sized source first", () => {
+  it("is a silent, looping, inline film with the phone cut offered first", () => {
     render(<Showreel />);
     const video = reel() as HTMLVideoElement;
     expect(video.muted).toBe(true);
     expect(video.loop).toBe(true);
     expect(video).toHaveAttribute("playsinline");
     expect(video).not.toHaveAttribute("controls");
-    expect(video).toHaveAttribute("poster", "/showreel-poster.jpg");
     const sources = [...video.querySelectorAll("source")];
     expect(sources.map((source) => source.getAttribute("src"))).toEqual(["/showreel-small.mp4", "/showreel.mp4"]);
     expect(sources[0]).toHaveAttribute("media", "(max-width: 640px)");
+    // Each cut has its own poster and shape, switched at the same width.
+    const css = readFileSync(join(process.cwd(), "src/styles/home.css"), "utf8");
+    expect(css).toMatch(/\.reel \{[^}]*aspect-ratio: 12 \/ 5;[^}]*url\("\/showreel-poster\.jpg"\)/);
+    expect(css).toMatch(/max-width: 40rem\) \{\s*\.reel \{ aspect-ratio: 4 \/ 3; background-image: url\("\/showreel-poster-small\.jpg"\); \}/);
   });
 
   it("ships every file it names, each within the 5 MB limit for public media", () => {
-    for (const name of ["showreel.mp4", "showreel-small.mp4", "showreel-poster.jpg"]) {
+    for (const name of ["showreel.mp4", "showreel-small.mp4", "showreel-poster.jpg", "showreel-poster-small.jpg"]) {
       const path = join(process.cwd(), "public", name);
       expect(existsSync(path), name).toBe(true);
       expect(statSync(path).size, name).toBeLessThan(5 * 1024 * 1024);

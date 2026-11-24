@@ -50,18 +50,18 @@
 }
 .masthead-reel { margin-top: .75rem; }
 
-/* The reel is a wide strip of moving work with no text of its own. */
+/* The reel has no text of its own. Desktop gets the wide cut; phones get the
+   4:3 cut with fewer, larger tiles. The poster shows until the film paints. */
 .reel {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1600 / 608;
+  aspect-ratio: 12 / 5;
   border-radius: var(--radius-panel);
-  background: var(--foreground);
+  background: var(--foreground) url("/showreel-poster.jpg") center / cover no-repeat;
 }
 .reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Phones crop the strip's dark margins so the work reads larger. */
 @media (max-width: 40rem) {
-  .reel { aspect-ratio: 2 / 1; }
+  .reel { aspect-ratio: 4 / 3; background-image: url("/showreel-poster-small.jpg"); }
 }
 /* A 44px target around a smaller, quieter disc. */
 .reel-toggle {
