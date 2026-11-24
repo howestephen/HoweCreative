@@ -8,8 +8,9 @@ import { jumpToSection } from "../lib/navigation-scroll";
 
 const PORTRAIT = "(max-aspect-ratio: 1/1)";
 const MOTION = "(prefers-reduced-motion: reduce)";
+const POSTER_HOLD_MS = 8000;
 const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
-  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=5`;
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=6`;
 
 function cueForTime(seconds: number): number {
   const next = home.showreel.cues.findIndex((cue) => cue.at > seconds);
@@ -25,12 +26,13 @@ export function Masthead() {
   // survives scrolling out of view and returning to the reel.
   const preference = useRef<"automatic" | "play" | "pause">("automatic");
   const restart = useRef(false);
+  const holdTimer = useRef<number | undefined>(undefined);
   const restoreTime = useRef<number | null>(null);
   const progress = useRef<HTMLSpanElement>(null);
   const [changingSource, setChangingSource] = useState(false);
   const [params] = useSearchParams();
   const studyOpen = portfolioProjects.some((project) => project.slug === params.get("study"));
-  const [status, setStatus] = useState<"poster" | "playing" | "paused" | "ended">("poster");
+  const [status, setStatus] = useState<"poster" | "playing" | "paused" | "holding" | "ended">("poster");
 
   const lastCue = useRef(0);
   const [cueIndex, setCueIndex] = useState(0);
@@ -56,7 +58,13 @@ export function Masthead() {
     element.src = source;
   }
 
+  function cancelHold() {
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = undefined;
+  }
+
   function startVideo(element: HTMLVideoElement) {
+    cancelHold();
     selectSource(element);
     if (restart.current) {
       if (restoreTime.current !== null) restoreTime.current = 0;
@@ -66,7 +74,9 @@ export function Masthead() {
     // Muted autoplay can still be refused by a browser or low-power mode.
     // The poster and manual play control then remain available.
     element.muted = true;
-    void element.play().catch(() => {});
+    void element.play().catch(() => {
+      if (element.paused) setStatus((previous) => previous === "poster" ? "poster" : "paused");
+    });
   }
 
   useEffect(() => {
@@ -83,12 +93,25 @@ export function Masthead() {
       const allowed = preference.current === "play" ||
         (preference.current === "automatic" && !motion.matches && !connection?.saveData);
       if (!visible || document.hidden || studyOpen) {
+        cancelHold();
         element.pause();
         return;
       }
       if (element.hasAttribute("src") && (allowed || preference.current === "pause")) selectSource(element);
-      if (!allowed) element.pause();
-      else if (!restart.current) startVideo(element);
+      if (restart.current) {
+        if (!allowed || motion.matches || connection?.saveData) {
+          cancelHold();
+          setStatus("ended");
+        } else if (holdTimer.current === undefined) {
+          setStatus("holding");
+          holdTimer.current = window.setTimeout(() => {
+            holdTimer.current = undefined;
+            if (visible && !document.hidden && !studyOpen && !motion.matches &&
+                !connection?.saveData && preference.current !== "pause") startVideo(element);
+          }, POSTER_HOLD_MS);
+        }
+      } else if (allowed) startVideo(element);
+      else element.pause();
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = (entry?.isIntersecting ?? false) && (entry?.intersectionRatio ?? 0) >= .18;
@@ -110,12 +133,20 @@ export function Masthead() {
     };
     if (typeof element.requestVideoFrameCallback === "function") frameId = element.requestVideoFrameCallback(onFrame);
 
+    const onEnded = () => {
+      restart.current = true;
+      setStatus("ended");
+      syncPlayback();
+    };
+    element.addEventListener("ended", onEnded);
     observer.observe(section);
     motion.addEventListener("change", onMotionChange);
     portrait.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
     return () => {
       if (frameId !== undefined) element.cancelVideoFrameCallback(frameId);
+      cancelHold();
+      element.removeEventListener("ended", onEnded);
       observer.disconnect();
       motion.removeEventListener("change", onMotionChange);
       portrait.removeEventListener("change", syncPlayback);
@@ -125,6 +156,12 @@ export function Masthead() {
 
   const toggle = () => {
     if (!video.current) return;
+    if (status === "holding") {
+      cancelHold();
+      preference.current = "pause";
+      setStatus("ended");
+      return;
+    }
     if (video.current.paused) {
       preference.current = "play";
       if (restart.current) setStatus("poster");
@@ -135,8 +172,9 @@ export function Masthead() {
     }
   };
 
-  const Icon = status === "playing" ? Pause : status === "ended" ? RotateCcw : Play;
-  const action = status === "playing" ? pause : status === "ended" ? replay : play;
+  const running = status === "playing" || status === "holding";
+  const Icon = running ? Pause : status === "ended" ? RotateCcw : Play;
+  const action = running ? pause : status === "ended" ? replay : play;
 
   return (
     <section id="top" ref={hero} aria-labelledby="masthead-title" className="masthead">
@@ -164,7 +202,6 @@ export function Masthead() {
           }}
           onPlaying={() => setStatus("playing")}
           onPause={() => setStatus((previous) => previous === "playing" ? "paused" : previous)}
-          onEnded={() => { restart.current = true; setStatus("ended"); }}
           onError={() => setStatus("poster")}
           onTimeUpdate={(event) => {
             const { currentTime, duration } = event.currentTarget;

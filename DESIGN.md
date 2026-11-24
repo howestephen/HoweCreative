@@ -71,15 +71,14 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- The masthead film runs for 39.28 seconds with separate landscape and portrait
-  compositions. Quiver opens on the draw and carries the arrow through impact.
-  In Solana Diary the original layout fills with values, then pulls back into
-  published editions. A single camera travels from the token minter to linked
-  launchpad flows. The UNCX film wall plays at source speed and keeps moving
-  through its exit. A rotating calendar opens onto the model library.
-  The two Tombland films and Dancing Robot lead back into the original draw.
-  Each poster comes from its video's first frame. A timed HTML credit
-  identifies each project and Stephen's contribution.
+- The masthead film runs for 44.4 seconds in landscape and portrait. The
+  Quiver archer draws, releases and hits the target. Two Solana Diary covers
+  turn independently and the view opens onto the wider publication. The Figma
+  camera crosses the connected Stealth Launch screens at a fixed scale.
+  The mixed UNCX films travel left throughout the pullback. A collage of
+  animated models, two Tombland films and Dancing Robot lead into the draw
+  immediately preceding the opening picture. Each poster comes from frame one.
+  HTML credits identify the project and Stephen's contribution.
   The headline and summary sit on a local scrim. Brand red marks the headline,
   rail icons and playback progress. The rail pairs the work anchor with the
   reel control. Selected work follows on ivory.
@@ -110,11 +109,10 @@ Study chapter numbers and titles share a line below desktop widths and use a
 - Full-screen studies slide and fade in, with reading width kept inside the
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
-- The masthead reel plays once, muted, with one pause and replay control.
-  It loads the landscape or portrait composition when in view. Reduced
-  motion and Save-Data show the first encoded frame as the poster. The
-  finished closing frame stays visible after playback. Playback pauses
-  off screen.
+- The muted masthead holds the archer for eight seconds between plays.
+  One control pauses either the film or its scheduled replay. Off-screen and
+  background playback suspend. Reduced motion and Save-Data show the poster
+  and allow a visitor to play the film once.
 - On the homepage, archive and in open studies, entrances begin when the
   stationary item reaches 78% of the scrollport height and settle at 40%.
   Scrolling back reverses the movement. Titles have 40 px of travel, details

@@ -234,6 +234,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   the travelling UNCX film wall and the animated model library. Both return
   to their opening picture for replay. The previous edit is archived locally.
 
+- [x] Recut the responsive hero around the Quiver release and its matching return. The Solana Diary spread, Figma pan and mixed UNCX film wall have independent desktop and phone framing. Playback holds on the opening pose for eight seconds.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to

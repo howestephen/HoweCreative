@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, type RouteObject } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -131,12 +131,12 @@ describe("tablet layout", () => {
     expect(reel).toHaveAttribute("data-visible", "false");
     fireEvent.playing(reel);
     for (const [time, credit] of [
-      [2.60, "Art direction and AI filmmaking"],
-      [2.64, "Building a liquidity report from on-chain data"],
-      [7.92, "News, rankings and market alerts"],
-      [12.12, "Prototyping the token minter and launchpad in Figma"],
-      [25.32, "Modelling and animating the 3D library"],
-      [38.32, "Art direction and AI filmmaking"],
+      [5.72, "Art direction and AI filmmaking"],
+      [5.76, "Editorial design for on-chain reports and news"],
+      [10.28, "News, rankings and market alerts"],
+      [15.24, "Prototyping the Stealth Launch admin flow in Figma"],
+      [29.12, "Modelling and animating the 3D library"],
+      [42.00, "Art direction and AI filmmaking"],
     ] as const) {
       reel.currentTime = time;
       fireEvent.timeUpdate(reel);
@@ -149,6 +149,40 @@ describe("tablet layout", () => {
     // One opening, no second introduction under it.
     expect(document.querySelectorAll("main section")).toHaveLength(1);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
+  });
+
+  it("holds the home frame before replay and lets the visitor stop the next loop", () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    vi.useFakeTimers();
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(private notify: (entries: { isIntersecting: boolean; intersectionRatio: number }[]) => void) {}
+      observe() { this.notify([{ isIntersecting: true, intersectionRatio: 1 }]); }
+      disconnect() {}
+    });
+    try {
+      renderRoutes("/", [{ path: "/", Component: Masthead }]);
+      const reel = screen.getByLabelText(home.showreel.label) as HTMLVideoElement;
+      fireEvent.playing(reel);
+      fireEvent.ended(reel);
+      play.mockClear();
+      act(() => vi.advanceTimersByTime(7999));
+      expect(play).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(1));
+      expect(play).toHaveBeenCalledOnce();
+      fireEvent.playing(reel);
+      fireEvent.ended(reel);
+      fireEvent.click(screen.getByRole("button", { name: home.showreel.pause }));
+      act(() => vi.advanceTimersByTime(10000));
+      expect(play).toHaveBeenCalledOnce();
+      fireEvent.click(screen.getByRole("button", { name: home.showreel.replay }));
+      expect(play).toHaveBeenCalledTimes(2);
+    } finally {
+      cleanup();
+      vi.useRealTimers();
+      play.mockRestore();
+      pause.mockRestore();
+    }
   });
 
   it("shows each practice with working material, a description and its tools", () => {
