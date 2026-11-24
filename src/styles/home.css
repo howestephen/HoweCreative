@@ -29,13 +29,18 @@
   color: rgba(25, 23, 20, .28);
 }
 
-/* Masthead: headline, introduction and actions beside the drawing window. */
+/* Masthead: the headline, then the showreel, with the introduction and
+   actions beside the headline on wide screens and under the reel on phones. */
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.25rem;
+  grid-template-areas: "head" "reel" "side";
+  gap: 1.75rem;
   padding-block: 5.75rem 3rem;
 }
+.masthead-head { grid-area: head; }
+.masthead-side { grid-area: side; }
+.masthead-reel { grid-area: reel; }
 .masthead-role { color: var(--secondary); }
 .masthead h1 {
   margin-top: 1rem;
@@ -48,7 +53,6 @@
   grid-template-columns: 3.25rem minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
-  margin-top: 1.5rem;
   max-width: 35rem;
 }
 .masthead-portrait {
@@ -71,15 +75,31 @@
 .masthead-location { display: inline-block; margin-inline-start: .55em; }
 .masthead-location::before { content: "/"; margin-inline-end: .55em; color: rgba(25, 23, 20, .28); }
 
-.plotter-print {
+.reel {
+  position: relative;
   overflow: hidden;
-  border: 1px solid var(--border);
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-panel);
-  background: #fff;
+  background: var(--foreground);
 }
-.plotter-field { aspect-ratio: 4 / 3; }
-.plotter-caption { padding-inline: .9rem; }
-.plotter-seed { color: var(--muted-foreground); }
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel-toggle {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: rgba(25, 23, 20, .6);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color var(--motion-press) ease;
+}
+.reel-toggle:hover { background: var(--accent); }
+.reel-toggle:focus-visible { outline-color: #fff; }
 
 @media (max-width: 22.5rem) {
   .masthead-about { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .8rem; }
@@ -87,16 +107,17 @@
   .masthead-location::before { content: none; }
 }
 
-@media (min-width: 44rem) {
+@media (min-width: 52rem) {
   .masthead {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4.5rem);
-    padding-block: clamp(6.5rem, 9.5vw, 8.25rem) clamp(3.5rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas: "head side" "reel reel";
+    align-items: end;
+    gap: clamp(2rem, 3.6vw, 3rem) clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(6.5rem, 8.5vw, 7.75rem) clamp(3.5rem, 6vw, 5rem);
   }
-  .masthead h1 { font-size: clamp(2.9rem, 6.3vw, 5.4rem); }
-  .masthead-about { margin-top: 1.75rem; }
-  .plotter-field { aspect-ratio: 1; }
+  .masthead h1 { font-size: clamp(3.1rem, 6.3vw, 5.4rem); }
+  /* The last line of the introduction column sits on the headline's baseline. */
+  .masthead-side { padding-bottom: .6rem; }
 }
 
 /* Selected work: one card for every study. */

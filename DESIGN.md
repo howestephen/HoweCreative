@@ -72,9 +72,13 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
 - Masthead: role, headline, a one-paragraph introduction beside a small
-  portrait, two actions (contact in red, CV in outline) and availability. The
-  redrawable drawing sits in a straight white window beside it from 704 px and
-  beneath it on phones. Nothing else belongs here.
+  portrait, two actions (contact in red, CV in outline) and availability, then
+  the showreel across the full frame. From 832 px the introduction sits beside
+  the headline; below that the reel follows the headline directly. The reel
+  (`Showreel`) is silent, loops, plays on arrival, rests off screen and has one
+  pause control; with reduced motion it waits on its poster. It is the
+  public-safe short reel without its name and contact cards, served at
+  1600 px and 960 px. Nothing else belongs here.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work
@@ -103,8 +107,8 @@ Study chapter numbers and titles share a line below desktop widths and use a
   panel. Gallery images expand into the full-screen viewer. Focus returns to
   the originating card or thumbnail on close.
 - The page has one opening sequence. The three headline lines fade and rise
-  18 px at 0, 90 and 180 ms, the drawing at 240 ms, then the introduction,
-  actions and availability at 320, 400 and 470 ms. Each settles over 760 ms.
+  18 px at 0, 90 and 180 ms, the introduction and actions at 300 ms and the
+  showreel at 420 ms. Each settles over 760 to 900 ms.
   The availability dot has no looping animation.
 - Section titles, project captions, career rows and the contact introduction
   enter when they reach 73% of the viewport. Body copy retains its resting contrast while waiting to enter. Each item keeps its reading position

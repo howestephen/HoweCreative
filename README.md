@@ -14,13 +14,12 @@ Stephen Howe’s portfolio for AI art direction, creative prototyping and multid
 - Vite 6 and Tailwind CSS 4
 - React Router 7
 - Motion for interface animation
-- Canvas 2D for the seeded plotter mark
 - Web3Forms contact delivery
 - Vercel deployment and serverless fallback
 
 ## Active experience
 
-- `Masthead` pairs the headline and redrawable print. The header links to the portfolio. `ProfileIntroduction` introduces Stephen and links to the CV.
+- `Masthead` sets the headline, introduction and two actions above the looping showreel (`Showreel`). The header links to the portfolio.
 - `WorkIndex` shows nine selected studies in editorial order. Each opens at `/?study=<slug>`. Three unlisted studies remain accessible by direct link.
 - `Capabilities` explains Stephen’s working approach, with two examples of working materials.
 - `Experience` groups roles with their outcomes and qualifications.

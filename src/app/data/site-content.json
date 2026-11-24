@@ -39,11 +39,10 @@
       "availability": "Open to roles & contracts",
       "location": "Remote, UK"
     },
-    "plotter": {
-      "imageLabel": "Generative line drawing, seed",
-      "caption": "Drawing",
-      "redrawTitle": "Draw a new structure",
-      "redraw": "Redraw"
+    "showreel": {
+      "label": "Showreel: Quiver launch films, UNCX brand films, the UNCX 3D motion library, Tombland music videos, the Dancing Robot and the Solana Diary pipeline",
+      "play": "Play showreel",
+      "pause": "Pause showreel"
     },
     "work": {
       "heading": "Selected work",

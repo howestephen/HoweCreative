@@ -38,7 +38,7 @@ describe("tap targets on phones (WP-4)", () => {
     expect(within(footer).queryByText(/read the case study/)).toBeNull();
   });
 
-  it("gives the CV link, archive link, roles toggle and Redraw a 44px minimum", () => {
+  it("gives the CV link, archive link, roles toggle and showreel control a 44px minimum", () => {
     vi.stubGlobal(
       "IntersectionObserver",
       class {
@@ -64,9 +64,9 @@ describe("tap targets on phones (WP-4)", () => {
       for (const link of within(main).getAllByRole("link", { name })) expect(link.className, name).toMatch(MIN_44);
     }
     expect(screen.getByRole("button", { name: /earlier/ }).className).toMatch(MIN_44);
-    const redraw = screen.getAllByRole("button", { name: /Redraw/ });
-    expect(redraw.length).toBeGreaterThan(0);
-    for (const button of redraw) expect(button.className).toMatch(MIN_44);
+    // 2.75rem is 44px; the size is set in home.css.
+    expect(screen.getByRole("button", { name: /showreel/ }).className).toContain("reel-toggle");
+    expect(readFileSync(join(process.cwd(), "src/styles/home.css"), "utf8")).toMatch(/\.reel-toggle \{[^}]*width: 2\.75rem;\s*height: 2\.75rem;/);
     vi.unstubAllGlobals();
   });
 

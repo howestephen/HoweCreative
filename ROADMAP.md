@@ -182,6 +182,15 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   full-length page captures are capped. The three practice descriptions are
   draft wording for the owner's copy review. Checked at 1365, 820, 393 and
   320 px; 182 tests, typecheck and lint pass.
+- [x] Showreel in the masthead, 24 November 2026 (private branch). The
+  public-safe 30-second reel from the career-search project leads the
+  homepage, cut to 25 seconds without its name card and its closing contact
+  card, silent and looping. It replaces the generative drawing, which is
+  retired from the page (the component is in the branch history at e8ab710).
+  Study text, the archive title and the on-screen CV follow the homepage
+  system. The other three reels stay with the job applications: they include
+  work the short reel leaves out for public use. 187 tests, typecheck and
+  lint pass; autoplay checked in Chrome and the Safari engine.
 
 ## Stephen
 
@@ -382,8 +391,8 @@ the kit's text with the project's own rules kept under headed sections.
 - Lead with outcomes, career evidence, and systems thinking rather than theme.
 - Support Creative Technologist, AI Designer, and Design Engineer applications.
 - Provide an ATS-readable, printable CV that any visitor can save as a PDF.
-- Keep the work visually distinctive through a restrained editorial system and
-  the generative plotter mark.
+- Keep the work visually distinctive through a restrained editorial system
+  that leads with the showreel.
 
 ## Completed in the editorial redesign
 

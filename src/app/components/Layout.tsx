@@ -6,8 +6,7 @@ import { jumpToSection, navigationScrollBehavior } from "../lib/navigation-scrol
 export function Layout() {
   return (
     // reducedMotion="user" makes every motion/react animation respect the
-    // OS-level prefers-reduced-motion setting (the plotter mark handles it
-    // separately in canvas code).
+    // OS-level prefers-reduced-motion setting.
     <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
       {/* paper grain */}

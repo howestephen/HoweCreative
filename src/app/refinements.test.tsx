@@ -128,7 +128,7 @@ describe("tablet layout", () => {
     expect(within(masthead).getByRole("link", { name: home.hero.cvButton })).toHaveAttribute("href", "/cv");
     // One opening, no second introduction under it.
     expect(document.querySelectorAll("main section")).toHaveLength(1);
-    expect(within(masthead).getByRole("button", { name: /Redraw/ })).toBeVisible();
+    expect(within(masthead).getByLabelText(home.showreel.label)).toBeVisible();
   });
 
   it("shows each practice with working material, a description and its tools", () => {
@@ -195,7 +195,9 @@ describe("refinements", () => {
   it("keeps social links together in Contact and the masthead to two actions", () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
     const masthead = document.getElementById("top")!;
-    expect(masthead.querySelector("video")).toBeNull();
+    // One film, the showreel, with a single control of its own.
+    expect(masthead.querySelectorAll("video")).toHaveLength(1);
+    expect(masthead.querySelector("video")).not.toHaveAttribute("controls");
     expect(within(masthead).getAllByRole("link")).toHaveLength(2);
     expect(within(masthead).getAllByRole("button")).toHaveLength(1);
     render(<ContactFoot />);
