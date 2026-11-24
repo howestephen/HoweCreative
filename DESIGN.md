@@ -71,16 +71,18 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- The masthead film runs for 44.4 seconds in landscape and portrait. The
-  kneeling Quiver archer raises the bow and releases. A brief flight insert
-  carries the movement into a close view of the timber impact. Solana Diary
-  pairs five-row reports with industry headlines, then opens onto a spread
-  of original editions. The Figma camera pulls out from an admin flow until
-  the connections across the Launchpad board are visible. The mixed UNCX
-  films travel left throughout the pullback. The calendar opens onto a
-  collage of freestanding 3D models, framed around the headline. Two
-  Tombland films and Dancing Robot lead into the movement immediately
-  preceding the opening picture. Each poster comes from frame one.
+- The masthead film runs for 48.56 seconds in separately framed landscape
+  and portrait editions. Quiver opens on the frame before the archer exhales.
+  He releases into a timber impact. Solana Diary opens with DEX and fee
+  comparisons and widens into a spread of market reports and news.
+  The prototype sequence tracks from three Telegram chat states past the
+  token minter to four connected Figma and FigJam boards. Give the overview
+  time to register before the UNCX film wall enters. Its films keep playing
+  as the wall recedes and travels left. The individual tiles shrink to
+  reveal the freestanding 3D models behind them. Keep the featured models
+  clear of the headline in each format. Two Tombland music videos and
+  Dancing Robot lead back to the opening pose. The poster comes from the
+  first encoded frame. Playback rests there for eight seconds between loops.
   HTML credits identify the project and Stephen's contribution.
   The headline and summary sit on a local scrim. Brand red marks the headline,
   rail icons and playback progress. The rail pairs the work anchor with the

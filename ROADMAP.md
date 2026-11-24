@@ -242,6 +242,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Stagger all nine Selected work cards within their responsive rows. The entrance completes when scrolling stops, and keyboard focus settles each card immediately.
 
+- [x] Recut the private masthead with the Quiver breath and timber impact, current Solana Diary editions, Telegram interactions and a four-board prototype overview. The travelling film wall opens onto a library of 32 rotating models. Each format returns to its own opening poster.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to

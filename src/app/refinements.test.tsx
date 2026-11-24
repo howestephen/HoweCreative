@@ -131,12 +131,14 @@ describe("tablet layout", () => {
     expect(reel).toHaveAttribute("data-visible", "false");
     fireEvent.playing(reel);
     for (const [time, credit] of [
-      [5.72, "Art direction and AI filmmaking"],
-      [5.76, "Designing market reports and exchange comparisons"],
-      [10.28, "Top five rankings and industry news"],
-      [15.24, "Mapping connected Launchpad flows in Figma"],
-      [29.12, "Modelling and animating the 3D library"],
-      [42.00, "Art direction and AI filmmaking"],
+      [5.40, "Art direction and AI filmmaking"],
+      [5.44, "Editorial design for market reports and news"],
+      [13.08, "Prototyping Telegram bots and mapping product flows"],
+      [22.80, "Launch films, lock announcements and Academy"],
+      [29.84, "Modelling and animating the 3D library"],
+      [36.76, "Art direction and editing for two music videos"],
+      [43.32, "3D character animation"],
+      [46.72, "Art direction and AI filmmaking"],
     ] as const) {
       reel.currentTime = time;
       fireEvent.timeUpdate(reel);
