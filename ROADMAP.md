@@ -229,6 +229,11 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   connections. Reading motion now follows the actual page and study
   scrollports in both directions, with independent artwork and caption movement.
 
+- [x] Private masthead edit, 24 November 2026. Both screen formats show the
+  Quiver impact, a Solana Diary edition taking shape, working Figma boards,
+  the travelling UNCX film wall and the animated model library. Both return
+  to their opening picture for replay. The previous edit is archived locally.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to

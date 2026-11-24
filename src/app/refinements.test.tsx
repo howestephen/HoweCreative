@@ -130,12 +130,18 @@ describe("tablet layout", () => {
     const reel = masthead.querySelector("video")!;
     expect(reel).toHaveAttribute("data-visible", "false");
     fireEvent.playing(reel);
-    reel.currentTime = 16;
-    fireEvent.timeUpdate(reel);
-    expect(within(masthead).getByText("Reviewing story suggestions in Telegram")).toBeVisible();
-    reel.currentTime = 19;
-    fireEvent.timeUpdate(reel);
-    expect(within(masthead).getByText("Turning on-chain data into publishable graphics")).toBeVisible();
+    for (const [time, credit] of [
+      [2.60, "Art direction and AI filmmaking"],
+      [2.64, "Building a liquidity report from on-chain data"],
+      [7.92, "News, rankings and market alerts"],
+      [12.12, "Prototyping the token minter and launchpad in Figma"],
+      [25.32, "Modelling and animating the 3D library"],
+      [38.32, "Art direction and AI filmmaking"],
+    ] as const) {
+      reel.currentTime = time;
+      fireEvent.timeUpdate(reel);
+      expect(within(masthead).getByText(credit)).toBeVisible();
+    }
     expect(reel).toHaveAttribute("data-visible", "true");
     fireEvent.ended(reel);
     expect(reel).toHaveAttribute("data-visible", "true");

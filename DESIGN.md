@@ -71,14 +71,15 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- Masthead: the 33.48-second silent film has independently composed landscape
-  and portrait editions. Quiver opens on the archer. A camera pulls back and
-  travels across launch films, lock announcements and Academy explainers playing
-  at source speed. Three turntables show the underlying 3D library. Solana
-  Diary moves from a story review in Telegram to an edition of published cards.
-  A pullback in Figma reveals the links between screens. Tombland and character
-  animation lead back to the Quiver portrait. A small HTML credit identifies
-  the work and contribution on the video clock.
+- The masthead film runs for 39.28 seconds with separate landscape and portrait
+  compositions. Quiver opens on the draw and carries the arrow through impact.
+  In Solana Diary the original layout fills with values, then pulls back into
+  published editions. A single camera travels from the token minter to linked
+  launchpad flows. The UNCX film wall plays at source speed and keeps moving
+  through its exit. A rotating calendar opens onto the model library.
+  The two Tombland films and Dancing Robot lead back into the original draw.
+  Each poster comes from its video's first frame. A timed HTML credit
+  identifies each project and Stephen's contribution.
   The headline and summary sit on a local scrim. Brand red marks the headline,
   rail icons and playback progress. The rail pairs the work anchor with the
   reel control. Selected work follows on ivory.
