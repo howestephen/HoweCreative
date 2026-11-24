@@ -132,9 +132,9 @@ describe("tablet layout", () => {
     fireEvent.playing(reel);
     for (const [time, credit] of [
       [5.72, "Art direction and AI filmmaking"],
-      [5.76, "Editorial design for on-chain reports and news"],
-      [10.28, "News, rankings and market alerts"],
-      [15.24, "Prototyping the Stealth Launch admin flow in Figma"],
+      [5.76, "Designing market reports and exchange comparisons"],
+      [10.28, "Top five rankings and industry news"],
+      [15.24, "Mapping connected Launchpad flows in Figma"],
       [29.12, "Modelling and animating the 3D library"],
       [42.00, "Art direction and AI filmmaking"],
     ] as const) {

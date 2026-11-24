@@ -42,9 +42,9 @@
       "replay": "Replay showreel",
       "cues": [
         { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
-        { "at": 5.76, "project": "Solana Diary", "detail": "Editorial design for on-chain reports and news" },
-        { "at": 10.28, "project": "Solana Diary", "detail": "News, rankings and market alerts" },
-        { "at": 15.24, "project": "UNCX", "detail": "Prototyping the Stealth Launch admin flow in Figma" },
+        { "at": 5.76, "project": "Solana Diary", "detail": "Designing market reports and exchange comparisons" },
+        { "at": 10.28, "project": "Solana Diary", "detail": "Top five rankings and industry news" },
+        { "at": 15.24, "project": "UNCX", "detail": "Mapping connected Launchpad flows in Figma" },
         { "at": 21.24, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
         { "at": 29.12, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
         { "at": 35.12, "project": "Tombland", "detail": "Art direction and editing for two music videos" },

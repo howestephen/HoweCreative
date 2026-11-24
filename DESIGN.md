@@ -72,12 +72,15 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
 - The masthead film runs for 44.4 seconds in landscape and portrait. The
-  Quiver archer draws, releases and hits the target. Two Solana Diary covers
-  turn independently and the view opens onto the wider publication. The Figma
-  camera crosses the connected Stealth Launch screens at a fixed scale.
-  The mixed UNCX films travel left throughout the pullback. A collage of
-  animated models, two Tombland films and Dancing Robot lead into the draw
-  immediately preceding the opening picture. Each poster comes from frame one.
+  kneeling Quiver archer raises the bow and releases. A brief flight insert
+  carries the movement into a close view of the timber impact. Solana Diary
+  pairs five-row reports with industry headlines, then opens onto a spread
+  of original editions. The Figma camera pulls out from an admin flow until
+  the connections across the Launchpad board are visible. The mixed UNCX
+  films travel left throughout the pullback. The calendar opens onto a
+  collage of freestanding 3D models, framed around the headline. Two
+  Tombland films and Dancing Robot lead into the movement immediately
+  preceding the opening picture. Each poster comes from frame one.
   HTML credits identify the project and Stephen's contribution.
   The headline and summary sit on a local scrim. Brand red marks the headline,
   rail icons and playback progress. The rail pairs the work anchor with the

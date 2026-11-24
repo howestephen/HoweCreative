@@ -238,6 +238,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Give each portfolio card and each ruled list entry a single scroll entrance. Use the standard outlined controls for earlier work and earlier roles.
 
+- [x] Recut both masthead films around the kneeling Quiver take and timber impact. Show the original Solana Diary tables and editorial covers, the connected Launchpad board and a composition of freestanding UNCX models.
+
 ## Stephen
 
 - [S] Review the 20 November asset pass on the preview and say what to
