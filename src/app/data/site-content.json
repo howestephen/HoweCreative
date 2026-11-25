@@ -42,13 +42,13 @@
       "replay": "Replay showreel",
       "cues": [
         { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
-        { "at": 5.44, "project": "Solana Diary", "detail": "Editorial design for market reports and news" },
-        { "at": 13.08, "project": "UNCX", "detail": "Launchpad prototyping and Telegram bot flows" },
-        { "at": 22.80, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
-        { "at": 29.84, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
-        { "at": 36.76, "project": "Tombland", "detail": "Art direction and editing for two music videos" },
-        { "at": 43.32, "project": "Dancing Robot", "detail": "3D character animation" },
-        { "at": 46.72, "project": "Quiver", "detail": "Art direction and AI filmmaking" }
+        { "at": 3.88, "project": "Solana Diary", "detail": "Editorial design for market reports and news" },
+        { "at": 11.52, "project": "UNCX", "detail": "Launchpad prototyping and Telegram bot flows" },
+        { "at": 21.24, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
+        { "at": 28.28, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
+        { "at": 35.20, "project": "Tombland", "detail": "Art direction and editing for two music videos" },
+        { "at": 41.76, "project": "Dancing Robot", "detail": "3D character animation" },
+        { "at": 45.16, "project": "Quiver", "detail": "Art direction and AI filmmaking" }
       ]
     },
     "work": {

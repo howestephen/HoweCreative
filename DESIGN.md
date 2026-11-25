@@ -71,8 +71,9 @@ same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
-- The masthead film runs for 48.56 seconds in separately framed landscape
-  and portrait editions. Quiver opens with the archer's breath visible. The
+- The masthead film runs for 47 seconds in separately framed landscape
+  and portrait editions. Quiver opens with the archer's breath visible and
+  accelerates into the release. The door shot begins at 1.44 seconds. The
   arrow travels right to left into an iron-bound door above the headline.
   Solana Diary opens on DEX and fee comparisons. Two cards turn in sequence
   within the widening editorial spread. The prototype sequence devotes one
