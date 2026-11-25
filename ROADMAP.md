@@ -252,6 +252,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Carry the masthead camera tracks at a constant rate through the dissolves and reframe the UNCX models above the phone headline.
 - [x] Choose four project covers specifically for Selected work and give How I work its own dark section of paired working materials.
 - [x] Reproject the masthead pans at 60 fps, start the prototype chapter with the launchpad flow, and refine the Diary turns and UNCX phone composition.
+- [x] Rebuild the masthead film shots at 30 fps using the Tombland and Dancing Robot originals and interpolated Quiver footage. Replace the two 29.97 fps UNCX wall sources.
 
 ## Stephen
 
