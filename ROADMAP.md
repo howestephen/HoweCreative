@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-23
+updated: 2026-11-25
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -243,6 +243,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Stagger all nine Selected work cards within their responsive rows. The entrance completes when scrolling stops, and keyboard focus settles each card immediately.
 
 - [x] Recut the private masthead with the Quiver breath and timber impact, current Solana Diary editions, Telegram interactions and a four-board prototype overview. The travelling film wall opens onto a library of 32 rotating models. Each format returns to its own opening poster.
+
+- [x] Frame the Quiver impact above the headline and hold the reel on the visible exhale. Give the Launchpad and Telegram boards individual pans, turn two cards within the Diary spread and restore the 3D sequences' authored playback speed.
 
 ## Stephen
 

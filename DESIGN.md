@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-11-24
+updated: 2026-11-25
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -72,21 +72,22 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
 - The masthead film runs for 48.56 seconds in separately framed landscape
-  and portrait editions. Quiver opens on the frame before the archer exhales.
-  He releases into a timber impact. Solana Diary opens with DEX and fee
-  comparisons and widens into a spread of market reports and news.
-  The prototype sequence tracks from three Telegram chat states past the
-  token minter to four connected Figma and FigJam boards. Give the overview
-  time to register before the UNCX film wall enters. Its films keep playing
-  as the wall recedes and travels left. The individual tiles shrink to
-  reveal the freestanding 3D models behind them. Keep the featured models
-  clear of the headline in each format. Two Tombland music videos and
-  Dancing Robot lead back to the opening pose. The poster comes from the
-  first encoded frame. Playback rests there for eight seconds between loops.
+  and portrait editions. Quiver opens with the archer's breath visible. The
+  arrow travels right to left into an iron-bound door above the headline.
+  Solana Diary opens on DEX and fee comparisons. Two cards turn in sequence
+  within the widening editorial spread. The prototype sequence devotes one
+  pan each to the Launchpad prototype and the Telegram bot flow diagram.
+  The UNCX films keep playing as the wall recedes and travels left. Its
+  individual tiles shrink to reveal the freestanding 3D models. Keep them
+  clear of the headline in each format and play their source sequences at
+  their authored speed. Two Tombland music videos and Dancing Robot lead
+  back into the archer's exhale. The poster comes from the first encoded
+  frame. Playback rests there for eight seconds between loops.
   HTML credits identify the project and Stephen's contribution.
-  The headline and summary sit on a local scrim. Brand red marks the headline,
-  rail icons and playback progress. The rail pairs the work anchor with the
-  reel control. Selected work follows on ivory.
+  The headline and summary sit on a local scrim. The landscape Quiver
+  footage uses a lighter scrim above the type to preserve the door detail.
+  Brand red marks the headline, rail icons and playback progress. The rail
+  pairs the work anchor with the reel control. Selected work follows on ivory.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work

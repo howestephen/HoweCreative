@@ -61,6 +61,22 @@
     linear-gradient(90deg, #080a09ef, #080a09e8 30%, #080a09be 47%, #080a092a 63%, transparent 80%),
     linear-gradient(0deg, #080a09f5, #080a0999 27%, transparent 58%, transparent 75%, #080a09b3);
 }
+@property --masthead-upper-shade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+/* Open up the dark Quiver plate above the type. The bow still passes
+   through the full headline scrim at the bottom of the frame. */
+@media (orientation: landscape) {
+  .masthead-film::after {
+    mask-image: linear-gradient(rgb(0 0 0 / var(--masthead-upper-shade, 1)) 31%, black 44%);
+  }
+  .masthead-film[data-project="Quiver"]::after { --masthead-upper-shade: .49; }
+}
+@media (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .masthead-film::after { transition: --masthead-upper-shade .32s ease; }
+}
 .masthead-inner {
   position: relative;
   width: 100%;
