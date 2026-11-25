@@ -1541,15 +1541,15 @@
         "media": [
           {
             "type": "video",
-            "src": "/case-studies/sapien/promo.mp4",
-            "poster": "/case-studies/sapien/promo.poster.jpg",
-            "alt": "Sapien promo film, 83 seconds"
-          },
-          {
-            "type": "video",
             "src": "/case-studies/sapien/launch-video.mp4",
             "poster": "/case-studies/sapien/launch-video.poster.jpg",
             "alt": "Sapien launch film, 52 seconds"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/promo.mp4",
+            "poster": "/case-studies/sapien/promo.poster.jpg",
+            "alt": "Sapien promo film, 83 seconds"
           },
           {
             "type": "video",

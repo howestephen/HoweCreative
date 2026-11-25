@@ -20,7 +20,12 @@ describe("owner rulings on which work is shown", () => {
   it("presents Sapien as its own brand and names it as a UNCX partner", () => {
     const sapien = study("sapien");
     expect(sapien.client).toBe("Sapien, a UNCX partner");
-    expect(sapien.media?.[0]?.src).toBe("/case-studies/sapien/promo.mp4");
+    const films = sapien.media?.filter((item) => item.type === "video") ?? [];
+    expect(films.slice(0, 2).map(({ src, poster }) => [src, poster])).toEqual([
+      ["/case-studies/sapien/launch-video.mp4", "/case-studies/sapien/launch-video.poster.jpg"],
+      ["/case-studies/sapien/promo.mp4", "/case-studies/sapien/promo.poster.jpg"],
+    ]);
+    expect(new Set(films.map(({ src }) => src)).size).toBe(films.length);
   });
 
   it("shows only the blackjack films from Switch Studios, and no stills from its design folder", () => {
