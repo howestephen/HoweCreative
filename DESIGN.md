@@ -75,16 +75,14 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
   and portrait editions. Quiver opens with the archer's breath visible and
   accelerates into the release. The door shot begins at 1.44 seconds. The
   arrow travels right to left into an iron-bound door above the headline.
-  Solana Diary holds on the DEX and fee comparisons, then pulls back to
-  reveal the market reports, watchlists and news covers. Two editions
-  turn about their own vertical centre lines. A short dissolve leads to
-  one constant horizontal pan across the Token Minter, Telegram and
-  Stealth Launch diagrams on a common ground.
-  The UNCX films keep playing as the wall recedes and travels left. Its
-  individual tiles shrink to reveal the freestanding 3D models. The camera
-  starts close and pulls back through a field extending beyond all four
-  edges. Place the primary silhouettes in the clear area beside or above
-  the headline and play the original sequences at their authored speed.
+  Solana Diary pulls back at a steady rate from the opening DEX and fee
+  comparisons to the full spread. Two editions turn on their own vertical
+  axes while the camera keeps moving. The three prototype diagrams share
+  one horizontal pan. The UNCX film wall travels left as it widens.
+  Each camera continues at its established pace through the dissolves.
+  The model field pulls back from the opening frame and extends beyond the
+  edges. The phone composition places fourteen full silhouettes between
+  the project credit and headline, with the models playing at source speed.
   Two Tombland music videos and Dancing Robot lead back into the archer's
   exhale. The poster comes from the first encoded
   frame. Playback rests there for eight seconds between loops.
