@@ -43,7 +43,7 @@
       "cues": [
         { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
         { "at": 3.88, "project": "Solana Diary", "detail": "Editorial design for market reports and news" },
-        { "at": 11.52, "project": "UNCX", "detail": "Launchpad, Telegram and Stealth Launch flows" },
+        { "at": 11.52, "project": "UNCX", "detail": "Connected launchpad and Stealth Launch prototypes" },
         { "at": 21.24, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
         { "at": 28.28, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
         { "at": 35.20, "project": "Tombland", "detail": "Art direction and editing for two music videos" },
@@ -1502,7 +1502,7 @@
           "Claude"
         ],
         "image": "/case-studies/sapien/promo-phones.webp?v=f98da9d5",
-        "cardImage": "/case-studies/sapien/launch-film-cover.webp?v=5a8e4638",
+        "cardImage": "/case-studies/sapien/launch-film-cover.webp?v=986cfec9",
         "role": "Concept, scripts, motion design and edit",
         "client": "Sapien, a UNCX partner",
         "overlaySections": [

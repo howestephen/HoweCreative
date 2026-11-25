@@ -24,7 +24,7 @@ const images = practices.flatMap(({ samples }) => samples.map(({ image }) => ima
 export function Capabilities() {
   const { viewer, open, close, step } = usePageGallery();
   return (
-    <section id="capabilities" aria-labelledby="capabilities-title" className="practice-section scroll-mt-14">
+    <section id="capabilities" data-nav-surface="ink" aria-labelledby="capabilities-title" className="practice-section scroll-mt-14">
       <div className="page-frame section-space">
         <div className="practice-header">
           <HomeSectionTitle id="capabilities-title" title={capabilities.heading} />

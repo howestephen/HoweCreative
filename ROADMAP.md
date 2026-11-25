@@ -242,17 +242,16 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Stagger all nine Selected work cards within their responsive rows. The entrance completes when scrolling stops, and keyboard focus settles each card immediately.
 
-- [x] Recut the private masthead with the Quiver breath and timber impact, current Solana Diary editions, Telegram interactions and a four-board prototype overview. The travelling film wall opens onto a library of 32 rotating models. Each format returns to its own opening poster.
-
-- [x] Hold the reel on the visible exhale, accelerate through the release and cut at 1.44 seconds to the Quiver impact framed above the headline. Give the Launchpad and Telegram boards individual pans, turn two cards within the Diary spread and restore the 3D sequences' authored playback speed.
-
-- [x] Reframe the private masthead for the full Diary spread, three connected prototype boards and a full-bleed UNCX model field.
+- [x] Develop the Quiver breath, release and impact loop, the Diary spread and card turns, and the connected prototype pans. Carry the travelling film wall into 32 full-bleed UNCX models at their authored speed. See the masthead handoff for the successive cuts.
 - [x] Feature the Sapien launch film above its case study and place the promo in Films.
 - [x] Retune the responsive work grid so each project enters as a whole card and the rows settle while reading.
 - [x] Carry the masthead camera tracks at a constant rate through the dissolves and reframe the UNCX models above the phone headline.
 - [x] Choose four project covers specifically for Selected work and give How I work its own dark section of paired working materials.
 - [x] Reproject the masthead pans at 60 fps, start the prototype chapter with the launchpad flow, and refine the Diary turns and UNCX phone composition.
 - [x] Rebuild the masthead film shots at 30 fps using the Tombland and Dancing Robot originals and interpolated Quiver footage. Replace the two 29.97 fps UNCX wall sources.
+- [x] Recut the masthead prototype pan around the connected launchpad and Stealth Launch admin boards, with room to see both flows in the desktop and phone crops.
+- [x] Replace Sapien's logo-led Selected work cover with the launch film's animated phone composition.
+- [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
 
 ## Stephen
 

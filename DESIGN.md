@@ -70,6 +70,8 @@ Homepage layout rules live in `src/styles/home.css`. Every section uses the
 same parts: a split-colour title, an optional lede (`section-lede`), then one
 grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
+The fixed navigation uses light text over the masthead and How I work.
+The colour switches as the bottom edge of the navigation crosses each section.
 
 - The masthead film runs for 47 seconds in separately framed landscape
   and portrait editions, delivered at 60 fps. Quiver's footage is interpolated
@@ -78,8 +80,9 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
   right to left into an iron-bound door above the headline.
   Solana Diary pulls back at a steady rate from the opening DEX and fee
   comparisons to the full spread. Four cards turn on their own vertical
-  axes at intervals. The prototype pan opens with the connected launchpad
-  board and moves through Telegram routing to Stealth Launch.
+  axes at intervals. The prototype scene pans at a steady pace across two
+  connected Figma boards. The launchpad and Stealth Launch admin flows are
+  each framed wide enough to show their screen connections and branches.
   The UNCX film wall travels left as it widens. Its clear phone area leads
   with UNCX product launches and Academy work. The wall uses 30 fps sources.
   Each camera is reprojected on every delivery frame at its established pace

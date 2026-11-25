@@ -147,14 +147,15 @@
   transform-origin: left;
   pointer-events: none;
 }
-.site-header[data-over-reel] {
-  background: linear-gradient(180deg, #080a09e0, #080a099e);
+.site-header[data-surface] {
+  background: var(--foreground);
   border-color: color-mix(in srgb, var(--background) 22%, transparent);
   color: var(--background);
 }
-.site-header[data-over-reel] a { color: inherit; }
-.site-header[data-over-reel] a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.site-header[data-over-reel] .action-link {
+.site-header[data-surface="reel"] { background: linear-gradient(180deg, #080a09e0, #080a099e); }
+.site-header[data-surface] a { color: inherit; }
+.site-header[data-surface] a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.site-header[data-surface] .action-link {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;

@@ -10,7 +10,7 @@ const PORTRAIT = "(max-aspect-ratio: 1/1)";
 const MOTION = "(prefers-reduced-motion: reduce)";
 const POSTER_HOLD_MS = 8000;
 const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
-  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=14-30fps-footage`;
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=15-prototype-pan`;
 
 function cueForTime(seconds: number): number {
   const next = home.showreel.cues.findIndex((cue) => cue.at > seconds);
@@ -177,7 +177,7 @@ export function Masthead() {
   const action = running ? pause : status === "ended" ? replay : play;
 
   return (
-    <section id="top" ref={hero} aria-labelledby="masthead-title" className="masthead">
+    <section id="top" ref={hero} data-nav-surface="reel" aria-labelledby="masthead-title" className="masthead">
       <div className="masthead-film" data-project={cue?.project}>
         <picture aria-hidden="true">
           <source media={PORTRAIT} srcSet={reelFile(true, "jpg")} />

@@ -6,17 +6,26 @@ import { jumpToSection, navigationScrollBehavior } from "../lib/navigation-scrol
 export function Layout() {
   const { pathname } = useLocation();
   const header = useRef<HTMLElement>(null);
-  const [overReel, setOverReel] = useState(false);
+  const [surface, setSurface] = useState<string>();
 
   useLayoutEffect(() => {
-    const masthead = pathname === "/" ? document.getElementById("top") : null;
-    const height = header.current?.offsetHeight ?? 56;
-    if (!masthead) return;
-    setOverReel(masthead.getBoundingClientRect().bottom > height);
-    const observer = new IntersectionObserver(([entry]) => setOverReel(entry?.isIntersecting ?? false),
-      { rootMargin: `-${height}px 0px 0px 0px` });
-    observer.observe(masthead);
-    return () => observer.disconnect();
+    if (pathname !== "/") return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-surface]"));
+    const syncSurface = () => {
+      const edge = header.current?.offsetHeight ?? 56;
+      const section = sections.find((element) => {
+        const { top, bottom } = element.getBoundingClientRect();
+        return top <= edge && bottom > edge;
+      });
+      setSurface(section?.dataset.navSurface);
+    };
+    syncSurface();
+    window.addEventListener("scroll", syncSurface, { passive: true });
+    window.addEventListener("resize", syncSurface);
+    return () => {
+      window.removeEventListener("scroll", syncSurface);
+      window.removeEventListener("resize", syncSurface);
+    };
   }, [pathname]);
 
   return (
@@ -39,7 +48,7 @@ export function Layout() {
         {navigation.skipToMain}
       </a>
 
-      <header ref={header} data-over-reel={pathname === "/" && overReel ? "" : undefined} className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+      <header ref={header} data-surface={pathname === "/" ? surface : undefined} className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
         <div className="page-frame flex h-14 items-center justify-between gap-2 sm:gap-4">
           <Link
             to="/"
