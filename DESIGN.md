@@ -80,8 +80,8 @@ The colour switches as the bottom edge of the navigation crosses each section.
   right to left into an iron-bound door above the headline.
   Solana Diary pulls back at a steady rate from the opening DEX and fee
   comparisons to the full spread. Four cards turn on their own vertical
-  axes at intervals. The prototype scene pans across the Launchpad component
-  board and the connected Stealth Launch admin and creation screens.
+  axes at intervals. The prototype scene pans steadily across the Launchpad
+  component board and the Stealth Launch admin and creation screens.
   The UNCX film wall travels left as it widens. Its clear phone area leads
   with UNCX product launches and Academy work. The wall uses 30 fps sources.
   Each camera is reprojected on every delivery frame at its established pace
@@ -94,10 +94,10 @@ The colour switches as the bottom edge of the navigation crosses each section.
   HTML credits identify the project and Stephen's contribution.
   The headline and summary sit on a local scrim. The landscape Quiver
   footage uses a lighter scrim above the type to preserve the door detail.
-  The three headline lines use title case and Fraunces' normal spacing.
-  Brand red marks the closing phrase, rail icons and playback progress.
-  The bottom rail groups the project credit with the restart and play or pause
-  controls. Selected work follows on ivory.
+  The headline uses sentence case and Fraunces' normal spacing. Brand red
+  marks “complex” and “creative”, rail icons and playback progress. The
+  project credit shares the headline's left edge. Controls stay at the
+  right of the rail. Selected work follows on ivory.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work

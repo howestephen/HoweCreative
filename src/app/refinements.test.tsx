@@ -121,7 +121,9 @@ describe("tablet layout", () => {
     expect(within(header).getByRole("link", { name: "CV" })).toHaveAttribute("href", "/cv");
     expect(within(header).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
     const masthead = document.getElementById("top")!;
-    expect(within(masthead).getByRole("heading", { level: 1 })).toBeVisible();
+    const headline = within(masthead).getByRole("heading", { level: 1, name: "I turn complex briefs into creative work." });
+    expect(headline).toBeVisible();
+    expect(Array.from(headline.querySelectorAll(".text-accent"), word => word.textContent)).toEqual(["complex", "creative"]);
     expect(within(masthead).getByText(home.hero.summary)).toBeVisible();
     expect(within(masthead).queryByRole("link", { name: home.work.heading })).toBeNull();
     expect(masthead.querySelector("video")).toHaveAttribute("aria-label", home.showreel.label);

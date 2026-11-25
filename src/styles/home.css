@@ -86,7 +86,9 @@
 .masthead-credit {
   margin: 0;
   min-width: 0;
-  padding-block: .4rem;
+  align-self: start;
+  padding-block: .5rem;
+  text-align: start;
 }
 .masthead-credit strong, .masthead-credit span { display: block; }
 .masthead-credit strong { font-size: .875rem; font-weight: 600; line-height: 1.24; }
@@ -116,8 +118,8 @@
   z-index: 1;
   min-height: 3.65rem;
   border-top: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
-  display: flex;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(.65rem, 2vw, 1.5rem);
   font-size: .9rem;
@@ -183,7 +185,11 @@
     background: linear-gradient(transparent, #080a09d9 4.9rem, #080a09e8 76%, #080a09fe);
   }
   .masthead h1 { font-size: clamp(2.2rem, 11.3vw, 4.6rem); }
-  .masthead-rail { min-height: 4.5rem; justify-content: space-between; font-size: .83rem; }
+  .masthead-rail { min-height: 5.25rem; font-size: .83rem; }
+}
+
+@media (max-width: 360px) {
+  .masthead-rail { min-height: 6.25rem; }
 }
 
 /* Contact: the person you would be talking to, beside the invitation. */

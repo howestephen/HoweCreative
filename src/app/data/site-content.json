@@ -28,9 +28,11 @@
   "home": {
     "hero": {
       "headline": {
-        "firstLine": "I Turn Complex",
-        "secondLine": "Briefs Into",
-        "accent": "Creative Work",
+        "opening": "I turn",
+        "firstAccent": "complex",
+        "secondLine": "briefs into",
+        "secondAccent": "creative",
+        "closing": "work",
         "punctuation": "."
       },
       "summary": "Creative technologist working across art direction, motion, 3D and AI-assisted development."

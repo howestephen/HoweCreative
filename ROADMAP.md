@@ -252,7 +252,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Pan across dense Launchpad components and the Stealth Launch admin and creation screens.
 - [x] Replace Sapien's logo-led Selected work cover with the launch film's animated phone composition.
 - [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
-- [x] Group video controls and credits, simplify the hero copy and correct headline spacing.
+- [x] Anchor reel credits and controls, restore sentence case and verify prototype pan speed.
 
 ## Stephen
 
