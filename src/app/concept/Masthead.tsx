@@ -9,7 +9,7 @@ const PORTRAIT = "(max-aspect-ratio: 1/1)";
 const MOTION = "(prefers-reduced-motion: reduce)";
 const POSTER_HOLD_MS = 8000;
 const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
-  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=17-steady-pan`;
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=18-source-boards`;
 
 function cueForTime(seconds: number): number {
   const next = home.showreel.cues.findIndex((cue) => cue.at > seconds);
@@ -220,9 +220,9 @@ export function Masthead() {
         <div className="masthead-copy">
           <div className="masthead-words">
             <h1 id="masthead-title">
-              <span className="masthead-line">{headline.opening} <span className="text-accent">{headline.firstAccent}</span></span>{" "}
+              <span className="masthead-line">{headline.opening}</span>{" "}
               <span className="masthead-line">{headline.secondLine}</span>{" "}
-              <span className="masthead-line"><em><span className="text-accent">{headline.secondAccent}</span> {headline.closing}</em>{headline.punctuation}</span>
+              <span className="masthead-line text-accent">{headline.accent}{headline.punctuation}</span>
             </h1>
             <p className="masthead-summary">{summary}</p>
           </div>

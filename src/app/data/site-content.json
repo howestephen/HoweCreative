@@ -28,11 +28,9 @@
   "home": {
     "hero": {
       "headline": {
-        "opening": "I turn",
-        "firstAccent": "complex",
+        "opening": "I turn complex",
         "secondLine": "briefs into",
-        "secondAccent": "creative",
-        "closing": "work",
+        "accent": "creative work",
         "punctuation": "."
       },
       "summary": "Creative technologist working across art direction, motion, 3D and AI-assisted development."
@@ -46,7 +44,7 @@
       "cues": [
         { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
         { "at": 3.88, "project": "Solana Diary", "detail": "Editorial design for market reports and news" },
-        { "at": 11.52, "project": "UNCX", "detail": "Launchpad components and Stealth Launch prototypes" },
+        { "at": 11.52, "project": "UNCX", "detail": "Minting, launchpad and admin prototypes" },
         { "at": 21.24, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
         { "at": 28.28, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
         { "at": 35.20, "project": "Tombland", "detail": "Art direction and editing for two music videos" },

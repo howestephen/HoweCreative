@@ -123,7 +123,8 @@ describe("tablet layout", () => {
     const masthead = document.getElementById("top")!;
     const headline = within(masthead).getByRole("heading", { level: 1, name: "I turn complex briefs into creative work." });
     expect(headline).toBeVisible();
-    expect(Array.from(headline.querySelectorAll(".text-accent"), word => word.textContent)).toEqual(["complex", "creative"]);
+    expect(Array.from(headline.querySelectorAll(".text-accent"), phrase => phrase.textContent)).toEqual(["creative work."]);
+    expect(headline.querySelector("em")).toBeNull();
     expect(within(masthead).getByText(home.hero.summary)).toBeVisible();
     expect(within(masthead).queryByRole("link", { name: home.work.heading })).toBeNull();
     expect(masthead.querySelector("video")).toHaveAttribute("aria-label", home.showreel.label);
@@ -137,7 +138,7 @@ describe("tablet layout", () => {
     for (const [time, credit] of [
       [3.84, "Art direction and AI filmmaking"],
       [3.88, "Editorial design for market reports and news"],
-      [11.52, "Launchpad components and Stealth Launch prototypes"],
+      [11.52, "Minting, launchpad and admin prototypes"],
       [21.24, "Launch films, lock announcements and Academy"],
       [28.28, "Modelling and animating the 3D library"],
       [35.20, "Art direction and editing for two music videos"],
