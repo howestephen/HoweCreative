@@ -49,7 +49,8 @@ describe("WorkIndex", () => {
     for (const project of selectedProjects) {
       const card = screen.getByRole("button", { name: project.title });
       const image = card.querySelector(".cover-image");
-      expect(image).toHaveAttribute("src", project.image);
+      expect(image).toHaveAttribute("src", project.cardImage ?? project.image);
+      if (project.cardImage) expect(card.querySelector(".cover-detail")).toBeNull();
       expect(project.media?.some((item) => item.src === project.image.split("?")[0])).toBe(true);
       expect(project.disciplines?.length).toBeGreaterThanOrEqual(2);
       expect(project.disciplines?.length).toBeLessThanOrEqual(4);

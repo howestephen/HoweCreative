@@ -411,19 +411,23 @@ export function WorkIndex() {
     setSearchParams(next, { preventScrollReset: true, state: { studyFromGrid: true } });
   };
 
+  const openerId = (location.state as { studyOpenerId?: string } | null)?.studyOpenerId;
   const fromGrid = Boolean((location.state as { studyFromGrid?: boolean } | null)?.studyFromGrid);
+  const practiceOpener = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (openProject) practiceOpener.current = openerId ? document.getElementById(openerId) : null;
+  }, [openProject, openerId]);
   const closeStudy = useCallback(() => {
     setLightbox(null);
-    // Opened from the grid: step back so Back/Forward stay in step. Arrived on
-    // a shared link: drop the parameter in place instead of leaving the site.
-    if (fromGrid) {
+    // In-page openers own a history entry. A shared study link has no opener.
+    if (fromGrid || openerId) {
       navigate(-1);
       return;
     }
     const next = new URLSearchParams(searchParams);
     next.delete(STUDY_PARAM);
     setSearchParams(next, { replace: true, preventScrollReset: true });
-  }, [fromGrid, navigate, searchParams, setSearchParams]);
+  }, [fromGrid, navigate, openerId, searchParams, setSearchParams]);
 
   // Back (or the phone's back gesture) closes the study without going through
   // closeStudy, so drop the gallery whenever no study is open.
@@ -487,7 +491,9 @@ export function WorkIndex() {
           onClose={closeStudy}
           onClosed={() => {
             setDisplayedIndex(-1);
-            cardRefs.current[displayedProject.slug]?.focus({ preventScroll: true });
+            const opener = practiceOpener.current ?? cardRefs.current[displayedProject.slug];
+            opener?.focus({ preventScroll: true });
+            practiceOpener.current = null;
           }}
           onOpenImage={(imageIndex) => openLightbox(displayedProject.slug, imageIndex)}
           renderLightbox={(container) =>

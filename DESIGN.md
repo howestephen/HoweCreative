@@ -95,10 +95,13 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
   cover of the work, title, one line and its disciplines. The earlier work
-  archive follows as an outlined navigation button.
-- How I work: three practices, each a 4:3 crop of working material that opens
-  full size, a title, two sentences and its tools. Project-specific technique
-  belongs in the case studies.
+  archive follows as an outlined navigation button. Grid artwork can be
+  composed separately from the case study's opening media.
+- How I work returns to the dark ground between Selected work and Career
+  history. Each ruled row pairs a short account of a production decision
+  with two labelled pieces of working material. The image buttons open
+  the originals in the gallery and the project link opens its study.
+  On phones, the working images sit between the explanation and the link.
 - Career history: one dated, ruled list at full width. Education follows in
   the same list form, with details visible.
 - Contact: the form follows the invitation on phones, with CV and social links
@@ -133,7 +136,7 @@ Study chapter numbers and titles share a line below desktop widths and use a
   with successive desktop columns starting 100 ms apart. A phone card
   enters individually. A fast jump into the reading area settles the
   visible cards immediately. A card rearms below the viewport.
-- Practice cards rise 18 px over 480 ms. A career or education row
+- Practice rows rise 18 px over 480 ms. A career or education row
   moves as one unit over 420 ms, including its divider. Keyboard focus,
   reduced motion and print present the content in its reading position.
 - Reduced motion gives immediate disclosure, dialog and section navigation.

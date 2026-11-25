@@ -5,23 +5,26 @@ import type { PortfolioProject } from "../data/portfolio";
 
 /** The cover is also the opening plate for studies without a lead film. */
 export function StudyCover({ project, decorative = false }: { project: PortfolioProject; decorative?: boolean }) {
+  const cardImage = decorative ? project.cardImage : undefined;
+  const image = cardImage ?? project.image;
+  const detail = cardImage ? undefined : project.coverDetail;
   const imageAlt = (src: string) => {
     if (decorative) return "";
     return project.media?.find((item) => item.src === src.split("?")[0])?.alt ?? project.title;
   };
 
   return (
-    <div className="study-cover relative aspect-video w-full overflow-hidden rounded-[inherit] bg-foreground" data-cover={project.slug}>
+    <div className="study-cover relative aspect-video w-full overflow-hidden rounded-[inherit] bg-foreground" data-cover={project.slug} data-card-cover={cardImage ? true : undefined}>
       <div className="study-card-art absolute inset-0">
-        {project.coverDetail && (
+        {detail && (
           <ImageWithFallback
-            className="cover-detail" src={project.coverDetail} alt={imageAlt(project.coverDetail)}
+            className="cover-detail" src={detail} alt={imageAlt(detail)}
             loading={decorative ? "lazy" : "eager"} decoding="async"
           />
         )}
         <ImageWithFallback
           className={`cover-image block h-full w-full ${project.unlisted ? "object-contain" : "object-cover"}`}
-          src={project.image} alt={imageAlt(project.image)}
+          src={image} alt={imageAlt(image)}
           loading={decorative ? "lazy" : "eager"} decoding="async"
         />
       </div>

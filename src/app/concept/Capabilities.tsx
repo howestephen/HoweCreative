@@ -1,3 +1,6 @@
+import { ArrowRight, Maximize2 } from "lucide-react";
+import { Link } from "react-router";
+
 import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { Lightbox } from "../components/Lightbox";
 import { ResponsiveImage } from "../components/ResponsiveImage";
@@ -8,37 +11,57 @@ import { usePageGallery } from "../lib/usePageGallery";
 const { capabilities } = home;
 const practices = capabilities.practices.flatMap((practice) => {
   const study = portfolioProjects.find((item) => item.slug === practice.project);
-  const image = study?.media?.find((item) => item.type === "image" && item.src === practice.src);
-  return image ? [{ ...practice, image }] : [];
+  if (!study) return [];
+
+  const samples = practice.samples.flatMap((sample) => {
+    const image = study.media?.find((item) => item.type === "image" && item.src === sample.src);
+    return image ? [{ ...sample, image }] : [];
+  });
+  return [{ ...practice, study, samples }];
 });
-const images = practices.map(({ image }) => image);
+const images = practices.flatMap(({ samples }) => samples.map(({ image }) => image));
 
 export function Capabilities() {
   const { viewer, open, close, step } = usePageGallery();
   return (
-    <section id="capabilities" aria-labelledby="capabilities-title" className="scroll-mt-14 bg-linen">
+    <section id="capabilities" aria-labelledby="capabilities-title" className="practice-section scroll-mt-14">
       <div className="page-frame section-space">
-        <HomeSectionTitle id="capabilities-title" title={capabilities.heading} accentFirst />
-        <div data-home-entry className="entry-detail"><p className="section-lede">{capabilities.introduction}</p></div>
+        <div className="practice-header">
+          <HomeSectionTitle id="capabilities-title" title={capabilities.heading} />
+          <p data-home-entry className="practice-intro"><span className="home-line">{capabilities.introduction}</span></p>
+        </div>
         <ul className="practice-grid">
-          {practices.map(({ title, body, tools, caption, image }, index) => (
-            <li key={title} data-home-entry className="min-w-0">
-              <div className="entry-card">
-                <button type="button" className="practice-sample" aria-haspopup="dialog"
-                  aria-label={`${gallery.viewLarger} ${caption}`}
-                  onClick={(event) => open(capabilities.heading, images, index, event.currentTarget)}>
-                  <ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" />
-                </button>
-                <div className="pt-4">
-                  <h3 className="text-2xl leading-[1.12]">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{body}</p>
-                  <p className="tag-line mt-2.5">
-                    {tools.map((tool) => <span key={tool}>{tool}</span>)}
-                  </p>
+          {practices.map(({ title, body, study, samples }) => {
+            const linkId = `practice-study-${study.slug}`;
+            return (
+              <li key={study.slug} className="min-w-0">
+                <div className="entry-card practice" data-practice={study.slug}>
+                  <div className="practice-content">
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                  <div className="practice-evidence">
+                    {samples.map(({ label, image }) => (
+                      <figure key={image.src} className="min-w-0">
+                        <button type="button" className="practice-sample" aria-haspopup="dialog"
+                          aria-label={`${gallery.viewLarger} ${image.alt ?? label}`}
+                          onClick={(event) => open(capabilities.heading, images, images.indexOf(image), event.currentTarget)}>
+                          <ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+                          <span className="practice-zoom" aria-hidden="true"><Maximize2 size={13} /></span>
+                        </button>
+                        <figcaption>{label}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <Link id={linkId} to={`/?study=${study.slug}`} preventScrollReset
+                    state={{ studyOpenerId: linkId }} className="practice-link" aria-haspopup="dialog">
+                    {study.title}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
                 </div>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </div>
       {viewer && <Lightbox {...viewer} onClose={close} onStep={step} />}

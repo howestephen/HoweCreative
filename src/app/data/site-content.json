@@ -57,31 +57,34 @@
     },
     "capabilities": {
       "heading": "How I work",
-      "introduction": "I like to give people something they can react to while the idea is still easy to change. For a film, that is a rough cut to judge the pace. For a product, it is a prototype the team can try before deciding whether to build it.",
+      "introduction": "I test the ideas that shape the work early, then build the tools and workflows that carry them into production.",
       "practices": [
         {
-          "title": "Brand & product design",
-          "body": "I design identities and the interfaces that carry them. At UNCX I designed the 2022 rebrand, directed a studio on the 2024 update, and drew wireframes and UI concepts for more than ten apps.",
-          "tools": ["Figma", "Design systems", "UI and UX"],
-          "project": "uncx-rebrand",
-          "src": "/case-studies/uncx-rebrand/brand-designs.webp",
-          "caption": "UNCX marketing graphics in Figma"
+          "title": "Test the visual direction",
+          "body": "For Quiver, I tested silhouette, lighting and movement in short sequences before cutting the four launch films.",
+          "project": "quiver",
+          "samples": [
+            { "src": "/case-studies/quiver/bow-detail.webp", "label": "Shot study" },
+            { "src": "/case-studies/quiver/launch-control.webp", "label": "Film frame" }
+          ]
         },
         {
-          "title": "3D, motion & film",
-          "body": "I take films from script and art direction to the final edit. At UNCX, reusable scenes, cameras and materials carried 200+ videos across launches, explainers and education.",
-          "tools": ["Cinema 4D", "Redshift", "After Effects"],
-          "project": "uncx-video-system",
-          "src": "/case-studies/uncx-video-system/after-effects-ui.webp",
-          "caption": "A UNCX lock announcement in After Effects"
-        },
-        {
-          "title": "Prototypes & creative tools",
-          "body": "I build working prototypes so a team can try an idea before committing to it, and tools that take repeat production work off the desk, using AI-assisted development.",
-          "tools": ["Claude Code", "Codex", "Node.js"],
+          "title": "Make the flow testable",
+          "body": "At UNCX, I mapped launchpad decisions and linked the admin screens in Figma so the team could test the flow before development.",
           "project": "uncx-app-concepts",
-          "src": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp",
-          "caption": "A token minter prototype linked in Figma"
+          "samples": [
+            { "src": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp", "label": "Decision map" },
+            { "src": "/case-studies/uncx-app-concepts/stealth-launch-admin.webp", "label": "Linked prototype" }
+          ]
+        },
+        {
+          "title": "Build for repeat use",
+          "body": "For Solana Diary, I built a publishing workflow that populated my layouts from live data and kept editorial approval in Telegram.",
+          "project": "solana-diary",
+          "samples": [
+            { "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp", "label": "Editor review" },
+            { "src": "/case-studies/solana-diary/news_cards__2026-05-22__id5201__USDF-STABLECOIN-LAUNCHES-ON-SOLANA-WITH-COIN__POSTED.webp", "label": "Published edition" }
+          ]
         }
       ]
     },
@@ -1499,6 +1502,7 @@
           "Claude"
         ],
         "image": "/case-studies/sapien/promo-phones.webp?v=f98da9d5",
+        "cardImage": "/case-studies/sapien/launch-film-cover.webp?v=5a8e4638",
         "role": "Concept, scripts, motion design and edit",
         "client": "Sapien, a UNCX partner",
         "overlaySections": [
@@ -2001,6 +2005,7 @@
           "Art Direction"
         ],
         "image": "/case-studies/uncx-rebrand/marketing/design-the-drop.webp?v=53dc54c1",
+        "cardImage": "/case-studies/uncx-rebrand/youtube-cover.webp?v=fda2376f",
         "media": [
           {
             "type": "image",
@@ -2538,6 +2543,7 @@
           "Brand Design"
         ],
         "image": "/case-studies/uncx-video-system/lock-announcements-all-67.webp?v=005cfb3c",
+        "cardImage": "/case-studies/uncx-video-system/video-covers.webp?v=59f861e2",
         "coverDetail": "/case-studies/uncx-video-system/artwork-lock-solana-2026.webp",
         "media": [
           {
@@ -3179,6 +3185,7 @@
           "Product"
         ],
         "image": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp?v=761f3b2a",
+        "cardImage": "/case-studies/uncx-app-concepts/token-minter-flow-cover.webp?v=29ec073e",
         "media": [
           {
             "type": "image",

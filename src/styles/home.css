@@ -223,7 +223,7 @@
 .study-cover[data-cover="uncx-academy"] .cover-image {
   position: absolute; width: 210%; max-width: none; height: auto; left: -3%; top: -15%;
 }
-.study-cover[data-cover="uncx-app-concepts"] .cover-image {
+.study-cover[data-cover="uncx-app-concepts"]:not([data-card-cover]) .cover-image {
   position: absolute; width: 135%; max-width: none; height: auto; left: 0; top: 0;
 }
 /* One render at detail scale alongside all 67 frames from the lock films. */
@@ -237,35 +237,118 @@
   width: 100%; height: auto;
 }
 
-/* How I work: three practices, each led by working material. */
-.practice-grid {
+/* Dark section with paired working materials on the same reading rails. */
+.practice-section {
+  background: var(--foreground);
+  color: var(--background);
+  --practice-muted: #cdc4b7;
+  --practice-link: #ff788d;
+  --practice-rule: rgb(246 243 236 / 22%);
+}
+.practice-section .home-section-title {
+  font-size: clamp(2.65rem, 4.8vw, 4.2rem);
+}
+.practice-section .home-section-title .text-accent { color: var(--practice-link); }
+.practice-header, .practice {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem 1.5rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
+  gap: 1rem clamp(2rem, 4vw, 4rem);
 }
-@media (min-width: 48rem) {
-  .practice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.practice-intro {
+  max-width: 38ch;
+  color: var(--practice-muted);
+  line-height: 1.55;
 }
-/* Two-line titles at tablet widths keep the three descriptions level. */
-@media (min-width: 48rem) and (max-width: 61.999rem) {
-  .practice-grid h3 { min-height: 2.24em; }
+.practice-grid { margin-top: clamp(1.75rem, 4vw, 3.25rem); }
+.practice {
+  grid-template-areas: "copy" "evidence" "link";
+  row-gap: .75rem;
+  border-block-start: 1px solid var(--practice-rule);
+  padding-block: clamp(1.45rem, 3.75vw, 2.75rem);
+}
+.practice-grid > li:last-child > .practice { padding-block-end: 0; }
+.practice-content { grid-area: copy; }
+.practice-content h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.practice-content p {
+  max-width: 37ch;
+  margin-top: .6rem;
+  font-size: .975rem;
+  line-height: 1.6;
+  color: var(--practice-muted);
+}
+.practice-link {
+  grid-area: link;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  color: var(--practice-link);
+  font-size: .875rem;
+  text-underline-offset: .24em;
+}
+.practice-link:hover, .practice-link:focus-visible { text-decoration: underline; }
+.practice-evidence {
+  grid-area: evidence;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+.practice-evidence figcaption {
+  margin-top: .45rem;
+  font-size: .8125rem;
+  color: var(--practice-muted);
 }
 .practice-sample {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border: 1px solid var(--practice-rule);
   border-radius: var(--radius-control);
-  background: var(--foreground);
+  background: #101010;
   cursor: zoom-in;
+}
+.practice-section :is(.practice-sample, .practice-link):focus-visible {
+  outline-color: var(--background);
 }
 .practice-sample img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 0 0;
+}
+.practice[data-practice="quiver"] figure:first-child img { object-position: 70% center; }
+.practice[data-practice="quiver"] figure:last-child img { object-position: right center; }
+.practice[data-practice="uncx-app-concepts"] figure:last-child img { object-position: left center; }
+.practice[data-practice="solana-diary"] img { object-position: center top; }
+.practice-zoom {
+  position: absolute;
+  right: .4rem;
+  bottom: .4rem;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(246 243 236 / 42%);
+  border-radius: var(--radius-control);
+  background: #191714dc;
+  color: var(--background);
+}
+@media (min-width: 48rem) {
+  .practice-header, .practice { grid-template-columns: minmax(0, .87fr) minmax(0, 1.3fr); }
+  .practice-header { align-items: end; }
+  .practice {
+    grid-template-areas: ". evidence" "copy evidence" "link evidence" ". evidence";
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: 0;
+  }
+  .practice-evidence { align-self: center; gap: 1rem; }
+  .practice-sample { aspect-ratio: 16 / 10; }
 }
 
 /* Career history and education share one dated list. */

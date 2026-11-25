@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, type RouteObject } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -190,28 +190,32 @@ describe("tablet layout", () => {
     }
   });
 
-  it("shows each practice with working material, a description and its tools", () => {
-    render(<Capabilities />);
+  it("shows working materials and the related study for each practice", () => {
+    renderRoutes("/", [{ path: "/", Component: Capabilities }]);
     expect(screen.getByText(home.capabilities.introduction)).toBeVisible();
-    const images = screen.getAllByRole("img");
-    expect(images).toHaveLength(home.capabilities.practices.length);
-    expect(images).toHaveLength(3);
-    home.capabilities.practices.forEach((sample, index) => {
-      const project = portfolioProjects.find((item) => item.slug === sample.project)!;
-      const media = project.media?.find((item) => item.src === sample.src);
-      if (!media) throw new Error(`Missing study image: ${sample.src}`);
-      expect(images[index]).toHaveAccessibleName(media.alt);
-      expect(images[index]).toHaveAttribute("width", String(imageVariants(media.src)!.w));
-      expect(screen.getByRole("heading", { name: sample.title })).toBeVisible();
-      expect(screen.getByText(sample.body)).toBeVisible();
-      for (const tool of sample.tools) expect(screen.getByText(tool)).toBeVisible();
+    expect(screen.getAllByRole("img")).toHaveLength(6);
+    home.capabilities.practices.forEach((practice) => {
+      const project = portfolioProjects.find((item) => item.slug === practice.project)!;
+      expect(screen.getByRole("heading", { name: practice.title })).toBeVisible();
+      expect(screen.getByText(practice.body)).toBeVisible();
+      expect(screen.getByRole("link", { name: project.title })).toHaveAttribute("href", `/?study=${project.slug}`);
+      for (const sample of practice.samples) {
+        const media = project.media?.find((item) => item.type === "image" && item.src === sample.src);
+        if (!media) throw new Error(`Missing study image: ${sample.src}`);
+        const image = screen.getByRole("img", { name: media.alt });
+        expect(image).toHaveAttribute("width", String(imageVariants(media.src)!.w));
+        expect(screen.getByText(sample.label)).toBeVisible();
+      }
     });
   });
 
   it("opens a working material and returns focus to it on close", () => {
-    render(<Capabilities />);
-    const [first, second] = home.capabilities.practices;
-    const opener = screen.getByRole("button", { name: `View larger: ${second!.caption}` });
+    renderRoutes("/", [{ path: "/", Component: Capabilities }]);
+    const [first, second] = home.capabilities.practices[0]!.samples;
+    const project = portfolioProjects.find((item) => item.slug === home.capabilities.practices[0]!.project);
+    const alt = project?.media?.find((item) => item.src === second!.src)?.alt;
+    expect(alt).toBeTruthy();
+    const opener = screen.getByRole("button", { name: `View larger: ${alt}` });
     fireEvent.click(opener);
     const viewer = screen.getByRole("dialog", { name: `${home.capabilities.heading} gallery` });
     expect(within(viewer).getByRole("img")).toHaveAttribute("src", second!.src);
@@ -222,6 +226,16 @@ describe("tablet layout", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(opener).toHaveFocus();
     expect(document.documentElement.style.overflow).not.toBe("hidden");
+  });
+
+  it("returns focus to the practice link after closing its study", async () => {
+    renderRoutes("/", [{ path: "/", element: <><WorkIndex /><Capabilities /></> }]);
+    const opener = screen.getByRole("link", { name: "Solana Diary" });
+    fireEvent.click(opener);
+    const panel = await screen.findByRole("dialog", { name: "Solana Diary" });
+    fireEvent.click(within(panel).getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(opener).toHaveFocus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
 });

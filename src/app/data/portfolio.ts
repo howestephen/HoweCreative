@@ -21,7 +21,9 @@ export type PortfolioProject = {
   unlisted?: boolean;
   /** The few disciplines that identify a piece in the work index. */
   disciplines?: string[];
-  /** Optional detail paired with the overview on the cover. */
+  /** Optional artwork composed for the Selected work grid. */
+  cardImage?: string;
+  /** Optional detail paired with the study's opening artwork. */
   coverDetail?: string;
   slug: string;
   title: string;

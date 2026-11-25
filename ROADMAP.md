@@ -250,6 +250,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Feature the Sapien launch film above its case study and place the promo in Films.
 - [x] Retune the responsive work grid so each project enters as a whole card and the rows settle while reading.
 - [x] Carry the masthead camera tracks at a constant rate through the dissolves and reframe the UNCX models above the phone headline.
+- [x] Choose four project covers specifically for Selected work and give How I work its own dark section of paired working materials.
 
 ## Stephen
 

@@ -78,13 +78,18 @@ describe("gallery images", () => {
 describe("selected-work covers", () => {
   it("serves every cover and its responsive copies under a version tied to its pixels", () => {
     for (const project of selectedProjects) {
-      const [path, version] = project.image.split("?v=");
-      const bytes = readFileSync(resolve(root, "public", path.slice(1)));
-      expect(version, project.slug).toBe(createHash("sha256").update(bytes).digest("hex").slice(0, 8));
-      expect(imageVariants(project.image)?.w, project.slug).toBeGreaterThanOrEqual(1600);
-      for (const width of imageVariants(project.image)?.v ?? []) {
-        const variant = variantUrl(project.image, width).split("?")[0];
-        expect(existsSync(resolve(root, "public", variant.slice(1))), variant).toBe(true);
+      for (const source of [project.image, project.cardImage]) {
+        if (!source) continue;
+        const [path, version] = source.split("?v=");
+        const bytes = readFileSync(resolve(root, "public", path.slice(1)));
+        expect(version, source).toBe(createHash("sha256").update(bytes).digest("hex").slice(0, 8));
+        const meta = imageVariants(source);
+        expect(meta?.w, source).toBeGreaterThanOrEqual(source === project.cardImage ? 640 : 1600);
+        if (source === project.cardImage && meta) expect(meta.w / meta.h, source).toBe(16 / 9);
+        for (const width of meta?.v ?? []) {
+          const variant = variantUrl(source, width).split("?")[0];
+          expect(existsSync(resolve(root, "public", variant.slice(1))), variant).toBe(true);
+        }
       }
     }
   });

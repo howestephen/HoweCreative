@@ -102,10 +102,6 @@
     /* The tablet's first project spans the row. Pairs begin at item two. */
     .work-collection > :nth-child(2n + 3) { --arrival-delay: 100ms; }
   }
-  @media (min-width: 48rem) {
-    .practice-grid > :nth-child(2) { --arrival-delay: 50ms; }
-    .practice-grid > :nth-child(3) { --arrival-delay: 100ms; }
-  }
   @media (min-width: 62rem) {
     .work-collection > :nth-child(n) { --arrival-delay: 0ms; }
     .work-collection > :nth-child(3n + 2) { --arrival-delay: 100ms; }
