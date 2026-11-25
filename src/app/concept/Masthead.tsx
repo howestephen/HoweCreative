@@ -10,7 +10,7 @@ const PORTRAIT = "(max-aspect-ratio: 1/1)";
 const MOTION = "(prefers-reduced-motion: reduce)";
 const POSTER_HOLD_MS = 8000;
 const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
-  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=12-camera`;
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=13-60fps`;
 
 function cueForTime(seconds: number): number {
   const next = home.showreel.cues.findIndex((cue) => cue.at > seconds);

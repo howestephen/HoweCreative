@@ -72,17 +72,18 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
 `tag-line` style: burgundy text separated by slashes, never filled chips.
 
 - The masthead film runs for 47 seconds in separately framed landscape
-  and portrait editions. Quiver opens with the archer's breath visible and
+  and portrait editions, delivered at 60 fps. Quiver opens with the archer's breath visible and
   accelerates into the release. The door shot begins at 1.44 seconds. The
   arrow travels right to left into an iron-bound door above the headline.
   Solana Diary pulls back at a steady rate from the opening DEX and fee
-  comparisons to the full spread. Two editions turn on their own vertical
-  axes while the camera keeps moving. The three prototype diagrams share
-  one horizontal pan. The UNCX film wall travels left as it widens.
-  Each camera continues at its established pace through the dissolves.
-  The model field pulls back from the opening frame and extends beyond the
-  edges. The phone composition places fourteen full silhouettes between
-  the project credit and headline, with the models playing at source speed.
+  comparisons to the full spread. Four cards turn on their own vertical
+  axes at intervals. The prototype pan opens with the connected launchpad
+  board and moves through Telegram routing to Stealth Launch.
+  The UNCX film wall travels left as it widens. Its clear phone area leads
+  with UNCX product launches and Academy work. Each camera is reprojected
+  on every delivery frame at its established pace through the dissolves.
+  The phone model field continues past the clear area's edges and the models
+  retain their original 30 fps animation.
   Two Tombland music videos and Dancing Robot lead back into the archer's
   exhale. The poster comes from the first encoded
   frame. Playback rests there for eight seconds between loops.

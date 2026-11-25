@@ -43,7 +43,7 @@
       "cues": [
         { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
         { "at": 3.88, "project": "Solana Diary", "detail": "Editorial design for market reports and news" },
-        { "at": 11.52, "project": "UNCX", "detail": "Token Minter, Telegram and Stealth Launch flows" },
+        { "at": 11.52, "project": "UNCX", "detail": "Launchpad, Telegram and Stealth Launch flows" },
         { "at": 21.24, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
         { "at": 28.28, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
         { "at": 35.20, "project": "Tombland", "detail": "Art direction and editing for two music videos" },
@@ -3185,7 +3185,7 @@
           "Product"
         ],
         "image": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp?v=761f3b2a",
-        "cardImage": "/case-studies/uncx-app-concepts/token-minter-flow-cover.webp?v=29ec073e",
+        "cardImage": "/case-studies/uncx-app-concepts/stealth-launch-flow-cover.webp?v=4daff3ad",
         "media": [
           {
             "type": "image",
