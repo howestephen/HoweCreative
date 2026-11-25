@@ -120,21 +120,21 @@ Study chapter numbers and titles share a line below desktop widths and use a
   One control pauses either the film or its scheduled replay. Off-screen and
   background playback suspend. Reduced motion and Save-Data show the poster
   and allow a visitor to play the film once.
-- On the homepage, archive and in open studies, entrances begin when the
-  stationary item reaches 78% of the scrollport height and settle at 40%.
-  Scrolling back reverses the movement. Titles have 40 px of travel, details
-  have 26 px, and standalone images settle within their frames. A practice
-  card moves with up to 52 px of lift and 6% scale.
-  A career, education or archive row owns its rule, text and control, sharing
-  one 24 px lift and 3.2% scale from the leading edge. Reduced motion, keyboard
-  focus and print keep the material in its reading position.
-- Selected work uses a timed entrance. When a row reaches 72% of the
-  viewport height, its whole cards rise into place over 480 ms, with 145 ms
-  between columns. Each phone card enters independently, with alternating
-  lateral travel. Scrolling back past 86% resets the entrance. Keyboard
-  focus settles the card immediately, and reduced motion keeps it in place.
+- Section titles and supporting copy follow scroll progress between 78%
+  and 40% of the viewport. On the homepage they travel up to 16 px and
+  10 px respectively. Study titles, details and standalone images keep
+  their chapter treatments. Each archive row reveals its rule, text and
+  control together and reverses on upward scroll.
+- Selected work cards rise 40 px at their final size. Each row starts
+  when its top reaches 75% of the viewport. The 600 ms entrances overlap,
+  with successive desktop columns starting 100 ms apart. A phone card
+  enters individually. A fast jump into the reading area settles the
+  visible cards immediately. A card rearms below the viewport.
+- Practice cards rise 18 px over 480 ms. A career or education row
+  moves as one unit over 420 ms, including its divider. Keyboard focus,
+  reduced motion and print present the content in its reading position.
 - Reduced motion gives immediate disclosure, dialog and section navigation.
-  Card artwork and arrow movement on hover require a fine pointer.
+  The project arrow responds to hover on fine pointers.
 - On phone widths, the study slides up 44 px over 360 ms. Browsers without
   stylable disclosure content use the panel opening animation.
 

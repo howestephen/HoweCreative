@@ -247,6 +247,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Hold the reel on the visible exhale, accelerate through the release and cut at 1.44 seconds to the Quiver impact framed above the headline. Give the Launchpad and Telegram boards individual pans, turn two cards within the Diary spread and restore the 3D sequences' authored playback speed.
 
 - [x] Feature the Sapien launch film above its case study and place the promo in Films.
+- [x] Retune the responsive work grid so each project enters as a whole card and the rows settle while reading.
 
 ## Stephen
 

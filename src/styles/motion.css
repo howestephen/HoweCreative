@@ -80,62 +80,81 @@
   :is([data-home-entry], [data-study-entry]) {
     --remaining: calc(1 - var(--reading-progress, 1));
   }
-  /* Each button settles on the clock once its stationary list item crosses
-     the reading line. Column delays repeat with each real grid row. */
-  [data-work-card] {
-    --card-delay: 0ms;
-    --card-x: -14px;
+  /* The whole thumbnail and caption travel at their final size. Only the
+     entrance plays a transition, so rearming below the screen is instant. */
+  [data-card-state] {
+    --arrival-shift: 40px;
+    --arrival-opacity: .77;
+    --arrival-duration: 600ms;
+    --arrival-delay: 0ms;
   }
-  [data-work-card]:nth-child(even) { --card-x: 14px; }
+  .practice-grid > li {
+    --arrival-shift: 18px;
+    --arrival-opacity: .87;
+    --arrival-duration: 480ms;
+  }
+  .career-list > li {
+    --arrival-shift: 12px;
+    --arrival-opacity: .9;
+    --arrival-duration: 420ms;
+  }
   @media (min-width: 40rem) {
-    [data-work-card]:nth-child(n) { --card-x: 0px; }
-    .work-collection > :nth-child(2n + 3) { --card-delay: 145ms; }
+    /* The tablet's first project spans the row. Pairs begin at item two. */
+    .work-collection > :nth-child(2n + 3) { --arrival-delay: 100ms; }
+  }
+  @media (min-width: 48rem) {
+    .practice-grid > :nth-child(2) { --arrival-delay: 50ms; }
+    .practice-grid > :nth-child(3) { --arrival-delay: 100ms; }
   }
   @media (min-width: 62rem) {
-    .work-collection > :nth-child(n) { --card-delay: 0ms; }
-    .work-collection > :nth-child(3n + 2) { --card-delay: 145ms; }
-    .work-collection > :nth-child(3n) { --card-delay: 290ms; }
+    .work-collection > :nth-child(n) { --arrival-delay: 0ms; }
+    .work-collection > :nth-child(3n + 2) { --arrival-delay: 100ms; }
+    .work-collection > :nth-child(3n) { --arrival-delay: 200ms; }
   }
-  [data-card-state] > .entry-card {
-    transform-origin: 50% 72%;
-    transition: translate 480ms cubic-bezier(.18,.77,.26,1),
-      scale 480ms cubic-bezier(.18,.77,.26,1);
+  [data-card-state="waiting"] > :is(.entry-card, .career-row) {
+    translate: 0 var(--arrival-shift);
+    opacity: var(--arrival-opacity);
   }
-  [data-card-state="waiting"] > .entry-card {
-    translate: var(--card-x) clamp(3.5rem, 7svh, 5.25rem);
-    scale: .965;
-    transition-duration: 270ms;
+  [data-card-state="waiting"] > .career-row {
+    transform-origin: left center;
+    scale: .995;
   }
-  [data-card-state="shown"] > .entry-card {
+  [data-card-state="shown"] > :is(.entry-card, .career-row) {
     translate: 0 0;
-    scale: 1;
-    transition-delay: var(--card-delay);
+    opacity: 1;
+    transition-property: translate, opacity, scale;
+    transition-duration: var(--arrival-duration);
+    transition-delay: var(--arrival-delay);
+    transition-timing-function: ease;
+    transform-origin: left center;
   }
-  [data-card-state="pinned"] > .entry-card,
-  [data-work-card] > .entry-card:focus-visible {
-    translate: none;
-    scale: none;
+  [data-card-state]:has(:focus-visible) > :is(.entry-card, .career-row) {
     transition: none;
+    translate: none;
+    opacity: 1;
+    scale: none;
   }
-  #capabilities [data-home-entry] > .entry-card {
-    transform-origin: 50% 0;
-    translate: 0 calc(3.25rem * var(--remaining));
-    scale: calc(1 - .06 * var(--remaining));
-    opacity: calc(1 - .58 * var(--remaining));
-  }
-  .entry-row {
+  .archive-row > .entry-row {
     transform-origin: 0 0;
     translate: 0 calc(1.5rem * var(--remaining));
     scale: calc(1 - .032 * var(--remaining));
     opacity: calc(1 - .48 * var(--remaining));
   }
-  .home-line, .entry-title > * {
+  .home-line {
+    opacity: calc(1 - .28 * var(--remaining));
+    translate: 0 calc(1rem * var(--remaining));
+  }
+  .entry-title > * {
     opacity: calc(1 - .89 * var(--remaining));
     translate: 0 calc(2.5rem * var(--remaining));
   }
   .entry-detail > :not(svg) {
     opacity: calc(1 - .58 * var(--remaining));
     translate: 0 calc(1.6rem * var(--remaining));
+  }
+  [data-home-entry].entry-detail > :not(svg) {
+    opacity: calc(1 - .18 * var(--remaining));
+    translate: 0 calc(.625rem * var(--remaining));
   }
   .entry-media > :first-child {
     opacity: calc(1 - .27 * var(--remaining));
@@ -248,16 +267,8 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .study-card-art {
-      transition: scale var(--motion-panel) var(--motion-ease-out);
-    }
-
     .study-card-arrow {
       transition: translate var(--motion-panel) var(--motion-ease-out);
-    }
-
-    .study-card:hover .study-card-art {
-      scale: 1.025;
     }
 
     .study-card:hover .study-card-arrow {

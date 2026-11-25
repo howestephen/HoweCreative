@@ -25,14 +25,23 @@ describe("reading motion", () => {
 });
 
 describe("timed card entrances", () => {
-  it("crosses the reading line once and waits for the return threshold to rearm", () => {
+  it("begins in view, keeps its position through a reversal and rearms below the screen", () => {
     expect(cardState(undefined, 910, 1000)).toBe("waiting");
-    expect(cardState("waiting", 750, 1000)).toBe("waiting");
-    expect(cardState("waiting", 720, 1000)).toBe("shown");
+    expect(cardState("waiting", 751, 1000)).toBe("waiting");
+    expect(cardState("waiting", 750, 1000)).toBe("shown");
     expect(cardState("shown", 800, 1000)).toBe("shown");
-    expect(cardState("shown", 860, 1000)).toBe("waiting");
-    expect(cardState("waiting", -10, 1000)).toBe("shown");
-    expect(cardState(undefined, 100, 0)).toBe("shown");
+    expect(cardState("shown", 999, 1000)).toBe("shown");
+    expect(cardState("shown", 1000, 1000)).toBe("waiting");
+  });
+
+  it("settles a deep landing immediately and lets a normal entrance finish on the clock", () => {
+    expect(cardState("waiting", -10, 1000)).toBe("settled");
+    expect(cardState(undefined, 300, 1000)).toBe("settled");
+    expect(cardState("shown", 350, 1000)).toBe("shown");
+    expect(cardState("shown", 350, 1000, true)).toBe("settled");
+    expect(cardState("settled", 900, 1000)).toBe("settled");
+    expect(cardState("settled", 1010, 1000)).toBe("waiting");
+    expect(cardState(undefined, 100, 0)).toBe("settled");
   });
 
   it("measures the anchor and keeps a keyboard-focused card settled after focus leaves", async () => {
@@ -73,7 +82,7 @@ describe("timed card entrances", () => {
     expect(anchor).not.toHaveAttribute("data-card-state");
     reduced = false;
     changes.dispatchEvent(new Event("change"));
-    expect(anchor).toHaveAttribute("data-card-state", "shown");
+    expect(anchor).toHaveAttribute("data-card-state", "settled");
     reduced = true;
     changes.dispatchEvent(new Event("change"));
     expect(anchor).not.toHaveAttribute("data-card-state");

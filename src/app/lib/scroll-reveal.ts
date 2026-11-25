@@ -7,14 +7,20 @@ export function readingProgress(top: number, height: number): number {
   return Math.max(0, Math.min(1, (height * 0.78 - top) / (height * 0.38)));
 }
 
-type CardState = "waiting" | "shown" | "pinned";
+type CardState = "waiting" | "shown" | "settled" | "pinned";
+const timedAnchors = "[data-work-card], .practice-grid > li, .career-list > li";
 
-/** Leave a gap between the enter and return thresholds so small scroll
- * corrections cannot restart a card while its entrance is settling. */
-export function cardState(previous: string | undefined, top: number, height: number): CardState {
-  if (previous === "pinned") return "pinned";
-  if (height <= 0 || top <= height * .72) return "shown";
-  if (previous === "shown" && top < height * .86) return "shown";
+/** Start a timed arrival once a quarter of the viewport is below the anchor.
+ * Keep it settled until the whole item has left through the bottom edge. */
+export function cardState(previous: string | undefined, top: number, height: number, jumped = false): CardState {
+  if (previous === "pinned") return previous;
+  if (height <= 0) return "settled";
+  if (top >= height) return "waiting";
+  if (previous === "settled") return previous;
+  // Hash navigation, restoration and a fast swipe can land directly inside
+  // a group. Put that group in place immediately when it is already being read.
+  if (top <= height * .48 && (jumped || previous !== "shown")) return "settled";
+  if (previous === "shown" || top <= height * .75) return "shown";
   return "waiting";
 }
 
@@ -32,15 +38,19 @@ export function useReadingMotion() {
     let entries: HTMLElement[] = [];
     let cards: HTMLElement[] = [];
     let pending = 0;
+    let lastScroll = viewport?.scrollTop ?? window.scrollY;
 
     const measure = () => {
       pending = 0;
       if (preference.matches) return;
       const origin = viewport?.getBoundingClientRect().top ?? 0;
       const height = viewport?.clientHeight ?? window.innerHeight;
+      const scroll = viewport?.scrollTop ?? window.scrollY;
+      const jumped = Math.abs(scroll - lastScroll) > height * .42;
+      lastScroll = scroll;
       const progress = entries.map((entry) => readingProgress(entry.getBoundingClientRect().top - origin, height).toFixed(3));
       const states = cards.map((card) => cardState(
-        card.dataset.cardState, card.getBoundingClientRect().top - origin, height,
+        card.dataset.cardState, card.getBoundingClientRect().top - origin, height, jumped,
       ));
       entries.forEach((entry, index) => {
         const value = progress[index];
@@ -58,8 +68,9 @@ export function useReadingMotion() {
       if (!pending && !preference.matches) pending = requestAnimationFrame(measure);
     };
     const refresh = () => {
-      entries = Array.from(root.querySelectorAll<HTMLElement>("[data-home-entry], [data-study-entry]"));
-      cards = Array.from(root.querySelectorAll<HTMLElement>("[data-work-card]"));
+      entries = Array.from(root.querySelectorAll<HTMLElement>("[data-home-entry], [data-study-entry]"))
+        .filter((entry) => !entry.matches(timedAnchors));
+      cards = Array.from(root.querySelectorAll<HTMLElement>(timedAnchors));
       if (preference.matches) {
         entries.forEach((entry) => entry.style.removeProperty("--reading-progress"));
         cards.forEach((card) => {
@@ -69,7 +80,7 @@ export function useReadingMotion() {
     };
     const pinFocusedCard = (event: FocusEvent) => {
       if (!(event.target instanceof HTMLElement) || !event.target.matches(":focus-visible")) return;
-      const card = event.target.closest<HTMLElement>("[data-work-card]");
+      const card = event.target.closest<HTMLElement>(timedAnchors);
       if (card) card.dataset.cardState = "pinned";
     };
     refresh();
