@@ -75,19 +75,24 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
   and portrait editions. Quiver opens with the archer's breath visible and
   accelerates into the release. The door shot begins at 1.44 seconds. The
   arrow travels right to left into an iron-bound door above the headline.
-  Solana Diary opens on DEX and fee comparisons. Two cards turn in sequence
-  within the widening editorial spread. The prototype sequence devotes one
-  pan each to the Launchpad prototype and the Telegram bot flow diagram.
+  Solana Diary holds on the DEX and fee comparisons, then pulls back to
+  reveal the market reports, watchlists and news covers. Two editions
+  turn about their own vertical centre lines. A short dissolve leads to
+  one constant horizontal pan across the Token Minter, Telegram and
+  Stealth Launch diagrams on a common ground.
   The UNCX films keep playing as the wall recedes and travels left. Its
-  individual tiles shrink to reveal the freestanding 3D models. Keep them
-  clear of the headline in each format and play their source sequences at
-  their authored speed. Two Tombland music videos and Dancing Robot lead
-  back into the archer's exhale. The poster comes from the first encoded
+  individual tiles shrink to reveal the freestanding 3D models. The camera
+  starts close and pulls back through a field extending beyond all four
+  edges. Place the primary silhouettes in the clear area beside or above
+  the headline and play the original sequences at their authored speed.
+  Two Tombland music videos and Dancing Robot lead back into the archer's
+  exhale. The poster comes from the first encoded
   frame. Playback rests there for eight seconds between loops.
   HTML credits identify the project and Stephen's contribution.
   The headline and summary sit on a local scrim. The landscape Quiver
   footage uses a lighter scrim above the type to preserve the door detail.
-  Brand red marks the headline, rail icons and playback progress. The rail
+  The three headline lines use title case. Brand red marks the closing
+  phrase, rail icons and playback progress. The rail
   pairs the work anchor with the reel control. Selected work follows on ivory.
 - Selected work: one card for every study, three columns on desktop, two on
   tablets with the first study across both, one on phones. A card is a 16:9
