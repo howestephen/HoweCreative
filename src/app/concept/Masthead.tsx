@@ -1,16 +1,15 @@
-import { ArrowDown, Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, SkipBack } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { portfolioProjects } from "../data/portfolio";
 
 import { home } from "../data/site-content.json";
-import { jumpToSection } from "../lib/navigation-scroll";
 
 const PORTRAIT = "(max-aspect-ratio: 1/1)";
 const MOTION = "(prefers-reduced-motion: reduce)";
 const POSTER_HOLD_MS = 8000;
 const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
-  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=15-prototype-pan`;
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=16-prototype-boards`;
 
 function cueForTime(seconds: number): number {
   const next = home.showreel.cues.findIndex((cue) => cue.at > seconds);
@@ -19,7 +18,7 @@ function cueForTime(seconds: number): number {
 
 export function Masthead() {
   const { headline, summary } = home.hero;
-  const { play, pause, replay, label } = home.showreel;
+  const { controls, play, pause, rewind, label } = home.showreel;
   const hero = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   // Explicit playback overrides the system preference. An explicit pause
@@ -173,8 +172,16 @@ export function Masthead() {
   };
 
   const running = status === "playing" || status === "holding";
-  const Icon = running ? Pause : status === "ended" ? RotateCcw : Play;
-  const action = running ? pause : status === "ended" ? replay : play;
+  const Icon = running ? Pause : Play;
+
+  const startFromBeginning = () => {
+    const element = video.current;
+    if (!element) return;
+    preference.current = "play";
+    restart.current = true;
+    position(0, element.duration);
+    startVideo(element);
+  };
 
   return (
     <section id="top" ref={hero} data-nav-surface="reel" aria-labelledby="masthead-title" className="masthead">
@@ -210,11 +217,6 @@ export function Masthead() {
         />
       </div>
       <div className="page-frame masthead-inner">
-        {cue && (
-          <p key={cue.at} className="masthead-credit">
-            <strong>{cue.project}</strong><span>{cue.detail}</span>
-          </p>
-        )}
         <div className="masthead-copy">
           <div className="masthead-words">
             <h1 id="masthead-title">
@@ -226,12 +228,20 @@ export function Masthead() {
           </div>
         </div>
         <div className="masthead-rail">
-          <Link to="/#work" onClick={(event) => jumpToSection(event, "work")} className="masthead-work">
-            {home.work.heading} <ArrowDown className="size-4 text-accent" aria-hidden="true" />
-          </Link>
-          <button type="button" className="reel-toggle" onClick={toggle}>
-            <Icon className="size-4 text-accent" aria-hidden="true" /> {action}
-          </button>
+          {cue && (
+            <p key={cue.at} className="masthead-credit">
+              <strong>{cue.project}</strong><span>{cue.detail}</span>
+            </p>
+          )}
+          <div className="reel-controls" role="group" aria-label={controls}>
+            <span aria-hidden="true">{controls}</span>
+            <button type="button" className="reel-control" onClick={startFromBeginning} aria-label={rewind} title={rewind}>
+              <SkipBack className="size-4" aria-hidden="true" />
+            </button>
+            <button type="button" className="reel-control" onClick={toggle} aria-label={running ? pause : play} title={running ? pause : play}>
+              <Icon className="size-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
       <span ref={progress} className="masthead-progress" aria-hidden="true" />

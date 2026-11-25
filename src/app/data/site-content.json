@@ -33,17 +33,18 @@
         "accent": "Creative Work",
         "punctuation": "."
       },
-      "summary": "Creative technologist working across art direction, motion, 3D and AI-assisted development. Open to roles and contracts, remote from the UK."
+      "summary": "Creative technologist working across art direction, motion, 3D and AI-assisted development."
     },
     "showreel": {
       "label": "Work in motion",
-      "play": "Play showreel",
-      "pause": "Pause showreel",
-      "replay": "Replay showreel",
+      "controls": "Video",
+      "play": "Play video",
+      "pause": "Pause video",
+      "rewind": "Restart video",
       "cues": [
         { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
         { "at": 3.88, "project": "Solana Diary", "detail": "Editorial design for market reports and news" },
-        { "at": 11.52, "project": "UNCX", "detail": "Connected launchpad and Stealth Launch prototypes" },
+        { "at": 11.52, "project": "UNCX", "detail": "Launchpad components and Stealth Launch prototypes" },
         { "at": 21.24, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
         { "at": 28.28, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
         { "at": 35.20, "project": "Tombland", "detail": "Art direction and editing for two music videos" },

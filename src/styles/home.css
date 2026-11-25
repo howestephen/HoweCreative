@@ -84,18 +84,13 @@
   flex-direction: column;
 }
 .masthead-credit {
-  position: absolute;
-  inset-block-start: clamp(4.75rem, 11svh, 7rem);
   margin: 0;
-  max-width: min(27rem, 90%);
-  padding-inline-start: .8rem;
-  border-inline-start: 2px solid var(--accent);
-  color: #fff;
-  text-shadow: 0 1px 5px #0009;
+  min-width: 0;
+  padding-block: .4rem;
 }
 .masthead-credit strong, .masthead-credit span { display: block; }
-.masthead-credit strong { font-size: 1rem; font-weight: 600; line-height: 1.24; }
-.masthead-credit span { margin-top: .18rem; font-size: .81rem; line-height: 1.35; }
+.masthead-credit strong { font-size: .875rem; font-weight: 600; line-height: 1.24; }
+.masthead-credit span { margin-top: .18rem; font-size: .75rem; line-height: 1.3; }
 .masthead-copy {
   flex: 1;
   display: grid;
@@ -105,11 +100,11 @@
 }
 .masthead h1 {
   max-width: 11em;
-  font-size: clamp(2.75rem, 7.35vw, 7.6rem);
+  font-size: clamp(2.75rem, 7.1vw, 7.3rem);
   line-height: .97;
-  letter-spacing: -.048em;
   text-wrap: pretty;
 }
+.masthead h1, .study-card h3, .study-popup > .sticky h2 { letter-spacing: normal; }
 .masthead-summary {
   margin-top: clamp(.8rem, 2.5svh, 1.65rem);
   max-width: 44ch;
@@ -122,20 +117,28 @@
   min-height: 3.65rem;
   border-top: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  gap: .65rem;
+  gap: clamp(.65rem, 2vw, 1.5rem);
   font-size: .9rem;
 }
-.masthead-work, .reel-toggle {
+.reel-controls {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  flex: none;
+}
+.reel-controls > span { margin-inline-end: .4rem; }
+.reel-control {
+  display: grid;
+  place-items: center;
   min-height: 2.75rem;
   min-width: 2.75rem;
+  border-radius: var(--radius-control);
+  color: var(--accent);
   cursor: pointer;
 }
-.masthead-work:hover, .reel-toggle:hover { text-decoration: underline; text-underline-offset: .25em; }
+.reel-control:hover { background: rgb(246 243 236 / 10%); }
+.reel-control:focus-visible { outline-color: var(--background); outline-offset: -2px; }
 .masthead-progress {
   position: absolute;
   left: 0;
@@ -169,7 +172,6 @@
     background: linear-gradient(180deg, #080a09b8 0, #080a09d1 5.8rem, transparent 10.5rem),
       linear-gradient(0deg, #080a09fb, #080a09f0 22%, #080a096f 45%, transparent 61%, transparent 76%, #080a09d6 94%);
   }
-  .masthead-credit { inset-block-start: 4.5rem; max-width: calc(100% - 3rem); }
   .masthead-copy { min-height: 26.75rem; padding-block: 6rem 1.75rem; }
   .masthead-words { position: relative; isolation: isolate; }
   .masthead-words::before {
@@ -180,8 +182,8 @@
     inset: -4.5rem calc(50% - 50vw) -5.5rem;
     background: linear-gradient(transparent, #080a09d9 4.9rem, #080a09e8 76%, #080a09fe);
   }
-  .masthead h1 { font-size: clamp(2.4rem, 11.65vw, 4.75rem); }
-  .masthead-rail { min-height: 3.4rem; font-size: .83rem; }
+  .masthead h1 { font-size: clamp(2.2rem, 11.3vw, 4.6rem); }
+  .masthead-rail { min-height: 4.5rem; justify-content: space-between; font-size: .83rem; }
 }
 
 /* Contact: the person you would be talking to, beside the invitation. */

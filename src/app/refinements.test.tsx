@@ -123,7 +123,7 @@ describe("tablet layout", () => {
     const masthead = document.getElementById("top")!;
     expect(within(masthead).getByRole("heading", { level: 1 })).toBeVisible();
     expect(within(masthead).getByText(home.hero.summary)).toBeVisible();
-    expect(within(masthead).getByRole("link", { name: home.work.heading })).toHaveAttribute("href", "/#work");
+    expect(within(masthead).queryByRole("link", { name: home.work.heading })).toBeNull();
     expect(masthead.querySelector("video")).toHaveAttribute("aria-label", home.showreel.label);
     expect(masthead.querySelector("video")).toHaveAttribute("playsinline");
     expect(masthead.querySelector("picture source")).toHaveAttribute("srcset", expect.stringMatching(/^\/masthead\/reel-hero-phone\.jpg\?v=/));
@@ -135,7 +135,7 @@ describe("tablet layout", () => {
     for (const [time, credit] of [
       [3.84, "Art direction and AI filmmaking"],
       [3.88, "Editorial design for market reports and news"],
-      [11.52, "Connected launchpad and Stealth Launch prototypes"],
+      [11.52, "Launchpad components and Stealth Launch prototypes"],
       [21.24, "Launch films, lock announcements and Academy"],
       [28.28, "Modelling and animating the 3D library"],
       [35.20, "Art direction and editing for two music videos"],
@@ -150,10 +150,10 @@ describe("tablet layout", () => {
     expect(reel).toHaveAttribute("data-visible", "true");
     fireEvent.ended(reel);
     expect(reel).toHaveAttribute("data-visible", "true");
-    expect(within(masthead).getByRole("button", { name: home.showreel.replay })).toBeVisible();
+    expect(within(masthead).getByRole("button", { name: home.showreel.play })).toBeVisible();
     // One opening, no second introduction under it.
     expect(document.querySelectorAll("main section")).toHaveLength(1);
-    expect(within(masthead).getAllByRole("button")).toHaveLength(1);
+    expect(within(masthead).getAllByRole("button")).toHaveLength(2);
   });
 
   it("holds the home frame before replay and lets the visitor stop the next loop", () => {
@@ -180,8 +180,10 @@ describe("tablet layout", () => {
       fireEvent.click(screen.getByRole("button", { name: home.showreel.pause }));
       act(() => vi.advanceTimersByTime(10000));
       expect(play).toHaveBeenCalledOnce();
-      fireEvent.click(screen.getByRole("button", { name: home.showreel.replay }));
+      reel.currentTime = 21;
+      fireEvent.click(screen.getByRole("button", { name: home.showreel.rewind }));
       expect(play).toHaveBeenCalledTimes(2);
+      expect(reel.currentTime).toBe(0);
     } finally {
       cleanup();
       vi.useRealTimers();
@@ -267,17 +269,17 @@ describe("refinements", () => {
   it("R4: balances h1 and h2 and keeps the place name on one line", () => {
     expect(THEME).toMatch(/h1,\s*h2\s*\{\s*text-wrap:\s*balance;/);
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    // Role, practice and availability are one sentence, not three labels.
-    expect(screen.getByText(home.hero.summary).textContent).toMatch(/Creative technologist.*Open to roles and contracts, remote from the UK\./);
+    expect(screen.getByText(home.hero.summary)).toBeVisible();
+    expect(screen.queryByText(/open to roles and contracts/i)).toBeNull();
   });
 
-  it("keeps the social links and portrait together and the masthead to two actions", async () => {
+  it("keeps the social links and portrait together and the masthead to video controls", async () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
     const masthead = document.getElementById("top")!;
-    expect(await within(masthead).findByRole("button", { name: /showreel/ })).toBeVisible();
-    expect(within(masthead).getAllByRole("link")).toHaveLength(1);
-    expect(within(masthead).getAllByRole("button")).toHaveLength(1);
-    // The custom reel control lives in the masthead rail.
+    expect(await within(masthead).findByRole("group", { name: home.showreel.controls })).toBeVisible();
+    expect(within(masthead).queryByRole("link")).toBeNull();
+    expect(within(masthead).getAllByRole("button")).toHaveLength(2);
+    expect(masthead.querySelector(".masthead-rail .masthead-credit")).toBeVisible();
     expect(masthead.querySelector("video[controls]")).toBeNull();
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
