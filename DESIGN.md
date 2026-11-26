@@ -78,9 +78,9 @@ The colour switches as the bottom edge of the navigation crosses each section.
   to 30 fps. It opens with the archer's breath visible and accelerates into
   the release. The door shot begins at 1.43 seconds, with the arrow travelling
   right to left into an iron-bound door above the headline.
-  Solana Diary pulls back at a steady rate from the opening DEX and fee
-  comparisons to the full spread. Four cards turn on their own vertical
-  axes across the spread. The prototype scene pans steadily across the
+  Solana Diary pulls back at a steady rate to an edge-to-edge landscape
+  spread. Marked cards turn on their own vertical axes in each crop.
+  The prototype scene pans steadily across the
   supplied prototype artwork.
   The UNCX film wall travels left as it widens. Its clear phone area leads
   with UNCX product launches and Academy work. The wall uses 30 fps sources.
@@ -92,8 +92,8 @@ The colour switches as the bottom edge of the navigation crosses each section.
   originals and lead back into the archer's exhale. The poster comes from
   the first encoded frame. Playback rests there for eight seconds between loops.
   HTML credits identify the project and Stephen's contribution.
-  The headline and summary sit on a local scrim that stays steady across
-  the reel, with lighter coverage above the type on landscape screens.
+  The landscape hero uses a fixed left-side gradient from top to bottom
+  throughout the reel.
   The headline uses upright Fraunces in sentence case. Brand red
   marks “creative work”, rail icons and playback progress. The
   project credit shares the headline's left edge. Controls stay at the

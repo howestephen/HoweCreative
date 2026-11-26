@@ -249,7 +249,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Choose four project covers specifically for Selected work and give How I work its own dark section of paired working materials.
 - [x] Reproject the masthead pans at 60 fps, start the prototype chapter with the launchpad flow, and refine the Diary turns and UNCX phone composition.
 - [x] Rebuild the masthead film shots at 30 fps using the Tombland and Dancing Robot originals and interpolated Quiver footage. Replace the two 29.97 fps UNCX wall sources.
-- [x] Pan across the supplied prototype artwork, spread the Diary flips and foreground original rotating models.
+- [x] Pan the supplied artwork, fill the frame with Diary and swap models within the earlier 3D layout.
 - [x] Replace Sapien's logo-led Selected work cover with the launch film's animated phone composition.
 - [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
 - [x] Anchor reel credits and controls, restore sentence case and verify prototype pan speed.

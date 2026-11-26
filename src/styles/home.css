@@ -61,12 +61,6 @@
     linear-gradient(90deg, #080a09ef, #080a09e8 30%, #080a09be 47%, #080a092a 63%, transparent 80%),
     linear-gradient(0deg, #080a09f5, #080a0999 27%, transparent 58%, transparent 75%, #080a09b3);
 }
-/* Keep the upper image clear and the scrim steady through reel cuts. */
-@media (orientation: landscape) {
-  .masthead-film::after {
-    mask-image: linear-gradient(rgb(0 0 0 / .49) 31%, black 44%);
-  }
-}
 .masthead-inner {
   position: relative;
   width: 100%;
