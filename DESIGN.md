@@ -80,8 +80,8 @@ The colour switches as the bottom edge of the navigation crosses each section.
   right to left into an iron-bound door above the headline.
   Solana Diary pulls back at a steady rate from the opening DEX and fee
   comparisons to the full spread. Four cards turn on their own vertical
-  axes across the spread. The prototype scene pans steadily across four
-  original exports of minting, admin and launch screens at reduced scale.
+  axes across the spread. The prototype scene pans steadily across the
+  supplied prototype artwork.
   The UNCX film wall travels left as it widens. Its clear phone area leads
   with UNCX product launches and Academy work. The wall uses 30 fps sources.
   Each camera is reprojected on every delivery frame at its established pace
