@@ -89,8 +89,8 @@ The colour switches as the bottom edge of the navigation crosses each section.
   The phone model field continues past the clear area's edges and the models
   retain their original 30 fps animation.
   Two Tombland music videos and Dancing Robot are cut from their 30 fps
-  originals and lead back into the archer's exhale. The poster comes from
-  the first encoded frame. Playback rests there for eight seconds between loops.
+  originals and lead back into the archer's exhale. Archer source frame 49
+  anchors the opening poster and the eight-second hold between loops.
   HTML credits identify the project and Stephen's contribution.
   The landscape hero uses a fixed left-side gradient from top to bottom
   throughout the reel.
