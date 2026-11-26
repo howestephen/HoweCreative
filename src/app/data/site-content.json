@@ -58,11 +58,11 @@
     },
     "capabilities": {
       "heading": "How I work",
-      "introduction": "I test the ideas that shape the work early, then build the tools and workflows that carry them into production.",
+      "introduction": "I explore ideas, build prototypes and make decisions tangible. Design, motion, 3D and code give me different ways to solve the problem.",
       "practices": [
         {
-          "title": "Test the visual direction",
-          "body": "For Quiver, I tested silhouette, lighting and movement in short sequences before cutting the four launch films.",
+          "title": "Explore, then make",
+          "body": "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth taking further. Quiver began as a name, a logo and a rough ident: I tested what a local model could render dependably, then built the look around it.",
           "project": "quiver",
           "samples": [
             { "src": "/case-studies/quiver/bow-detail.webp", "label": "Shot study" },
@@ -70,8 +70,8 @@
           ]
         },
         {
-          "title": "Make the flow testable",
-          "body": "At UNCX, I mapped launchpad decisions and linked the admin screens in Figma so the team could test the flow before development.",
+          "title": "Trade-offs are the design",
+          "body": "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and the compromises define the solution. At UNCX, working Figma prototypes made each launchpad decision tangible for the team before development.",
           "project": "uncx-app-concepts",
           "samples": [
             { "src": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp", "label": "Decision map" },
@@ -79,8 +79,8 @@
           ]
         },
         {
-          "title": "Build for repeat use",
-          "body": "For Solana Diary, I built a publishing workflow that populated my layouts from live data and kept editorial approval in Telegram.",
+          "title": "Tools serve the idea",
+          "body": "I build templates, tools and automation where they make the work easier to produce. Creative direction, judgement and approval stay with me. For Solana Diary, code filled my layouts from live data, and every post waited for my approval in Telegram.",
           "project": "solana-diary",
           "samples": [
             { "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp", "label": "Editor review" },
@@ -1281,7 +1281,7 @@
           {
             "id": "context",
             "title": "Context and role",
-            "body": "Quiver was the client. I developed the concept and script from its existing product, logo and rough ident reference. I handled art direction, the generation workflow, motion design, editing and audio."
+            "body": "Quiver was the client. The whole brief was a name, a logo and a rough generated ident, with a request for something like it. I designed the character, made the website banners and handled the script, art direction, generation workflow, motion design, editing and audio."
           },
           {
             "id": "problem",
@@ -1296,7 +1296,7 @@
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Generate the shots locally with Wan 2.2 in ComfyUI, allowing three to five attempts per scene\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
+            "body": "- Test what character and movement the local model could render dependably, then set the look around it: black and white, simple motion, in place of the ident's colour\n- Generate the shots locally with Wan 2.2 in ComfyUI, allowing three to five attempts per scene\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
           },
           {
             "id": "compromises",
@@ -1863,8 +1863,8 @@
         "title": "UNCX Unified Menu",
         "category": "Interface System",
         "year": "2026",
-        "status": "Implemented",
-        "shortDescription": "One navigation system for an entire product suite - researched, variable-driven, signed off and built.",
+        "status": "Shipped, since replaced",
+        "shortDescription": "One navigation system for an entire product suite - researched, variable-driven, signed off, built and live for about six months.",
         "fullDescription": "I designed a shared Figma navigation component for the UNCX homepage, Academy and product suite. It gave the development team one hierarchy and component structure to implement across the products.",
         "tags": [
           "Figma",
@@ -1972,7 +1972,7 @@
           {
             "id": "outcome",
             "title": "Outcome",
-            "body": "The development team implemented the menu across the product suite using the shared hierarchy and structure."
+            "body": "The development team implemented the menu across the product suite using the shared hierarchy and structure. It was live for about six months, until the team redesigned the navigation themselves."
           },
           {
             "id": "learning",
@@ -1993,7 +1993,7 @@
           "Studio direction",
           "Web design"
         ],
-        "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing colours. I developed the glass and chrome look in-house through 2023 and 2024, then directed an external studio on the later design system. I finished the outstanding website, Academy and brand designs in-house.",
+        "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing colours. I developed the glass and chrome look in-house through 2023 and 2024. For the later rebrand I briefed and directed an external studio, which designed the website and a set of abstract 3D shapes. Everything else, including the outstanding website, Academy and brand designs, I made in-house.",
         "tags": [
           "Figma",
           "Cinema 4D",
@@ -2512,7 +2512,7 @@
           {
             "id": "outcome",
             "title": "Outcome",
-            "body": "Feedback on an earlier version informed the redesign. The current version remains in development, including the work needed before launch."
+            "body": "The idea came from a group leader, and leaders who saw an earlier version said it was what they needed. The current version remains in development: handling children's data properly takes most of the remaining work before launch."
           },
           {
             "id": "learning",
@@ -2525,8 +2525,8 @@
         "slug": "uncx-video-system",
         "title": "UNCX Video & 3D System",
         "category": "Media System",
-        "year": "2023",
-        "status": "Live",
+        "year": "2022-2026",
+        "status": "Complete",
         "shortDescription": "Reusable scenes and materials for 200+ UNCX launch videos, explainers and tutorials.",
         "disciplines": [
           "Cinema 4D",
@@ -3170,7 +3170,7 @@
         "category": "Product Concepting",
         "year": "2021-2026",
         "status": "Prototype work",
-        "shortDescription": "Working prototypes that helped UNCX decide which product ideas to build.",
+        "shortDescription": "Working Figma prototypes that helped UNCX decide which product ideas to build.",
         "disciplines": [
           "User flows",
           "Figma",

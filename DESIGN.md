@@ -93,7 +93,10 @@ The colour switches as the bottom edge of the navigation crosses each section.
   anchors the opening poster and the eight-second hold between loops.
   HTML credits identify the project and Stephen's contribution.
   The landscape hero uses a fixed left-side gradient from top to bottom
-  throughout the reel.
+  throughout the reel, a soft shade behind the headline and a short
+  shade under the rail. The right of the frame stays clear from the header
+  to the rail. Authored scenes place their content in that clear area in
+  landscape and between the header and the headline on a phone.
   The headline uses upright Fraunces in sentence case. Brand red
   marks “creative work”, rail icons and playback progress. The
   project credit shares the headline's left edge. Controls stay at the

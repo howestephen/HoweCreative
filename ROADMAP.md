@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-25
+updated: 2026-11-26
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -245,14 +245,11 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Develop the Quiver breath, release and impact loop, the Diary spread and card turns, and the connected prototype pans. Carry the travelling film wall into 32 full-bleed UNCX models at their authored speed. See the masthead handoff for the successive cuts.
 - [x] Feature the Sapien launch film above its case study and place the promo in Films.
 - [x] Retune the responsive work grid so each project enters as a whole card and the rows settle while reading.
-- [x] Carry the masthead camera tracks at a constant rate through the dissolves and reframe the UNCX models above the phone headline.
 - [x] Choose four project covers specifically for Selected work and give How I work its own dark section of paired working materials.
-- [x] Reproject the masthead pans at 60 fps, start the prototype chapter with the launchpad flow, and refine the Diary turns and UNCX phone composition.
-- [x] Rebuild the masthead film shots at 30 fps using the Tombland and Dancing Robot originals and interpolated Quiver footage. Replace the two 29.97 fps UNCX wall sources.
-- [x] Pan the supplied artwork, fill the frame with Diary and swap models within the earlier 3D layout.
 - [x] Replace Sapien's logo-led Selected work cover with the launch film's animated phone composition.
 - [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
-- [x] Anchor reel credits and controls, restore sentence case and verify prototype pan speed.
+- [x] Masthead film reframed for the page, 26 November 2026 (v23). Diary, prototype and landscape 3D scenes sit in the frame's clear area; the earlier camera, frame-rate and credit refinements are in the masthead handoff. Checked at 1440, 1920, 2560 and 390 px.
+- [x] How I work restores the live site's three principles with project examples. Study copy follows the owner's 26 November facts. Switch Studios and Tombland wait for his own rewording.
 
 ## Stephen
 
