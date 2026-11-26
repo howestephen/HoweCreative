@@ -1394,7 +1394,32 @@
           {
             "type": "image",
             "src": "/case-studies/quiver/banner-hall.webp",
-            "alt": "Quiver film still: hooded archers beneath the emblem banner"
+            "alt": "Quiver website banner: hooded archers beneath the emblem banner"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-palisade-empty.webp",
+            "alt": "Quiver impact plate: the palisade, empty"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-source.webp",
+            "alt": "Quiver source composition for the hooded archer at full draw, prepared before local generation"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/rules-no-phone.webp",
+            "alt": "Quiver film frame: the launch-rules message over the amphora, in the edit without phone imagery"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/end-card.webp",
+            "alt": "Quiver film end card: the archer at full draw beside the Quiver mark"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/introducing.webp",
+            "alt": "Quiver film frame: the introduction over an arrow struck in a timber post"
           },
           {
             "type": "image",
@@ -1457,26 +1482,26 @@
           "accent": "one production workflow.",
           "brief": {
             "images": [
-              "/case-studies/quiver/hood-detail.webp",
-              "/case-studies/quiver/bow-detail.webp",
-              "/case-studies/quiver/archer-portrait.webp"
+              "/case-studies/quiver/banner-hall.webp",
+              "/case-studies/quiver/hood-detail.webp"
             ],
-            "caption": "Film stills: the hidden face under the hood and the bow, the two details the model found hardest."
+            "caption": "The website banner and the hooded character I designed from the client's name and logo. Keeping the face hidden was the detail the model found hardest."
           },
           "approach": {
             "images": [
-              "/case-studies/quiver/plate-iron-door-empty.webp",
-              "/case-studies/quiver/plate-iron-door-arrow.webp"
+              "/case-studies/quiver/plate-palisade-empty.webp",
+              "/case-studies/quiver/plate-palisade-arrow.webp"
             ],
-            "feature": "/case-studies/quiver/archer-full-draw-close.webp",
+            "feature": "/case-studies/quiver/archer-source.webp",
             "caption": "One element at a time in black and white: each arrow impact was generated between a matched empty plate and the same plate with the arrow."
           },
           "result": {
             "images": [
-              "/case-studies/quiver/buy-enforcement.webp",
-              "/case-studies/quiver/launch-control.webp"
+              "/case-studies/quiver/rules-no-phone.webp",
+              "/case-studies/quiver/launch-rules.webp"
             ],
-            "caption": "Product messages set over the footage in the finished films."
+            "feature": "/case-studies/quiver/end-card.webp",
+            "caption": "The same scene in the edits without and with phone imagery."
           }
         }
       },
@@ -1616,25 +1641,74 @@
             "type": "image",
             "src": "/case-studies/sapien/promo-emergence.webp",
             "alt": "Promo frame: a network drawn in black on mint"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/brief-argue.webp",
+            "alt": "Sapien promo frame: a single line of the argument in black type on mint"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/brief-show.webp",
+            "alt": "Sapien launch film frame: the launch settings on a phone beside the bonding-curve headline"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/brief-teach.webp",
+            "alt": "Sapien tutorial frame: launch configuration beside the live preview, with an arrow marking the curve"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/short-bubblemaps.webp",
+            "alt": "Sapien feature short: the Bubblemaps message beside the product on a phone"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/short-raydium.webp",
+            "alt": "Sapien feature short: the Raydium message on the same layout"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/promo-launchpad.webp",
+            "alt": "Sapien promo frame: the product on two phones beside the line A leaderless memecoin launchpad"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/launch-phones.webp",
+            "alt": "Sapien launch film frame: a field of phones showing pools and charts"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/redesign-bots.webp",
+            "alt": "Redesigned short: the question about bots over a group of purple robot icons"
           }
         ],
         "story": {
           "headline": "Lead with the argument, then the product.",
           "accent": "then the product.",
+          "brief": {
+            "images": [
+              "/case-studies/sapien/brief-argue.webp",
+              "/case-studies/sapien/brief-show.webp",
+              "/case-studies/sapien/brief-teach.webp"
+            ],
+            "caption": "Three jobs for one series: argue the idea in the promo, show the product in the launch film, teach it in the tutorials."
+          },
           "approach": {
             "images": [
-              "/case-studies/sapien/redesign-graduation.webp",
-              "/case-studies/sapien/redesign-chart.webp"
+              "/case-studies/sapien/short-bubblemaps.webp",
+              "/case-studies/sapien/short-raydium.webp",
+              "/case-studies/sapien/redesign-graduation.webp"
             ],
-            "caption": "Redesigned shorts built with Claude and Remotion: the question first, then the product chart."
+            "caption": "Two feature shorts on the shared layout, one message each, and a later short rebuilt in code with Claude and Remotion that opens on the question."
           },
           "result": {
             "images": [
-              "/case-studies/sapien/promo-phone-pits.webp",
-              "/case-studies/sapien/promo-phones.webp",
+              "/case-studies/sapien/promo-launchpad.webp",
+              "/case-studies/sapien/launch-phones.webp",
               "/case-studies/sapien/promo-emergence.webp"
             ],
-            "caption": "Frames from the promo film, in the dark and mint visual language."
+            "caption": "Frames from the promo and the launch film, in the dark and mint visual language."
           }
         }
       },
@@ -1669,6 +1743,11 @@
             "type": "image",
             "src": "/case-studies/solana-diary/twitter-header.webp",
             "alt": "Solana Diary brand - logo and banner"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/profile-mark.webp",
+            "alt": "Solana Diary profile mark: the open-book symbol in a gradient ring"
           },
           {
             "type": "image",
@@ -1796,17 +1875,18 @@
           "accent": "daily deadline.",
           "brief": {
             "images": [
+              "/case-studies/solana-diary/SOLANA_DIARY_LOGO.webp",
               "/case-studies/solana-diary/diary weekly schedule.webp"
             ],
-            "caption": "The weekly posting schedule: three slots a day, each filled by a different post family."
+            "caption": "The identity I designed for a fixed name, and the weekly schedule: three posting slots a day, each filled by a different post family."
           },
           "approach": {
             "images": [
               "/case-studies/solana-diary/Figma Project Components.webp",
-              "/case-studies/solana-diary/Figma Project Screenshot.webp"
+              "/case-studies/solana-diary/trending_memecoins_48h__2026-06-12__id6901__POSTED.webp"
             ],
             "feature": "/case-studies/solana-diary/Example Telegram News Approval 01.webp",
-            "caption": "The Figma component library and template system that live data filled."
+            "caption": "A Figma component library, and a posted card that code filled from it with live data."
           },
           "result": {
             "images": [
@@ -1814,6 +1894,7 @@
               "/case-studies/solana-diary/holder_growth_leaders_7d__2026-06-09__id6817__POSTED.webp",
               "/case-studies/solana-diary/news_cards__2026-05-22__id5201__USDF-STABLECOIN-LAUNCHES-ON-SOLANA-WITH-COIN__POSTED.webp"
             ],
+            "feature": "/case-studies/solana-diary/twitter-header.webp",
             "caption": "Three post families: a token spotlight, a posted leaderboard and a posted news card."
           }
         },
@@ -2141,7 +2222,7 @@
           {
             "type": "image",
             "src": "/case-studies/uncx-rebrand/website/homepage.webp",
-            "alt": "Website homepage design"
+            "alt": "UNCX website homepage, designed by the outside studio to my brief"
           },
           {
             "type": "image",
@@ -2157,6 +2238,26 @@
             "type": "image",
             "src": "/case-studies/uncx-rebrand/welcome-banner.webp",
             "alt": "Launch banner: Welcome to the new UNCX Network"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/beta-app-migration.webp",
+            "alt": "Announcement graphic for the beta app migration"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/staking-pools-refilled.webp",
+            "alt": "Announcement graphic for refilled staking pools"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/article-liquidity-locking-solana.webp",
+            "alt": "Article banner for liquidity locking on Solana"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/article-token-minter.webp",
+            "alt": "Article banner listing Token Minter features"
           },
           {
             "type": "image",
@@ -2292,25 +2393,27 @@
           "accent": "a growing ecosystem.",
           "brief": {
             "images": [
-              "/case-studies/uncx-rebrand/rebrand-designs.webp"
+              "/case-studies/uncx-rebrand/uncx-logotype.webp"
             ],
-            "caption": "Rebrand design variations."
+            "caption": "The UNCX logo I designed for the rename from Unicrypt, in the existing colours."
           },
           "approach": {
             "images": [
-              "/case-studies/uncx-rebrand/chain-based-design.webp",
-              "/case-studies/uncx-rebrand/chains.webp"
+              "/case-studies/uncx-rebrand/chains.webp",
+              "/case-studies/uncx-rebrand/locking-solana.webp",
+              "/case-studies/uncx-rebrand/welcome-banner.webp"
             ],
             "feature": "/case-studies/uncx-rebrand/brand-colours.webp",
-            "caption": "Wider, bolder type and a chain-based design system for the multi-chain identity."
+            "caption": "Glass and chrome artwork I designed, and my launch banner for the new site. The abstract 3D shapes behind the banner came from the outside studio."
           },
           "result": {
             "images": [
-              "/case-studies/uncx-rebrand/website/homepage.webp",
-              "/case-studies/uncx-rebrand/marketing/how-deep-is-your-lock.webp"
+              "/case-studies/uncx-rebrand/marketing/how-deep-is-your-lock.webp",
+              "/case-studies/uncx-rebrand/marketing/vest-by-group.webp",
+              "/case-studies/uncx-rebrand/marketing/public-by-default.webp"
             ],
-            "feature": "/case-studies/uncx-rebrand/website/blog-page.webp",
-            "caption": "The system on the website homepage and a marketing post from 2026."
+            "feature": "/case-studies/uncx-rebrand/website/homepage.webp",
+            "caption": "Marketing graphics built from the templates I made for the brand."
           }
         },
         "role": "Creative Director / Brand Lead",
@@ -2615,7 +2718,17 @@
           {
             "type": "image",
             "src": "/case-studies/uncx-video-system/after-effects-pipeline.webp",
-            "alt": "After Effects production pipeline"
+            "alt": "After Effects project with an explainer cut into numbered scenes and a shared template folder"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/lock-alert-frame.webp",
+            "alt": "Square lock alert film frame for WAGMI Games"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/launch-film-frame.webp",
+            "alt": "Frame from the Meteora launch film: locks sitting on the price bins"
           },
           {
             "type": "image",
@@ -2747,12 +2860,20 @@
         "story": {
           "headline": "A visual world. A repeatable workflow.",
           "accent": "A repeatable workflow.",
+          "brief": {
+            "images": [
+              "/case-studies/uncx-video-system/lock-alert-frame.webp",
+              "/case-studies/uncx-video-system/launch-film-frame.webp"
+            ],
+            "caption": "Formats ranged from ten-second square lock alerts to launch films of over forty seconds."
+          },
           "approach": {
             "images": [
+              "/case-studies/uncx-video-system/after-effects-pipeline.webp",
               "/case-studies/uncx-video-system/render-chain-lock-templates.webp"
             ],
             "feature": "/case-studies/uncx-video-system/c4d-ui-takes.webp",
-            "caption": "One lock scene rendered for Arbitrum, Ethereum and Solana from a single chain template."
+            "caption": "Scenes built in order against the script in After Effects, and one lock scene rendered for Arbitrum, Ethereum and Solana from a single chain template."
           },
           "result": {
             "images": [
@@ -2871,7 +2992,62 @@
           {
             "type": "image",
             "src": "/case-studies/uncx-academy/components.webp",
-            "alt": "Component library"
+            "alt": "Component library delivered by the external studio"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/articles-home-hero.webp",
+            "alt": "UNCX Academy articles home page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/videos-home-hero.webp",
+            "alt": "UNCX Academy videos home page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/glossary-home-hero.webp",
+            "alt": "UNCX Academy glossary page with its static hero graphic"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/main-page-figma-vs-live.webp",
+            "alt": "My Figma design for the Academy home page beside the live site"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/article-page-hero.webp",
+            "alt": "A live Academy article with the cover I designed"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/introducing-uncx-academy.webp",
+            "alt": "Launch graphic introducing UNCX Academy"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-why-lock-your-liquidity.webp",
+            "alt": "Article cover: Why lock your liquidity"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-what-lock-data-shows.webp",
+            "alt": "Article cover: What lock data actually shows you"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-oracles-in-defi.webp",
+            "alt": "Article cover: Oracles in DeFi"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-vesting-schedules.webp",
+            "alt": "Article cover: How to design vesting schedules people trust"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-lifecycle-of-a-lock.webp",
+            "alt": "Article cover: The lifecycle of a Robinhood V3 lock"
           },
           {
             "type": "video",
@@ -2981,23 +3157,25 @@
           "accent": "a complex subject.",
           "brief": {
             "images": [
+              "/case-studies/uncx-academy/logotype-black.webp",
               "/case-studies/uncx-academy/components.webp"
             ],
-            "caption": "Component library."
+            "caption": "The logotype and component library the external studio delivered to my brief."
           },
           "approach": {
             "images": [
-              "/case-studies/uncx-academy/main-page-comparison.webp",
-              "/case-studies/uncx-academy/videos-home-comparison.webp"
+              "/case-studies/uncx-academy/articles-home-hero.webp",
+              "/case-studies/uncx-academy/videos-home-hero.webp"
             ],
-            "feature": "/case-studies/uncx-academy/article-page-comparison.webp",
-            "caption": "The Figma design beside the live site: the Academy home page and the videos page."
+            "feature": "/case-studies/uncx-academy/glossary-home-hero.webp",
+            "caption": "Page designs for the articles and videos sections, built on the studio's components."
           },
           "result": {
             "images": [
-              "/case-studies/uncx-academy/articles-overview.webp"
+              "/case-studies/uncx-academy/main-page-figma-vs-live.webp"
             ],
-            "caption": "Articles overview page."
+            "feature": "/case-studies/uncx-academy/article-page-hero.webp",
+            "caption": "My Figma design for the Academy home page beside the live site."
           }
         },
         "role": "Brand & Product Designer",
@@ -3240,6 +3418,31 @@
           },
           {
             "type": "image",
+            "src": "/case-studies/uncx-app-concepts/ilo-v7-spec-crop.webp",
+            "alt": "FigJam notes specifying the ILO V7 create presale flow: routers per chain, contribution tokens, locking and vesting options"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minter-flow-crop.webp",
+            "alt": "Token Minter prototype in Figma: welcome, token details and blueprint picker screens joined by flow wires"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/blueprint-token-basics-card.webp",
+            "alt": "Desktop Token Minter card asking for token name, symbol and supply"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/nft-traits-creator-crop.webp",
+            "alt": "NFT collection creator screens, from collection details through traits to the confirmation"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/live-minter-phone.webp",
+            "alt": "The live UNCX Token Minter on a phone, at the minting options step"
+          },
+          {
+            "type": "image",
             "src": "/case-studies/uncx-app-concepts/vesting-flow-wireframes.webp",
             "alt": "Token vesting flow wireframes"
           },
@@ -3299,27 +3502,24 @@
           "accent": "before the build.",
           "brief": {
             "images": [
-              "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp",
-              "/case-studies/uncx-app-concepts/tg-apebot-flow.webp"
+              "/case-studies/uncx-app-concepts/ilo-v7-spec-crop.webp"
             ],
-            "caption": "Flow diagrams for a launchpad and a Telegram bot."
+            "caption": "My notes for the ILO V7 presale flow: routers per chain, contribution tokens, locking and vesting options."
           },
           "approach": {
             "images": [
-              "/case-studies/uncx-app-concepts/token-minter-prototyping.webp",
-              "/case-studies/uncx-app-concepts/token-minter-slide.webp",
-              "/case-studies/uncx-app-concepts/token-minting-concept-2.webp"
+              "/case-studies/uncx-app-concepts/token-minter-flow-crop.webp"
             ],
-            "feature": "/case-studies/uncx-app-concepts/blueprint-desktop-token-basics.webp",
-            "caption": "Token minter: the prototype's route layout, then concept screens for choosing a token preset."
+            "feature": "/case-studies/uncx-app-concepts/blueprint-token-basics-card.webp",
+            "caption": "The Token Minter prototyped in Figma, with each step wired to the next so the flow could be clicked through."
           },
           "result": {
             "images": [
-              "/case-studies/uncx-app-concepts/nft-minting-designs.webp",
+              "/case-studies/uncx-app-concepts/nft-traits-creator-crop.webp",
               "/case-studies/uncx-app-concepts/stealth-launch-admin.webp"
             ],
-            "feature": "/case-studies/uncx-app-concepts/nft-minter-trait-preview.webp",
-            "caption": "NFT minting app designs and the stealth launch admin prototype."
+            "feature": "/case-studies/uncx-app-concepts/live-minter-phone.webp",
+            "caption": "Two of the concepts: an NFT collection creator and the admin area for stealth launches."
           }
         },
         "role": "Systems Designer / Product Prototyper",
