@@ -317,8 +317,8 @@
   object-fit: cover;
 }
 .practice[data-practice="quiver"] figure:first-child img { object-position: 70% center; }
-.practice[data-practice="quiver"] figure:last-child img { object-position: right center; }
-.practice[data-practice="uncx-app-concepts"] figure:last-child img { object-position: left center; }
+.practice[data-practice="quiver"] figure:last-child img { object-position: center; }
+.practice[data-practice="uncx-app-concepts"] figure:last-child img { object-position: center bottom; }
 .practice[data-practice="solana-diary"] img { object-position: center top; }
 .practice-zoom {
   position: absolute;

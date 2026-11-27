@@ -65,8 +65,8 @@
           "body": "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth taking further. Quiver began as a name, a logo and a rough ident: I tested what a local model could render dependably, then built the look around it.",
           "project": "quiver",
           "samples": [
-            { "src": "/case-studies/quiver/bow-detail.webp", "label": "Shot study" },
-            { "src": "/case-studies/quiver/launch-control.webp", "label": "Film frame" }
+            { "src": "/case-studies/quiver/end-shot-plate.webp", "label": "Source still" },
+            { "src": "/case-studies/quiver/end-card.webp", "label": "Film end frame" }
           ]
         },
         {
@@ -74,8 +74,8 @@
           "body": "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and the compromises define the solution. At UNCX, working Figma prototypes made each launchpad decision tangible for the team before development.",
           "project": "uncx-app-concepts",
           "samples": [
-            { "src": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp", "label": "Decision map" },
-            { "src": "/case-studies/uncx-app-concepts/stealth-launch-admin.webp", "label": "Linked prototype" }
+            { "src": "/case-studies/uncx-app-concepts/tg-presale-flow-2.webp", "label": "Flow map" },
+            { "src": "/case-studies/uncx-app-concepts/telegram-chatbot-flows.webp", "label": "Chat screens" }
           ]
         },
         {
@@ -84,7 +84,7 @@
           "project": "solana-diary",
           "samples": [
             { "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp", "label": "Editor review" },
-            { "src": "/case-studies/solana-diary/news_cards__2026-05-22__id5201__USDF-STABLECOIN-LAUNCHES-ON-SOLANA-WITH-COIN__POSTED.webp", "label": "Published edition" }
+            { "src": "/case-studies/solana-diary/news-card-zec-mythos-audit.webp", "label": "Published edition" }
           ]
         }
       ]
@@ -1418,6 +1418,11 @@
           },
           {
             "type": "image",
+            "src": "/case-studies/quiver/end-shot-plate.webp",
+            "alt": "Source still for the Quiver end shot: the archer under a shaft of light, before titles"
+          },
+          {
+            "type": "image",
             "src": "/case-studies/quiver/introducing.webp",
             "alt": "Quiver film frame: the introduction over an arrow struck in a timber post"
           },
@@ -1856,6 +1861,11 @@
           },
           {
             "type": "image",
+            "src": "/case-studies/solana-diary/news-card-zec-mythos-audit.webp",
+            "alt": "News card - ZEC jumps 20% after an AI audit finds no new bugs"
+          },
+          {
+            "type": "image",
             "src": "/case-studies/solana-diary/Example Telegram News Approval 02.webp",
             "alt": "Telegram approval - second example of the review flow"
           }
@@ -2076,8 +2086,7 @@
           "Web Design",
           "Art Direction"
         ],
-        "image": "/case-studies/uncx-rebrand/marketing/design-the-drop.webp?v=53dc54c1",
-        "cardImage": "/case-studies/uncx-rebrand/youtube-cover.webp?v=fda2376f",
+        "image": "/case-studies/uncx-rebrand/youtube-cover.webp?v=fda2376f",
         "media": [
           {
             "type": "image",
@@ -2399,7 +2408,7 @@
           "result": {
             "images": [
               "/case-studies/uncx-rebrand/marketing/how-deep-is-your-lock.webp",
-              "/case-studies/uncx-rebrand/marketing/vest-by-group.webp",
+              "/case-studies/uncx-rebrand/marketing/rules-at-deploy.webp",
               "/case-studies/uncx-rebrand/marketing/public-by-default.webp"
             ],
             "feature": "/case-studies/uncx-rebrand/website/homepage.webp",
@@ -2636,10 +2645,13 @@
           "Motion System",
           "Brand Design"
         ],
-        "image": "/case-studies/uncx-video-system/lock-announcements-all-67.webp?v=005cfb3c",
-        "cardImage": "/case-studies/uncx-video-system/video-covers.webp?v=59f861e2",
-        "coverDetail": "/case-studies/uncx-video-system/artwork-lock-solana-2026.webp",
+        "image": "/case-studies/uncx-video-system/film-wall.webp?v=c1a56944",
         "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/film-wall.webp",
+            "alt": "A wall of frames from UNCX launch films, explainers, updates and Academy videos"
+          },
           {
             "type": "image",
             "src": "/case-studies/uncx-video-system/render-chain-lock-templates.webp",
