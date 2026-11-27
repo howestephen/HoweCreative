@@ -249,7 +249,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Replace Sapien's logo-led Selected work cover with the launch film's animated phone composition.
 - [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
 - [x] Masthead film reframed for the page, 26 November 2026 (v23). Diary, prototype and landscape 3D scenes sit in the frame's clear area; the earlier camera, frame-rate and credit refinements are in the masthead handoff. Checked at 1440, 1920, 2560 and 390 px.
-- [x] Seven studies gain chapter images matched to their text, 26 November 2026. No gallery image was removed.
+- [x] Seven studies gain chapter images matched to their text, 26 November 2026. Two Quiver stills with faulty bow lines are archived.
+- [x] Masthead film: the Diary sheet assembles outward from its lead card, and the prototype notes hand over to the wired Token Minter prototype.
 - [x] How I work restores the live site's three principles with project examples. Study copy follows the owner's 26 November facts. Switch Studios and Tombland wait for his own rewording.
 
 ## Stephen
