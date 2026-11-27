@@ -295,5 +295,21 @@
     "trl-training": "name-only",
     "supabase": "on",
     "supabase-postgres-best-practices": "on"
+  },
+  "enabledPlugins": {
+    "agent-expert@inline": false,
+    "cloud-architect@inline": false,
+    "context-manager@inline": false,
+    "crypto-analyst@inline": false,
+    "crypto-risk-manager@inline": false,
+    "crypto-trader@inline": false,
+    "data-analyst@inline": false,
+    "data-engineer@inline": false,
+    "data-scientist@inline": false,
+    "database-admin@inline": false,
+    "database-optimization@inline": false,
+    "defi-strategist@inline": false,
+    "game-developer@inline": false,
+    "threejs-textures@inline": false
   }
 }
