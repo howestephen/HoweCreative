@@ -250,7 +250,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
 - [x] Masthead film reframed for the page, 26 November 2026 (v23). Diary, prototype and landscape 3D scenes sit in the frame's clear area. Checked at 1440, 1920, 2560 and 390 px.
 - [x] Seven studies gain chapter images matched to their text, 26 November 2026. Two Quiver stills with faulty bow lines are archived.
-- [x] Masthead film, 27 November: opens on the held breath, the Diary sheet assembles outward and runs past every edge, the prototype notes hand over to whole wired boards, and lock announcements take one wall cell in nine.
+- [x] Masthead film, 27 November: opens on the held breath, the Diary sheet assembles outward and runs past every edge, the prototype notes continue onto the whole wired launchpad prototype, and lock announcements take one wall cell in nine.
 - [x] How I work restores the live site's three principles with project examples. Study copy follows the owner's 26 November facts. Switch Studios and Tombland wait for his own rewording.
 
 ## Stephen

@@ -138,7 +138,7 @@ describe("tablet layout", () => {
     for (const [time, credit] of [
       [3.84, "Art direction and AI filmmaking"],
       [5.48, "Editorial design for market reports and news"],
-      [13.12, "Minting, launchpad and admin prototypes"],
+      [13.12, "App flows and wired launchpad prototypes"],
       [22.84, "Launch films, lock announcements and Academy"],
       [29.88, "Modelling and animating the 3D library"],
       [36.80, "Art direction and editing for two music videos"],

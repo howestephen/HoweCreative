@@ -81,8 +81,10 @@ The colour switches as the bottom edge of the navigation crosses each section.
   Solana Diary pulls back at a steady rate across a sheet that runs past
   every edge of the picture in both editions. Marked cards turn on their own vertical axes in each crop.
   The prototype scene pans steadily across the
-  supplied prototype artwork, then shows two whole wired boards (Token
-  Minter, Stealth Launch admin) fitted to the clear area.
+  supplied prototype artwork, then continues across the wired launchpad
+  prototype and its component sheet on the same light canvas. The whole
+  board is shown zoomed out and spans the part of the picture the page
+  leaves clear.
   The UNCX film wall travels left as it widens. Its clear phone area leads
   with UNCX product launches and Academy work. Lock announcements take one
   cell in nine. The wall uses 30 fps sources.
@@ -91,14 +93,15 @@ The colour switches as the bottom edge of the navigation crosses each section.
   The phone model field continues past the clear area's edges and the models
   retain their original 30 fps animation.
   Two Tombland music videos and Dancing Robot are cut from their 30 fps
-  originals and lead back into the archer's exhale. Archer source frame 49
+  originals and lead back into the archer's exhale. Archer source frame 30
   anchors the opening poster and the eight-second hold between loops.
   HTML credits identify the project and Stephen's contribution.
   The landscape hero uses a fixed left-side gradient from top to bottom
   throughout the reel, a soft shade behind the headline and a short
   shade under the rail. The right of the frame stays clear from the header
-  to the rail. Authored scenes place their content in that clear area in
-  landscape and between the header and the headline on a phone.
+  to the rail. Every scene spans the part of the picture the page leaves
+  clear, edge to edge, and continues under the shade; nothing is boxed
+  inside it with empty ground around it.
   The headline uses upright Fraunces in sentence case. Brand red
   marks “creative work”, rail icons and playback progress. The
   project credit shares the headline's left edge. Controls stay at the
