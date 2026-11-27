@@ -79,7 +79,7 @@ The colour switches as the bottom edge of the navigation crosses each section.
   before the release. The door shot begins at 3.04 seconds, with the arrow travelling
   right to left into an iron-bound door above the headline.
   Solana Diary pulls back at a steady rate across a sheet that runs past
-  every edge of the picture in both editions. Marked cards turn on their own vertical axes in each crop.
+  every edge of the picture in both editions. Cards turn on their own vertical axes at an even interval (six in landscape, four on a phone), all in the part of the picture the page leaves clear.
   The prototype scene pans steadily across the
   supplied prototype artwork, then continues across the wired launchpad
   prototype and its component sheet on the same light canvas. The whole
