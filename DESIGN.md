@@ -82,9 +82,11 @@ The colour switches as the bottom edge of the navigation crosses each section.
   every edge of the picture in both editions. Cards turn on their own vertical axes at an even interval (six in landscape, four on a phone), all in the part of the picture the page leaves clear.
   The prototype scene pans steadily across the
   supplied prototype artwork, then continues across the wired launchpad
-  prototype and its component sheet on the same light canvas. The whole
-  board is shown zoomed out and spans the part of the picture the page
-  leaves clear.
+  prototype and its component sheet, side by side on one light canvas with
+  no gutter, at one constant speed and with no dissolve. The whole board
+  is shown zoomed out and crosses the part of the picture the page leaves
+  clear. The 3D library holds 28 freestanding models; the out-list is
+  recorded above `MODELS` in the render project.
   The UNCX film wall travels left as it widens. Its clear phone area leads
   with UNCX product launches and Academy work. Lock announcements take one
   cell in nine. The wall uses 30 fps sources.
