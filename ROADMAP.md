@@ -242,15 +242,15 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [x] Stagger all nine Selected work cards within their responsive rows. The entrance completes when scrolling stops, and keyboard focus settles each card immediately.
 
-- [x] Develop the Quiver breath, release and impact loop, the Diary spread and card turns, and the connected prototype pans. Carry the travelling film wall into 32 full-bleed UNCX models at their authored speed. See the masthead handoff for the successive cuts.
+- [x] Develop the masthead film's Quiver loop, Diary sheet, prototype pans, film wall and 32 UNCX models. The masthead handoff lists the cuts.
 - [x] Feature the Sapien launch film above its case study and place the promo in Films.
 - [x] Retune the responsive work grid so each project enters as a whole card and the rows settle while reading.
 - [x] Choose four project covers specifically for Selected work and give How I work its own dark section of paired working materials.
 - [x] Replace Sapien's logo-led Selected work cover with the launch film's animated phone composition.
 - [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
-- [x] Masthead film reframed for the page, 26 November 2026 (v23). Diary, prototype and landscape 3D scenes sit in the frame's clear area; the earlier camera, frame-rate and credit refinements are in the masthead handoff. Checked at 1440, 1920, 2560 and 390 px.
+- [x] Masthead film reframed for the page, 26 November 2026 (v23). Diary, prototype and landscape 3D scenes sit in the frame's clear area. Checked at 1440, 1920, 2560 and 390 px.
 - [x] Seven studies gain chapter images matched to their text, 26 November 2026. Two Quiver stills with faulty bow lines are archived.
-- [x] Masthead film: the Diary sheet assembles outward from its lead card, and the prototype notes hand over to the wired Token Minter prototype.
+- [x] Masthead film, 27 November: opens on the held breath, the Diary sheet assembles outward and runs past every edge, the prototype notes hand over to whole wired boards, and lock announcements take one wall cell in nine.
 - [x] How I work restores the live site's three principles with project examples. Study copy follows the owner's 26 November facts. Switch Studios and Tombland wait for his own rewording.
 
 ## Stephen

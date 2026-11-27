@@ -73,17 +73,19 @@ grid or one ruled list. Lists of disciplines, tools and study tags share the
 The fixed navigation uses light text over the masthead and How I work.
 The colour switches as the bottom edge of the navigation crosses each section.
 
-- The masthead film runs for 47 seconds in separately framed landscape
+- The masthead film runs for 48.6 seconds in separately framed landscape
   and portrait editions, delivered at 60 fps. Quiver's footage is interpolated
-  to 30 fps. It opens with the archer's breath visible and accelerates into
-  the release. The door shot begins at 1.43 seconds, with the arrow travelling
+  to 30 fps. It opens on the archer holding the breath; the whole breath leaves
+  before the release. The door shot begins at 3.04 seconds, with the arrow travelling
   right to left into an iron-bound door above the headline.
-  Solana Diary pulls back at a steady rate to an edge-to-edge landscape
-  spread. Marked cards turn on their own vertical axes in each crop.
+  Solana Diary pulls back at a steady rate across a sheet that runs past
+  every edge of the picture in both editions. Marked cards turn on their own vertical axes in each crop.
   The prototype scene pans steadily across the
-  supplied prototype artwork.
+  supplied prototype artwork, then shows two whole wired boards (Token
+  Minter, Stealth Launch admin) fitted to the clear area.
   The UNCX film wall travels left as it widens. Its clear phone area leads
-  with UNCX product launches and Academy work. The wall uses 30 fps sources.
+  with UNCX product launches and Academy work. Lock announcements take one
+  cell in nine. The wall uses 30 fps sources.
   Each camera is reprojected on every delivery frame at its established pace
   through the dissolves.
   The phone model field continues past the clear area's edges and the models

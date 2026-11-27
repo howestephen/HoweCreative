@@ -137,13 +137,13 @@ describe("tablet layout", () => {
     fireEvent.playing(reel);
     for (const [time, credit] of [
       [3.84, "Art direction and AI filmmaking"],
-      [3.88, "Editorial design for market reports and news"],
-      [11.52, "Minting, launchpad and admin prototypes"],
-      [21.24, "Launch films, lock announcements and Academy"],
-      [28.28, "Modelling and animating the 3D library"],
-      [35.20, "Art direction and editing for two music videos"],
-      [41.76, "3D character animation"],
-      [45.16, "Art direction and AI filmmaking"],
+      [5.48, "Editorial design for market reports and news"],
+      [13.12, "Minting, launchpad and admin prototypes"],
+      [22.84, "Launch films, lock announcements and Academy"],
+      [29.88, "Modelling and animating the 3D library"],
+      [36.80, "Art direction and editing for two music videos"],
+      [43.36, "3D character animation"],
+      [46.76, "Art direction and AI filmmaking"],
     ] as const) {
       reel.currentTime = time;
       fireEvent.timeUpdate(reel);
