@@ -114,17 +114,17 @@
         {
           "years": "2014-16",
           "role": "2nd Line Support Technician, Qtac Solutions",
-          "note": "Senior support for HMRC payroll software; trained apprentices, rebuilt the company website."
+          "note": "Senior support for payroll software that filed to HMRC; trained apprentices, rebuilt the company website."
         },
         {
           "years": "2012-16",
           "role": "Web & Social Media Manager, Burger Theory",
-          "note": "Website, social media, and event staffing for a street-food startup, from day one."
+          "note": "Website, social media and marketing for a street-food startup from day one, working its pop-ups at festivals, events and pubs."
         },
         {
           "years": "2011-12",
           "role": "Venue & Promotions Manager, Hot Biscuit",
-          "note": "Events, marketing, design and venue management for three popular Brighton music venues."
+          "note": "Assistant manager of two of the company's three Brighton music venues: staff, listings, artist liaison, posters and promotion."
         },
         {
           "years": "2009-11",
@@ -158,7 +158,7 @@
           "title": "Full Stack Coding Bootcamp",
           "institution": "Tech Educators, 12 weeks intensive",
           "year": "2024",
-          "detail": "A twelve-week intensive covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills daily to ship production software alongside my design work."
+          "detail": "A twelve-week intensive covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills every day to build my own apps alongside my design work."
         }
       ]
     }
@@ -234,7 +234,7 @@
         "bullets": [
           "Led the 2022 rebrand from Unicrypt to UNCX Network, directed an outside studio on the 2024 rebrand and completed the website, Academy and 10+ pages in-house; designed 5+ sub-brands",
           "Designed wireframes and UI concepts for 10+ applications, with 3-4 shipped to production; mapped token-tool and Telegram workflows in FigJam and Figma",
-          "Designed a variable-driven Figma design system for cross-product navigation, now live across the product suite",
+          "Designed a variable-driven Figma design system for cross-product navigation, used across the product suite for about six months",
           "Produced 200+ tutorials, explainers and launch videos, including 30+ for UNCX Academy, and built the 3D and motion template system behind them"
         ]
       },
@@ -245,7 +245,7 @@
         "dates": "July 2018 - June 2021 | Ipswich",
         "context": "Embedded designer in a development team shipping HTML5 casino games to market.",
         "bullets": [
-          "Delivered design and production assets for 30 shipped games, 20+ still live in market, as an embedded member of the development team",
+          "Delivered design and production assets for 30 games, 20+ of which went live, as an embedded member of the development team",
           "Created graphics, animation, 3D and launch marketing packs (50+ videos); built sprite sheets and committed work directly through Git and SVN",
           "Supported localisation into multiple languages, accessibility adaptations and asset QA across concurrent releases"
         ]
@@ -267,7 +267,7 @@
       {
         "title": "Quiver launch films",
         "dates": "2026 | Client work for a UNCX partner",
-        "body": "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude controlling ComfyUI to queue scenes while Codex produced the source images; composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable system."
+        "body": "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude or Codex queuing scenes in ComfyUI while Codex produced the source images; composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable system."
       },
       {
         "title": "Solana Diary",
@@ -277,7 +277,7 @@
       {
         "title": "AI development framework",
         "dates": "2026 | Own tooling",
-        "body": "The system I build with on Mac and Windows: Claude Code, Codex, Cursor and OpenCode working to one shared rule set. Two project templates (product and creative) with lifecycle levels and retrofit procedures. A suite of 48 hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards and roadmap and mutation-test checks; each is pinned and self-tested on install and switchable per rule from a dashboard. Independent audit agents review every change, with CI on GitHub Actions and CircleCI."
+        "body": "The system I build with on Mac and Windows: Claude Code, Codex, Cursor and OpenCode working to one shared rule set. Two project templates (product and creative) with lifecycle levels and retrofit procedures. A suite of hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards and roadmap and mutation-test checks; each is pinned and self-tested on install and switchable per rule from a dashboard. Independent audit agents review every change, with CI on GitHub Actions and CircleCI."
       }
     ],
     "earlierExperience": [
@@ -556,7 +556,7 @@
         "title": "Early Unicrypt / UNCX Network",
         "era": "2021 - 2023",
         "disciplines": "Brand / 3D / Motion",
-        "summary": "I made launch films, announcements and a staking and farming promo for Unicrypt Network. For the late-2022 rename, I designed the UNCX logo and kept the existing green, purple and blue palette.",
+        "summary": "I made launch films, announcements and a staking and farming promo for Unicrypt Network. For the late-2022 rename, I designed the UNCX logo and kept the existing green and purple palette, lightly retuned.",
         "credit": "I handled the brand design, 3D, motion and editing as sole designer.",
         "media": [
           {
@@ -658,7 +658,7 @@
         "title": "StreAMM",
         "era": "2022",
         "disciplines": "Logo design / 3D",
-        "summary": "Logo design and 3D logo renders for StreAMM, a brand UNCX worked with.",
+        "summary": "Logo design and 3D logo renders for StreAMM, an external team UNCX worked with.",
         "credit": "Logo and 3D renders by Stephen Howe. Final marks only.",
         "media": [
           {
@@ -806,7 +806,7 @@
         "title": "Chalet Chardons chef training",
         "era": "2017",
         "disciplines": "Video production / Digital training",
-        "summary": "I turned a week of kitchen operations into a digital training course for chalet chefs. This selection includes course excerpts and a retrospective.",
+        "summary": "I made a digital training course for chalet chefs covering a week of kitchen operations, filmed in a chalet over several weeks. This selection includes course excerpts and a retrospective.",
         "credit": "Head chef Maciek 'Magic' Dolasinski provided the recipes and training content. I handled filming, editing, motion graphics and the website.",
         "media": [
           {
@@ -946,7 +946,7 @@
         "title": "Hot Biscuit",
         "era": "2011 - 2012",
         "disciplines": "Graphic design / Music / Events",
-        "summary": "Programming, promotion and design across three Brighton music venues. The work connected posters and event listings with artist liaison and live-event delivery.",
+        "summary": "Listings, artist liaison, posters and promotion across three Brighton music venues, while managing two of them and their staff.",
         "credit": "Promotional design by Stephen Howe as Venue & Promotions Manager. Historical print work, shown as originally made.",
         "media": [
           {
@@ -1296,7 +1296,7 @@
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Test what character and movement the local model could render dependably, then set the look around it: black and white, simple motion, in place of the ident's colour\n- Generate the shots locally with Wan 2.2 in ComfyUI, allowing three to five attempts per scene\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
+            "body": "- Test what character and movement the local model could render dependably, then set the look around it: black and white, simple motion, in place of the ident's colour\n- Generate the shots locally with Wan 2.2 in ComfyUI, allowing at least three attempts per scene and sometimes ten\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude or Codex and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
           },
           {
             "id": "compromises",
@@ -1535,7 +1535,7 @@
           {
             "id": "problem",
             "title": "Problem",
-            "body": "The launchpad had no social media presence. It needed video to argue the idea, show the product and teach people to use it."
+            "body": "Sapien ran its own social media. It needed video to argue the idea, show the product and teach people to use it."
           },
           {
             "id": "constraints",
@@ -2074,7 +2074,7 @@
           "Studio direction",
           "Web design"
         ],
-        "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing colours. I developed the glass and chrome look in-house through 2023 and 2024. For the later rebrand I briefed and directed an external studio, which designed the website and a set of abstract 3D shapes. Everything else, including the outstanding website, Academy and brand designs, I made in-house.",
+        "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing green and purple, lightly retuned. I developed the glass and chrome look in-house through 2023 and 2024. For the later rebrand I briefed and directed an external studio, which designed the website and a set of abstract 3D shapes. Everything else, including the outstanding website, Academy and brand designs, I made in-house.",
         "tags": [
           "Figma",
           "Cinema 4D",
@@ -2436,7 +2436,7 @@
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Design the 2022 logo around the existing palette and work with a developer on the website\n- Introduce glass and chrome 3D and heavier type in the in-house refresh\n- Brief and direct the external studio on the later system, then finish the remaining brand, website and Academy designs in-house"
+            "body": "- Design the 2022 logo around the existing palette and work with an outside developer on the website\n- Introduce glass and chrome 3D and heavier type in the in-house refresh\n- Brief and direct the external studio on the later system, then finish the remaining brand, website and Academy designs in-house"
           },
           {
             "id": "compromises",
@@ -2635,7 +2635,7 @@
           "Redshift",
           "After Effects"
         ],
-        "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates and a Redshift material library. I used it on launches, explainers, tutorials and partner work. A separate code-based version is in development.",
+        "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates and a Redshift material library. I used it on launches, explainers, tutorials and partner work.",
         "tags": [
           "Cinema 4D",
           "Redshift",
@@ -2902,17 +2902,17 @@
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- Long scripts from the marketing team and tight delivery timelines\n- Many formats, from short launch trailers to long-form Academy content"
+            "body": "- Long scripts from the marketing lead and tight delivery timelines\n- Many formats, from short launch trailers to long-form Academy content"
           },
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Agree script lengths early so each film fits the available production time\n- Reuse Cinema 4D scenes, camera rigs and Redshift materials for recurring visuals\n- Develop a separate code-based version with ElevenLabs, Remotion and Blender"
+            "body": "- Agree script lengths early so each film fits the available production time\n- Reuse Cinema 4D scenes, camera rigs and Redshift materials for recurring visuals\n- Start a code-based version with ElevenLabs, Remotion and Blender, which ended with the role"
           },
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "I reused recurring shots to limit production time. For the code-based version, I plan to make the 3D shots in Blender."
+            "body": "I reused recurring shots to limit production time."
           },
           {
             "id": "outcome",
@@ -2922,7 +2922,7 @@
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "Manual 3D, finding a visual analogy for every line of script, led to creative burnout. Automating everything around it taught me to spend creative energy only where it is needed."
+            "body": "Manual 3D, finding a visual analogy for every line of script, put a hard limit on how many videos could be in progress at once. Automating everything around it taught me to spend creative energy only where it is needed."
           }
         ]
       },
