@@ -217,9 +217,6 @@
 .study-cover[data-cover="uncx-academy"] .cover-image {
   position: absolute; width: 210%; max-width: none; height: auto; left: -3%; top: -15%;
 }
-.study-cover[data-cover="uncx-app-concepts"]:not([data-card-cover]) .cover-image {
-  position: absolute; width: 135%; max-width: none; height: auto; left: 0; top: 0;
-}
 /* One render at detail scale alongside all 67 frames from the lock films. */
 .study-cover:has(.cover-detail) .study-card-art {
   display: grid;

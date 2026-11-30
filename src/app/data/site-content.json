@@ -3365,9 +3365,13 @@
           "Wireframing",
           "Product"
         ],
-        "image": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp?v=761f3b2a",
-        "cardImage": "/case-studies/uncx-app-concepts/stealth-launch-flow-cover.webp?v=4daff3ad",
+        "image": "/case-studies/uncx-app-concepts/stealth-launch-flow-cover.webp?v=4daff3ad",
         "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/launchpad-prototypes.webp",
+            "alt": "Launchpad concept prototypes"
+          },
           {
             "type": "image",
             "src": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp",
@@ -3375,33 +3379,8 @@
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/token-minter-slide.webp",
-            "alt": "Token minter concept slide"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/token-minting-concept-2.webp",
-            "alt": "Token minting concept iteration"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/blueprint-desktop-token-basics.webp",
-            "alt": "Blueprint minter desktop concept - token basics step"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/nft-minter-trait-preview.webp",
-            "alt": "NFT minter trait preview step"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/blueprint-minter.webp",
-            "alt": "Blueprint minter design"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/blueprint-minter-2.webp",
-            "alt": "Blueprint minter iteration"
+            "src": "/case-studies/uncx-app-concepts/tg-bot-flow-2.webp",
+            "alt": "Telegram bot flow 2"
           },
           {
             "type": "image",
@@ -3410,38 +3389,33 @@
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/stealth-launch-concepts.webp",
-            "alt": "Stealth launch concepts"
+            "src": "/case-studies/uncx-app-concepts/launchpad-components.webp",
+            "alt": "Launchpad component designs"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/stealth-launch-admin.webp",
-            "alt": "Stealth launch admin prototype"
+            "src": "/case-studies/uncx-app-concepts/tg-presale-flow-2.webp",
+            "alt": "Telegram presale flow 2"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/ilo-v7-spec-crop.webp",
-            "alt": "FigJam notes specifying the ILO V7 create presale flow: routers per chain, contribution tokens, locking and vesting options"
+            "src": "/case-studies/uncx-app-concepts/telegram-chatbot-flows.webp",
+            "alt": "Telegram chatbot flow designs"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/token-minter-flow-crop.webp",
-            "alt": "Token Minter prototype in Figma: welcome, token details and blueprint picker screens joined by flow wires"
+            "src": "/case-studies/uncx-app-concepts/tg-apebot-flow.webp",
+            "alt": "Telegram apebot flow"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/blueprint-token-basics-card.webp",
-            "alt": "Desktop Token Minter card asking for token name, symbol and supply"
+            "src": "/case-studies/uncx-app-concepts/tg-presale-flow-1.webp",
+            "alt": "Telegram presale flow 1"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/nft-traits-creator-crop.webp",
-            "alt": "NFT collection creator screens, from collection details through traits to the confirmation"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/live-minter-phone.webp",
-            "alt": "The live UNCX Token Minter on a phone, at the minting options step"
+            "src": "/case-studies/uncx-app-concepts/tg-bot-flow.webp",
+            "alt": "Telegram bot flow"
           },
           {
             "type": "image",
@@ -3455,18 +3429,63 @@
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/launchpad-components.webp",
-            "alt": "Launchpad component designs"
+            "src": "/case-studies/uncx-app-concepts/stealth-launch-concepts.webp",
+            "alt": "Stealth launch concepts"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/launchpad-prototypes.webp",
-            "alt": "Launchpad concept prototypes"
+            "src": "/case-studies/uncx-app-concepts/blueprint-minter.webp",
+            "alt": "Blueprint minter design"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/telegram-chatbot-flows.webp",
-            "alt": "Telegram chatbot flow designs"
+            "src": "/case-studies/uncx-app-concepts/blueprint-minter-2.webp",
+            "alt": "Blueprint minter iteration"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/blueprint-desktop-token-basics.webp",
+            "alt": "Blueprint minter desktop concept - token basics step"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/nft-minter-trait-preview.webp",
+            "alt": "NFT minter trait preview step"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minter-slide.webp",
+            "alt": "Token minter concept slide"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minting-concept-2.webp",
+            "alt": "Token minting concept iteration"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/live-minter-phone.webp",
+            "alt": "The live UNCX Token Minter on a phone, at the minting options step"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/stealth-launch-admin.webp",
+            "alt": "Stealth launch admin prototype"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minter-flow-crop.webp",
+            "alt": "Token Minter prototype in Figma: welcome, token details and blueprint picker screens joined by flow wires"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/nft-traits-creator-crop.webp",
+            "alt": "NFT collection creator screens, from collection details through traits to the confirmation"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/blueprint-token-basics-card.webp",
+            "alt": "Desktop Token Minter card asking for token name, symbol and supply"
           },
           {
             "type": "image",
@@ -3475,28 +3494,13 @@
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/tg-presale-flow-1.webp",
-            "alt": "Telegram presale flow 1"
+            "src": "/case-studies/uncx-app-concepts/ilo-v7-spec-crop.webp",
+            "alt": "FigJam notes specifying the ILO V7 create presale flow: routers per chain, contribution tokens, locking and vesting options"
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-app-concepts/tg-presale-flow-2.webp",
-            "alt": "Telegram presale flow 2"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/tg-apebot-flow.webp",
-            "alt": "Telegram apebot flow"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/tg-bot-flow.webp",
-            "alt": "Telegram bot flow"
-          },
-          {
-            "type": "image",
-            "src": "/case-studies/uncx-app-concepts/tg-bot-flow-2.webp",
-            "alt": "Telegram bot flow 2"
+            "src": "/case-studies/uncx-app-concepts/stealth-launch-flow-cover.webp",
+            "alt": "Stealth launch admin pages prototyped in Figma, every screen wired to the next"
           }
         ],
         "story": {
@@ -3504,24 +3508,24 @@
           "accent": "before the build.",
           "brief": {
             "images": [
-              "/case-studies/uncx-app-concepts/ilo-v7-spec-crop.webp"
+              "/case-studies/uncx-app-concepts/tg-bot-flow-2.webp"
             ],
-            "caption": "My notes for the ILO V7 presale flow: routers per chain, contribution tokens, locking and vesting options."
+            "caption": "The UNCX Telegram app mapped command by command, with every message, button and web view, before any screens were designed."
           },
           "approach": {
             "images": [
-              "/case-studies/uncx-app-concepts/token-minter-flow-crop.webp"
+              "/case-studies/uncx-app-concepts/launchpad-prototypes.webp"
             ],
-            "feature": "/case-studies/uncx-app-concepts/blueprint-token-basics-card.webp",
-            "caption": "The Token Minter prototyped in Figma, with each step wired to the next so the flow could be clicked through."
+            "feature": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp",
+            "caption": "The launchpad prototyped in Figma: presale creation, listings, user admin and super-user screens wired together so the whole flow could be clicked through."
           },
           "result": {
             "images": [
-              "/case-studies/uncx-app-concepts/nft-traits-creator-crop.webp",
-              "/case-studies/uncx-app-concepts/stealth-launch-admin.webp"
+              "/case-studies/uncx-app-concepts/nft-minting-designs.webp",
+              "/case-studies/uncx-app-concepts/launchpad-components.webp"
             ],
             "feature": "/case-studies/uncx-app-concepts/live-minter-phone.webp",
-            "caption": "Two of the concepts: an NFT collection creator and the admin area for stealth launches."
+            "caption": "The NFT collection creator and the launchpad component library."
           }
         },
         "role": "Systems Designer / Product Prototyper",
