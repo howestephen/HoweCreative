@@ -64,12 +64,15 @@ function ImageRow({
   onOpen,
   caption,
   dark,
+  capHeight = false,
 }: {
   srcs: string[];
   media: ProjectMediaItem[];
   onOpen: (src: string) => void;
   caption?: string;
   dark: boolean;
+  /** Hold a tall image to a readable height instead of filling the width. */
+  capHeight?: boolean;
 }) {
   if (srcs.length === 0) return null;
   return (
@@ -85,7 +88,11 @@ function ImageRow({
               type="button"
               onClick={() => onOpen(src)}
               aria-label={`${gallery.viewLarger} ${alt}`}
-              style={{ flex: `${ratio} 1 0%`, aspectRatio: String(ratio) }}
+              style={{
+                flex: `${ratio} 1 0%`,
+                aspectRatio: String(ratio),
+                ...(capHeight ? { maxWidth: `calc(32rem * ${ratio})` } : {}),
+              }}
               className="entry-media group/img min-w-0 overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
             >
               <ImageWithFallback
@@ -193,8 +200,9 @@ function Chapter({
     .map((id) => sections.find((section) => section.id === id))
     .filter((s): s is PortfolioSection => Boolean(s));
   if (mine.length === 0) return null;
-  // With a feature image, the last section moves beside it.
-  const featured = plan?.feature ? mine[mine.length - 1] : undefined;
+  // With a feature image, the last section moves beside it. The result reads
+  // straight through instead: outcome, then reflection, then its one image.
+  const featured = plan?.feature && number !== "03" ? mine[mine.length - 1] : undefined;
   const above = featured ? mine.slice(0, -1) : mine;
   // The brief's first two sections pair up; everything else runs full width.
   const pairs = number === "01" && above.length >= 2;
@@ -238,7 +246,14 @@ function Chapter({
       </div>
       <div className="min-w-0 px-6 pt-4 pb-8 sm:px-9 sm:py-8">
         {body}
-        <ImageRow srcs={plan?.images ?? []} media={media} onOpen={onOpen} caption={plan?.caption} dark={dark} />
+        <ImageRow
+          srcs={plan?.images ?? []}
+          media={media}
+          onOpen={onOpen}
+          caption={plan?.caption}
+          dark={dark}
+          capHeight={number === "03"}
+        />
         {featured && plan?.feature && (
           <Feature
             section={featured}

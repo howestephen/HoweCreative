@@ -1492,11 +1492,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/quiver/rules-no-phone.webp",
               "/case-studies/quiver/launch-rules.webp"
             ],
-            "feature": "/case-studies/quiver/end-card.webp",
-            "caption": "The same scene in the edits without and with phone imagery."
+            "caption": "A product message from the finished edits, with the launch interface on the phone."
           }
         }
       },
@@ -1699,11 +1697,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/sapien/promo-launchpad.webp",
-              "/case-studies/sapien/launch-phones.webp",
-              "/case-studies/sapien/promo-emergence.webp"
+              "/case-studies/sapien/launch-phones.webp"
             ],
-            "caption": "Frames from the promo and the launch film, in the dark and mint visual language."
+            "caption": "A frame from the launch film, in the dark and mint visual language."
           }
         }
       },
@@ -1890,12 +1886,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/solana-diary/Single Token - 01.webp",
-              "/case-studies/solana-diary/holder_growth_leaders_7d__2026-06-09__id6817__POSTED.webp",
-              "/case-studies/solana-diary/news_cards__2026-05-22__id5201__USDF-STABLECOIN-LAUNCHES-ON-SOLANA-WITH-COIN__POSTED.webp"
+              "/case-studies/solana-diary/trending_memecoins_48h__2026-06-12__id6901__POSTED.webp"
             ],
-            "feature": "/case-studies/solana-diary/twitter-header.webp",
-            "caption": "Three post families: a token spotlight, a posted leaderboard and a posted news card."
+            "caption": "A posted leaderboard card, filled by code with live data."
           }
         },
         "role": "Solo build - brand, design system & engineering",
@@ -2016,10 +2009,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/uncx-menu/prototypes-open.webp",
-              "/case-studies/uncx-menu/prototypes-closed.webp"
+              "/case-studies/uncx-menu/prototypes-open.webp"
             ],
-            "caption": "Menu prototypes, open and closed."
+            "caption": "The menu prototype open on desktop."
           }
         },
         "role": "Systems Designer / Design Engineer",
@@ -2407,12 +2399,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/uncx-rebrand/marketing/how-deep-is-your-lock.webp",
-              "/case-studies/uncx-rebrand/marketing/rules-at-deploy.webp",
-              "/case-studies/uncx-rebrand/marketing/public-by-default.webp"
+              "/case-studies/uncx-rebrand/website/homepage.webp"
             ],
-            "feature": "/case-studies/uncx-rebrand/website/homepage.webp",
-            "caption": "Marketing graphics built from the templates I made for the brand."
+            "caption": "The website home page in the finished brand."
           }
         },
         "role": "Creative Director / Brand Lead",
@@ -2577,10 +2566,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/badger-club/badger-home-dark.webp",
-              "/case-studies/badger-club/badger-family-progress-dark.webp"
+              "/case-studies/badger-club/badger-home-dark.webp"
             ],
-            "caption": "Leader home and a child's progress page, dark theme."
+            "caption": "The leader home, dark theme."
           }
         },
         "role": "Product Designer / Developer",
@@ -2879,11 +2867,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/uncx-video-system/lock-announcements-all-67.webp",
-              "/case-studies/uncx-video-system/youtube-thumbnails.webp"
+              "/case-studies/uncx-video-system/render-slippage-swap.webp"
             ],
-            "feature": "/case-studies/uncx-video-system/render-slippage-swap.webp",
-            "caption": "One frame from each of 67 lock announcement films, and the YouTube thumbnail designs."
+            "caption": "A finished render from the shared Cinema 4D scenes and Redshift materials."
           }
         },
         "role": "Creative Technologist / Motion Lead",
@@ -3176,7 +3162,6 @@
             "images": [
               "/case-studies/uncx-academy/main-page-figma-vs-live.webp"
             ],
-            "feature": "/case-studies/uncx-academy/article-page-hero.webp",
             "caption": "My Figma design for the Academy home page beside the live site."
           }
         },
@@ -3298,10 +3283,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/noticia-lingo/noticia-landing.webp",
-              "/case-studies/noticia-lingo/noticia-settings.webp"
+              "/case-studies/noticia-lingo/noticia-landing.webp"
             ],
-            "caption": "The signed-out landing, and settings for reminder time, languages and learning level."
+            "caption": "The signed-out landing page."
           }
         },
         "role": "Product Designer / Developer",
@@ -3521,11 +3505,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/uncx-app-concepts/nft-minting-designs.webp",
-              "/case-studies/uncx-app-concepts/launchpad-components.webp"
+              "/case-studies/uncx-app-concepts/nft-minting-designs.webp"
             ],
-            "feature": "/case-studies/uncx-app-concepts/live-minter-phone.webp",
-            "caption": "The NFT collection creator and the launchpad component library."
+            "caption": "The NFT collection creator: landing, service picker, traits and graphics, and the presale and mint creator."
           }
         },
         "role": "Systems Designer / Product Prototyper",
@@ -3684,10 +3666,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/tombland/perfect-words-city.webp",
-              "/case-studies/tombland/make-me-want-it-earth.webp"
+              "/case-studies/tombland/make-me-want-it-city.webp"
             ],
-            "caption": "Stills from the two finished music videos."
+            "caption": "A still from the finished Make Me Want It video."
           }
         }
       },
@@ -3838,10 +3819,9 @@
           },
           "result": {
             "images": [
-              "/case-studies/switch-studios/european-table.webp",
-              "/case-studies/switch-studios/european-rules.webp"
+              "/case-studies/switch-studios/european-table.webp"
             ],
-            "caption": "Frames from the European Blackjack films: the table in play and the rules preview."
+            "caption": "A frame from the European Blackjack films: the table in play."
           }
         }
       }
