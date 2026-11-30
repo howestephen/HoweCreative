@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-11-25
+updated: 2026-11-30
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -55,7 +55,7 @@ form announces success and failure. Social profiles sit together in Contact.
 ### Component inventory
 
 - Study opening  -  the study headline in Fraunces with closing words in red, followed by a summary up to 65 characters wide per line
-- Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block, with outcome and reflection side by side in the brief's type, then one image (a tall one stands beside the writing)
+- Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block and one spread on every study: the outcome as a lead paragraph, the reflection under a rule in body type, and one image beside them at its own shape, never taller than 416 px; labels use the chapter number's red; on phones the writing comes first and the image follows
 - Fact cell (`factCell`)  -  the role leads the caption. Year and status fit their values, with client on its own row on the narrowest phones.
 - Tags (`tag-line`)  -  the study's tools and skills as one burgundy line, following the result chapter and before the supporting films and stills
 - Inside the work  -  every image the chapters do not show, in columns at its own shape

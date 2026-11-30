@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-26
+updated: 2026-11-30
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -260,6 +260,7 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 - [S] Review the responsive homepage, study layout and motion on the preview and confirm when the full website
   copy review is complete, before the case-study chapters branch is merged.
   The preview now includes the new desktop and phone masthead edits.
+- [S] Approve the result chapter layout on the preview (30 November).
 - [S] Set a Deployment Retention policy in the Vercel project settings
   before the films are pushed, so old deployments are deleted automatically.
 - [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in

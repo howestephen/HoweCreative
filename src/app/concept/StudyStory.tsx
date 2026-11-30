@@ -18,15 +18,17 @@ export function imageRatio(src: string): number {
   return meta ? meta.w / meta.h : 16 / 9;
 }
 
-/** A section body: prose, or a list when every line starts with "- ". */
-function Body({ text, dark }: { text: string; dark: boolean }) {
+/** A section body: prose, or a list when every line starts with "- ". The
+ *  lead size is the result's outcome, the chapter's main statement. */
+function Body({ text, dark, lead }: { text: string; dark: boolean; lead: boolean }) {
   const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-  const tone = dark ? "text-background/90" : "text-foreground/85";
+  const tone = dark ? (lead ? "text-background" : "text-background/85") : "text-foreground/85";
+  const size = lead ? "text-lg leading-snug sm:text-xl sm:leading-snug" : "text-[15px] leading-relaxed sm:text-base";
   if (lines.length > 0 && lines.every((line) => line.startsWith("- "))) {
     return (
       <ul className="mt-2 space-y-2">
         {lines.map((line, index) => (
-          <li key={index} className={`relative pl-5 text-[15px] leading-relaxed sm:text-base ${tone}`}>
+          <li key={index} className={`relative pl-5 ${size} ${tone}`}>
             <span aria-hidden="true" className="absolute left-0 top-[0.8em] h-px w-2.5 bg-accent" />
             {line.slice(2)}
           </li>
@@ -34,17 +36,18 @@ function Body({ text, dark }: { text: string; dark: boolean }) {
       </ul>
     );
   }
-  return <p className={`mt-2 text-[15px] leading-relaxed sm:text-base ${tone}`}>{text}</p>;
+  return <p className={`mt-2 ${size} ${tone}`}>{text}</p>;
 }
 
-function Section({ section, dark }: {
+function Section({ section, dark, lead = false }: {
   section: PortfolioSection;
   dark: boolean;
+  lead?: boolean;
 }) {
   return (
     <section data-study-entry className="entry-detail" aria-label={section.title}>
-      <div className={`label-mono ${dark ? "text-background/60" : "text-accent"}`}>{section.title}</div>
-      <Body text={section.body} dark={dark} />
+      <div className={`label-mono ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>{section.title}</div>
+      <Body text={section.body} dark={dark} lead={lead} />
     </section>
   );
 }
@@ -144,8 +147,12 @@ function Feature({
   );
 }
 
-/** The result: outcome and reflection side by side as in the brief, then the
- *  finished work. A tall image stands beside the writing instead. */
+/** The tallest the result image stands, so every study's block is one size. */
+const RESULT_IMAGE_MAX_REM = 26;
+
+/** The result: one spread on every study. The outcome leads as the chapter's
+ *  statement with the reflection under a rule; the finished work stands
+ *  beside them at its own shape, inside one fixed height. */
 function ResultSpread({
   sections,
   src,
@@ -161,51 +168,43 @@ function ResultSpread({
 }) {
   const [outcome, ...rest] = sections;
   const ratio = src ? imageRatio(src) : 16 / 9;
-  const tall = Boolean(src) && ratio < 1.2;
   const alt = media.find((m) => m.src === src)?.alt ?? "";
-  const figure = src ? (
-    <figure className="min-w-0">
-      <button
-        data-study-entry
-        type="button"
-        onClick={() => onOpen(src)}
-        aria-label={`${gallery.viewLarger} ${alt}`}
-        style={{ aspectRatio: String(ratio) }}
-        className="entry-media group/img block w-full overflow-hidden rounded-control border border-background/15 bg-foreground transition-colors hover:border-accent"
-      >
-        <ImageWithFallback
-          src={src}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-opacity group-hover/img:opacity-90"
-        />
-      </button>
-      {caption && <figcaption className="mt-2 text-xs leading-relaxed text-background/60">{caption}</figcaption>}
-    </figure>
-  ) : null;
-  // The same type and pairing as the brief: two equal columns, hierarchy from
-  // the labels alone.
   const writing = (
-    <div className={tall ? "space-y-6" : "grid gap-6 sm:grid-cols-2"}>
-      {[outcome, ...rest].filter(Boolean).map((section) => (
-        <Section key={section.title} section={section} dark />
+    <div className="min-w-0">
+      {outcome && <Section section={outcome} dark lead />}
+      {rest.map((section) => (
+        <div key={section.title} className="mt-6 border-t border-background/15 pt-6">
+          <Section section={section} dark />
+        </div>
       ))}
     </div>
   );
-  if (tall) {
-    // A tall piece stands beside the writing instead of under it.
-    return (
-      <div className="grid items-start gap-7 sm:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_16rem] sm:gap-9">
-        {writing}
-        {figure}
-      </div>
-    );
-  }
+  if (!src) return writing;
   return (
-    <div>
+    <div className="grid items-start gap-7 md:grid-cols-2 md:gap-9 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-10">
       {writing}
-      <div className="mt-7">{figure}</div>
+      <figure
+        className="min-w-0 md:mt-1"
+        style={{ width: `min(100%, ${(RESULT_IMAGE_MAX_REM * ratio).toFixed(2)}rem)` }}
+      >
+        <button
+          data-study-entry
+          type="button"
+          onClick={() => onOpen(src)}
+          aria-label={`${gallery.viewLarger} ${alt}`}
+          style={{ aspectRatio: String(ratio) }}
+          className="entry-media group/img block w-full overflow-hidden rounded-control border border-background/25 bg-foreground transition-colors hover:border-accent"
+        >
+          <ImageWithFallback
+            src={src}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-opacity group-hover/img:opacity-90"
+          />
+        </button>
+        {caption && <figcaption className="mt-2 text-xs leading-relaxed text-background/60">{caption}</figcaption>}
+      </figure>
     </div>
   );
 }
