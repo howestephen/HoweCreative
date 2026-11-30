@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 
-/** The first visible part of an item stays quiet at the foot of the screen.
- * Its entrance plays through the reading area and unwinds on the way back. */
+/** An item starts once its top is clear of the foot of the screen and is
+ * fully in place while still in the lower half, so it is settled before it
+ * is read. The entrance unwinds on the way back. */
 export function readingProgress(top: number, height: number): number {
   if (height <= 0) return 1;
-  return Math.max(0, Math.min(1, (height * 0.78 - top) / (height * 0.38)));
+  return Math.max(0, Math.min(1, (height * 0.88 - top) / (height * 0.3)));
 }
 
 type CardState = "waiting" | "shown" | "settled" | "pinned";

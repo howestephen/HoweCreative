@@ -55,7 +55,7 @@ form announces success and failure. Social profiles sit together in Contact.
 ### Component inventory
 
 - Study opening  -  the study headline in Fraunces with closing words in red, followed by a summary up to 65 characters wide per line
-- Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block and one spread on every study: the outcome as a lead paragraph, the reflection under a rule in body type, and one image beside them at its own shape, never taller than 416 px; labels use the chapter number's red; on phones the writing comes first and the image follows
+- Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block and reuses the approach chapter's closing row: outcome and reflection in the page's body type beside one landscape image in equal columns; labels use the chapter number's red; on phones the writing comes first and the image follows
 - Fact cell (`factCell`)  -  the role leads the caption. Year and status fit their values, with client on its own row on the narrowest phones.
 - Tags (`tag-line`)  -  the study's tools and skills as one burgundy line, following the result chapter and before the supporting films and stills
 - Inside the work  -  every image the chapters do not show, in columns at its own shape
@@ -142,8 +142,8 @@ Study chapter numbers and titles share a line below desktop widths and use a
   One control pauses either the film or its scheduled replay. Off-screen and
   background playback suspend. Reduced motion and Save-Data show the poster
   and allow a visitor to play the film once.
-- Section titles and supporting copy follow scroll progress between 78%
-  and 40% of the viewport. On the homepage they travel up to 16 px and
+- Section titles and supporting copy follow scroll progress between 88%
+  and 58% of the viewport, so each is settled in the lower half. On the homepage they travel up to 16 px and
   10 px respectively. Study titles, details and standalone images keep
   their chapter treatments. Each archive row reveals its rule, text and
   control together and reverses on upward scroll.

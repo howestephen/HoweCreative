@@ -18,12 +18,11 @@ export function imageRatio(src: string): number {
   return meta ? meta.w / meta.h : 16 / 9;
 }
 
-/** A section body: prose, or a list when every line starts with "- ". The
- *  lead size is the result's outcome, the chapter's main statement. */
-function Body({ text, dark, lead }: { text: string; dark: boolean; lead: boolean }) {
+/** A section body: prose, or a list when every line starts with "- ". */
+function Body({ text, dark }: { text: string; dark: boolean }) {
   const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-  const tone = dark ? (lead ? "text-background" : "text-background/85") : "text-foreground/85";
-  const size = lead ? "text-lg leading-snug sm:text-xl sm:leading-snug" : "text-[15px] leading-relaxed sm:text-base";
+  const tone = dark ? "text-background/95" : "text-foreground/90";
+  const size = "text-base leading-relaxed sm:text-[17px]";
   if (lines.length > 0 && lines.every((line) => line.startsWith("- "))) {
     return (
       <ul className="mt-2 space-y-2">
@@ -39,15 +38,14 @@ function Body({ text, dark, lead }: { text: string; dark: boolean; lead: boolean
   return <p className={`mt-2 ${size} ${tone}`}>{text}</p>;
 }
 
-function Section({ section, dark, lead = false }: {
+function Section({ section, dark }: {
   section: PortfolioSection;
   dark: boolean;
-  lead?: boolean;
 }) {
   return (
     <section data-study-entry className="entry-detail" aria-label={section.title}>
       <div className={`label-mono ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>{section.title}</div>
-      <Body text={section.body} dark={dark} lead={lead} />
+      <Body text={section.body} dark={dark} />
     </section>
   );
 }
@@ -96,7 +94,7 @@ function ImageRow({
         })}
       </div>
       {caption && (
-        <figcaption className={`mt-2 text-xs leading-relaxed ${dark ? "text-background/60" : "text-muted-foreground"}`}>
+        <figcaption className={`mt-2 text-[13px] leading-relaxed ${dark ? "text-background/70" : "text-muted-foreground"}`}>
           {caption}
         </figcaption>
       )}
@@ -150,9 +148,8 @@ function Feature({
 /** The tallest the result image stands, so every study's block is one size. */
 const RESULT_IMAGE_MAX_REM = 26;
 
-/** The result: one spread on every study. The outcome leads as the chapter's
- *  statement with the reflection under a rule; the finished work stands
- *  beside them at its own shape, inside one fixed height. */
+/** The result uses the approach chapter's closing row: the writing in the
+ *  page's body type beside one image at its own shape, in equal columns. */
 function ResultSpread({
   sections,
   src,
@@ -166,25 +163,18 @@ function ResultSpread({
   media: ProjectMediaItem[];
   onOpen: (src: string) => void;
 }) {
-  const [outcome, ...rest] = sections;
   const ratio = src ? imageRatio(src) : 16 / 9;
   const alt = media.find((m) => m.src === src)?.alt ?? "";
-  const writing = (
-    <div className="min-w-0">
-      {outcome && <Section section={outcome} dark lead />}
-      {rest.map((section) => (
-        <div key={section.title} className="mt-6 border-t border-background/15 pt-6">
-          <Section section={section} dark />
-        </div>
-      ))}
-    </div>
-  );
-  if (!src) return writing;
   return (
-    <div className="grid items-start gap-7 md:grid-cols-2 md:gap-9 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-10">
-      {writing}
+    <div className="grid items-start gap-6 sm:grid-cols-2">
+      <div className="min-w-0 space-y-6">
+        {sections.map((section) => (
+          <Section key={section.title} section={section} dark />
+        ))}
+      </div>
+      {src && (
       <figure
-        className="min-w-0 md:mt-1"
+        className="min-w-0"
         style={{ width: `min(100%, ${(RESULT_IMAGE_MAX_REM * ratio).toFixed(2)}rem)` }}
       >
         <button
@@ -203,8 +193,9 @@ function ResultSpread({
             className="h-full w-full object-cover transition-opacity group-hover/img:opacity-90"
           />
         </button>
-        {caption && <figcaption className="mt-2 text-xs leading-relaxed text-background/60">{caption}</figcaption>}
+        {caption && <figcaption className="mt-2 text-[13px] leading-relaxed text-background/70">{caption}</figcaption>}
       </figure>
+      )}
     </div>
   );
 }
