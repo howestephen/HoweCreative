@@ -37,21 +37,14 @@ function Body({ text, dark }: { text: string; dark: boolean }) {
   return <p className={`mt-2 text-[15px] leading-relaxed sm:text-base ${tone}`}>{text}</p>;
 }
 
-function Section({ section, dark, large = false }: {
+function Section({ section, dark }: {
   section: PortfolioSection;
   dark: boolean;
-  large?: boolean;
 }) {
   return (
     <section data-study-entry className="entry-detail" aria-label={section.title}>
       <div className={`label-mono ${dark ? "text-background/60" : "text-accent"}`}>{section.title}</div>
-      {large ? (
-        <p className="mt-3 font-[family-name:var(--font-headline)] text-xl leading-snug text-background sm:text-2xl">
-          {section.body}
-        </p>
-      ) : (
-        <Body text={section.body} dark={dark} />
-      )}
+      <Body text={section.body} dark={dark} />
     </section>
   );
 }
@@ -64,15 +57,12 @@ function ImageRow({
   onOpen,
   caption,
   dark,
-  capHeight = false,
 }: {
   srcs: string[];
   media: ProjectMediaItem[];
   onOpen: (src: string) => void;
   caption?: string;
   dark: boolean;
-  /** Hold a tall image to a readable height instead of filling the width. */
-  capHeight?: boolean;
 }) {
   if (srcs.length === 0) return null;
   return (
@@ -88,11 +78,7 @@ function ImageRow({
               type="button"
               onClick={() => onOpen(src)}
               aria-label={`${gallery.viewLarger} ${alt}`}
-              style={{
-                flex: `${ratio} 1 0%`,
-                aspectRatio: String(ratio),
-                ...(capHeight ? { maxWidth: `calc(32rem * ${ratio})` } : {}),
-              }}
+              style={{ flex: `${ratio} 1 0%`, aspectRatio: String(ratio) }}
               className="entry-media group/img min-w-0 overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
             >
               <ImageWithFallback
@@ -122,15 +108,12 @@ function Feature({
   media,
   onOpen,
   dark,
-  large,
 }: {
   section: PortfolioSection;
   src: string;
   media: ProjectMediaItem[];
   onOpen: (src: string) => void;
   dark: boolean;
-  /** The result's reflection keeps its larger serif beside an image too. */
-  large: boolean;
 }) {
   const ratio = imageRatio(src);
   const alt = media.find((m) => m.src === src)?.alt ?? "";
@@ -140,7 +123,7 @@ function Feature({
     <div
       className={`mt-8 grid items-start gap-6 border-t pt-7 ${column} ${dark ? "border-background/15" : "border-border"}`}
     >
-      <Section section={section} dark={dark} large={large} />
+      <Section section={section} dark={dark} />
       <button
         data-study-entry
         type="button"
@@ -157,6 +140,72 @@ function Feature({
           className="h-full w-full object-cover transition-opacity group-hover/img:opacity-90"
         />
       </button>
+    </div>
+  );
+}
+
+/** The result: outcome and reflection side by side as in the brief, then the
+ *  finished work. A tall image stands beside the writing instead. */
+function ResultSpread({
+  sections,
+  src,
+  caption,
+  media,
+  onOpen,
+}: {
+  sections: PortfolioSection[];
+  src: string | undefined;
+  caption?: string;
+  media: ProjectMediaItem[];
+  onOpen: (src: string) => void;
+}) {
+  const [outcome, ...rest] = sections;
+  const ratio = src ? imageRatio(src) : 16 / 9;
+  const tall = Boolean(src) && ratio < 1.2;
+  const alt = media.find((m) => m.src === src)?.alt ?? "";
+  const figure = src ? (
+    <figure className="min-w-0">
+      <button
+        data-study-entry
+        type="button"
+        onClick={() => onOpen(src)}
+        aria-label={`${gallery.viewLarger} ${alt}`}
+        style={{ aspectRatio: String(ratio) }}
+        className="entry-media group/img block w-full overflow-hidden rounded-control border border-background/15 bg-foreground transition-colors hover:border-accent"
+      >
+        <ImageWithFallback
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-opacity group-hover/img:opacity-90"
+        />
+      </button>
+      {caption && <figcaption className="mt-2 text-xs leading-relaxed text-background/60">{caption}</figcaption>}
+    </figure>
+  ) : null;
+  // The same type and pairing as the brief: two equal columns, hierarchy from
+  // the labels alone.
+  const writing = (
+    <div className={tall ? "space-y-6" : "grid gap-6 sm:grid-cols-2"}>
+      {[outcome, ...rest].filter(Boolean).map((section) => (
+        <Section key={section.title} section={section} dark />
+      ))}
+    </div>
+  );
+  if (tall) {
+    // A tall piece stands beside the writing instead of under it.
+    return (
+      <div className="grid items-start gap-7 sm:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_16rem] sm:gap-9">
+        {writing}
+        {figure}
+      </div>
+    );
+  }
+  return (
+    <div>
+      {writing}
+      <div className="mt-7">{figure}</div>
     </div>
   );
 }
@@ -200,21 +249,24 @@ function Chapter({
     .map((id) => sections.find((section) => section.id === id))
     .filter((s): s is PortfolioSection => Boolean(s));
   if (mine.length === 0) return null;
-  // With a feature image, the last section moves beside it. The result reads
-  // straight through instead: outcome, then reflection, then its one image.
+  // With a feature image, the last section moves beside it. The result is
+  // laid out as its own spread instead.
   const featured = plan?.feature && number !== "03" ? mine[mine.length - 1] : undefined;
   const above = featured ? mine.slice(0, -1) : mine;
   // The brief's first two sections pair up; everything else runs full width.
   const pairs = number === "01" && above.length >= 2;
 
+  const result = number === "03";
   let body: ReactNode;
-  if (number === "03") {
+  if (result) {
     body = (
-      <div className="space-y-8">
-        {above.map((section, index) => (
-          <Section key={section.title} section={section} dark={dark} large={index > 0} />
-        ))}
-      </div>
+      <ResultSpread
+        sections={above}
+        src={plan?.images?.[0]}
+        caption={plan?.caption}
+        media={media}
+        onOpen={onOpen}
+      />
     );
   } else {
     body = (
@@ -246,14 +298,9 @@ function Chapter({
       </div>
       <div className="min-w-0 px-6 pt-4 pb-8 sm:px-9 sm:py-8">
         {body}
-        <ImageRow
-          srcs={plan?.images ?? []}
-          media={media}
-          onOpen={onOpen}
-          caption={plan?.caption}
-          dark={dark}
-          capHeight={number === "03"}
-        />
+        {!result && (
+          <ImageRow srcs={plan?.images ?? []} media={media} onOpen={onOpen} caption={plan?.caption} dark={dark} />
+        )}
         {featured && plan?.feature && (
           <Feature
             section={featured}
@@ -261,7 +308,6 @@ function Chapter({
             media={media}
             onOpen={onOpen}
             dark={dark}
-            large={number === "03"}
           />
         )}
       </div>
