@@ -174,6 +174,8 @@ function StudyDetail({
   const openBySrc = (src: string) => onOpenImage(Math.max(0, images.findIndex((m) => m.src === src)));
   const shown = storyImages(project);
   const rest = images.filter((m) => !shown.has(m.src));
+  const ratios = rest.map((m) => imageRatio(m.src));
+  const uniform = ratios.every((ratio) => Math.abs(ratio - (ratios[0] ?? ratio)) < 0.02);
   const headline = project.story?.headline;
   const accent = project.story?.accent;
   const plain = headline && accent && headline.endsWith(accent) ? headline.slice(0, -accent.length) : headline;
@@ -244,8 +246,9 @@ function StudyDetail({
               {rest.length} {study.more} {rest.length === 1 ? gallery.image : gallery.images}
             </span>
           </div>
-          {/* Columns that keep every image at its own shape. */}
-          <div className="mt-4 columns-2 gap-2 sm:columns-3 lg:columns-4">
+          {/* Images of one shape sit on a grid, so rows line up. Mixed shapes
+              run in columns that keep every image at its own shape. */}
+          <div className={`mt-4 gap-2 ${uniform ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" : "columns-2 sm:columns-3 lg:columns-4"}`}>
             {rest.map((item) => (
               <button
                 key={item.src}
@@ -254,7 +257,7 @@ function StudyDetail({
                 aria-label={`${gallery.viewLarger} ${item.alt ?? project.title}`}
                 style={{ aspectRatio: String(Math.max(0.5, imageRatio(item.src))) }}
                 data-study-entry
-                className="entry-media group/thumb mb-2 block w-full break-inside-avoid overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent"
+                className={`entry-media group/thumb block w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent ${uniform ? "" : "mb-2 break-inside-avoid"}`}
               >
                 <ImageWithFallback
                   src={item.src}

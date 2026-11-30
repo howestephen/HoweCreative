@@ -58,7 +58,7 @@ form announces success and failure. Social profiles sit together in Contact.
 - Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block and reuses the approach chapter's closing row: outcome and reflection in the page's body type beside one landscape image in equal columns; labels use the chapter number's red; on phones the writing comes first and the image follows
 - Fact cell (`factCell`)  -  the role leads the caption. Year and status fit their values, with client on its own row on the narrowest phones.
 - Tags (`tag-line`)  -  the study's tools and skills as one burgundy line, following the result chapter and before the supporting films and stills
-- Inside the work  -  every image the chapters do not show, in columns at its own shape
+- Inside the work  -  every image the chapters do not show: on a grid when they share one shape, so rows line up, otherwise in columns at each image's own shape
 - Film row (`ScrollStrip`)  -  an Embla carousel of films at one height, with arrows and a position bar
 
 Brand black: dark grounds (cards, banners, image wells, the result block) use
