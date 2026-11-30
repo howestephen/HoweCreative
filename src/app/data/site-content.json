@@ -2742,11 +2742,6 @@
           },
           {
             "type": "image",
-            "src": "/case-studies/uncx-video-system/c4d-ui-takes.webp",
-            "alt": "Cinema 4D takes system"
-          },
-          {
-            "type": "image",
             "src": "/case-studies/uncx-video-system/ae-files-1.webp",
             "alt": "After Effects project files"
           },
@@ -2779,6 +2774,11 @@
             "type": "image",
             "src": "/case-studies/uncx-video-system/artwork-stealth-launch.webp",
             "alt": "3D render: stealth launch"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/c4d-ui-takes.webp",
+            "alt": "Cinema 4D takes system"
           },
           {
             "type": "video",
@@ -2860,10 +2860,10 @@
           "approach": {
             "images": [
               "/case-studies/uncx-video-system/after-effects-pipeline.webp",
-              "/case-studies/uncx-video-system/render-chain-lock-templates.webp"
+              "/case-studies/uncx-video-system/cinema4d-viewport.webp"
             ],
-            "feature": "/case-studies/uncx-video-system/c4d-ui-takes.webp",
-            "caption": "Scenes built in order against the script in After Effects, and one lock scene rendered for Arbitrum, Ethereum and Solana from a single chain template."
+            "feature": "/case-studies/uncx-video-system/render-chain-lock-templates.webp",
+            "caption": "Scenes built in order against the script in After Effects, and the Cinema 4D light studio shared between scenes."
           },
           "result": {
             "images": [
