@@ -72,7 +72,8 @@
   margin: 0;
   min-width: 0;
   align-self: start;
-  padding-block: .5rem;
+  /* The title's line shares its centre with the 2.75rem control buttons. */
+  padding-block: .83rem .5rem;
   text-align: start;
 }
 .masthead-credit strong, .masthead-credit span { display: block; }
@@ -112,7 +113,10 @@
 .reel-controls {
   display: inline-flex;
   align-items: center;
+  align-self: start;
   flex: none;
+  /* The last icon ends where the rule ends. */
+  margin-inline-end: -.875rem;
 }
 .reel-controls > span { margin-inline-end: .4rem; }
 .reel-control {
