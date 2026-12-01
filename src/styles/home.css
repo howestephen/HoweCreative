@@ -78,9 +78,9 @@
   margin: 0;
   min-width: 0;
   text-align: start;
-  /* One quiet line naming the project on screen: the same size as the menu
-     and the summary, set back in grey so it never competes with them. */
-  font-size: 1rem;
+  /* One quiet caption naming the project on screen: smaller than the
+     summary and in grey, so it reads as a label, not as more copy. */
+  font-size: .8125rem;
   line-height: 1.24;
   color: color-mix(in srgb, var(--background) 58%, transparent);
 }
@@ -107,10 +107,9 @@
 .masthead-rail {
   position: relative;
   z-index: 1;
-  min-height: 2.75rem;
-  /* With the buttons' height this matches the old rail on desktop, so the
-     headline keeps its place against the film. */
-  margin-block-end: .9rem;
+  min-height: 3.65rem;
+  /* The rule sets the credit and controls apart from the summary above. */
+  border-top: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -121,7 +120,7 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  /* The last icon's drawn edge, not its box, meets the page's right margin. */
+  /* The last icon's drawn edge, not its box, ends where the rule ends. */
   margin-inline-end: -.25rem;
 }
 /* The two icons read as one pair: each sits at the end of its button and
@@ -157,8 +156,6 @@
   color: var(--background);
 }
 .site-header[data-surface="reel"] { background: linear-gradient(180deg, #080a09e0, #080a099e); }
-/* The menu shares one text size with the opening's summary and credit. */
-.site-header nav a { font-size: 1rem; }
 .site-header[data-surface] a { color: inherit; }
 .site-header[data-surface] a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .site-header[data-surface] .action-link {
