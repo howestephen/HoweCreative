@@ -39,7 +39,7 @@ export function Experience() {
 
         <ol id="career-roles" className="career-list">
           {visibleRoles.map((entry) => (
-            <Row key={entry.role} years={entry.years} title={entry.role} note={entry.note} />
+            <Row key={`${entry.role} ${entry.company}`} years={entry.years} title={entry.role} sub={entry.company} note={entry.note} />
           ))}
         </ol>
         {experience.roles.length > RECENT_ROLE_COUNT && (

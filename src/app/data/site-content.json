@@ -98,52 +98,62 @@
       "roles": [
         {
           "years": "2021-26",
-          "role": "Lead Designer, UNCX Network",
+          "role": "Lead Designer",
+          "company": "UNCX Network",
           "note": "Sole designer across brand, marketing, and product for a multi-chain DeFi protocol. Managed multiple rebrands and produced 200+ videos."
         },
         {
           "years": "2018-21",
-          "role": "Designer, Switch Studios",
+          "role": "Designer",
+          "company": "Switch Studios",
           "note": "Designer embedded in an Agile dev team, reporting to the studio art lead. Worked on 30 HTML5 casino games, 20 of which went live."
         },
         {
           "years": "2016-18",
-          "role": "Designer & Animator, howecreative.co.uk",
+          "role": "Designer & Animator",
+          "company": "howecreative.co.uk",
           "note": "Freelance video, animation, and web design for clients in the UK and internationally."
         },
         {
           "years": "2014-16",
-          "role": "2nd Line Support Technician, Qtac Solutions",
+          "role": "2nd Line Support Technician",
+          "company": "Qtac Solutions",
           "note": "Senior support for payroll software that filed to HMRC. Trained apprentices, rebuilt the company website, and contributed to marketing assets."
         },
         {
           "years": "2012-16",
-          "role": "Web & Social Media Manager, Burger Theory",
+          "role": "Web & Social Media Manager",
+          "company": "Burger Theory",
           "note": "Website build, social media and marketing for a street-food startup from day one, working pop-ups at festivals, events and pubs."
         },
         {
           "years": "2011-12",
-          "role": "Venue & Promotions Manager, Hot Biscuit",
+          "role": "Venue & Promotions Manager",
+          "company": "Hot Biscuit",
           "note": "Assistant manager of two of the company's three Brighton music venues: listings, artist liaison, posters, promotion and staff management."
         },
         {
           "years": "2009-11",
-          "role": "Brand Manager, 412 Promotions",
+          "role": "Brand Manager",
+          "company": "412 Promotions",
           "note": "Website designer, features editor, retail and brand manager for a culture magazine and events company."
         },
         {
           "years": "2008-09",
-          "role": "Junior Helpdesk Technician, Right Click Computers",
+          "role": "Junior Helpdesk Technician",
+          "company": "Right Click Computers",
           "note": "Remote technical support and server rebuilds for entertainment machines in ~150 UK universities."
         },
         {
           "years": "2007-08",
-          "role": "Database Technician, BBC",
+          "role": "Database Technician",
+          "company": "BBC",
           "note": "Core BBC Vision-database migration and cleansing at BBC Television Centre in White City."
         },
         {
           "years": "2005-06",
-          "role": "Web Manager & Graphic Designer, Good Salon Guide",
+          "role": "Web Manager & Graphic Designer",
+          "company": "Good Salon Guide",
           "note": "Office network admin, graphic design, and building websites for clients using a custom in-house PHP CMS system."
         }
       ],

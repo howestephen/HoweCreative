@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { contact, profile, shared } from "../data/site-content.json";
@@ -210,7 +210,7 @@ export function ContactFoot() {
               href="/cv"
               className="action-secondary"
             >
-              {contact.cvButton}
+              {contact.cvButton} <ArrowRight aria-hidden="true" className="size-4" />
             </a>
             <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6">
               {[

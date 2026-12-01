@@ -35,7 +35,7 @@ The CV uses brand ink for headings, softened ink for body text and muted ink for
 | Style | Use | Examples |
 | --- | --- | --- |
 | `action-primary` | Solid red for the leading action in a task | Get in touch, send an enquiry, print the CV |
-| `action-secondary` | Ink outline for a supporting action | View CV, close a study or gallery |
+| `action-secondary` | Ink outline with a red icon and a red border on hover, for a supporting action | View CV, close a study or gallery |
 | `action-link` | Unboxed red text for a route or list action | Contact in the header, show earlier roles, earlier work archive, open all archive entries |
 
 Keep ordinary section navigation plain. Give action controls a 44 px minimum
@@ -128,8 +128,8 @@ The colour switches as the bottom edge of the navigation crosses each section.
   with two labelled pieces of working material. The image buttons open
   the originals in the gallery and the project link opens its study.
   On phones, the working images sit between the explanation and the link.
-- Career history: one dated, ruled list at full width. Education follows in
-  the same list form, with details visible.
+- Career history: one dated, ruled list at full width, each row a job title
+  with the company beneath it. Education follows in the same form.
 - Contact: the form follows the invitation on phones, with CV and social links
   below.
 
