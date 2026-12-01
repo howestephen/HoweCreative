@@ -111,12 +111,13 @@ const CV_STYLES = `
     .cv-page .no-print {
       display: none !important;
     }
-    /* Safari prints the same page about 5% larger than Chrome, which pushed
-       the CV from two pages to four. This test matches Safari only. */
-    @supports (font: -apple-system-body) {
-      .cv-page main {
-        zoom: 0.95;
-      }
+    /* Browsers give a printed A4 page different widths in CSS pixels: about
+       718 in Chrome, 668 in Safari on a Mac, fewer on an iPhone. A narrower
+       page wraps more lines and the CV runs to four pages. A fixed physical
+       width (A4 less the 10mm margins) is exact in Chrome, and WebKit
+       shrinks the wider sheet to fit, so the line breaks match everywhere. */
+    .cv-page main {
+      width: 190mm !important;
     }
     .cv-page * {
       box-shadow: none !important;
@@ -171,7 +172,7 @@ export function CV() {
         <header className="page-intro mb-5 break-inside-avoid print:mb-4">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             <div>
-              <h1 className="text-[2.6rem] leading-[1.05] sm:text-5xl">{profile.displayName}</h1>
+              <h1 className="text-[2.6rem] leading-[1.05] sm:text-5xl print:text-5xl">{profile.displayName}</h1>
               <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                 {profile.role}
               </p>
