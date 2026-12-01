@@ -193,14 +193,16 @@ export function CV() {
           {/* In print the boxes are one grid row with tighter padding: Safari
               sets the text a little wider than Chrome, and a wrapped row
               pushes a whole section onto another page. */}
-          <div className="cv-contact mt-4 flex flex-wrap gap-2 print:grid print:grid-cols-[repeat(4,auto)] print:gap-1">
+          {/* A grid, so a box never drops onto a row by itself: one column on
+              small phones, two up to the width where all four fit. */}
+          <div className="cv-contact mt-4 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 min-[52rem]:grid-cols-[repeat(4,auto)] print:grid-cols-[repeat(4,auto)] print:gap-1">
             {cv.contacts.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 target={item.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="block flex-auto border border-neutral-200 px-3 py-2 text-left transition-colors print:px-1.5"
+                className="block border border-neutral-200 px-3 py-2 text-left transition-colors print:px-1.5"
               >
                 <span className="block font-mono text-[11px] uppercase print:text-[10px] tracking-[0.18em] text-neutral-500">
                   {item.label}
