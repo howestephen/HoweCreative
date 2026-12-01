@@ -270,9 +270,8 @@ secrets remain). Agents check the Vercel Git settings themselves.
   heavy films move off Vercel, which stops the storage warnings for good.
   Approved 1 December 2026: £5 ceiling, 24 hours; about 0.7 GB, inside the
   free tier.
-- [S] Approve a publication-scan exception for `vercel.json`, or wait for the
-  admin fix (filed 1 December 2026): the scan reads header names as secrets,
-  which holds back the masthead film cache rule.
+- [x] Approve a publication-scan exception for `vercel.json` (the scan read
+  header names as secrets). Approved and added 1 December 2026.
 - [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
