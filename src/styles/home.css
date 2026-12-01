@@ -247,13 +247,11 @@
   background: var(--foreground);
   color: var(--background);
   --practice-muted: #cdc4b7;
-  --practice-link: #ff788d;
   --practice-rule: rgb(246 243 236 / 22%);
 }
 .practice-section .home-section-title {
   font-size: clamp(2.65rem, 4.8vw, 4.2rem);
 }
-.practice-section .home-section-title .text-accent { color: var(--practice-link); }
 .practice-header, .practice {
   display: grid;
   gap: 1rem clamp(2rem, 4vw, 4rem);
@@ -291,11 +289,14 @@
   align-items: center;
   gap: .4rem;
   min-height: 2.75rem;
-  color: var(--practice-link);
+  /* As Contact in the header: paper text, underlined in the brand red. */
+  color: var(--background);
   font-size: .875rem;
-  text-underline-offset: .24em;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
 }
-.practice-link:hover, .practice-link:focus-visible { text-decoration: underline; }
 .practice-evidence {
   grid-area: evidence;
   display: grid;

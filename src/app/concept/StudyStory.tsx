@@ -44,7 +44,7 @@ function Section({ section, dark }: {
 }) {
   return (
     <section data-study-entry className="entry-detail" aria-label={section.title}>
-      <div className={`label-mono ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>{section.title}</div>
+      <div className={`label-mono ${dark ? "text-background/70" : "text-accent"}`}>{section.title}</div>
       <Body text={section.body} dark={dark} />
     </section>
   );
@@ -200,15 +200,14 @@ function ResultSpread({
   );
 }
 
-function ChapterHeading({ number, title, dark }: {
+function ChapterHeading({ number, title }: {
   number: string;
   title: string;
-  dark: boolean;
 }) {
 
   return (
     <div data-study-entry className="entry-title chapter-heading flex items-baseline gap-4 lg:block">
-      <div className={`font-[family-name:var(--font-headline)] text-5xl leading-none sm:text-6xl ${dark ? "text-[#ff4d6d]" : "text-accent"}`}>
+      <div className="font-[family-name:var(--font-headline)] text-5xl leading-none text-accent sm:text-6xl">
         {number}
       </div>
       <h3 className="text-2xl sm:text-3xl lg:mt-4">{title}</h3>
@@ -284,7 +283,7 @@ function Chapter({
       }`}
     >
       <div className={`px-6 pt-7 pb-2 sm:px-9 lg:border-r lg:px-6 lg:py-8 ${dark ? "border-background/15" : "border-border"}`}>
-        <ChapterHeading number={number} title={title} dark={dark} />
+        <ChapterHeading number={number} title={title} />
       </div>
       <div className="min-w-0 px-6 pt-4 pb-8 sm:px-9 sm:py-8">
         {body}
