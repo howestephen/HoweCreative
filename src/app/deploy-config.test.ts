@@ -71,7 +71,7 @@ describe("security and cache headers (B-3, B-5)", () => {
   });
 
   it("keeps the unlisted showreel pages out of search", () => {
-    expect(headersFor("/reel/(.*)")["x-robots-tag"]).toBe("noindex, nofollow");
+    expect(headersFor("/reel(/.*)?")["x-robots-tag"]).toBe("noindex, nofollow");
   });
 
   it("caches hashed assets for a year and media for a day", () => {

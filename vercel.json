@@ -95,7 +95,7 @@
       ]
     },
     {
-      "source": "/reel/(.*)",
+      "source": "/reel(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",

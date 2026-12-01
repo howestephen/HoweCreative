@@ -1,27 +1,28 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AppErrorBoundary } from "../components/AppErrorBoundary";
 import { reels } from "../data/site-content.json";
-import { Reel } from "./Reel";
+import { Reel, ReelIndex } from "./Reel";
 
 const root = resolve(__dirname, "../../..");
 
 // Mirrors routes.ts: one route per film, so unknown slugs match nothing.
-function renderReel(slug: string) {
+function renderReel(slug: string | null) {
   const router = createMemoryRouter(
     [
       { path: "/", Component: () => <p>home</p>, ErrorBoundary: AppErrorBoundary },
+      { path: "/reel", Component: ReelIndex, ErrorBoundary: AppErrorBoundary },
       ...reels.films.map((film) => ({
         path: `/reel/${film.slug}`,
         Component: () => <Reel film={film} />,
         ErrorBoundary: AppErrorBoundary,
       })),
     ],
-    { initialEntries: [`/reel/${slug}`] },
+    { initialEntries: [slug === null ? "/reel" : `/reel/${slug}`] },
   );
   render(<RouterProvider router={router} />);
 }
@@ -53,6 +54,30 @@ describe("unlisted showreel pages", () => {
     expect(await screen.findByRole("link", { name: "Back to the portfolio" })).toHaveAttribute("href", "/");
     expect(document.querySelector("video")).toBeNull();
     expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  });
+
+  it("lists every reel at /reel with its title, length and live share link", async () => {
+    renderReel(null);
+    expect(await screen.findByRole("heading", { level: 1, name: reels.index.title })).toBeInTheDocument();
+    for (const film of reels.films) {
+      expect(screen.getByRole("link", { name: film.title })).toHaveAttribute("href", `/reel/${film.slug}`);
+      const share = `https://howecreative.co.uk/reel/${film.slug}`;
+      expect(screen.getByRole("link", { name: share })).toHaveAttribute("href", share);
+      expect(screen.getByText(film.length)).toBeInTheDocument();
+    }
+    expect(document.querySelector("video")).toBeNull();
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  });
+
+  it("copies a reel's share link", async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    renderReel(null);
+    const buttons = await screen.findAllByRole("button", { name: reels.index.copy });
+    expect(buttons).toHaveLength(reels.films.length);
+    fireEvent.click(buttons[1]);
+    expect(writeText).toHaveBeenCalledWith(`https://howecreative.co.uk/reel/${reels.films[1].slug}`);
+    expect(await screen.findByRole("button", { name: reels.index.copied })).toBeInTheDocument();
   });
 
   it("has a small poster for every reel", () => {

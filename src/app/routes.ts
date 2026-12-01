@@ -24,8 +24,14 @@ export const router = createBrowserRouter([
     Component: CVRoute,
     ErrorBoundary: AppErrorBoundary
   },
-  // Unlisted showreel share pages, one per film, each loaded only when opened.
-  // Any other /reel/ address falls through to the ordinary not-found page.
+  // Unlisted showreel share pages, one per film, each loaded only when opened,
+  // and /reel listing them. Any other /reel/ address falls through to the
+  // ordinary not-found page.
+  {
+    path: "/reel",
+    ErrorBoundary: AppErrorBoundary,
+    lazy: async () => ({ Component: (await import("./pages/Reel")).ReelIndex })
+  },
   ...reels.films.map((film) => ({
     path: `/reel/${film.slug}`,
     ErrorBoundary: AppErrorBoundary,

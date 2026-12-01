@@ -1211,6 +1211,7 @@
     "back": "View the portfolio",
     "contact": "Get in touch",
     "description": "A showreel by Stephen Howe, Creative Technologist.",
+    "index": { "title": "Showreels", "copy": "Copy link", "copied": "Copied" },
     "films": [
       { "slug": "showreel", "title": "Showreel", "length": "1:17" },
       { "slug": "creative-technologist", "title": "Creative Technologist reel", "length": "1:01" },

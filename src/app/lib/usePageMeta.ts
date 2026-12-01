@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const ORIGIN = "https://howecreative.co.uk";
+export const ORIGIN = "https://howecreative.co.uk";
 
 export type PageMeta = {
   title: string;
