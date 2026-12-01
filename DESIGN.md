@@ -75,7 +75,10 @@ style: brand-red text separated by slashes. A study's tools and skills are
 chips (`tagChip`), part of the site's block system; never replace them with
 plain text.
 The site has one red, the accent; no second red is used for text.
-The fixed navigation uses light text over the masthead and How I work.
+The fixed navigation is the same on every surface: links in the header's
+text colour, underlined on hover, with Contact carrying a red underline.
+Only ink and paper swap over the masthead and How I work. Below 768 px each
+link is at least 44 px wide.
 The colour switches as the bottom edge of the navigation crosses each section.
 
 - The masthead film runs for 48.6 seconds in separately framed landscape

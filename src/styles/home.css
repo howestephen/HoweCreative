@@ -153,9 +153,18 @@
   color: var(--background);
 }
 .site-header[data-surface="reel"] { background: linear-gradient(180deg, #080a09e0, #080a099e); }
+/* The menu is the same on every surface; only ink and paper swap. Links
+   take the header's text colour, underline on hover, and Contact carries
+   the red underline. On touch widths each link is at least 44px wide, so a
+   short word such as CV is as easy to tap as the others. */
+.site-header a { color: var(--foreground); }
 .site-header[data-surface] a { color: inherit; }
-.site-header[data-surface] a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.site-header[data-surface] .action-link {
+@media (max-width: 47.99rem) {
+  .site-header nav a { min-width: 2.75rem; justify-content: center; }
+}
+.site-header a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.site-header .action-link,
+.site-header .action-link:hover {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
