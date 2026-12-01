@@ -4,3 +4,7 @@ contact-email	src/app/pages/CV.tsx	932bbe99f92398ab896f70188cd06ca5eb68d0e71976d
 contact-email	src/app/data/cv.json	932bbe99f92398ab896f70188cd06ca5eb68d0e71976d63dd42f1d5d32d08e87	Redesign CV data is the approved public email exception
 assigned-secret	src/app/concept/contact-request.ts	ec2a253b0c35206d9929a3c94cca3a9d5d2504987c51c00e96e7e9883e2eef5c	Web3Forms' public hCaptcha site key for free-plan forms, published in their docs
 assigned-secret	src/app/concept/ContactFoot.test.ts	d3826cf7e570193308f04457a3ee1e4ae22c86c08cf2614c6868ef77cc00f383	Constant name WEB3FORMS_HCAPTCHA_SITEKEY, not a value
+assigned-secret	vercel.json	9697d0ac11f539825ff0975513363525068f1a1e21d226b6067f7cda6f84e8b1	HTTP header name X-Content-Type-Options, not a value (owner-approved 1 Dec 2026)
+assigned-secret	vercel.json	0032150994ee822ddf1a8d785776b13968c3e78db0785c2ce35b7fb4e17d080f	HTTP header name Permissions-Policy, not a value (owner-approved 1 Dec 2026)
+assigned-secret	vercel.json	8762581123975a661f9bbefd341f741e3fc8f09d4ff8e77f2b0ec15e42ca19f7	HTTP header name Content-Security-Policy, not a value (owner-approved 1 Dec 2026)
+assigned-secret	vercel.json	7721ad0dba7e164b22a63141f32d81c9544b9c84bc231a259ac07532508a3077	HTTP header name Strict-Transport-Security, not a value (owner-approved 1 Dec 2026)
