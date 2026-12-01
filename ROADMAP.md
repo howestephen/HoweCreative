@@ -261,14 +261,13 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   Done 1 December 2026.
 - [x] Approve the result chapter layout on the preview (30 November).
 - [S] Set a Deployment Retention policy in the Vercel project settings
-  before the films are pushed, so old deployments are deleted automatically.
+  so old deployments are deleted automatically: each push adds about 1 GB.
 - [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in
   Portfolio Assets: it is in the 17 November index (38 frames) but no longer
-  in the folder. Settled 22 November 2026: Stephen moved it to the Bin on
-  purpose. It held single preview frames of product renders (lock and logo
-  rotations, vesting-wallet scenes, xTrend logomark, token minter), not
-  finished work, and nothing on the site uses it. Re-index before relying
-  on the CSV.
+  in the folder. Settled 22 November 2026: binned on purpose.
+- [S] Say when the Dribbble profile is updated, so its link returns to
+  Contact (hidden 1 December 2026).
+- [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Supply the UNCX marketing graphic that uses the node-cubes transfer
   render (May 2024) with text: Portfolio Assets holds only the bare renders,
   and no Marketing, announcement or film file matches (searched 21 November).
