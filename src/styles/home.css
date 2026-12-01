@@ -177,8 +177,13 @@
   .masthead-rail { min-height: 5.25rem; font-size: .83rem; }
 }
 
-@media (max-width: 360px) {
-  .masthead-rail { min-height: 6.25rem; }
+/* Phones: the two icons share the title's line and the label goes, so the
+   credit's description runs the full width under them. */
+@media (max-width: 39.99rem) {
+  .masthead-rail { grid-template-columns: minmax(0, 1fr); min-height: 4.75rem; }
+  .masthead-credit strong { padding-inline-end: 5.5rem; }
+  .reel-controls { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
+  .reel-controls > span { display: none; }
 }
 
 /* Contact: the person you would be talking to, beside the invitation. */
