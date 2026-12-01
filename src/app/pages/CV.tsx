@@ -10,7 +10,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 // device as the site, so the CV and the portfolio look like one system.
 const SECTION_HEADING =
   "flex items-center gap-3 font-mono text-[11px] uppercase print:text-[10px] tracking-[0.2em] text-accent after:h-px after:flex-1 after:bg-accent/25";
-const BULLET_LIST = "mt-1.5 space-y-1 text-[13px] leading-snug text-neutral-700 cv-bullets";
+const BULLET_LIST = "mt-1.5 space-y-1 print:space-y-0.5 text-[13px] leading-snug text-neutral-700 cv-bullets";
 const ENTRY_META = "whitespace-nowrap font-mono text-[11px] text-neutral-500";
 
 // Scoped, page-local style overrides.
@@ -111,6 +111,13 @@ const CV_STYLES = `
     .cv-page .no-print {
       display: none !important;
     }
+    /* Safari prints the same page about 5% larger than Chrome, which pushed
+       the CV from two pages to four. This test matches Safari only. */
+    @supports (font: -apple-system-body) {
+      .cv-page main {
+        zoom: 0.95;
+      }
+    }
     .cv-page * {
       box-shadow: none !important;
       text-shadow: none !important;
@@ -122,7 +129,7 @@ const CV_STYLES = `
   /* A4, so a saved PDF is the same from every Chromium browser. */
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 10mm;
   }
 `;
 
@@ -182,14 +189,17 @@ export function CV() {
 
           {/* Flex rather than a fixed grid: each box sizes to its own text and
               the boxes grow to share the row, so the email never wraps. */}
-          <div className="cv-contact mt-4 flex flex-wrap gap-2">
+          {/* In print the boxes are one grid row with tighter padding: Safari
+              sets the text a little wider than Chrome, and a wrapped row
+              pushes a whole section onto another page. */}
+          <div className="cv-contact mt-4 flex flex-wrap gap-2 print:grid print:grid-cols-[repeat(4,auto)] print:gap-1">
             {cv.contacts.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 target={item.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="block flex-auto border border-neutral-200 px-3 py-2 text-left transition-colors"
+                className="block flex-auto border border-neutral-200 px-3 py-2 text-left transition-colors print:px-1.5"
               >
                 <span className="block font-mono text-[11px] uppercase print:text-[10px] tracking-[0.18em] text-neutral-500">
                   {item.label}
@@ -233,11 +243,11 @@ export function CV() {
 
         {/* Page two in print: where I have worked. Starting it here keeps the
             earlier-roles block, which cannot split, away from a page edge. */}
-        <section className="mb-6 print:mb-5 print:break-before-page">
+        <section className="mb-6 print:mb-4 print:break-before-page">
           <h2 className={SECTION_HEADING}>{cv.experienceHeading}</h2>
 
           {cv.experience.map((job) => (
-            <article key={job.company} className="mt-5 break-inside-avoid print:mt-4">
+            <article key={job.company} className="mt-5 break-inside-avoid print:mt-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-base">
                   {job.title} - {job.company}{" "}
@@ -254,7 +264,7 @@ export function CV() {
             </article>
           ))}
 
-          <article className="mt-5 break-inside-avoid print:mt-4">
+          <article className="mt-5 break-inside-avoid print:mt-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 className="text-base">{cv.earlierExperienceHeading}</h3>
               <p className={ENTRY_META}>{cv.earlierExperienceDates}</p>
@@ -275,9 +285,9 @@ export function CV() {
           </article>
         </section>
 
-        <section className="mb-6 break-inside-avoid">
+        <section className="mb-6 break-inside-avoid print:mb-4">
           <h2 className={SECTION_HEADING}>{cv.educationHeading}</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-snug text-neutral-700">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-snug text-neutral-700 print:mt-2 print:space-y-1 print:text-[13px]">
             <li>
               <span className="font-medium text-neutral-900">{cv.degree.title}</span>
               {" "}{cv.degree.detail}
@@ -293,7 +303,7 @@ export function CV() {
 
         <section className="break-inside-avoid">
           <h2 className={SECTION_HEADING}>{cv.languagesHeading}</h2>
-          <p className="mt-3 text-sm text-neutral-700">{cv.languages}</p>
+          <p className="mt-3 text-sm text-neutral-700 print:mt-2 print:text-[13px]">{cv.languages}</p>
         </section>
       </main>
     </div>
