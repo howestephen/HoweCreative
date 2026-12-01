@@ -10,8 +10,8 @@ import { usePageMeta } from "../lib/usePageMeta";
 // device as the site, so the CV and the portfolio look like one system.
 const SECTION_HEADING =
   "flex items-center gap-3 font-mono text-[11px] uppercase print:text-[10px] tracking-[0.2em] text-accent after:h-px after:flex-1 after:bg-accent/25";
-const BULLET_LIST = "mt-1.5 space-y-1 print:space-y-0.5 text-[13px] leading-snug print:leading-normal text-neutral-700 cv-bullets";
-const ENTRY_META = "whitespace-nowrap font-mono text-[11px] text-neutral-500";
+const BULLET_LIST = "mt-1.5 space-y-1 print:space-y-0.5 text-[13px] leading-snug print:leading-normal text-foreground/80 cv-bullets";
+const ENTRY_META = "whitespace-nowrap font-mono text-[11px] text-muted-foreground";
 
 // Scoped, page-local style overrides.
 //
@@ -88,7 +88,7 @@ const CV_STYLES = `
 
   /* Contact chips: quiet neutral boxes, not four red underlined links. */
   .cv-page .cv-contact a {
-    color: #262626;
+    color: var(--foreground);
     text-decoration: none;
   }
   .cv-page .cv-contact a:hover,
@@ -111,7 +111,7 @@ const CV_STYLES = `
     }
     .cv-page {
       background: #fff !important;
-      color: #171717 !important;
+      color: var(--foreground) !important;
       min-height: 0 !important;
     }
     .cv-page .no-print {
@@ -148,7 +148,7 @@ export function CV() {
   });
 
   return (
-    <div className="cv-page min-h-screen w-full bg-background pb-16 text-neutral-900 print:pb-0">
+    <div className="cv-page min-h-screen w-full bg-background pb-16 text-foreground print:pb-0">
       <style>{CV_STYLES}</style>
 
       {/* The controls sit in their own row above the sheet, on the site's
@@ -183,7 +183,7 @@ export function CV() {
                 {profile.role}
               </p>
             </div>
-            <p className="whitespace-nowrap font-mono text-[11px] uppercase print:text-[10px] leading-relaxed tracking-[0.14em] text-neutral-500">
+            <p className="whitespace-nowrap font-mono text-[11px] uppercase print:text-[10px] leading-relaxed tracking-[0.14em] text-muted-foreground">
               {cv.location}
               <br />
               {cv.remote}
@@ -208,9 +208,9 @@ export function CV() {
                 href={item.href}
                 target={item.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="block border border-neutral-200 px-3 py-2 text-left transition-colors print:px-1.5"
+                className="block border border-border px-3 py-2 text-left transition-colors print:px-1.5"
               >
-                <span className="block font-mono text-[11px] uppercase print:text-[10px] tracking-[0.18em] text-neutral-500">
+                <span className="block font-mono text-[11px] uppercase print:text-[10px] tracking-[0.18em] text-muted-foreground">
                   {item.label}
                 </span>
                 <span className="mt-0.5 block whitespace-nowrap text-[11.5px] leading-tight">{item.value}</span>
@@ -222,7 +222,7 @@ export function CV() {
         {/* Page one in print has room to spare, so it is set with more air
             than page two: a larger summary, open leading and wider gaps. */}
         <h2 className={`${SECTION_HEADING} mb-3 print:mb-4`}>{cv.summaryHeading}</h2>
-        <p className="mb-6 border-l-2 border-accent pl-4 text-[14px] leading-relaxed text-neutral-800 print:mb-9 print:text-[15px]">
+        <p className="mb-6 border-l-2 border-accent pl-4 text-[14px] leading-relaxed text-foreground print:mb-9 print:text-[15px]">
           {cv.summary}
         </p>
 
@@ -236,17 +236,17 @@ export function CV() {
                 <h3 className="text-[15px]">{project.title}</h3>
                 <p className={ENTRY_META}>{project.dates}</p>
               </div>
-              <p className="mt-1 text-[13px] leading-snug text-neutral-700 print:mt-1.5 print:leading-relaxed">{project.body}</p>
+              <p className="mt-1 text-[13px] leading-snug text-foreground/80 print:mt-1.5 print:leading-relaxed">{project.body}</p>
             </article>
           ))}
         </section>
 
         <section className="mb-6 break-inside-avoid">
           <h2 className={SECTION_HEADING}>{cv.skillsHeading}</h2>
-          <div className="mt-3 space-y-1.5 text-[12.5px] leading-snug text-neutral-700 print:mt-5 print:space-y-3 print:text-[13px] print:leading-relaxed">
+          <div className="mt-3 space-y-1.5 text-[12.5px] leading-snug text-foreground/80 print:mt-5 print:space-y-3 print:text-[13px] print:leading-relaxed">
             {cv.skills.map((group) => (
               <p key={group.title}>
-                <span className="font-semibold text-neutral-900">{group.title}:</span> {group.body}
+                <span className="font-semibold text-foreground">{group.title}:</span> {group.body}
               </p>
             ))}
           </div>
@@ -262,11 +262,11 @@ export function CV() {
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-base">
                   {job.title} - {job.company}{" "}
-                  <span className="font-normal text-neutral-600">({job.sector})</span>
+                  <span className="font-normal text-muted-foreground">({job.sector})</span>
                 </h3>
                 <p className={ENTRY_META}>{job.dates}</p>
               </div>
-              <p className="mt-1 text-sm italic text-neutral-600">{job.context}</p>
+              <p className="mt-1 text-sm italic text-muted-foreground">{job.context}</p>
               <ul className={BULLET_LIST}>
                 {job.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
@@ -277,14 +277,14 @@ export function CV() {
 
           <article className="mt-5 break-inside-avoid print:mt-3">
             <h3 className="text-base">{cv.earlierExperienceHeading}</h3>
-            <ul className="mt-1.5 grid gap-x-6 text-[12.5px] leading-snug text-neutral-700 sm:grid-cols-2 print:grid-cols-1">
+            <ul className="mt-1.5 grid gap-x-6 text-[12.5px] leading-snug text-foreground/80 sm:grid-cols-2 print:grid-cols-1">
               {cv.earlierExperience.map((item) => (
                 <li
                   key={item.company}
-                  className="flex items-baseline justify-between gap-3 border-b border-neutral-100 py-1 print:py-0.5"
+                  className="flex items-baseline justify-between gap-3 border-b border-foreground/10 py-1 print:py-0.5"
                 >
                   <span>
-                    <span className="font-medium text-neutral-900">{item.company}</span> - {item.role}
+                    <span className="font-medium text-foreground">{item.company}</span> - {item.role}
                   </span>
                   <span className={ENTRY_META}>{item.dates}</span>
                 </li>
@@ -295,23 +295,23 @@ export function CV() {
 
         <section className="mb-6 break-inside-avoid print:mb-4">
           <h2 className={SECTION_HEADING}>{cv.educationHeading}</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-snug text-neutral-700 print:mt-2 print:space-y-1 print:text-[13px]">
+          <ul className="mt-3 cv-bullets space-y-2 text-sm leading-snug text-foreground/80 print:mt-2 print:space-y-1 print:text-[13px]">
             <li>
-              <span className="font-medium text-neutral-900">{cv.degree.title}</span>
+              <span className="font-medium text-foreground">{cv.degree.title}</span>
               {" "}{cv.degree.detail}
-              <span className="mt-1 block text-neutral-600">
+              <span className="mt-1 block text-muted-foreground">
                 {cv.degree.recognition}
               </span>
             </li>
             <li>
-              <span className="font-medium text-neutral-900">{cv.bootcamp.title}</span>{" "}{cv.bootcamp.detail}
+              <span className="font-medium text-foreground">{cv.bootcamp.title}</span>{" "}{cv.bootcamp.detail}
             </li>
           </ul>
         </section>
 
         <section className="break-inside-avoid">
           <h2 className={SECTION_HEADING}>{cv.languagesHeading}</h2>
-          <p className="mt-3 text-sm text-neutral-700 print:mt-2 print:text-[13px]">{cv.languages}</p>
+          <p className="mt-3 text-sm text-foreground/80 print:mt-2 print:text-[13px]">{cv.languages}</p>
         </section>
       </main>
     </div>

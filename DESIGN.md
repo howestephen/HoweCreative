@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-11-30
+updated: 2026-12-01
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -27,6 +27,8 @@ timing lives in `src/styles/motion.css`. Keep site wording in
 | Shape | Use the 10 px panel token for continuous reading surfaces. Selected work captions sit directly on the page under their images. Use the 5 px control token for buttons, fields and smaller media. A study banner and its facts share one outer silhouette. Full-screen viewers meet the screen edge squarely. |
 
 The site header, main sections, study title bar, lead media and supporting galleries use the shared page frame with a maximum content width of 1,104 px and 24 px gutters. Study prose and chapter panels use the same frame, so a study lines up with the page it opened from. The archive title follows the homepage section titles. The CV shows on screen as a white sheet on the site's paper, with its two controls in a row above it; print output is unchanged.
+
+The CV uses brand ink for headings, softened ink for body text and muted ink for dates and supporting details. Experience and education share red square bullets; contact borders use the shared border token. The white print sheet is retained.
 
 ## Actions
 

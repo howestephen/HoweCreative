@@ -94,7 +94,7 @@ describe("tap targets on phones (WP-4)", () => {
     const label = screen.getAllByText("LinkedIn")[0];
     expect(label.className).not.toMatch(/text-\[8px\]/);
     expect(label.className).toMatch(/text-\[10px\]/);
-    expect(label.className).toMatch(/text-neutral-500/);
+    expect(label.className).toMatch(/text-muted-foreground/);
   });
 
   it("sets concept eyebrows at 11px on phones and 10px from sm up", () => {

@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-30
+updated: 2026-12-01
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -490,6 +490,8 @@ the kit's text with the project's own rules kept under headed sections.
 7. ✓ Merged to `main` on 19 July 2026 (85dd2c7).
 
 ## Production Maintenance
+
+- [x] CV palette and education bullets unified (December 2026). Checks passed: typecheck, lint, 191 tests, build, two-page A4 export.
 
 - [x] Website positioning, 10 November 2026 (`codex/creative-positioning`):
   homepage and search descriptions lead with creative briefs, concepts and
