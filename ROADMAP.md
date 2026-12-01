@@ -266,8 +266,11 @@ secrets remain). Agents check the Vercel Git settings themselves.
   (Settings, Security) so old deployments are deleted automatically: each push
   adds about 1 GB. Superseded deployments were removed by hand on 1 December
   2026 (only the live one remains).
-- [S] Approve a Cloudflare R2 allowance (expected inside the free tier) so the
+- [x] Approve a Cloudflare R2 allowance (expected inside the free tier) so the
   heavy films move off Vercel, which stops the storage warnings for good.
+  Approved 1 December 2026: allowance opened with a £5 ceiling for the job
+  (50 films over 5 MB, about 0.7 GB, inside the 10 GB free tier); it lapses
+  after 24 hours.
 - [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
@@ -283,40 +286,40 @@ Closed 1 December 2026:
 
 - [x] Review the 20 November asset pass on the preview and say what to
   change, including the marketing stills chosen for the rebrand study.
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Supply the UNCX marketing graphic that uses the node-cubes transfer
   render (May 2024) with text: Portfolio Assets holds only the bare renders,
   and no Marketing, announcement or film file matches (searched 21 November).
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Supply the Mide film's source file (it is not in Portfolio Assets) so
   its ending can be trimmed and it can go on the site.
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Confirm the periods shown on the earlier UNCX films.
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Say whether to add the shortlisted UNCX archive pieces (22 November):
   six announcements (Multichain, Arbitrum grant, Camelot, Unicrypt coming to
   Solana, green Cheesus, EEA) and six films (FC Nõmme, IOTA product update,
   AVAX validator, Update loading teaser, Token2049 2024, lockers-v2 banner).
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] X-Trending archive entry (added 21 November, from the Dribbble stills
   in `~/Videos/Grok Showreel (reference)/reference-stills/` and two films):
   confirm its year and which identity came first, X-Trending or xTrend. Its
   full source folder is only on the Alexandria drive
   (`UNCX 2026 Archive Final/Assets/_Sub Brands/xTrend/`); copy it into
   Portfolio Assets if uncropped brand pages are wanted.
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Paused, to return to: choose bento-era marketing graphics for the
   main rebrand case study. Candidates are the 2024-dated files in
   `Other/UNCX/Marketing/` (Hello Labs product banners, announcements, article
   banners, launch, lock posts, project spotlights); they belong to the full
   rebrand, not the archive (21 November).
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Include the draft English captions for One Man's Work, Another Man's
   Play in the copy review before publication.
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Decide whether Portsmouth Power News (8 minutes) goes on the site
   whole, as an excerpt or not at all.
-  Settled with Stephen before the site went live; closed 1 December 2026.
+  Settled before go-live; closed 1 December 2026.
 - [x] Rule on the Switch Studios stills, piece by piece, before any is shown.
   A standing rule, kept in the local rules file, not a task (1 December 2026).
 - [x] Delete the old publication-scan token secret under Actions in the GitHub
@@ -357,7 +360,8 @@ with 4x-UltraSharp; old live-action films were restored conservatively
 - [ ] Films: the UNCX video set (20 films), Academy, Quiver, Kaleio,
   Switch Studios and restored early films. Heavy media cannot ship inside a
   deployment (no file over 5 MB under `public/`), so they wait for the R2
-  allowance above; the 19 existing heavy MP4s move in the same step.
+  move; the existing heavy MP4s (50 over 5 MB on 1 December) move in the same
+  step. The R2 allowance was approved on 1 December 2026.
 - [x] Partner-brand study (StreAMM 3D logos and logo design, Sapien, xTrend):
   needs project facts from Stephen before copy is written. Resolved as a
   Logo Design entry in Earlier Work (StreAMM, xTrend and Crypto Labz marks,
