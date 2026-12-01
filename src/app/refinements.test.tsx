@@ -135,20 +135,23 @@ describe("tablet layout", () => {
     expect(film).toHaveAttribute("data-project", "Quiver");
     expect(reel).toHaveAttribute("data-visible", "false");
     fireEvent.playing(reel);
-    for (const [time, credit] of [
-      [3.84, "Art direction and AI filmmaking"],
-      [5.48, "Editorial design for API news and data"],
-      [13.12, "App flows and wired launchpad prototypes"],
-      [22.84, "Launch films, lock announcements and Academy"],
-      [29.88, "Modelling and animating the 3D library"],
-      [36.80, "Art direction and editing for two music videos"],
-      [43.36, "C4D + Mixamo character animation"],
-      [46.76, "Art direction and AI filmmaking"],
+    // The rail names the project on screen, and nothing more.
+    for (const [time, project] of [
+      [3.84, "Quiver"],
+      [5.48, "Solana Diary"],
+      [13.12, "UNCX Prototyping"],
+      [22.84, "UNCX Video System"],
+      [29.88, "UNCX 3D Library"],
+      [36.80, "Tombland"],
+      [43.36, "Dancing Robot"],
+      [46.76, "Quiver"],
     ] as const) {
       reel.currentTime = time;
       fireEvent.timeUpdate(reel);
-      expect(within(masthead).getByText(credit)).toBeVisible();
-      expect(film.getAttribute("data-project")).toBe(masthead.querySelector(".masthead-credit strong")?.textContent);
+      const credit = masthead.querySelector(".masthead-credit")!;
+      expect(credit).toBeVisible();
+      expect(credit.textContent).toBe(project);
+      expect(film.getAttribute("data-project")).toBe(project);
     }
     expect(reel).toHaveAttribute("data-visible", "true");
     fireEvent.ended(reel);

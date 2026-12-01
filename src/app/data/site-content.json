@@ -42,14 +42,14 @@
       "pause": "Pause video",
       "rewind": "Restart video",
       "cues": [
-        { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
-        { "at": 5.48, "project": "Solana Diary", "detail": "Editorial design for API news and data" },
-        { "at": 13.12, "project": "UNCX Prototyping", "detail": "App flows and wired launchpad prototypes" },
-        { "at": 22.84, "project": "UNCX Video System", "detail": "Launch films, lock announcements and Academy" },
-        { "at": 29.88, "project": "UNCX 3D Library", "detail": "Modelling and animating the 3D library" },
-        { "at": 36.80, "project": "Tombland", "detail": "Art direction and editing for two music videos" },
-        { "at": 43.36, "project": "Dancing Robot", "detail": "C4D + Mixamo character animation" },
-        { "at": 46.76, "project": "Quiver", "detail": "Art direction and AI filmmaking" }
+        { "at": 0, "project": "Quiver" },
+        { "at": 5.48, "project": "Solana Diary" },
+        { "at": 13.12, "project": "UNCX Prototyping" },
+        { "at": 22.84, "project": "UNCX Video System" },
+        { "at": 29.88, "project": "UNCX 3D Library" },
+        { "at": 36.80, "project": "Tombland" },
+        { "at": 43.36, "project": "Dancing Robot" },
+        { "at": 46.76, "project": "Quiver" }
       ]
     },
     "work": {

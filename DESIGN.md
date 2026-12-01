@@ -97,7 +97,7 @@ The colour switches as the bottom edge of the navigation crosses each section.
   Two Tombland music videos and Dancing Robot are cut from their 30 fps
   originals and lead back into the archer's exhale. Archer source frame 30
   anchors the opening poster and the eight-second hold between loops.
-  HTML credits identify the project and Stephen's contribution.
+  One muted HTML credit names the project on screen, level with the controls.
   The landscape hero uses a fixed left-side gradient from top to bottom
   throughout the reel, a soft shade behind the headline and a short
   shade under the rail. The right of the frame stays clear from the header

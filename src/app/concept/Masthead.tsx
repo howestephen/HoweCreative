@@ -229,9 +229,7 @@ export function Masthead() {
         </div>
         <div className="masthead-rail">
           {cue && (
-            <p key={cue.at} className="masthead-credit">
-              <strong>{cue.project}</strong><span>{cue.detail}</span>
-            </p>
+            <p key={cue.at} className="masthead-credit">{cue.project}</p>
           )}
           <div className="reel-controls" role="group" aria-label={controls}>
             <span aria-hidden="true">{controls}</span>
