@@ -35,11 +35,9 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  /* The film fills the whole screen, including the strip a phone browser's
-     toolbar floats over. The words and the controls stay in the part that
-     is always visible: see .masthead-inner. */
+  /* Sized to the screen with the phone browser's toolbar showing. A taller
+     hero left a black band under the controls once the toolbar shrank. */
   min-height: 100svh;
-  min-height: 100lvh;
   overflow: clip;
   background: #080a09;
   color: var(--background);
@@ -72,8 +70,6 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  /* Zero on a desktop; on a phone, the height of the browser's toolbar. */
-  padding-block-end: calc(100lvh - 100svh);
 }
 .masthead-credit {
   margin: 0;
