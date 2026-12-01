@@ -473,7 +473,7 @@ export function Archive() {
     <div ref={reading} className="w-full">
       <section aria-labelledby="earlier-title" className="page-frame pb-16 pt-28 md:pb-24 md:pt-36">
         <div className="page-intro">
-          <p className={`${eyebrow} mb-4 text-secondary`}>{archive.label}</p>
+          <p className={`${eyebrow} mb-4 text-accent`}>{archive.label}</p>
           {/* The same split-colour title as the homepage sections. */}
           <h1 id="earlier-title" className="home-section-title">
             {archive.heading.slice(0, archive.heading.lastIndexOf(" ") + 1)}

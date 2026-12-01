@@ -20,7 +20,8 @@
   font-size: .8125rem;
   font-weight: 500;
   line-height: 1.6;
-  color: var(--secondary);
+  /* The brand red, as everywhere else. No second red. */
+  color: var(--accent);
 }
 .tag-line > * + *::before {
   content: "/";
