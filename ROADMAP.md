@@ -92,9 +92,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   cva variants (DESIGN.md, "This project's layers"). Section blocks keep
   their borders with the text centred both ways; list points are split by
   short red rules. Copy trimmed to about two thirds on every study.
-- [ ] Case study chapters (branch `claude/case-study-chapters`, test work,
-  merge after Stephen approves the design and completes his review of all
-  website copy): each study opens on
+- [x] Case study chapters (merged to main on 1 December 2026 after design
+  approval and the full copy review; branch retired): each study opens on
   a headline beside its summary, then The brief, The approach and The result
   as blocks with the study's chosen images inside, then the remaining images
   and the films. Study cards recoloured to the brand black (originals in
@@ -257,10 +256,10 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 - [S] Review the 20 November asset pass on the preview and say what to
   change, including the marketing stills chosen for the rebrand study.
-- [S] Review the responsive homepage, study layout and motion on the preview and confirm when the full website
+- [x] Review the responsive homepage, study layout and motion on the preview and confirm when the full website
   copy review is complete, before the case-study chapters branch is merged.
-  The preview now includes the new desktop and phone masthead edits.
-- [S] Approve the result chapter layout on the preview (30 November).
+  Done 1 December 2026.
+- [x] Approve the result chapter layout on the preview (30 November).
 - [S] Set a Deployment Retention policy in the Vercel project settings
   before the films are pushed, so old deployments are deleted automatically.
 - [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in

@@ -35,7 +35,7 @@ describe("owner rulings on which work is shown", () => {
       expect(item.src.toLowerCase(), item.src).not.toContain("baccarat");
       if (item.type === "video") expect(item.src, item.src).toMatch(/blackjack/);
     }
-    expect(JSON.stringify(study("switch-studios"))).toContain("designed by the studio's design lead");
+    expect(JSON.stringify(study("switch-studios"))).toContain("the studio's lead artist, who designed the logos");
   });
 
   it("credits the Tombland logo and music to the artist and the footage as licensed stock", () => {

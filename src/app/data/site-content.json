@@ -43,12 +43,12 @@
       "rewind": "Restart video",
       "cues": [
         { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
-        { "at": 5.48, "project": "Solana Diary", "detail": "Editorial design for market reports and news" },
-        { "at": 13.12, "project": "UNCX", "detail": "App flows and wired launchpad prototypes" },
-        { "at": 22.84, "project": "UNCX", "detail": "Launch films, lock announcements and Academy" },
-        { "at": 29.88, "project": "UNCX", "detail": "Modelling and animating the 3D library" },
+        { "at": 5.48, "project": "Solana Diary", "detail": "Editorial design for API news and data" },
+        { "at": 13.12, "project": "UNCX Prototyping", "detail": "App flows and wired launchpad prototypes" },
+        { "at": 22.84, "project": "UNCX Video System", "detail": "Launch films, lock announcements and Academy" },
+        { "at": 29.88, "project": "UNCX 3D Library", "detail": "Modelling and animating the 3D library" },
         { "at": 36.80, "project": "Tombland", "detail": "Art direction and editing for two music videos" },
-        { "at": 43.36, "project": "Dancing Robot", "detail": "3D character animation" },
+        { "at": 43.36, "project": "Dancing Robot", "detail": "C4D + Mixamo character animation" },
         { "at": 46.76, "project": "Quiver", "detail": "Art direction and AI filmmaking" }
       ]
     },
@@ -58,11 +58,11 @@
     },
     "capabilities": {
       "heading": "How I work",
-      "introduction": "I explore ideas, build prototypes and make decisions tangible. Design, motion, 3D and code give me different ways to solve the problem.",
+      "introduction": "I research the idea, build prototypes, and define the constraints early. This helps make decisions tangible for stakeholders. Design, motion, audio, 3D, and code are tools that give me different ways to solve a problem.",
       "practices": [
         {
-          "title": "Explore, then make",
-          "body": "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth taking further. Quiver began as a name, a logo and a rough ident: I tested what a local model could render dependably, then built the look around it.",
+          "title": "Explore, then concept",
+          "body": "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth developing further. The Quiver brief included a name, a logo and a concept for an ident. I tested what a local model could render dependably and used the constraints to guide the art direction.",
           "project": "quiver",
           "samples": [
             { "src": "/case-studies/quiver/end-shot-plate.webp", "label": "Source still" },
@@ -71,7 +71,7 @@
         },
         {
           "title": "Trade-offs are the design",
-          "body": "Every project above lists its compromises. That's deliberate: the constraints are where the real decisions live, and the compromises define the solution. At UNCX, working Figma prototypes made each launchpad decision tangible for the team before development.",
+          "body": "Every project above lists its compromises. That's deliberate. The constraints are where the real decisions live, and the compromises help define the solution. At UNCX, functional Figma prototypes meant stakeholders could rapidly respond to a dynamic marketplace and pivot into new products, with a clear understanding of product depth and build timelines.",
           "project": "uncx-app-concepts",
           "samples": [
             { "src": "/case-studies/uncx-app-concepts/tg-presale-flow-2.webp", "label": "Flow map" },
@@ -80,7 +80,7 @@
         },
         {
           "title": "Tools serve the idea",
-          "body": "I build templates, tools and automation where they make the work easier to produce. Creative direction, judgement and approval stay with me. For Solana Diary, code filled my layouts from live data, and every post waited for my approval in Telegram.",
+          "body": "I build templates, tools and automation where they make the work repeatable and consistent. Creative direction, judgement and approvals stay with me. For Solana Diary, code populated my designs with live data, and every post waited for my approval in Telegram before posting to the social channel.",
           "project": "solana-diary",
           "samples": [
             { "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp", "label": "Editor review" },
@@ -99,52 +99,52 @@
         {
           "years": "2021-26",
           "role": "Lead Designer, UNCX Network",
-          "note": "Sole designer across brand and product at a multi-chain DeFi protocol. Produced 200+ videos across launches, explainers and education."
+          "note": "Sole designer across brand, marketing, and product for a multi-chain DeFi protocol. Managed multiple rebrands and produced 200+ videos."
         },
         {
           "years": "2018-21",
           "role": "Designer, Switch Studios",
-          "note": "30 HTML5 casino games shipped; embedded in the dev team."
+          "note": "Designer embedded in an Agile dev team, reporting to the studio art lead. 30 HTML5 casino games shipped."
         },
         {
           "years": "2016-18",
           "role": "Designer & Animator, howecreative.co.uk",
-          "note": "Freelance video, animation, and web for international clients."
+          "note": "Freelance video, animation, and web design for clients in the UK and internationally."
         },
         {
           "years": "2014-16",
           "role": "2nd Line Support Technician, Qtac Solutions",
-          "note": "Senior support for payroll software that filed to HMRC; trained apprentices, rebuilt the company website."
+          "note": "Senior support for payroll software that filed to HMRC. Trained apprentices, rebuilt the company website, and contributed to marketing assets."
         },
         {
           "years": "2012-16",
           "role": "Web & Social Media Manager, Burger Theory",
-          "note": "Website, social media and marketing for a street-food startup from day one, working its pop-ups at festivals, events and pubs."
+          "note": "Website build, social media and marketing for a street-food startup from day one, working pop-ups at festivals, events and pubs."
         },
         {
           "years": "2011-12",
           "role": "Venue & Promotions Manager, Hot Biscuit",
-          "note": "Assistant manager of two of the company's three Brighton music venues: staff, listings, artist liaison, posters and promotion."
+          "note": "Assistant manager of two of the company's three Brighton music venues: listings, artist liaison, posters, promotion and staff management."
         },
         {
           "years": "2009-11",
           "role": "Brand Manager, 412 Promotions",
-          "note": "Website designer and contribution editor, retail and brand manager."
+          "note": "Website designer, features editor, retail and brand manager for a culture magazine and events company."
         },
         {
           "years": "2008-09",
           "role": "Junior Helpdesk Technician, Right Click Computers",
-          "note": "Remote support for media servers in ~150 UK universities."
+          "note": "Remote technical support and server rebuilds for entertainment machines in ~150 UK universities."
         },
         {
           "years": "2007-08",
           "role": "Database Technician, BBC",
-          "note": "Core-database migration and cleansing at BBC Television Centre."
+          "note": "Core BBC Vision-database migration and cleansing at BBC Television Centre in White City."
         },
         {
           "years": "2005-06",
           "role": "Web Manager & Graphic Designer, Good Salon Guide",
-          "note": "Office network admin, graphic design, and building websites for clients."
+          "note": "Office network admin, graphic design, and building websites for clients using a custom in-house PHP CMS system."
         }
       ],
       "qualifications": [
@@ -158,7 +158,7 @@
           "title": "Full Stack Coding Bootcamp",
           "institution": "Tech Educators, 12 weeks intensive",
           "year": "2024",
-          "detail": "A twelve-week intensive covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills every day to build my own apps alongside my design work."
+          "detail": "A twelve-week intensive course covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills every day to build my own apps alongside my design work."
         }
       ]
     }
@@ -206,7 +206,7 @@
     "remote": "Remote: UK / EU / US-East",
     "availability": "Open to permanent & contract",
     "summaryHeading": "Professional Summary",
-    "summary": "Creative technologist with 20+ years in design and technology. I spent five years as the sole designer at UNCX Network, working across brand, product UI and more than 200 videos. For Quiver, I directed four launch films using locally generated footage. For Solana Diary, I designed the identity and built the publishing workflow, with editorial approval on my phone.",
+    "summary": "Creative technologist with 20+ years in design and technology. I spent five years as the sole designer at UNCX Network, working across brand, marketing and product UI, and producing more than 200 videos. For Quiver, I directed four launch films using locally generated footage. For Solana Diary, I designed the brand, used AI to build the pipeline, and retained human approvals at publishing gates.",
     "projectsHeading": "Selected Projects",
     "skillsHeading": "Skills",
     "experienceHeading": "Experience",
@@ -258,7 +258,7 @@
         "context": "Ran my own studio, delivering video, animation and web projects for international clients.",
         "bullets": [
           "Delivered video, motion graphics and web projects, including 150+ videos for one corporate-learning client by January 2018",
-          "Filmed, edited and delivered a 6.5-hour chef-training course and website for Chalet Chardons; recipes and operational content by head chef Maciek Dolasinski",
+          "Filmed, edited and delivered a 6.5-hour chef-training course and internal website for Chalet Chardons in partnership with the company's head chef",
           "Produced music videos and explainers with rotoscoping and colour grading; improved website UI, content and SEO for international leisure clients"
         ]
       }
@@ -267,17 +267,17 @@
       {
         "title": "Quiver launch films",
         "dates": "2026 | Client work for a UNCX partner",
-        "body": "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude or Codex queuing scenes in ComfyUI while Codex produced the source images; composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable system."
+        "body": "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude or Codex queuing scenes in ComfyUI while Codex produced the source images. Composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable template system."
       },
       {
         "title": "Solana Diary",
         "dates": "2026 | Solo build for a UNCX partner",
-        "body": "Designed the identity and built the pipeline: seven Railway services turning live on-chain data and news into on-brand posts for X. A rate-limited data layer on free-tier APIs, a rendering engine filling about fifteen Figma-designed post families with live data, and a Telegram flow where I approved or edited every post before it published."
+        "body": "Designed the identity and built the pipeline: seven Railway services ranking, tracking, and populating on-chain data and news into custom templates for X. A rate-limited data layer on free-tier APIs, a rendering engine filling 15+ Figma-designed templates with live data, and a Telegram flow where I could approve or edit every asset before it was published."
       },
       {
         "title": "AI development framework",
         "dates": "2026 | Own tooling",
-        "body": "The system I build with on Mac and Windows: Claude Code, Codex, Cursor and OpenCode working to one shared rule set. Two project templates (product and creative) with lifecycle levels and retrofit procedures. A suite of hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards and roadmap and mutation-test checks; each is pinned and self-tested on install and switchable per rule from a dashboard. Independent audit agents review every change, with CI on GitHub Actions and CircleCI."
+        "body": "The system I build with on Mac and Windows: Claude Code, Codex, and Cursor working within one consistent framework. Project templates with lifecycle levels and retrofit procedures. A suite of hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards, and documentation alignment procedures. With full security and testing assurance, mutation testing, and hosted CI via GitHub Actions and CircleCI."
       }
     ],
     "earlierExperience": [
@@ -340,7 +340,7 @@
       },
       {
         "title": "Testing, data and CI",
-        "body": "Vitest, Jest, Playwright, accessibility testing (axe), property-based and mutation testing, GitHub Actions, CircleCI, Supabase, PostgreSQL, row-level security, Google OAuth, Sentry"
+        "body": "Vitest, Jest, Playwright, Sentry, accessibility testing (axe), property-based and mutation testing, GitHub Actions, CircleCI, Supabase, PostgreSQL, row-level security, Google OAuth"
       }
     ],
     "contacts": [
@@ -1260,7 +1260,7 @@
           "AI filmmaking",
           "Motion design"
         ],
-        "fullDescription": "I made four launch films for Quiver, a separate team that partnered with UNCX. I took the work from an existing logo, product and rough ident reference through art direction, generated footage, motion design and final edit.",
+        "fullDescription": "I created four launch films for Quiver launchpad, a small team that partnered with UNCX. I took the work from an existing logo, product and rough ident reference through art direction, generated footage, motion design and the final edit.",
         "tags": [
           "Art Direction",
           "Generative AI",
@@ -1286,22 +1286,22 @@
           {
             "id": "problem",
             "title": "Problem",
-            "body": "The film had to feel like one intentional world across generated footage, product messages, motion graphics and music. The risk was reliability: the bowstring had to make physical sense, and the model kept adding a face to a hidden character."
+            "body": "The film had to feel like one intentional world across generated footage, product messages, motion graphics and music. The risk was reliability and repeatability: the bowstring had to make physical sense, and cloud models would stray as much as local models."
           },
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- Each scene needed several attempts, too costly on cloud subscription services\n- Local inference on one RTX 4090, with the preparation and storage that brings\n- Product messages had to stay legible over dark, atmospheric footage"
+            "body": "- Each scene needed several attempts, too costly on cloud subscription services\n- Local inference on one RTX 4090, with the preparation and storage requirements that entails\n- Product messages had to stay legible over dark, atmospheric footage"
           },
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Test what character and movement the local model could render dependably, then set the look around it: black and white, simple motion, in place of the ident's colour\n- Generate the shots locally with Wan 2.2 in ComfyUI, allowing at least three attempts per scene and sometimes ten\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude or Codex and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
+            "body": "- Test what character and movement the local model could render dependably, then set the look around it: black and white, simple motion, in place of the ident's colour\n- Generate the shots locally with Wan 2.2 in ComfyUI, allowing at least three attempts per scene, up to ten for some complex moments\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude or Codex and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
           },
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "- Time instead of money: several local renders per usable scene\n- Retries for easily missed details, such as finger position and depth ordering"
+            "body": "- Time instead of money: several local renders per usable scene\n- Retries for easily missed details, such as finger position and depth ordering\n- Some poses and movements were simplified to keep the model's target isolated and its output reliable"
           },
           {
             "id": "outcome",
@@ -1311,7 +1311,7 @@
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "Keeping the model's job small, one element at a time in a black-and-white style, made generation dependable. The failures that remained, mainly bowstring logic and unwanted faces, were predictable enough to catch and re-render."
+            "body": "Keeping the model's job small, one element at a time in a black-and-white style, made generation dependable. The failures that remained, mainly bowstring logic and unwanted faces, were achievable with repeated attempts."
           }
         ],
         "media": [
@@ -1480,7 +1480,7 @@
               "/case-studies/quiver/banner-hall.webp",
               "/case-studies/quiver/hood-detail.webp"
             ],
-            "caption": "The website banner and the hooded character I designed from the client's name and logo. Keeping the face hidden was the detail the model found hardest."
+            "caption": "The website banner and the hooded character I designed from the client's name and logo. Keeping the face hidden and the bowstring consistent were the main challenges."
           },
           "approach": {
             "images": [
@@ -1488,13 +1488,13 @@
               "/case-studies/quiver/plate-palisade-arrow.webp"
             ],
             "feature": "/case-studies/quiver/archer-source.webp",
-            "caption": "One element at a time in black and white: each arrow impact was generated between a matched empty plate and the same plate with the arrow."
+            "caption": "Each arrow impact was generated using a matched empty plate and the same plate with the arrow."
           },
           "result": {
             "images": [
               "/case-studies/quiver/launch-rules.webp"
             ],
-            "caption": "A product message from the finished edits, with the launch interface on the phone."
+            "caption": "A product features page from the finished edit, with the launch interface on the phone and the complex concepts reduced down to simple, clear messaging."
           }
         }
       },
@@ -1528,17 +1528,17 @@
           {
             "id": "context",
             "title": "Context and role",
-            "body": "I developed and produced the video series from concept through to edit. The product and brand mark were Sapien's."
+            "body": "I developed and produced the video series from concept through to edit. The product and brandmark were Sapien's."
           },
           {
             "id": "problem",
             "title": "Problem",
-            "body": "Sapien ran its own social media. It needed video to argue the idea, show the product and teach people to use it."
+            "body": "Sapien needed content for their social media. It needed video to argue the idea, show the product and educate technical users in a specific domain."
           },
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- No existing social media assets or video style to build on\n- A new product, so every script had to explain as well as persuade"
+            "body": "- The team wanted to lead with the UI visuals\n- A new product, so every script had to explain as well as persuade\n- The films had to demonstrate complex features quickly while engaging the audience"
           },
           {
             "id": "decisions",
@@ -1553,12 +1553,12 @@
           {
             "id": "outcome",
             "title": "Outcome",
-            "body": "A complete video set, from promo to tutorials, in one dark and mint visual language."
+            "body": "A complete video set, from promo to tutorials, in one dark and mint visual language, enabling more audience engagement and feature demonstration to new users."
           },
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "Writing the scripts as well as the films keeps them short: a line that does not earn its place is cut before it is animated."
+            "body": "Having control over scripts means I can tailor the wording to the edit and vice versa: a line that does not keep pace when animated is optimised in favour of clearer messaging."
           }
         ],
         "media": [
@@ -1936,22 +1936,22 @@
           {
             "id": "problem",
             "title": "Problem",
-            "body": "The project needed fresh market data and news several times a day. Every post needed an editorial check for unreliable figures or risky token promotions."
+            "body": "The project needed fresh market data and news throughout the day. Every post needed an editorial review for unreliable figures or risky token promotions."
           },
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- Free-tier APIs only, with no budget for paid data\n- The name and positioning were fixed before I joined\n- X as the single distribution channel"
+            "body": "- Free-tier APIs only to begin with\n- The name and positioning were fixed before I worked with the team\n- X as the single distribution channel"
           },
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Review and approve every post in Telegram before publication\n- Use code to fill Figma-designed templates with live data\n- Choose APIs with per-second limits and pace calls to stay within the free tiers"
+            "body": "- Review and approve every post in Telegram before publication\n- Use code to fill Figma-designed templates with live data\n- Prefer APIs like Dexscreener with per-second limits and pace calls to stay within the free tiers"
           },
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "- Human approval on every post capped throughput in exchange for safety\n- The magazine-style web front end was paused during the backend rewrite"
+            "body": "- Human approval on every post capped throughput in exchange for safety and quality standards\n- The magazine-style web front end was paused during the backend rewrite\n- The team wanted a brand feel that was similar to an existing product in the marketplace\n - The pre-post assets had to be editable to ensure only safe and accurate content was published"
           },
           {
             "id": "outcome",
@@ -1961,7 +1961,7 @@
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "Platform risk is a design constraint from day one. When you automate publishing, the identity you publish under needs the same scrutiny as the code."
+            "body": "Platform risk is a product constraint from day one. When you automate publishing, the uniqueness of the brand name and its competition in the marketplace need to be considered alongside the technical and design challenges. The project was a success in terms of design and engineering, but the brand name was too close to an established brand, leading to account suspension."
           }
         ]
       },
@@ -2454,7 +2454,7 @@
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- 2022: a short-notice name change with minimal runway\n- 2024: a studio without deep knowledge of the brand or products\n- Several development subteams had to implement consistently"
+            "body": "- 2022: a short-notice name change and logo redesign with a short runway\n- 2024: directing an external studio without deep knowledge of the brand or products\n- Several development subteams had to implement consistently"
           },
           {
             "id": "decisions",
@@ -2464,17 +2464,17 @@
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "- The 2022 change favoured speed over a complete system, which the 2024 phase delivered\n- Consistent implementation across subteams took longer than the design itself"
+            "body": "- The 2022 change favoured speed over a complete system, which the 2024 phase delivered\n- Consistent output and implementation across teams meant managing the handoff processes myself\n - Alignment with the upcoming UNCX Academy brand and launch also had to be factored into the roadmap\n - Final polish, design changes and content population were easier to handle myself than to direct externally, so I kept those in-house for speed and consistency"
           },
           {
             "id": "outcome",
             "title": "Outcome",
-            "body": "A modern system across the website, Academy and marketing: guidelines, Figma component libraries, 10+ website page designs, marketing templates and motion style references."
+            "body": "A modern design system and visual language across the website, Academy and marketing output. Guidelines, Figma component libraries, 10+ website page designs, marketing templates and established motion design principles."
           },
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "I would specify which screens and assets must be ready for development when the studio hands over its work."
+            "body": "Sometimes the best way to get a project over the line is to handle the final deliverables yourself. When you have the domain and the implementation knowledge, it's easier to take ownership of the blockers than to rely on those who are siloed into one domain speciality."
           }
         ]
       },
@@ -2657,7 +2657,7 @@
           "Redshift",
           "After Effects"
         ],
-        "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates and a Redshift material library. I used it on launches, explainers, tutorials and partner work.",
+        "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates, a Redshift material library and an established visual language and modelling logic. I used it on launches, explainers, tutorials and partner work.",
         "tags": [
           "Cinema 4D",
           "Redshift",
@@ -2912,27 +2912,27 @@
           {
             "id": "context",
             "title": "Context and role",
-            "body": "In-house at UNCX Network. I designed and ran the whole pipeline alongside other responsibilities."
+            "body": "In-house at UNCX Network. I designed and ran the whole pipeline alongside my other design and brand management responsibilities."
           },
           {
             "id": "problem",
             "title": "Problem",
-            "body": "Video production was split across separate project files. With no shared scene library or templates, each video repeated setup work."
+            "body": "Before I joined UNCX/Unicrypt, the company had no brand consistency. Over time I built the brand, then the video system, led rebrands, and then extended it to sub-brands like UNCX Academy."
           },
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- Long scripts from the marketing lead and tight delivery timelines\n- Many formats, from short launch trailers to long-form Academy content"
+            "body": "- The system needed to be repeatable and extendable\n- The nature of the business is fast-paced, so assets had to be made quickly\n - The marketplace is busy, so we had to stand out from the generic Web3 branding approaches\n - As the inventor of the liquidity locking concept, we needed to present as authoritative but approachable"
           },
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Agree script lengths early so each film fits the available production time\n- Reuse Cinema 4D scenes, camera rigs and Redshift materials for recurring visuals\n- Start a code-based version with ElevenLabs, Remotion and Blender, which ended with the role"
+            "body": "- Agree script lengths and formatting early so each film fits the available production time\n- Reuse Cinema 4D scenes, camera rigs and Redshift materials for recurring visuals \n - Target a design language that was domain-relevant but simple to produce\n- Start a code-based version with ElevenLabs, Remotion and Blender, which ended with the role"
           },
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "I reused recurring shots to limit production time."
+            "body": "- The creative aspect of inventing new 3D designs on a nearly weekly basis was a process bottleneck, so assets had to be reused where possible\n - Using assets from SVG databases helped simplify the asset creation process, leaving time for the more complex scene builds"
           },
           {
             "id": "outcome",
@@ -2958,7 +2958,7 @@
           "Figma",
           "Editorial graphics"
         ],
-        "fullDescription": "I wrote the brief for UNCX's DeFi learning site, then designed pages and visuals using the identity and components from an external studio. The Academy brought articles, videos and a glossary together.",
+        "fullDescription": "I wrote the brief for UNCX's DeFi learning site. An external design team built the site to my spec, then I brought it in-house and designed extra page content and visuals to get it over the finish line.",
         "tags": [
           "Figma",
           "Cinema 4D",
@@ -3205,37 +3205,37 @@
           {
             "id": "context",
             "title": "Context and role",
-            "body": "I wrote the brief and specification. An external studio delivered the logotype, identity and component library. I completed the page designs, hero graphics and article covers."
+            "body": "I wrote the brief and specification. An external studio delivered the logo, site design, and component library. I completed the final polish, brought it in-house and helped an internal developer bring the site live."
           },
           {
             "id": "problem",
             "title": "Problem",
-            "body": "DeFi education was scattered across blog posts, YouTube and documentation, with no unified platform, visual language or learning structure."
+            "body": "DeFi education was scattered across blog posts, YouTube and documentation, with no unified platform, visual language or learning structure. We also needed more long-form social media content."
           },
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- The external team lacked the product context for content-specific designs\n- The platform had to align with the parent UNCX brand"
+            "body": "- The external team lacked the product context for content-specific designs\n- The platform had to align with the parent UNCX brand\n - The brand had to leave space for expansion without adding too much additional workload to the marketing and design teams in-house"
           },
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- A tighter handoff than the rebrand: external foundations, in-house content design\n- Platform and video content built from the same brand specification"
+            "body": "- A tighter handoff than the rebrand: external foundations, in-house content design\n- Platform and video content built from the same brand specification\n - Grow the site complexity as the content grows: no heavy animation until we had a library of established content"
           },
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "The Academy launched with static hero images. My other hero concepts were left unbuilt."
+            "body": "\n - The Academy launched with static hero images and minimal page animations so we could focus on video content\n - The external team didn't know what to include, so I took ownership to get the site completed \n - Templates for all output to keep production overheads low"
           },
           {
             "id": "outcome",
             "title": "Outcome",
-            "body": "An in-house developer built and launched the Academy from my Figma page designs. These covered the homepage, articles, videos, glossary, integrations and about page. I also made the article covers."
+            "body": "An in-house developer built the final Academy page from Figma page designs that I took from the external team and delivered. The site was still running when I left the company and had a substantial level of content across articles and videos."
           },
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "Lessons from one external engagement carried straight into the next: the handoff process mattered as much as the design."
+            "body": "Lessons from one external engagement carried straight into the next: the handoff process mattered as much as the design. Sometimes, what should save you time instead reallocates your time to dealing with knowledge gaps and technical challenges."
           }
         ]
       },
@@ -3374,7 +3374,7 @@
           "Figma",
           "Interaction design"
         ],
-        "fullDescription": "Five years of product concepts for UNCX Network: token minting, launchpads, Telegram bots and NFT tooling. Much of the value was deciding early whether a product was worth building at all.",
+        "fullDescription": "Five years of product concepts for UNCX Network: token minting, launchpads, Telegram bots, NFT tooling and more. Much of the value was deciding early whether a product was worth building at all, and whether what could be delivered internally matched stakeholder expectations.",
         "tags": [
           "Figma",
           "FigJam",
@@ -3555,32 +3555,32 @@
           {
             "id": "problem",
             "title": "Problem",
-            "body": "Without prototypes, developers built from text specifications that drifted from intent."
+            "body": "The co-founders and product manager were often negotiating potential products and features. I would work with the PM to help him demonstrate the concept being proposed."
           },
           {
             "id": "constraints",
             "title": "Constraints",
-            "body": "- Requirements arrived gradually as projects developed\n- Novel DeFi processes with no established UX conventions to reference\n- Every product had unique abilities, so UI could rarely be reused"
+            "body": "- Requirements arrived gradually as projects developed\n- Novel DeFi processes with no established UX conventions to reference\n- Products were often in new domains, so established solutions were hard to find"
           },
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Start from the route layout, then work out interactions in FigJam flow diagrams\n- Show stakeholders a system's limits and depth early, so they could judge the build\n- Keep standard colours and fonts, but design UI elements fresh for each product"
+            "body": "- Start from the route layout, then work out interactions in FigJam flow diagrams\n- Show stakeholders a system's limits and depth early, so they could judge the build\n- Use component libraries early, but rebuild and customise with stakeholder commitment \n - Keep a cross-project design system so output stays on-brand early"
           },
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "- Many projects never started: concepting showed the time cost outweighed a small product\n- Approved concepts often had to be rebuilt in a proper design system"
+            "body": "- Many projects never started: concepting showed the time cost outweighed a small product\n - In Web3 the market moves fast, and what's top priority today may be old news tomorrow\n- Approved concepts often had to be rebuilt to shake off the boilerplate feel\n - Products would often be built by developers using component libraries, and Figma designs would serve only as demonstration internally"
           },
           {
             "id": "outcome",
             "title": "Outcome",
-            "body": "I designed flows, wireframes or prototypes for 10+ app concepts at UNCX, including token minting, launchpads, Telegram flows, NFT minting and stealth launch admin. Some reached production. Others stopped at the concept stage."
+            "body": "I designed flows, wireframes or prototypes for 10+ app concepts at UNCX, including multiple token minters, launchpads, Telegram products, and NFT builders. Some reached production, albeit rebuilt in component libraries. Others stopped at the concept stage."
           },
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "Product design systems only become useful once you know you are building. Before that, accept that a concept may never leave the first stage."
+            "body": "Product design systems only become useful when you have decided what you are building. In a fast-paced startup, accept that a design may never leave the concepting stage."
           }
         ]
       },
@@ -3590,13 +3590,13 @@
         "category": "Music Video",
         "year": "2024",
         "status": "Complete",
-        "shortDescription": "Two music videos cut from licensed stock, each with its own rhythm and palette.",
+        "shortDescription": "Two music videos cut from licensed stock, each with its own implied story and visual language.",
         "disciplines": [
           "Footage research",
           "Editing",
           "Colour grading"
         ],
-        "fullDescription": "I made two music videos for Tombland entirely from licensed stock footage. I chose the shots, gave each film its own palette and cut them to the tracks.",
+        "fullDescription": "I produced two music videos for Tombland entirely from licensed stock footage. I chose the shots, gave each film its own aesthetic and cut the video to the tracks.",
         "tags": [
           "Music Video",
           "Art Direction",
@@ -3605,7 +3605,7 @@
           "Grading"
         ],
         "image": "/case-studies/tombland/make-me-want-it-stones.webp?v=8856ebd7",
-        "role": "Concept, footage selection, edit and styling",
+        "role": "Concept, footage selection, edit and grading",
         "client": "Tombland",
         "overlaySections": [
           {
@@ -3616,7 +3616,7 @@
           {
             "id": "problem",
             "title": "Problem",
-            "body": "Footage from different sources had to feel like one film and fit the character of the track. There was no original shoot."
+            "body": "The artist wanted something abstract and had no footage. Footage from different sources had to feel like one film and fit the character of the track."
           },
           {
             "id": "constraints",
@@ -3626,12 +3626,12 @@
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- Red light on black for Perfect Words; black and white for Make Me Want It\n- Cut picture to the music, so the edit carries the rhythm, and keep it dark"
+            "body": "- Red light on black for Perfect Words; black and white with leading text for Make Me Want It\n- Cut the footage to the music, so the edit carries the rhythm, and keep it dark \n - Allow the audience to create their own narrative but hint at the subject matter"
           },
           {
             "id": "compromises",
             "title": "Compromises",
-            "body": "- Each concept was shaped around the stock footage that could be found"
+            "body": "- Each concept was shaped around the stock footage that could be found\n - Stock footage had to feel consistent, so human character use had to be restrained"
           },
           {
             "id": "outcome",
@@ -3641,7 +3641,7 @@
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "A strict palette does most of the work of making unrelated footage belong to one film."
+            "body": "A strict palette and defined aesthetic can help to unify unrelated footage. Also, creative decisions don't always have to be consistent: an audience will infer their own meaning when the content is presented in a way that allows them freedom of imagination."
           }
         ],
         "media": [
@@ -3823,7 +3823,7 @@
           "Motion design",
           "Marketing artwork"
         ],
-        "fullDescription": "Promotional films and marketing packs for the Switch Studios blackjack suite. The films open on the Microgaming ident they were released with.",
+        "fullDescription": "Promotional films and marketing packs for the Switch Studios blackjack suite that formed part of a much larger B2B marketing pack.",
         "tags": [
           "Motion Design",
           "Video Editing",
@@ -3837,12 +3837,12 @@
           {
             "id": "context",
             "title": "Context and role",
-            "body": "As an in-house designer at Switch Studios from July 2018 to June 2021, I made the blackjack release films and marketing packs. I placed the in-game logos, which were designed by the studio's design lead."
+            "body": "As an in-house designer at Switch Studios from July 2018 to June 2021, I was embedded in the blackjack team and was responsible for producing the promotional films and marketing packs. I reported to the studio's lead artist, who designed the logos and the approach the product team's designers implemented."
           },
           {
             "id": "problem",
             "title": "Problem",
-            "body": "The games had to launch as one family: each title with its own name and colour, sharing the same features and promise."
+            "body": "The games had to belong to one family: each title with its own name and colour, sharing the same features and promise, all assets feeling like they are from the same studio."
           },
           {
             "id": "constraints",
@@ -3852,7 +3852,7 @@
           {
             "id": "decisions",
             "title": "Key decisions",
-            "body": "- One film structure across the suite, so every game is introduced the same way\n- Show the game on desktop, tablet and phone in every film"
+            "body": "- One film structure across the suite, so every game is introduced the same way\n- Show the game on desktop, tablet and phone in every film\n - All games were released internationally, so all assets had to go through translation processes"
           },
           {
             "id": "compromises",
@@ -3867,7 +3867,7 @@
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "A shared format makes a suite quicker to launch and easier to recognise as one family."
+            "body": "A shared format across all marketing packs, shared templates and brand designs make a product suite quicker to launch and easier to recognise as one family. Bespoke assets should live where they add value and not where the time cost outweighs the return."
           }
         ],
         "media": [
