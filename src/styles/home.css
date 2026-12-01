@@ -34,11 +34,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  /* The film fills the whole screen, including the strip a phone browser's
-     toolbar floats over. The words and the rail stay in the part that is
-     always visible: see .masthead-inner. */
   min-height: 100svh;
-  min-height: 100lvh;
   overflow: clip;
   background: #080a09;
   color: var(--background);
@@ -71,16 +67,14 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  /* Zero on a desktop; on a phone, the height of the browser's toolbar. */
-  padding-block-end: calc(100lvh - 100svh);
 }
 .masthead-credit {
   margin: 0;
   min-width: 0;
   text-align: start;
-  /* One quiet line naming the project on screen: readable, never competing
-     with the headline. The controls' label shares the tone. */
-  font-size: .8125rem;
+  /* One quiet line naming the project on screen: the same size as the menu
+     and the summary, set back in grey so it never competes with them. */
+  font-size: 1rem;
   line-height: 1.24;
   color: color-mix(in srgb, var(--background) 58%, transparent);
 }
@@ -107,8 +101,10 @@
 .masthead-rail {
   position: relative;
   z-index: 1;
-  min-height: 3.65rem;
-  border-top: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
+  min-height: 2.75rem;
+  /* With the buttons' height this matches the old rail on desktop, so the
+     headline keeps its place against the film. */
+  margin-block-end: .9rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -119,7 +115,7 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  /* The last icon's drawn edge, not its box, ends where the rule ends. */
+  /* The last icon's drawn edge, not its box, meets the page's right margin. */
   margin-inline-end: -.25rem;
 }
 /* The two icons read as one pair: each sits at the end of its button and
@@ -127,12 +123,6 @@
 .reel-control:first-of-type,
 .reel-control:last-child { justify-items: end; }
 .reel-control:last-child { margin-inline-start: -.6rem; }
-/* The label sits a word-space from the first icon, inside that button's box. */
-.reel-controls > span {
-  margin-inline-end: -1rem;
-  font-size: .8125rem;
-  color: color-mix(in srgb, var(--background) 58%, transparent);
-}
 .reel-control {
   display: grid;
   place-items: center;
@@ -161,6 +151,8 @@
   color: var(--background);
 }
 .site-header[data-surface="reel"] { background: linear-gradient(180deg, #080a09e0, #080a099e); }
+/* The menu shares one text size with the opening's summary and credit. */
+.site-header nav a { font-size: 1rem; }
 .site-header[data-surface] a { color: inherit; }
 .site-header[data-surface] a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .site-header[data-surface] .action-link {

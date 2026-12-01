@@ -65,7 +65,7 @@ describe("tap targets on phones (WP-4)", () => {
     }
     expect(screen.getByRole("button", { name: /earlier/ }).className).toMatch(MIN_44);
     // 2.75rem is 44px; the size is set in home.css.
-    const controls = await screen.findByRole("group", { name: "Video:" });
+    const controls = await screen.findByRole("group", { name: "Video" });
     expect(within(controls).getAllByRole("button").map((button) => button.className)).toEqual(["reel-control", "reel-control"]);
     expect(readFileSync(join(process.cwd(), "src/styles/home.css"), "utf8")).toMatch(/\.reel-control \{[^}]*min-height: 2\.75rem;\s*min-width: 2\.75rem;/);
     vi.unstubAllGlobals();

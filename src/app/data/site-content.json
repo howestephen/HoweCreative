@@ -37,7 +37,7 @@
     },
     "showreel": {
       "label": "Work in motion",
-      "controls": "Video:",
+      "controls": "Video",
       "play": "Play video",
       "pause": "Pause video",
       "rewind": "Restart video",

@@ -232,7 +232,6 @@ export function Masthead() {
             <p key={cue.at} className="masthead-credit">{cue.project}</p>
           )}
           <div className="reel-controls" role="group" aria-label={controls}>
-            <span aria-hidden="true">{controls}</span>
             <button type="button" className="reel-control" onClick={startFromBeginning} aria-label={rewind} title={rewind}>
               <SkipBack className="size-4" aria-hidden="true" />
             </button>
