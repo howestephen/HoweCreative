@@ -297,6 +297,7 @@
   text-decoration-thickness: 2px;
   text-underline-offset: .3em;
 }
+.practice-link svg { color: var(--accent); }
 .practice-evidence {
   grid-area: evidence;
   display: grid;
