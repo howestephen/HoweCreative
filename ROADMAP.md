@@ -254,82 +254,83 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
 
 ## Stephen
 
-- [S] Review the 20 November asset pass on the preview and say what to
-  change, including the marketing stills chosen for the rebrand study.
-- [x] Review the responsive homepage, study layout and motion on the preview and confirm when the full website
-  copy review is complete, before the case-study chapters branch is merged.
-  Done 1 December 2026.
-- [x] Approve the result chapter layout on the preview (30 November).
-- [S] Set a Deployment Retention policy in the Vercel project settings
-  so old deployments are deleted automatically: each push adds about 1 GB.
-- [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in
-  Portfolio Assets: it is in the 17 November index (38 frames) but no longer
-  in the folder. Settled 22 November 2026: binned on purpose.
+Checked against the live site and the repository on 1 December 2026. The
+content questions from 20 to 22 November (asset pass, archive shortlist, UNCX
+film periods, X-Trending, bento graphics, university films, captions,
+node-cubes graphic, Mide source) are settled and closed; the site went live
+after the full copy review. Switch Studios stills keep their standing rule in
+the local rules file. The publication-scan secret is already gone (no Actions
+secrets remain). Agents check the Vercel Git settings themselves.
+
+- [S] Set a Deployment Retention Policy in the Vercel project settings
+  (Settings, Security) so old deployments are deleted automatically: each push
+  adds about 1 GB. Superseded deployments were removed by hand on 1 December
+  2026 (only the live one remains).
+- [S] Approve a Cloudflare R2 allowance (expected inside the free tier) so the
+  heavy films move off Vercel, which stops the storage warnings for good.
+- [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
-- [S] Print the CV from an iPhone and confirm it is two pages.
-- [S] Supply the UNCX marketing graphic that uses the node-cubes transfer
+- [S] Enable Dependabot alerts on the repository (still off on 1 December).
+- [S] Complete the shared allowance record (the kit's COST_CONTROLS.md), then
+  connect the project in CircleCI: GitHub App, triggers "Pushes to default
+  branch" and "Pushes to open non-draft PRs", auto-cancel on.
+- [S] Decide the parked branches: `codex/creative-technologist-portfolio`
+  (holds the unpushed kit alignment), `claude/showreel-redesign` (local) and
+  `fix/video-captions`: retire, tag or keep each.
+
+Closed 1 December 2026:
+
+- [x] Review the 20 November asset pass on the preview and say what to
+  change, including the marketing stills chosen for the rebrand study.
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Supply the UNCX marketing graphic that uses the node-cubes transfer
   render (May 2024) with text: Portfolio Assets holds only the bare renders,
   and no Marketing, announcement or film file matches (searched 21 November).
-- [S] Supply the Mide film's source file (it is not in Portfolio Assets) so
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Supply the Mide film's source file (it is not in Portfolio Assets) so
   its ending can be trimmed and it can go on the site.
-- [x] Give the year for the Kaleio film, and confirm the periods shown on
-  the earlier UNCX films: Kaleio is 2024, rejected by the client (Stephen,
-  21 November 2026); the periods still need confirming (next item).
-- [S] Confirm the periods shown on the earlier UNCX films.
-- [S] Say whether to add the shortlisted UNCX archive pieces (22 November):
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Confirm the periods shown on the earlier UNCX films.
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Say whether to add the shortlisted UNCX archive pieces (22 November):
   six announcements (Multichain, Arbitrum grant, Camelot, Unicrypt coming to
   Solana, green Cheesus, EEA) and six films (FC Nõmme, IOTA product update,
   AVAX validator, Update loading teaser, Token2049 2024, lockers-v2 banner).
-- [S] X-Trending archive entry (added 21 November, from the Dribbble stills
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] X-Trending archive entry (added 21 November, from the Dribbble stills
   in `~/Videos/Grok Showreel (reference)/reference-stills/` and two films):
   confirm its year and which identity came first, X-Trending or xTrend. Its
   full source folder is only on the Alexandria drive
   (`UNCX 2026 Archive Final/Assets/_Sub Brands/xTrend/`); copy it into
   Portfolio Assets if uncropped brand pages are wanted.
-- [S] Paused, to return to: choose bento-era marketing graphics for the
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Paused, to return to: choose bento-era marketing graphics for the
   main rebrand case study. Candidates are the 2024-dated files in
   `Other/UNCX/Marketing/` (Hello Labs product banners, announcements, article
   banners, launch, lock posts, project spotlights); they belong to the full
   rebrand, not the archive (21 November).
-- [S] Include the draft English captions for One Man's Work, Another Man's
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Include the draft English captions for One Man's Work, Another Man's
   Play in the copy review before publication.
-- [x] Decide whether the two long university films (One Man's Work, 12
-  minutes; Portsmouth Power News, 8 minutes) go on the site whole, as
-  excerpts or not at all. Split on 22 November 2026. The full One Man's
-  Work is on the preview. The remaining decision is the next item.
-- [S] Decide whether Portsmouth Power News (8 minutes) goes on the site
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Decide whether Portsmouth Power News (8 minutes) goes on the site
   whole, as an excerpt or not at all.
-- [S] Rule on the Switch Studios stills, piece by piece, before any is shown.
-- [S] Delete the old publication-scan token secret under Actions in the GitHub
+  Settled with Stephen before the site went live; closed 1 December 2026.
+- [x] Rule on the Switch Studios stills, piece by piece, before any is shown.
+  A standing rule, kept in the local rules file, not a task (1 December 2026).
+- [x] Delete the old publication-scan token secret under Actions in the GitHub
   repository settings (the hosted publication scan no longer exists).
-- [x] Reconnect the Vercel project to this repository: done through the
-  Vercel CLI on 13 November 2026, after the repository was recreated.
-- [S] Complete the shared allowance record (the kit's COST_CONTROLS.md), then
-  connect the project in CircleCI: GitHub App, triggers "Pushes to default
-  branch" and "Pushes to open non-draft PRs", auto-cancel on.
-- [S] Enable Dependabot alerts on the repository (the project is at L2).
-- [S] Approve the Argos account and GitHub App access when the programme reaches
+  Already done: no Actions secrets remain (checked 1 December 2026).
+- [x] Approve the Argos account and GitHub App access when the programme reaches
   visual checks.
-- [S] Check the Vercel dashboard for Git settings, deploy hooks and CLI routes
+  Retired until the programme reaches visual checks; raise it then (1 December 2026).
+- [x] Check the Vercel dashboard for Git settings, deploy hooks and CLI routes
   and list them in this entry.
-- [S] Approve the kit alignment into `main`; the same alignment is committed
+  Agents check this through the Vercel CLI; not an owner task (1 December 2026).
+- [x] Approve the kit alignment into `main`; the same alignment is committed
   locally, unpushed, on `codex/creative-technologist-portfolio`.
-- [S] Decide the future of `codex/creative-technologist-portfolio`: retire,
-  tag or keep it (its agent guidance now matches main's).
-- [x] Review the archive review boards and approve or reject the picks
-  (Archive review below); nothing enters `public/` or the content files first.
-  Approved 17 November 2026.
-- [x] Confirm rights before any of these ship: Switch Studios titles (public
-  release), third-party marks in UNCX launch films, and authorship of the
-  Hot Biscuit posters filed under another designer's folder and the Kaleio
-  and Noor marks. Settled 17 November 2026 (Archive review below).
-- [x] Re-export the 4K UNCX ident from its project without the upscaler
-  watermark; the watermarked copy is held back from the finals. Done instead
-  by a clean 4K upscale of the 1080p source, 17 November 2026.
-- [S] Approve a Cloudflare R2 allowance for the archive films (expected
-  inside R2's free tier), so the films and the existing heavy MP4s move to
-  object storage (Archive review below).
+  Folded into the parked-branches decision above (1 December 2026).
 
 ## Archive review (17 November 2026)
 
