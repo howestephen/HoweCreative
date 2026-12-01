@@ -232,7 +232,7 @@ describe("Archive", () => {
   it("has every earlier-work image and its retina sizes on disk", () => {
     for (const entry of earlierWork)
       for (const media of entry.media) {
-        expect(existsSync(resolve("public", media.src.slice(1))), media.src).toBe(true);
+        if (media.type !== "video") expect(existsSync(resolve("public", media.src.slice(1))), media.src).toBe(true);
         if (media.type !== "image") {
           if ("poster" in media && media.poster) expect(existsSync(resolve("public", media.poster.slice(1))), media.poster).toBe(true);
           if ("captions" in media && media.captions) expect(existsSync(resolve("public", media.captions.slice(1))), media.captions).toBe(true);

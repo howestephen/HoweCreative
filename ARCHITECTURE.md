@@ -45,10 +45,15 @@ homepage's static metadata. Generated image sizes live in
 - hCaptcha: Web3Forms' shared free-plan site key; the form will not send until
   solved.
 - Vercel: hosting and the serverless functions; only `main` builds.
-- Cloudflare R2: bucket `howe-creative-media` holds media too large for a
-  deployment. Today that is the unlisted showreels (`reels/`), played by
-  `src/app/pages/Reel.tsx` at `/reel/<slug>` from the bucket's public r2.dev
-  address, which the CSP's `media-src` allows. Managed with the `cf` CLI.
+- Cloudflare R2: bucket `howe-creative-media` holds every film, keyed by
+  the path it would have under `public/` (`case-studies/`, `earlier-work/`,
+  `masthead/`, and `reels/` for the unlisted `/reel/<slug>` pages). Content
+  keeps site paths; `mediaUrl` in `src/app/lib/media-url.ts` turns them into
+  the bucket's public r2.dev address, which the CSP's `media-src` allows.
+  Posters and captions stay in the deployment. A new or replaced film is
+  uploaded with `cf r2 buckets objects upload <key> --bucket-name
+  howe-creative-media --file <file> --content-type video/mp4`; the local
+  copies are in `assets-archive/r2-media/` (git-ignored).
   Cloudflare rates r2.dev for non-production use (rate-limited, uncached);
   a media subdomain needs the domain's DNS on Cloudflare (it is at IONOS).
 

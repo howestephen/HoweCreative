@@ -76,9 +76,8 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   served from the small WebP copies through `posterUrl`.
 - [x] Poster audit: all 82 film posters reviewed; 64 replaced with settled
   title shots or, where a film has no title, a strong still.
-- The films stay on the site, not on YouTube or object storage (owner
-  decision, 20 November 2026). 30 of the new films are over 5 MB, so the
-  heavy-media item below still stands for a later decision.
+- The films stay on the site, not on YouTube (owner decision, 20 November
+  2026). Since 1 December 2026 they play from R2, not the deployment.
 - [x] Layout, 20 November 2026: every study opens on a full-width 16:9
   header (film or key image), captioned by a Role, Client, Year and Status
   row and its tags; then the summary in the headline face, the seven
@@ -355,11 +354,10 @@ with 4x-UltraSharp; old live-action films were restored conservatively
   (Kaleio, Switch Studios and an early-years row added; 412, Hot Biscuit,
   Chalet Chardons and Qtac strengthened; Burger Theory trimmed; Book Your
   Wellness cut). Retired images are in `assets-archive/main-retired-2026-11-17/`.
-- [ ] Films: the UNCX video set (20 films), Academy, Quiver, Kaleio,
-  Switch Studios and restored early films. Heavy media cannot ship inside a
-  deployment (no file over 5 MB under `public/`), so they wait for the R2
-  move; the existing heavy MP4s (50 over 5 MB on 1 December) move in the same
-  step. The R2 allowance was approved on 1 December 2026.
+- [x] Films: the UNCX video set (20 films), Academy, Quiver, Kaleio,
+  Switch Studios and restored early films. All 101 site films, the masthead
+  included, moved to R2 on 1 December 2026 (ARCHITECTURE.md, External
+  integrations); none ships under `public/`.
 - [x] Partner-brand study (StreAMM 3D logos and logo design, Sapien, xTrend):
   needs project facts from Stephen before copy is written. Resolved as a
   Logo Design entry in Earlier Work (StreAMM, xTrend and Crypto Labz marks,
@@ -424,10 +422,9 @@ a82c9a8; merged to main on 13 November 2026 with Stephen's approval
 - [ ] Bring the code to the kit's strict settings and swap the kit's
   `tsconfig.json`, `eslint.config.mjs` and `check-code-quality.mjs` in: the
   first open item.
-- [ ] Heavy media (rule 5a, no file over 5 MB under `public/`): 19 tracked
-  files, about 300 MB, all MP4s under `public/case-studies/` (uncx-academy 8,
-  uncx-video-system 6, quiver 4, uncx-rebrand 1; largest 31 MB). Move them to
-  object storage or a media host and reference by URL; never delete them.
+- [x] Heavy media (rule 5a, no file over 5 MB under `public/`): every MP4
+  moved to R2 on 1 December 2026; local copies kept in
+  `assets-archive/r2-media/` for re-upload.
 - [ ] Open from before: CI runtime headroom and hosted acceptance are not
   recorded; Codex and Cursor wiring and which agent-host events fire are
   unverified.

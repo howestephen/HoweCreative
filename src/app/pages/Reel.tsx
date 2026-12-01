@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import { profile, reels } from "../data/site-content.json";
+import { mediaUrl } from "../lib/media-url";
 import { usePageMeta } from "../lib/usePageMeta";
 
 // Unlisted share pages for the standalone showreels: /reel/<slug>. Nothing on
@@ -33,7 +34,7 @@ export const Reel = ({ film }: { film: ReelFilm }) => {
           <video
             key={film.slug}
             className="aspect-video w-full rounded-panel border border-background/15 bg-black"
-            src={`${reels.mediaBase}${film.slug}.mp4`}
+            src={mediaUrl(`/reels/${film.slug}.mp4`)}
             poster={`/reels/${film.slug}.webp`}
             controls
             playsInline

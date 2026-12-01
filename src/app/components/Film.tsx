@@ -3,6 +3,7 @@ import { Play } from "lucide-react";
 
 import type { ProjectMediaItem } from "../data/portfolio";
 import { shared } from "../data/site-content.json";
+import { mediaUrl } from "../lib/media-url";
 import { posterUrl } from "../lib/responsive-image";
 
 type FilmProps = {
@@ -37,7 +38,7 @@ export function Film({ media, label, posterWidth, className = "", videoClassName
     <div className={`film ${className}`} style={style}>
       <video
         ref={video}
-        src={media.src}
+        src={mediaUrl(media.src)}
         poster={posterUrl(media.poster, posterWidth)}
         controls={started}
         playsInline

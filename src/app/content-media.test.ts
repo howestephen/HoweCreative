@@ -104,10 +104,12 @@ describe("study videos", () => {
   // H.265 plays only where the device decodes it (Safari, and Chrome on most
   // Macs); H.264 plays in every browser. The index (moov) must come before the
   // media data so a film starts streaming at once.
-  it("encodes every video as H.264 with its index at the front", () => {
+  const mirror = resolve(root, "assets-archive/r2-media");
+  // Skipped where the git-ignored copies of the R2 films are absent (CI); it returns on any machine that holds assets-archive/r2-media/.
+  it.skipIf(!existsSync(mirror))("encodes every video as H.264 with its index at the front", () => {
     expect(videos.length).toBeGreaterThan(0);
     for (const { src } of videos) {
-      const file = readFileSync(resolve(root, "public", src.slice(1)));
+      const file = readFileSync(resolve(mirror, src.slice(1)));
       const head = file.subarray(0, Math.min(file.length, 4 * 1024 * 1024));
       expect(head.includes("avc1"), `${src} is not H.264`).toBe(true);
       expect(head.includes("hvc1") || head.includes("hev1"), `${src} is H.265`).toBe(false);

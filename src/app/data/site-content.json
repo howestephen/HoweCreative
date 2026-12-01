@@ -1208,7 +1208,6 @@
     "playFilm": "Play"
   },
   "reels": {
-    "mediaBase": "https://pub-22d65c19309e4ab49c4407143f21de15.r2.dev/reels/",
     "back": "View the portfolio",
     "contact": "Get in touch",
     "description": "A showreel by Stephen Howe, Creative Technologist.",

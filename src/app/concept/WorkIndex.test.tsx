@@ -3,6 +3,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { portfolioProjects, selectedProjects } from "../data/portfolio";
+import { MEDIA_ORIGIN } from "../lib/media-url";
 import { WorkIndex } from "./WorkIndex";
 
 function renderAt(url: string) {
@@ -76,7 +77,7 @@ describe("WorkIndex", () => {
     const dialog = screen.getByRole("dialog", { name: "Quiver" });
     const featured = dialog.querySelector(".film-lead video");
     // The edits with the phone are the primary films; the plain cuts are secondary.
-    expect(featured).toHaveAttribute("src", "/case-studies/quiver/advanced-with-phone.mp4");
+    expect(featured).toHaveAttribute("src", `${MEDIA_ORIGIN}/case-studies/quiver/advanced-with-phone.mp4`);
     // Featured once, not repeated in the strip: the other three finals plus
     // two process clips (archer and impact; the mist test is not shown).
     expect(dialog.querySelectorAll('video[src$="/advanced-with-phone.mp4"]')).toHaveLength(1);
