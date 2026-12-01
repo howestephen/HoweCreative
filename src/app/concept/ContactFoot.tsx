@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
@@ -31,6 +31,29 @@ export function ContactFoot() {
   const [errorMsg, setErrorMsg] = useState("");
   const [captchaToken, setCaptchaToken] = useState("");
   const captchaRef = useRef<HCaptcha>(null);
+  // hCaptcha's script is about 230 KB, so the widget mounts only when the
+  // contact section comes within a couple of screens of the viewport.
+  const sectionRef = useRef<HTMLElement>(null);
+  const [captchaNear, setCaptchaNear] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") {
+      setCaptchaNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setCaptchaNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -87,7 +110,7 @@ export function ContactFoot() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-linen">
+    <section ref={sectionRef} id="contact" className="scroll-mt-20 bg-linen">
       <div className="page-frame pb-8 pt-[clamp(4.5rem,7.5vw,7rem)]">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <div className="min-w-0">
@@ -119,7 +142,7 @@ export function ContactFoot() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
+              <form onSubmit={handleSubmit} onFocus={() => setCaptchaNear(true)} className="grid gap-5 md:grid-cols-2">
                 <label className="block">
                   <span className={labelClasses}>{form.name}</span>
                   <input
@@ -179,15 +202,17 @@ export function ContactFoot() {
                   aria-hidden="true"
                 />
 
-                <div className="max-[359px]:-mx-[16px] md:col-span-2">
-                  <HCaptcha
-                    ref={captchaRef}
-                    sitekey={WEB3FORMS_HCAPTCHA_SITEKEY}
-                    reCaptchaCompat={false}
-                    onVerify={setCaptchaToken}
-                    onExpire={() => setCaptchaToken("")}
-                    onError={() => setCaptchaToken("")}
-                  />
+                <div className="min-h-[78px] max-[359px]:-mx-[16px] md:col-span-2">
+                  {captchaNear && (
+                    <HCaptcha
+                      ref={captchaRef}
+                      sitekey={WEB3FORMS_HCAPTCHA_SITEKEY}
+                      reCaptchaCompat={false}
+                      onVerify={setCaptchaToken}
+                      onExpire={() => setCaptchaToken("")}
+                      onError={() => setCaptchaToken("")}
+                    />
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center md:justify-between">

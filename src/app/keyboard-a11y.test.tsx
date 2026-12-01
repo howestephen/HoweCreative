@@ -66,6 +66,8 @@ describe("keyboard and screen reader fixes (WP-11)", () => {
     vi.stubGlobal("fetch", vi.fn(async () => ({ json: async () => ({ success: true }) })));
     vi.stubEnv("VITE_EMAIL_ACCESS_KEY", "test-key");
     render(<ContactFoot />);
+    // The captcha mounts once the reader reaches the form.
+    fireEvent.focus(screen.getByRole("textbox", { name: "Name" }));
     fireEvent.click(screen.getByRole("button", { name: "Solve captcha" }));
     fireEvent.submit(document.querySelector("form")!);
     const status = await screen.findByRole("status");

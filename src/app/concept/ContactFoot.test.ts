@@ -1,6 +1,6 @@
 import { createElement, forwardRef, useImperativeHandle } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ContactFoot } from "./ContactFoot";
 import {
@@ -125,7 +125,58 @@ describe("resolvePublicAccessKey", () => {
   });
 });
 
+// An observer that reports the section as near at once, as a reader
+// scrolling down to the form would.
+class NearObserver {
+  constructor(private readonly callback: IntersectionObserverCallback) {}
+  observe(target: Element) {
+    this.callback([{ isIntersecting: true, target } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+  }
+  disconnect() {}
+  unobserve() {}
+  takeRecords() { return []; }
+}
+
+// An observer that never fires: the reader is still at the top of the page.
+class FarObserver {
+  observe() {}
+  disconnect() {}
+  unobserve() {}
+  takeRecords() { return []; }
+}
+
+describe("ContactFoot captcha loading", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    captchaProps.mockClear();
+  });
+
+  it("does not load the captcha while the form is far off screen", () => {
+    vi.stubGlobal("IntersectionObserver", FarObserver);
+    render(createElement(ContactFoot));
+    expect(screen.queryByRole("button", { name: "Solve captcha" })).toBeNull();
+    expect(captchaProps).not.toHaveBeenCalled();
+  });
+
+  it("loads the captcha once the form comes near", () => {
+    vi.stubGlobal("IntersectionObserver", NearObserver);
+    render(createElement(ContactFoot));
+    expect(screen.getByRole("button", { name: "Solve captcha" })).toBeInTheDocument();
+  });
+
+  it("loads the captcha when a field takes focus, even without scrolling", () => {
+    vi.stubGlobal("IntersectionObserver", FarObserver);
+    render(createElement(ContactFoot));
+    fireEvent.focus(screen.getByRole("textbox", { name: "Name" }));
+    expect(screen.getByRole("button", { name: "Solve captcha" })).toBeInTheDocument();
+  });
+});
+
 describe("ContactFoot captcha", () => {
+  beforeEach(() => {
+    vi.stubGlobal("IntersectionObserver", NearObserver);
+  });
+
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
