@@ -30,7 +30,7 @@ describe("tap targets on phones (WP-4)", () => {
 
   it("gives the contact block links a 44px minimum, and the footer no link to the removed site study", () => {
     render(<ContactFoot />);
-    for (const name of ["View CV", /LinkedIn/, /GitHub/, /Dribbble/]) {
+    for (const name of ["View CV", /LinkedIn/, /GitHub/]) {
       expect(screen.getByRole("link", { name }).className).toMatch(MIN_44);
     }
     const footer = screen.getByRole("contentinfo");

@@ -216,7 +216,8 @@ export function ContactFoot() {
               {[
                 { label: shared.linkedin, href: profile.linkedinUrl },
                 { label: shared.github, href: profile.githubUrl },
-                { label: shared.dribbble, href: profile.dribbbleUrl },
+                // Dribbble is hidden until the profile is updated. To show
+                // it again: { label: shared.dribbble, href: profile.dribbbleUrl }
               ].map((link) => (
                 <a
                   key={link.label}

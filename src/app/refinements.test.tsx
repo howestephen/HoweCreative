@@ -287,9 +287,11 @@ describe("refinements", () => {
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
     expect(within(contact).getByRole("img", { name: "Stephen Howe" })).toHaveAttribute("src", "/profile-photo.webp");
-    const links = ["LinkedIn", "GitHub", "Dribbble"].map(
+    const links = ["LinkedIn", "GitHub"].map(
       (name) => [...contact.querySelectorAll("a")].find((a) => a.textContent?.includes(name))!,
     );
+    // Hidden until the profile is updated.
+    expect(contact.textContent).not.toContain("Dribbble");
     const parent = links[0]!.parentElement!;
     for (const link of links) expect(link.parentElement).toBe(parent);
     expect(parent.className).toMatch(has("flex-wrap"));
