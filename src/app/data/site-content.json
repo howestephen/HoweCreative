@@ -37,7 +37,7 @@
     },
     "showreel": {
       "label": "Work in motion",
-      "controls": "Video",
+      "controls": "Video:",
       "play": "Play video",
       "pause": "Pause video",
       "rewind": "Restart video",
@@ -277,7 +277,7 @@
       {
         "title": "AI development framework",
         "dates": "2026 | Own tooling",
-        "body": "The system I build with on Mac and Windows: Claude Code, Codex, and Cursor working within one consistent framework. Project templates with lifecycle levels and retrofit procedures. A suite of hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards, and documentation alignment procedures. With full security and testing assurance, mutation testing, and hosted CI via GitHub Actions and CircleCI."
+        "body": "The system I build with on Mac and Windows: Claude Code, Codex, and Cursor working within one consistent framework. Project templates with lifecycle levels and retrofit procedures. A suite of hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards, and documentation alignment procedures. It includes security and publication scans, mutation testing, and hosted CI via GitHub Actions and CircleCI."
       }
     ],
     "earlierExperience": [
@@ -1311,7 +1311,7 @@
           {
             "id": "learning",
             "title": "What I learned",
-            "body": "Keeping the model's job small, one element at a time in a black-and-white style, made generation dependable. The failures that remained, mainly bowstring logic and unwanted faces, were achievable with repeated attempts."
+            "body": "Keeping the model's job small, one element at a time in a black-and-white style, made generation dependable. The failures that remained, mainly bowstring logic and unwanted faces, were fixable with repeated attempts."
           }
         ],
         "media": [
@@ -3230,7 +3230,7 @@
           {
             "id": "outcome",
             "title": "Outcome",
-            "body": "An in-house developer built the final Academy page from Figma page designs that I took from the external team and delivered. The site was still running when I left the company and had a substantial level of content across articles and videos."
+            "body": "An in-house developer built the final Academy pages from Figma designs I took over from the external team and finished. The site was still running when I left the company and had a substantial level of content across articles and videos."
           },
           {
             "id": "learning",
