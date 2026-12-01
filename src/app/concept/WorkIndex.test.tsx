@@ -1,8 +1,8 @@
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import { portfolioProjects } from "../data/portfolio";
+import { portfolioProjects, selectedProjects } from "../data/portfolio";
 import { WorkIndex } from "./WorkIndex";
 
 function renderAt(url: string) {
@@ -18,49 +18,76 @@ function cards() {
 }
 
 describe("WorkIndex", () => {
-  it("shows every study as a card, with Quiver first", () => {
+  it("reveals each complete study card from its own stationary list item", () => {
     renderAt("/");
-    expect(cards()).toHaveLength(portfolioProjects.length);
-    expect(cards()[0]).toHaveTextContent("Quiver");
-    // Quiver is the featured, full-width card.
-    expect(cards()[0].closest("li")).toHaveClass("lg:col-span-3");
-    // Every card invites the reader in the same way and shows its whole teaser.
-    expect(screen.getAllByText("Read more")).toHaveLength(portfolioProjects.length);
-    expect(screen.queryByText("Watch the film")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Selected work" })).toHaveAttribute("data-home-entry");
     for (const card of cards()) {
-      const teaser = document.getElementById(card.getAttribute("aria-describedby")!)!;
-      expect(teaser.className).not.toMatch(/line-clamp/);
+      expect(card.parentElement).toHaveAttribute("data-work-card");
+      expect(card.parentElement).not.toHaveAttribute("data-home-entry");
+      expect(card).toHaveClass("entry-card");
+      expect(card).toContainElement(card.querySelector("img"));
+      expect(card.querySelector("h3")).toBeInTheDocument();
+      expect(card.querySelector("[data-work-card], [data-home-entry], .entry-media, .entry-detail")).toBeNull();
+    }
+  });
+
+  it("shows the editorial sequence even on legacy discipline links", () => {
+    renderAt("/?discipline=tools");
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(cards().map((card) => within(card).getByRole("heading").textContent))
+      .toEqual(selectedProjects.map((project) => project.title));
+  });
+
+  it("shows every listed study as a card, with Quiver first", () => {
+    renderAt("/");
+    expect(cards()).toHaveLength(selectedProjects.length);
+    expect(cards()[0]).toHaveTextContent("Quiver");
+    expect(portfolioProjects.some((p) => p.slug === "ai-portfolio-system")).toBe(false);
+    // A visitor can identify the work and disciplines before opening a study.
+    expect(screen.queryByText("Read more")).not.toBeInTheDocument();
+    expect(screen.queryByText("Watch the film")).not.toBeInTheDocument();
+    for (const project of selectedProjects) {
+      const card = screen.getByRole("button", { name: project.title });
+      const image = card.querySelector(".cover-image");
+      expect(image).toHaveAttribute("src", project.cardImage ?? project.image);
+      if (project.cardImage) expect(card.querySelector(".cover-detail")).toBeNull();
+      expect(project.media?.some((item) => item.src === project.image.split("?")[0])).toBe(true);
+      expect(project.disciplines?.length).toBeGreaterThanOrEqual(2);
+      expect(project.disciplines?.length).toBeLessThanOrEqual(4);
+      project.disciplines?.forEach((value) => expect(card).toHaveTextContent(value));
     }
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("opens a study in a dialog and records it in the URL", () => {
+  it("opens a study in a dialog and records it in the URL", async () => {
     const router = renderAt("/");
     fireEvent.click(cards()[0]);
 
     const dialog = screen.getByRole("dialog", { name: "Quiver" });
     expect(router.state.location.search).toBe("?study=quiver");
-    expect(document.body.style.overflow).toBe("hidden");
-    expect(document.documentElement.style.overflow).toBe("hidden");
-    expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus();
+    // base-ui's Dialog locks the page behind the study and focuses Close.
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("data-base-ui-scroll-locked"));
+    expect(document.documentElement.style.overflowY).toBe("hidden");
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus());
   });
 
   it("features the Quiver advanced film with the phone at the top of its study", () => {
     renderAt("/?study=quiver");
     const dialog = screen.getByRole("dialog", { name: "Quiver" });
-    const featured = dialog.querySelector("video.aspect-video");
+    const featured = dialog.querySelector(".film-lead video");
     // The edits with the phone are the primary films; the plain cuts are secondary.
     expect(featured).toHaveAttribute("src", "/case-studies/quiver/advanced-with-phone.mp4");
     // Featured once, not repeated in the strip: the other three finals plus
-    // three process clips.
+    // two process clips (archer and impact; the mist test is not shown).
     expect(dialog.querySelectorAll('video[src$="/advanced-with-phone.mp4"]')).toHaveLength(1);
-    expect(dialog.querySelectorAll("video")).toHaveLength(7);
+    expect(dialog.querySelectorAll("video")).toHaveLength(6);
+    expect(dialog.querySelector('video[src$="/evidence-mist.mp4"]')).toBeNull();
   });
 
   it("does not feature a video for studies that lead with an image", () => {
     renderAt("/?study=solana-diary");
     const dialog = screen.getByRole("dialog");
-    expect(dialog.querySelector("video.aspect-video")).toBeNull();
+    expect(dialog.querySelector(".film-lead")).toBeNull();
   });
 
   it("closes on Escape, steps back in history and returns focus to the card", async () => {
@@ -68,15 +95,15 @@ describe("WorkIndex", () => {
     fireEvent.click(cards()[2]);
     expect(screen.getByRole("dialog")).toBeInTheDocument();
 
+    // A real key press starts at the focused element and bubbles up.
     await act(async () => {
-      fireEvent.keyDown(window, { key: "Escape" });
+      fireEvent.keyDown(document.activeElement!, { key: "Escape" });
     });
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(router.state.location.search).toBe("");
     expect(router.state.historyAction).toBe("POP");
-    expect(document.body.style.overflow).toBe("");
-    expect(document.documentElement.style.overflow).toBe("");
+    await waitFor(() => expect(document.documentElement).not.toHaveAttribute("data-base-ui-scroll-locked"));
     expect(cards()[2]).toHaveFocus();
   });
 
@@ -92,6 +119,20 @@ describe("WorkIndex", () => {
     expect(router.state.location.pathname).toBe("/");
     expect(router.state.location.search).toBe("");
     expect(router.state.historyAction).toBe("REPLACE");
+  });
+
+  it("reopens the study with Forward and moves focus back inside", async () => {
+    const router = renderAt("/");
+    const opener = cards()[0];
+    fireEvent.click(opener);
+
+    await act(async () => { await router.navigate(-1); });
+    await waitFor(() => expect(opener).toHaveFocus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    await act(async () => { await router.navigate(1); });
+    const dialog = screen.getByRole("dialog", { name: "Quiver" });
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus());
   });
 
   it("opens every study on its header, above the text", () => {
@@ -126,16 +167,18 @@ describe("WorkIndex", () => {
     }
   });
 
-  it("keeps the study open when Escape closes the image lightbox above it", () => {
+  it("keeps the study open when Escape closes the image lightbox above it", async () => {
     renderAt("/?study=quiver");
     fireEvent.click(screen.getAllByRole("button", { name: /view larger/i })[0]);
     expect(screen.getByRole("dialog", { name: "Quiver gallery" })).toBeInTheDocument();
 
-    fireEvent.keyDown(window, { key: "Escape" });
+    const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    fireEvent(document.activeElement!, escape);
 
+    expect(escape.defaultPrevented).toBe(true);
     expect(screen.queryByRole("dialog", { name: "Quiver gallery" })).not.toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "Quiver" })).toBeInTheDocument();
-    expect(document.body.style.overflow).toBe("hidden");
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("data-base-ui-scroll-locked"));
   });
 
   it("zooms the lightbox image with a pinch instead of zooming the page", () => {
@@ -161,9 +204,12 @@ describe("WorkIndex", () => {
     expect(image.style.transform).toContain("scale(1)");
   });
 
-  it("uses a solid scrim, not a backdrop blur, behind the study", () => {
+  it("fills the viewport with the study and uses a solid scrim during the entrance", () => {
     renderAt("/?study=quiver");
-    const overlay = screen.getByRole("dialog", { name: "Quiver" }).closest(".fixed");
+    const study = screen.getByRole("dialog", { name: "Quiver" });
+    const overlay = study.closest(".fixed");
+    expect(study).toHaveClass("min-h-screen", "w-full");
+    expect(study).not.toHaveClass("max-w-5xl");
     expect(document.querySelector("[class*='backdrop-blur']")).toBeNull();
     expect(overlay?.className).toContain("bg-neutral-900/70");
   });
@@ -173,8 +219,9 @@ describe("WorkIndex", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /view larger/i })[0]);
     const lightbox = screen.getByRole("dialog", { name: "Quiver gallery" });
     // Park focus on a control of the study underneath, as native Tab could.
+    // The study's own Close is the first; the lightbox's sits inside the study.
     within(screen.getByRole("dialog", { name: "Quiver" }))
-      .getByRole("button", { name: "Close" })
+      .getAllByRole("button", { name: "Close" })[0]
       .focus();
 
     fireEvent.keyDown(window, { key: "Tab" });
@@ -183,8 +230,8 @@ describe("WorkIndex", () => {
 
   it("gives each card a short accessible name with the teaser as its description", () => {
     renderAt("/");
-    expect(cards()[0]).toHaveAccessibleName("Quiver, Creative Direction, 2026");
-    expect(cards()[0]).toHaveAccessibleDescription(/Four client launch films/);
+    expect(cards()[0]).toHaveAccessibleName("Quiver");
+    expect(cards()[0]).toHaveAccessibleDescription(/Four launch films.+Art direction.+AI filmmaking.+Motion design/);
   });
 
   it("shows every written section of every study, in order", () => {
@@ -210,10 +257,12 @@ describe("WorkIndex", () => {
   it("renders a section written as '- ' lines as a list", () => {
     const project = portfolioProjects.find((p) => p.overlaySections.length > 0)!;
     const original = project.overlaySections;
-    project.overlaySections = [{ title: "Constraints", body: "- First limit\n- Second limit" }];
+    project.overlaySections = [{ id: "constraints", title: "Project limits", body: "- First limit\n- Second limit" }];
     try {
       renderAt(`/?study=${project.slug}`);
-      const items = within(screen.getByRole("dialog")).getAllByRole("listitem");
+      const dialog = within(screen.getByRole("dialog"));
+      expect(dialog.getByRole("region", { name: "Project limits" })).toBeInTheDocument();
+      const items = dialog.getAllByRole("listitem");
       expect(items.map((item) => item.textContent)).toEqual(
         expect.arrayContaining(["First limit", "Second limit"]),
       );
@@ -225,18 +274,22 @@ describe("WorkIndex", () => {
   it("ignores an unknown study slug", () => {
     renderAt("/?study=not-a-study");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(cards()).toHaveLength(portfolioProjects.length);
+    expect(cards()).toHaveLength(selectedProjects.length);
   });
 
-  it("wraps Tab focus inside the open study", () => {
+  it("traps Tab focus inside the open study with base-ui's focus guards", async () => {
     renderAt("/?study=solana-diary");
     const dialog = screen.getByRole("dialog");
-    const close = within(dialog).getByRole("button", { name: "Close" });
-    close.focus();
-
-    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
-    expect(dialog.contains(document.activeElement)).toBe(true);
-    expect(document.activeElement).not.toBe(close);
+    // Focus guards sit either side of the popup: Tab past the last control or
+    // Shift+Tab past the first lands on a guard, which sends focus back in.
+    // jsdom cannot move focus on Tab, so the guards themselves are checked.
+    const guards = [...document.querySelectorAll("[data-base-ui-focus-guard]")];
+    expect(guards.length).toBeGreaterThanOrEqual(2);
+    const before = guards.filter((g) => g.compareDocumentPosition(dialog) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const after = guards.filter((g) => g.compareDocumentPosition(dialog) & Node.DOCUMENT_POSITION_PRECEDING);
+    expect(before.length).toBeGreaterThan(0);
+    expect(after.length).toBeGreaterThan(0);
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus());
   });
 });
 

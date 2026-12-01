@@ -2,188 +2,170 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-10-30
+updated: 2026-11-30
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
 ---
 
-# DESIGN  -  Product Design and Visual System
+# Portfolio design system
 
-Product design is a first-class dimension. This file defines the design POV, visual primitives, interaction principles, and content voice for the project.
+The page serves studio leads commissioning creative work, hiring managers evaluating a multidisciplinary role and clients deciding who can take a brief through production. The opening introduces the designer and gives visitors a direct route to his portfolio. Selected work gives each visitor a fast route to a relevant deliverable. How I work explains the choices that carry across briefs. Career history establishes responsibility and continuity, and Contact offers a direct enquiry. A visitor ready to act early can reach work, contact or the printable CV from the opening.
 
-At L1, this is bullet-mode and short. It expands through L2 to L3 as the project matures.
+## Visual language
 
-## L1  -  Build (bullet-mode)
+The working tokens and action styles live in `src/styles/theme.css`. Motion
+timing lives in `src/styles/motion.css`. Keep site wording in
+`src/app/data/site-content.json`.
 
-### Design foundation (before UI)
+| Element | Rule |
+| --- | --- |
+| Type | Fraunces for titles and editorial figures, Instrument Sans for reading and actions, IBM Plex Mono for short labels and dates. |
+| Surfaces | Warm paper for the introduction, career history and study canvas. Ivory for selected work and reading panels. Linen gives process and contact their own bands. Dark ink anchors the result chapter. |
+| Accent | The brand red marks the headline phrase, disciplines on project cards, chapter numbers and career years. Resting arrows and disclosure icons indicate an action on touchscreens. Main homepage section headings accent one word. Study fact labels use red with ink values, and qualification dates use muted ink. |
+| Rhythm | The main sections use 72 to 112 px of responsive padding per edge. Keep a 24 px gutter between project cards and separate study chapters with 28 to 40 px. Hairline rules mark the work collection and separate list entries. |
+| Shape | Use the 10 px panel token for continuous reading surfaces. Selected work captions sit directly on the page under their images. Use the 5 px control token for buttons, fields and smaller media. A study banner and its facts share one outer silhouette. Full-screen viewers meet the screen edge squarely. |
 
-Before any product screen, choose the libraries suited to the project, layer
-by layer (see Library layers; shadcn/ui is one option, not a mandate) and a
-visual direction taken from the brand. Build a basic design system and a
-rendered reference page from them. Stephen signs off that reference before
-product screens are built; later screens reuse it. Revisit it at each
-lifecycle level change.
+The site header, main sections, study title bar, lead media and supporting galleries use the shared page frame with a maximum content width of 1,104 px and 24 px gutters. Study prose and chapter panels use the same frame, so a study lines up with the page it opened from. The archive title follows the homepage section titles. The CV shows on screen as a white sheet on the site's paper, with its two controls in a row above it; print output is unchanged.
 
-Copy and visual rules for the system:
+## Actions
 
-- Use the shortest visible copy that helps someone act, understand a state or
-  recover.
-- Clear icons and visual cues by default; keep labels where clarity or
-  accessibility needs them.
-- Longer explanations go in expandable help or accessible tooltips. Critical
-  instructions stay visible.
-
-### Library layers
-
-A design system has many layers, and one library rarely covers them all. Early
-in the foundation, decide each layer that the product needs. Record the choice
-in the project's DESIGN.md: the pick, one or two differentiated alternatives,
-and the reason it solves the job quickest. When Stephen asks "what are we going
-to use?", answer with a recommendation per layer, not a menu.
-
-Layers to consider: UI primitives and components, styling and variants, icons,
-toasts, drawers and sheets, command menu, forms and inputs, motion and
-animation, charts, tables and virtualised lists, drag and drop, state, code
-highlighting, theming.
-
-Starting list: the `pick-ui-library` skill (manual: /pick-ui-library), or the
-table below if the skill is absent. Check `package.json` first and keep what is
-installed unless it fails the job. Say so when a layer is outside the list.
-Products run on Cloudflare, not necessarily Next.js: Next-only picks are
-flagged.
-
-Motion and animation are a layer in their own right, decided at the
-foundation, not added late. For that layer use the motion skills: `animate`,
-`emil-design-eng`, `review-animations` and `animation-performance`. Plain CSS
-transitions suffice for simple hover and fade; a library is for springs,
-layout, exit and gesture animation.
-
-The rendered reference page shows the chosen layers working together,
-including their motion, and Stephen signs it off with the rest of the
-reference.
-
-Curated picks, after Emil Kowalski's pick-ui-library (MIT,
-github.com/emilkowalski/skills):
-
-| Layer | Pick | For |
+| Style | Use | Examples |
 | --- | --- | --- |
-| Primitives | base-ui | Unstyled accessible dialogs, popovers, menus, selects |
-| Command menu | cmdk | Cmd+K palettes |
-| Toasts | Sonner | Toasts and notifications |
-| Drawers, sheets | Vaul | Drawers and bottom sheets |
-| OTP input | input-otp | Verification code fields |
-| Control panels | Leva | Tweakable GUIs and debug panels |
-| Motion | motion (Framer Motion) | Springs, layout, enter and exit, gestures |
-| Numbers | NumberFlow | Animated counters, prices, stats |
-| Animated text | torph | Text transitions |
-| 3D globe | Cobe | Globes |
-| OG images | Satori | HTML/CSS to SVG; Vercel-origin, check it on Cloudflare |
-| Code highlighting | shiki | Syntax highlighting |
-| Charts, live | Liveline | Streaming charts that scroll with time |
-| Charts, general | recharts | Static and interactive charts |
-| Drag and drop | dnd kit | Sortable lists, boards |
-| Virtual lists, tables | Virtuoso | Long lists and large tables |
-| State | zustand | Shared client state |
-| Class strings | clsx | Conditional class names |
-| Variants | cva | Typed variants for Tailwind components |
-| Theming | next-themes | Dark mode without flash; Next-only, use a plain script or CSS variables elsewhere |
+| `action-primary` | Solid red for the leading action in a task | Get in touch, send an enquiry, print the CV |
+| `action-secondary` | Ink outline for a supporting action | View CV, close a study or gallery |
+| `action-link` | Unboxed red text for a route or list action | Contact in the header, show earlier roles, earlier work archive, open all archive entries |
 
-Not in the list, so choose per project and record why: icons, forms and
-validation, data tables beyond virtualisation, dates, rich text.
+Keep ordinary section navigation plain. Give action controls a 44 px minimum
+target and retain the two-pixel keyboard focus ring. Keep primary actions
+available during entrance motion. Contact fields have visible labels and the
+form announces success and failure. Social profiles sit together in Contact.
 
-### Design POV
+## Library layers
 
-- Who is this for: (one sentence  -  the primary user)
-- What promise does the experience make: (one sentence  -  tone + core offer)
-- What the experience is NOT: (one sentence  -  what to avoid)
-
-### Visual primitives
-
-- Colour tokens: (list 5 to 9 named tokens, hex values)
-- Typography: (display, body, mono  -  font families + size scale)
-- Spacing scale: (e.g. 4, 8, 12, 16, 24, 32, 48, 64)
-- Radius: (e.g. 4, 8, 16  -  use one consistently per component type)
-- Elevation: (1 to 3 shadow levels max at L1)
-
-### States we always handle
-
-Every screen or component must handle:
-
-- loading
-- empty
-- error
-- success
-
-No state = no ship.
-
-### Interaction principles
-
-- (3 to 5 bullet rules for how the product feels  -  e.g. "feedback within 100ms", "destructive actions always confirmable", "keyboard-navigable from day one")
-
-### Content / voice
-
-- (2 to 3 bullet rules for writing  -  e.g. "second person", "no jargon", "sentence case")
+| Layer | Implementation |
+| --- | --- |
+| Layout and type | React, Tailwind CSS and local Fontsource fonts. |
+| Dialogs | Base UI manages the study dialog's focus trap, scroll lock and exit. The image viewer restores focus to its thumbnail. |
+| Carousels | Embla handles dragging and navigation in study media strips. |
+| Variants | Class Variance Authority defines study facts and tags in `src/app/concept/study-styles.ts`. |
+| Motion | CSS handles entrances and archive disclosure. A shared scroll listener measures stationary elements in the page or study dialog and drives CSS transforms on their children. |
+| Icons | Lucide supplies navigation, disclosure and media controls. |
 
 ### Component inventory
 
-Track components as they emerge. Keep this list minimal at L1.
+- Study opening  -  the study headline in Fraunces with closing words in red, followed by a summary up to 65 characters wide per line
+- Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block and reuses the approach chapter's closing row: outcome and reflection in the page's body type beside one landscape image in equal columns; labels use the chapter number's red; on phones the writing comes first and the image follows
+- Fact cell (`factCell`)  -  the role leads the caption. Year and status fit their values, with client on its own row on the narrowest phones.
+- Tags (`tag-line`)  -  the study's tools and skills as one burgundy line, following the result chapter and before the supporting films and stills
+- Inside the work  -  every image the chapters do not show: on a grid when they share one shape, so rows line up, otherwise in columns at each image's own shape
+- Film row (`ScrollStrip`)  -  an Embla carousel of films at one height, with arrows and a position bar
 
-- (name)  -  (one-line purpose)
-- (name)  -  (one-line purpose)
+Brand black: dark grounds (cards, banners, image wells, the result block) use
+the foreground colour `#191714`, not a separate near-black.
 
----
+### Homepage
 
-## L2  -  Launch-ready (consolidation)
+Homepage layout rules live in `src/styles/home.css`. Every section uses the
+same parts: a split-colour title, an optional lede (`section-lede`), then one
+grid or one ruled list. Lists of disciplines, tools and study tags share the
+`tag-line` style: burgundy text separated by slashes, never filled chips.
+The fixed navigation uses light text over the masthead and How I work.
+The colour switches as the bottom edge of the navigation crosses each section.
 
-Expand the L1 sections into prose where concepts have stabilised. Add examples. Formalise the component inventory with props and variants.
+- The masthead film runs for 48.6 seconds in separately framed landscape
+  and portrait editions, delivered at 60 fps. Quiver's footage is interpolated
+  to 30 fps. It opens on the archer holding the breath; the whole breath leaves
+  before the release. The door shot begins at 3.04 seconds, with the arrow travelling
+  right to left into an iron-bound door above the headline.
+  Solana Diary pulls back at a steady rate across a sheet that runs past
+  every edge of the picture in both editions. Cards turn on their own vertical axes at an even interval (six in landscape, four on a phone), all in the part of the picture the page leaves clear.
+  The prototype scene pans steadily across the
+  supplied prototype artwork, then continues across the wired launchpad
+  prototype and its component sheet, side by side on one light canvas with
+  no gutter, at one constant speed and with no dissolve. The whole board
+  is shown zoomed out and crosses the part of the picture the page leaves
+  clear. The 3D library holds 28 freestanding models; the out-list is
+  recorded above `MODELS` in the render project.
+  The UNCX film wall travels left as it widens. Its clear phone area leads
+  with UNCX product launches and Academy work. Lock announcements take one
+  cell in nine. The wall uses 30 fps sources.
+  Each camera is reprojected on every delivery frame at its established pace
+  through the dissolves.
+  The phone model field continues past the clear area's edges and the models
+  retain their original 30 fps animation.
+  Two Tombland music videos and Dancing Robot are cut from their 30 fps
+  originals and lead back into the archer's exhale. Archer source frame 30
+  anchors the opening poster and the eight-second hold between loops.
+  HTML credits identify the project and Stephen's contribution.
+  The landscape hero uses a fixed left-side gradient from top to bottom
+  throughout the reel, a soft shade behind the headline and a short
+  shade under the rail. The right of the frame stays clear from the header
+  to the rail. Every scene spans the part of the picture the page leaves
+  clear, edge to edge, and continues under the shade; nothing is boxed
+  inside it with empty ground around it.
+  The headline uses upright Fraunces in sentence case. Brand red
+  marks “creative work”, rail icons and playback progress. The
+  project credit shares the headline's left edge. Controls stay at the
+  right of the rail. Selected work follows on ivory.
+- Selected work: one card for every study, three columns on desktop, two on
+  tablets with the first study across both, one on phones. A card is a 16:9
+  cover of the work, title, one line and its disciplines. The earlier work
+  archive follows as an outlined navigation button. Grid artwork can be
+  composed separately from the case study's opening media.
+- How I work returns to the dark ground between Selected work and Career
+  history. Each ruled row pairs a short account of a production decision
+  with two labelled pieces of working material. The image buttons open
+  the originals in the gallery and the project link opens its study.
+  On phones, the working images sit between the explanation and the link.
+- Career history: one dated, ruled list at full width. Education follows in
+  the same list form, with details visible.
+- Contact: the form follows the invitation on phones, with CV and social links
+  below.
 
-Add:
+Films (`Film`) rest as their poster with one play button. The browser's
+controls appear once a film has started. An archive entry with a single film
+keeps it at 728 px, and full-length page captures show their first 480 px.
+Study chapter numbers and titles share a line below desktop widths and use a
+200 px side column above.
 
-- **Layout patterns:** grid system, container widths, breakpoints
-- **Naming conventions:** component, variant, prop names
-- **Design-to-code handoff:** how Figma/design files map to components
+### Motion and interaction
 
-### Quality and accessibility (L2)
+- Archive rows travel at one CSS pixel per millisecond, using each row's
+  measured content height. Bulk changes are immediate. Closing a row
+  pauses its films. Opening an individual row on a phone scrolls its title
+  just below the fixed header, with instant alignment under reduced motion.
+- Full-screen studies slide and fade in, with reading width kept inside the
+  panel. Gallery images expand into the full-screen viewer. Focus returns to
+  the originating card or thumbnail on close.
+- The muted masthead holds the archer for eight seconds between plays.
+  One control pauses either the film or its scheduled replay. Off-screen and
+  background playback suspend. Reduced motion and Save-Data show the poster
+  and allow a visitor to play the film once.
+- Section titles and supporting copy follow scroll progress between 88%
+  and 58% of the viewport, so each is settled in the lower half. On the homepage they travel up to 16 px and
+  10 px respectively. Study titles, details and standalone images keep
+  their chapter treatments. Each archive row reveals its rule, text and
+  control together and reverses on upward scroll.
+- Selected work cards rise 40 px at their final size. Each row starts
+  when its top reaches 75% of the viewport. The 600 ms entrances overlap,
+  with successive desktop columns starting 100 ms apart. A phone card
+  enters individually. A fast jump into the reading area settles the
+  visible cards immediately. A card rearms below the viewport.
+- Practice rows rise 18 px over 480 ms. A career or education row
+  moves as one unit over 420 ms, including its divider. Keyboard focus,
+  reduced motion and print present the content in its reading position.
+- Reduced motion gives immediate disclosure, dialog and section navigation.
+  The project arrow responds to hover on fine pointers.
+- On phone widths, the study slides up 44 px over 360 ms. Browsers without
+  stylable disclosure content use the panel opening animation.
 
-Add:
+## Maintaining the system
 
-- **Usability bar:** concrete criteria (e.g. task completion ≥ 80% in unmoderated test)
-- **Accessibility basics (WCAG A):**
-  - colour contrast ratios
-  - keyboard operability
-  - form label requirements
-  - focus indicators
-  - alt text requirements
-- **Animation rules:** reduced-motion preference, duration limits, easing defaults
-- **Error-state design library:** consistent shape across the product
-
-### Hardening (L2)
-
-Add:
-
-- **Input design for destructive actions:** confirmations, undo, multi-step where risk warrants
-- **Authentication + permission UX:** clarity of access states, tenant-switching, role boundaries visible
-- **PII input design:** privacy notices at point of collection, minimum-necessary by default
-
-## L3  -  Live
-
-Add:
-
-- **Consent UX:** cookie banners, consent granularity, preference centre
-- **Subject access / deletion flows:** findable, usable, within legal timeframes
-- **Data classification surfacing:** users see what's sensitive, what's shared
-
-Detailed accessibility obligations move to `ACCESSIBILITY.md` (WCAG AA / EAA) at L4.
-
-`DESIGN.md` keeps:
-
-- Brand guidelines (final)
-- Component library (complete, versioned)
-- Design system governance (who owns changes, how they roll out)
-
-## Revision log
-
-- YYYY-MM-DD  -  initial POV + primitives (L1)
-- YYYY-MM-DD  -  added component inventory entries
-- YYYY-MM-DD  -  L2 consolidation pass: prose added for layout + naming
+Use the homepage, an open study, the archive and the CV as working references.
+Compare them together at desktop and phone widths, including a touch-only
+view, keyboard focus and reduced motion. Verify the CV actions disappear in
+print. For a new component family, review a rendered reference with the owner
+before extending it to other screens. Revisit the libraries and reference at
+each project level change. Project accessibility and release checks live in
+QUALITY.md and GOVERNANCE.md.

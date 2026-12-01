@@ -69,6 +69,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --radius-panel: .625rem;
+  --radius-control: .3125rem;
+  --color-linen: #eee8dd;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -227,22 +230,32 @@
   letter-spacing: 0.14em;
 }
 
-/* Always-visible thin scrollbar for the case-study galleries, so trackpad and
-   touch are not the only way to move through a horizontal strip. */
-.gallery-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
+
+/* Each section owns its breathing room on both sides of the colour change. */
+@utility page-frame {
+  margin-inline: auto;
+  max-width: var(--container-6xl);
+  padding-inline: min(1.5rem, 24px);
 }
-.gallery-scroll::-webkit-scrollbar {
-  height: 8px;
+
+@utility section-space {
+  padding-block: clamp(4.5rem, 7.5vw, 7rem);
 }
-.gallery-scroll::-webkit-scrollbar-track {
-  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+
+@utility action-primary {
+  @apply press-feedback inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover;
 }
-.gallery-scroll::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--accent) 55%, transparent);
-  border-radius: 4px;
+
+@utility action-secondary {
+  @apply press-feedback inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-foreground/25 bg-card px-4 py-2 text-sm font-medium text-foreground hover:border-foreground;
 }
-.gallery-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+
+@utility action-link {
+  @apply press-feedback inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline;
 }
+
+@utility home-section-title {
+  font-size: clamp(2.2rem, 4vw, 3.35rem);
+  line-height: 1.08;
+}
+

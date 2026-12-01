@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import siteContent from "../../site-content.json";
+import siteContent from "./data/site-content.json";
 
 const root = resolve(__dirname, "../..");
 const vercel = JSON.parse(readFileSync(resolve(root, "vercel.json"), "utf8")) as {
@@ -76,19 +76,13 @@ describe("security and cache headers (B-3, B-5)", () => {
   });
 });
 
-describe("content (D-3, B-9)", () => {
+describe("content (D-3)", () => {
   it("never gives two different images the same alt", () => {
     const media = (siteContent as unknown as { caseStudies: { projects: { media?: { src: string; alt?: string }[] }[] } })
       .caseStudies.projects.flatMap((project) => project.media ?? []);
     const byAlt = new Map<string, Set<string>>();
     for (const item of media) if (item.alt) byAlt.set(item.alt, (byAlt.get(item.alt) ?? new Set()).add(item.src));
     expect([...byAlt].filter(([, srcs]) => srcs.size > 1).map(([alt]) => alt)).toEqual([]);
-  });
-
-  it("links the repository at its current name", () => {
-    expect((siteContent as unknown as { profile: { repoUrl: string } }).profile.repoUrl).toBe(
-      "https://github.com/howestephen/HoweCreative",
-    );
   });
 });
 

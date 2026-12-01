@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-17
+updated: 2026-11-30
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -20,6 +20,18 @@ work; it is not merged and, since 2 November 2026, not deployed.
 
 Open:
 
+- [ ] **Order of work agreed 20 November 2026.** First finish and sign off
+  the layout and asset work on `claude/case-study-chapters` and merge it to
+  main, together with anything else that belongs to the main design system
+  (for example `fix/video-captions` once proofread). Then retrofit this
+  project to the current house kit (its `scripts/selftest_code_quality.py`
+  still calls the retired `code_evidence_check.py`). After that only two
+  branches stay open, untouched until Stephen is happy with them:
+  `codex/creative-technologist-portfolio` (the creative technologist
+  redesign with the face animation) and `claude/showreel-redesign` (the 3D
+  design, confirmed 21 November 2026). They are dealt with after the
+  retrofit.
+
 - [ ] **Next.** Retire the deferrals one by one; when none is left,
   `check-code-quality.mjs` can replace the project's `check` script. First: the `any` in
   `api/contact.test.ts`. Spec: `specs/2026-11-15-zero-lint-and-type-findings.md`
@@ -33,15 +45,263 @@ Open:
   on `fix/video-captions`.
 - Decide on the 15 images the September image review marked CUT.
 - Send a test message through the production contact form.
-- Print preview `/cv` in Chromium and Safari.
+- Print preview `/cv` in Safari.
 - At 320px the hCaptcha widget (a fixed 302px) makes the page scroll
   sideways; hCaptcha's compact size would fit.
-- At 320px the two CV buttons (about 290px) overflow the 272px column to
-  the left, as they did before. Below the masthead the CV controls are out
-  of view; they no longer follow the scroll, so they never cover the dates.
+
+## Asset pass from Portfolio Assets - 20 November 2026
+
+Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
+
+- [x] New studies: Sapien (a UNCX partner), Tombland (music videos from
+  licensed stock footage) and Switch Studios Blackjack (released films, led
+  by a silent six-up of different scenes).
+- [x] UNCX rebrand: the launch film is removed (kept in
+  `assets-archive/replaced-2026-11-20-asset-pass/`); eight films and twelve
+  marketing stills added; copy states who did what in each stage.
+- [x] Academy: ten more films. Video and 3D System: the WAGMI Games lock
+  announcement, the 67-film sheet, six renders and a twelve-loop wall.
+  Unified Menu: the phone view.
+- [x] Archive: earlier UNCX stages with period labels, StreAMM logos,
+  Kaleio, Mide, A Walk To Stoke Park and three early films. The Chalet
+  Chardons film now ends before its closing contact card, which showed two
+  personal email addresses.
+- [x] Films compressed for slow connections: the 58 new films re-encoded
+  from their originals at each film's own frame rate (motion graphics at
+  1080p, live action at 720p, capped bitrates, 96 kbps audio), 385 MB in
+  place of 651 MB. No film loads before play (`preload="none"`); posters are
+  served from the small WebP copies through `posterUrl`.
+- [x] Poster audit: all 82 film posters reviewed; 64 replaced with settled
+  title shots or, where a film has no title, a strong still.
+- The films stay on the site, not on YouTube or object storage (owner
+  decision, 20 November 2026). 30 of the new films are over 5 MB, so the
+  heavy-media item below still stands for a later decision.
+- [x] Layout, 20 November 2026: every study opens on a full-width 16:9
+  header (film or key image), captioned by a Role, Client, Year and Status
+  row and its tags; then the summary in the headline face, the seven
+  sections as blocks (set-up, outcome and reflection full width, the outcome
+  inverted; the working detail in pairs), then a pannable Images row and
+  Films row of one height. Tiles are 16:9 and show landscape and square
+  images whole. Archive rows put the words on top and the films and stills
+  beneath in one grid of three. Sapien, Tombland and Switch Studios cards are
+  now logo cards like the rest (old cards in `assets-archive/`). The home grid is twelve equal cards in four rows of
+  three: Quiver is no longer a wide card, and the "This Site: An Agentic
+  Build System" study is removed (card image kept in `assets-archive/`).
+- [x] Study page on libraries, 20 November 2026: the overlay is a base-ui
+  Dialog, the image and film rows are Embla carousels, and the blocks are
+  cva variants (DESIGN.md, "This project's layers"). Section blocks keep
+  their borders with the text centred both ways; list points are split by
+  short red rules. Copy trimmed to about two thirds on every study.
+- [x] Case study chapters (merged to main on 1 December 2026 after design
+  approval and the full copy review; branch retired): each study opens on
+  a headline beside its summary, then The brief, The approach and The result
+  as blocks with the study's chosen images inside, then the remaining images
+  and the films. Study cards recoloured to the brand black (originals in
+  `assets-archive/`). Merge, then retire the branch.
+  Added on the branch, 21 and 22 November 2026, waiting for the same
+  sign-off:
+  - Archive page: opens straight on the earlier work (the repeated current
+    studies and profile are gone), with Open all / Close all. Each entry has
+    one paragraph (summary and credit together). Media fill the row width:
+    single films full width, mixed sets split into films beside stills,
+    level rows or masonry, whichever wastes least (`fillSpan`,
+    `columnWaste`, `rowSizes` in `src/app/pages/Archive.tsx`, tested).
+  - UNCX archive regrouped into two eras: early Unicrypt and UNCX (2021 to
+    2023) and the first rebrand (2023 to 2024). The wrong token image and
+    the Goerli duplicate with the wrong font are removed. X-Trending is its
+    own entry (two films, six uncropped stills). Kaleio is dated 2024, noted
+    as rejected by the client.
+  - Quiver: eleven more stills from the PC's Quiver folder (matched empty
+    and arrow plates, banner hall, launch rules, archer shots), set in the
+    brief, approach and result chapters. Nothing from the ident-recreation
+    folder is used. The mist test is removed; the archer and impact test
+    clips play at 2.5 times speed (4 s and 2 s), as the finished films do.
+    Retired files are in `assets-archive/retired-2026-11-20-layout/quiver/`.
+  Handed to Codex for review feedback, sign-off and merge:
+  `handoffs/2026-11-22-case-study-chapters.md` (local only).
+- [ ] Design pass, one stage at a time with Stephen's review after each:
+  interaction polish is ready for review on the preview. Native archive rows
+  expand and collapse smoothly, study dialogs ease in and out, and the home,
+  archive and CV have entrances and button feedback. Archive timing follows
+  row height. Full-screen studies and galleries animate in, with chapter
+  numbers and selected text revealing on scroll. The CV actions fit at
+  320 px. The accessibility audit and Stephen's full copy review follow.
+  On phones, tapping to open an archive row scrolls its title below the
+  fixed header. Reduce Motion aligns the title immediately.
+  Phone scroll reveals start further into view and hold visible movement
+  through a quick flick.
+  The phone homepage now opens with a three-line title reveal, followed
+  by its work action and drawing.
+  The homepage title now fades and rises on desktop and phones. Study
+  headings and text fade and move further onto the screen, and reverse as
+  the study scroll reverses.
+  The preview copy pass covers the case studies and archive. Independent
+  editorial review checked ownership, what shipped and which archive assets
+  are shown.
+  Site copy is now collected in `src/app/data/site-content.json` for review
+  and editing. The migration preserves the text shown in the preview.
+  Removed unused draft profile copy and obsolete project and archive fields.
+  The earlier work archive follows the selected projects. How I work introduces
+  the process examples on a separate linen ground. Career history and Education follow the process examples.
+  The lower homepage now shows working materials and outcomes from Quiver,
+  Solana Diary and UNCX App Prototyping. Each process image opens for inspection.
+  Nine studies appear in Selected work. The three unlisted studies retain
+  their copy, media and direct links for existing CVs.
+  The masthead coordinates headline, drawing and action entrances.
+  Controls follow the shared action hierarchy across the homepage, studies,
+  archive and CV. Study chapters share the restrained card radius.
+  Process images retain their own aspect ratios in layouts suited to each
+  example. Section headings and study fact labels carry red accents, with burgundy tool badges following the result chapter, before supporting media.
+- [x] Book Your Wellness: four films added (animated logo, search bar
+  animation, booking walkthrough, host registration), all with test
+  accounts only. The full sign-up recording and the accommodation set-up
+  recording stay out. A Walk To Stoke Park now ends before its credits card.
+  The current archive selection shows the animated logo, one booking
+  walkthrough and the sign-up design still.
+- [x] One Man's Work, Another Man's Play: the full 12 min 30 s university
+  documentary is part of Early films in Earlier work. The source's squeezed
+  1440×1080 image is restored to 1920×1080 square-pixel 16:9 at 25 fps,
+  with original framing and credits. English captions are in draft for
+  review. One shared line describes Stephen Howe's work across directing,
+  audio and editing on all three university films.
+- The new films have not been watched through on the site.
+
+- [x] Branch preview: responsive masthead drawing, mobile work list, process examples, career and contact alignment, and wider tablet study chapters. The study header and media use the homepage width. Career history pairs attributed role notes with expandable qualifications.
+
+- [x] Homepage hiring journey on the private branch. The redrawable print leads into a portrait introduction, nine evidence-led covers and three illustrated methods. Skills appear alongside the work. The CV leads with creative production and the enquiry reflects the same role focus. Original covers are held in the local media archive. The live release still awaits the copy review.
+
+- [x] Simplified the private preview to a headline and redrawable print, nine curated studies in one sequence, and a short account of the working approach across briefs. Project-specific film techniques are covered in the case studies.
+
+- [x] Whole-page design pass on the private branch, 23 November 2026. The
+  homepage follows one system (DESIGN.md, Homepage): a masthead with the
+  headline, introduction, two actions and the drawing window; nine equal
+  study cards; three practices with working material; one dated list for
+  career and education. Films rest as posters with a play button across the
+  studies and archive, study tags are one line, lone archive films and
+  full-length page captures are capped. The three practice descriptions are
+  draft wording for the owner's copy review. Checked at 1365, 820, 393 and
+  320 px; 182 tests, typecheck and lint pass.
+- [x] Showreel in the masthead, 24 November 2026 (private branch). The
+  public-safe 30-second reel from the career-search project leads the
+  homepage, cut to 25 seconds without its name card and its closing contact
+  card, silent and looping. It replaces the generative drawing, which is
+  retired from the page (the component is in the branch history at e8ab710).
+  Study text, the archive title and the on-screen CV follow the homepage
+  system. The other three reels stay with the job applications: they include
+  work the short reel leaves out for public use. 187 tests, typecheck and
+  lint pass; autoplay checked in Chrome and the Safari engine.
+- [x] Live masthead composition, 24 November 2026 (private branch). The
+  masthead film is replaced by a Remotion composition played in the page
+  (decision D001, `specs/decisions/2026-11-24-remotion-masthead.md`): prints
+  of the work land on the page's own paper around the headline, with a wide
+  layout and a phone layout from one composition. The earlier boxed film and
+  its files are removed. This is an example for the owner's review; tiles do
+  not yet open their studies. 187 tests, typecheck and lint pass; checked in
+  Chrome at 1365, 820 and 393 px and in the Safari engine at phone size.
+
+- [x] Choreographed masthead for the private branch, 24 November 2026.
+  The Remotion sequence grows a pair of UNCX films into a 49-film wall
+  and transitions to a Quiver shot sequence. The headline moves line by
+  line on the same clock, the phone shows smaller groups in succession,
+  and reduced motion holds a still. Owner preview and copy review precede
+  the main merge.
+
+- [x] Integrate the full-screen reel preview and the existing brand red
+  on the case-study chapters branch. The homepage header sits over the reel
+  and returns to paper below it. The masthead rail links directly to
+  Selected work, with the heading brought closer to the transition.
+  Uses separate landscape and portrait website cuts. Awaiting owner review.
+
+- [x] Recut the homepage reel from source for desktop and phone. Launch
+  films and lock announcements share one travelling wall. The Solana Diary
+  sequence assembles approval, code and publishing outputs, then a short
+  Figma beat shows interactive product work. Reviewed revisions mix Academy,
+  launch and lock films in one steady pan that carries through the transition.
+  Source-sized imagery and separate layouts for Solana Diary and Figma
+  improve readability. The poster matches the opening frame and the closing
+  frame stays on screen. Owner review remains open.
+
+- [x] Integrate the source-paced website film and its responsive credits. The
+  landscape and portrait cuts share a 33.48-second edit. A moving camera
+  connects the mixed-format UNCX films. Solana Diary pairs editorial review
+  with published graphics, and a single Figma canvas shows the prototype
+  connections. Reading motion now follows the actual page and study
+  scrollports in both directions, with independent artwork and caption movement.
+
+- [x] Private masthead edit, 24 November 2026. Both screen formats show the
+  Quiver impact, a Solana Diary edition taking shape, working Figma boards,
+  the travelling UNCX film wall and the animated model library. Both return
+  to their opening picture for replay. The previous edit is archived locally.
+
+- [x] Recut the Quiver release and return. Frame 49 anchors the opening and eight-second hold. Diary, Figma and the UNCX film wall have independent desktop and phone framing.
+
+- [x] Give each portfolio card and each ruled list entry a single scroll entrance. Use the standard outlined controls for earlier work and earlier roles.
+
+- [x] Recut both masthead films around the kneeling Quiver take and timber impact. Show the original Solana Diary tables and editorial covers, the connected Launchpad board and a composition of freestanding UNCX models.
+
+- [x] Stagger all nine Selected work cards within their responsive rows. The entrance completes when scrolling stops, and keyboard focus settles each card immediately.
+
+- [x] Develop the masthead film's Quiver loop, Diary sheet, prototype pans, film wall and 32 UNCX models. The masthead handoff lists the cuts.
+- [x] Feature the Sapien launch film above its case study and place the promo in Films.
+- [x] Retune the responsive work grid so each project enters as a whole card and the rows settle while reading.
+- [x] Choose four project covers specifically for Selected work and give How I work its own dark section of paired working materials.
+- [x] Replace Sapien's logo-led Selected work cover with the launch film's animated phone composition.
+- [x] Match the fixed navigation to the masthead and How I work backgrounds as both sections pass under it.
+- [x] Masthead film reframed for the page, 26 November 2026 (v23). Diary, prototype and landscape 3D scenes sit in the frame's clear area. Checked at 1440, 1920, 2560 and 390 px.
+- [x] Seven studies gain chapter images matched to their text, 26 November 2026. Two Quiver stills with faulty bow lines are archived.
+- [x] Masthead film, 27 November: opens on the held breath, the Diary sheet assembles outward and runs past every edge, the prototype notes continue onto the whole wired launchpad prototype, and lock announcements take one wall cell in nine.
+- [x] How I work restores the live site's three principles with project examples. Study copy follows the owner's 26 November facts. Switch Studios and Tombland wait for his own rewording.
 
 ## Stephen
 
+- [S] Review the 20 November asset pass on the preview and say what to
+  change, including the marketing stills chosen for the rebrand study.
+- [x] Review the responsive homepage, study layout and motion on the preview and confirm when the full website
+  copy review is complete, before the case-study chapters branch is merged.
+  Done 1 December 2026.
+- [x] Approve the result chapter layout on the preview (30 November).
+- [S] Set a Deployment Retention policy in the Vercel project settings
+  before the films are pushed, so old deployments are deleted automatically.
+- [x] Check `Other/UNCX/Artwork/Render sequences (one frame each)/` in
+  Portfolio Assets: it is in the 17 November index (38 frames) but no longer
+  in the folder. Settled 22 November 2026: Stephen moved it to the Bin on
+  purpose. It held single preview frames of product renders (lock and logo
+  rotations, vesting-wallet scenes, xTrend logomark, token minter), not
+  finished work, and nothing on the site uses it. Re-index before relying
+  on the CSV.
+- [S] Supply the UNCX marketing graphic that uses the node-cubes transfer
+  render (May 2024) with text: Portfolio Assets holds only the bare renders,
+  and no Marketing, announcement or film file matches (searched 21 November).
+- [S] Supply the Mide film's source file (it is not in Portfolio Assets) so
+  its ending can be trimmed and it can go on the site.
+- [x] Give the year for the Kaleio film, and confirm the periods shown on
+  the earlier UNCX films: Kaleio is 2024, rejected by the client (Stephen,
+  21 November 2026); the periods still need confirming (next item).
+- [S] Confirm the periods shown on the earlier UNCX films.
+- [S] Say whether to add the shortlisted UNCX archive pieces (22 November):
+  six announcements (Multichain, Arbitrum grant, Camelot, Unicrypt coming to
+  Solana, green Cheesus, EEA) and six films (FC Nõmme, IOTA product update,
+  AVAX validator, Update loading teaser, Token2049 2024, lockers-v2 banner).
+- [S] X-Trending archive entry (added 21 November, from the Dribbble stills
+  in `~/Videos/Grok Showreel (reference)/reference-stills/` and two films):
+  confirm its year and which identity came first, X-Trending or xTrend. Its
+  full source folder is only on the Alexandria drive
+  (`UNCX 2026 Archive Final/Assets/_Sub Brands/xTrend/`); copy it into
+  Portfolio Assets if uncropped brand pages are wanted.
+- [S] Paused, to return to: choose bento-era marketing graphics for the
+  main rebrand case study. Candidates are the 2024-dated files in
+  `Other/UNCX/Marketing/` (Hello Labs product banners, announcements, article
+  banners, launch, lock posts, project spotlights); they belong to the full
+  rebrand, not the archive (21 November).
+- [S] Include the draft English captions for One Man's Work, Another Man's
+  Play in the copy review before publication.
+- [x] Decide whether the two long university films (One Man's Work, 12
+  minutes; Portsmouth Power News, 8 minutes) go on the site whole, as
+  excerpts or not at all. Split on 22 November 2026. The full One Man's
+  Work is on the preview. The remaining decision is the next item.
+- [S] Decide whether Portsmouth Power News (8 minutes) goes on the site
+  whole, as an excerpt or not at all.
+- [S] Rule on the Switch Studios stills, piece by piece, before any is shown.
 - [S] Delete the old publication-scan token secret under Actions in the GitHub
   repository settings (the hosted publication scan no longer exists).
 - [x] Reconnect the Vercel project to this repository: done through the
@@ -193,8 +453,8 @@ the kit's text with the project's own rules kept under headed sections.
 - Lead with outcomes, career evidence, and systems thinking rather than theme.
 - Support Creative Technologist, AI Designer, and Design Engineer applications.
 - Provide an ATS-readable, printable CV that any visitor can save as a PDF.
-- Keep the work visually distinctive through a restrained editorial system and
-  the generative plotter mark.
+- Keep the work visually distinctive through a restrained editorial system
+  that leads with the showreel.
 
 ## Completed in the editorial redesign
 
@@ -217,7 +477,7 @@ the kit's text with the project's own rules kept under headed sections.
    controls, forced white background; lazy chunk + fallback confirmed).
    Remaining: a manual print preview in Chromium and Safari before merge.
 3. ✓ Career claims, dates, and metrics reviewed for consistency across
-   `site-content.json`, `Method.tsx`, `Masthead.tsx`, and `CV.tsx`.
+   the homepage, case studies and CV sections of `src/app/data/site-content.json`.
 4. Test the production contact flow on the next Vercel deploy (the build now
    embeds `EMAIL_ACCESS_KEY`, already present in all Vercel environments;
    requires an SSO-authenticated visit to a preview, or production after merge).
@@ -348,7 +608,7 @@ the kit's text with the project's own rules kept under headed sections.
   gives the archive, CV and each open study their own title, description,
   canonical and Open Graph tags, `trailingSlash` is off, and an Apple touch
   icon, PNG favicon and web manifest are linked. Add a study to the sitemap
-  when adding it to `site-content.json` (a test checks).
+  when adding it to `src/app/data/site-content.json` (a test checks).
 - ✓ Audit fixes, 5 October 2026 (WP-9): the contact form and API reject malformed or over-long input with a clear message, and a hung send times out after 15 seconds.
 - ✓ Audit fixes, 5 October 2026 (WP-8): Fraunces, Instrument Sans and IBM Plex Mono
   are bundled from Fontsource packages instead of Google Fonts, with the body and

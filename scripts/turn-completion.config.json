@@ -5,7 +5,7 @@
     "src/*",
     "api/*",
     "scripts/*",
-    "site-content.json"
+    "src/app/data/site-content.json"
   ],
   "scratch_dir": "scratch/"
 }

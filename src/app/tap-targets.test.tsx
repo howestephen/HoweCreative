@@ -9,10 +9,10 @@ import { ContactFoot } from "./concept/ContactFoot";
 import { Masthead } from "./concept/Masthead";
 import { WorkIndex } from "./concept/WorkIndex";
 import { CV } from "./pages/CV";
-import { Method } from "./concept/Method";
+import { Experience } from "./concept/Experience";
 
 // jsdom has no layout, so the 44px minimum is asserted through the classes that give it.
-const MIN_44 = /(^|\s)(min-h-11|h-11)(\s|$)/;
+const MIN_44 = /(^|\s)(min-h-11|h-11|action-link|action-primary|action-secondary)(\s|$)/;
 
 function renderRoutes(url: string, routes: RouteObject[] = [{ path: "/", Component: WorkIndex }]) {
   const router = createMemoryRouter(routes, { initialEntries: [url] });
@@ -28,16 +28,17 @@ describe("tap targets on phones (WP-4)", () => {
     for (const el of targets) expect(el.className, el.textContent ?? "").toMatch(MIN_44);
   });
 
-  it("gives the contact block links and the footer link a 44px minimum", () => {
+  it("gives the contact block links a 44px minimum, and the footer no link to the removed site study", () => {
     render(<ContactFoot />);
     for (const name of ["View CV", /LinkedIn/, /GitHub/, /Dribbble/]) {
       expect(screen.getByRole("link", { name }).className).toMatch(MIN_44);
     }
     const footer = screen.getByRole("contentinfo");
-    for (const link of within(footer).getAllByRole("link")) expect(link.className).toMatch(MIN_44);
+    for (const link of within(footer).queryAllByRole("link")) expect(link.className).toMatch(MIN_44);
+    expect(within(footer).queryByText(/read the case study/)).toBeNull();
   });
 
-  it("gives the hero links, archive link, roles toggle and Redraw a 44px minimum", () => {
+  it("gives the CV link, archive link, roles toggle and showreel control a 44px minimum", async () => {
     vi.stubGlobal(
       "IntersectionObserver",
       class {
@@ -53,19 +54,20 @@ describe("tap targets on phones (WP-4)", () => {
           <>
             <Masthead />
             <WorkIndex />
-            <Method />
+            <Experience />
           </>
         ),
       },
     ]);
     const main = document.body;
-    for (const name of [/LinkedIn/, /GitHub/, /Full archive/]) {
-      for (const link of within(main).getAllByRole("link", { name })) expect(link.className, String(name)).toMatch(MIN_44);
+    for (const name of ["Earlier work archive"]) {
+      for (const link of within(main).getAllByRole("link", { name })) expect(link.className, name).toMatch(MIN_44);
     }
     expect(screen.getByRole("button", { name: /earlier/ }).className).toMatch(MIN_44);
-    const redraw = screen.getAllByRole("button", { name: /Redraw/ });
-    expect(redraw.length).toBeGreaterThan(0);
-    for (const button of redraw) expect(button.className).toMatch(MIN_44);
+    // 2.75rem is 44px; the size is set in home.css.
+    const controls = await screen.findByRole("group", { name: "Video" });
+    expect(within(controls).getAllByRole("button").map((button) => button.className)).toEqual(["reel-control", "reel-control"]);
+    expect(readFileSync(join(process.cwd(), "src/styles/home.css"), "utf8")).toMatch(/\.reel-control \{[^}]*min-height: 2\.75rem;\s*min-width: 2\.75rem;/);
     vi.unstubAllGlobals();
   });
 
@@ -93,13 +95,6 @@ describe("tap targets on phones (WP-4)", () => {
     expect(label.className).not.toMatch(/text-\[8px\]/);
     expect(label.className).toMatch(/text-\[10px\]/);
     expect(label.className).toMatch(/text-neutral-500/);
-  });
-
-  it("keeps the open-to-roles dot still under reduced motion", () => {
-    render(<Masthead />);
-    const dot = screen.getByText(/Open to roles/).querySelector("span")!;
-    expect(dot.className).toMatch(/motion-safe:animate-pulse/);
-    expect(dot.className).not.toMatch(/(^|\s)animate-pulse/);
   });
 
   it("sets concept eyebrows at 11px on phones and 10px from sm up", () => {

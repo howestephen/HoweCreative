@@ -2,7 +2,8 @@ import { useRef, useState, type FormEvent } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { ArrowUpRight } from "lucide-react";
 
-import { siteProfile } from "../data/portfolio";
+import { HomeSectionTitle } from "../components/HomeSectionTitle";
+import { contact, profile, shared } from "../data/site-content.json";
 import {
   MAX_BRIEF_LENGTH,
   MAX_NAME_LENGTH,
@@ -15,9 +16,10 @@ import {
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputClasses =
-  "w-full border border-border bg-card px-4 py-3 text-sm text-foreground transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "w-full rounded-control border border-border bg-card px-4 py-3 text-sm text-foreground transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const labelClasses =
   "mb-2 block label-mono text-muted-foreground";
+const { form } = contact;
 
 export function ContactFoot() {
   const [name, setName] = useState("");
@@ -33,7 +35,7 @@ export function ContactFoot() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!captchaToken) {
-      setErrorMsg("Please complete the captcha.");
+      setErrorMsg(form.errors.captcha);
       setStatus("error");
       return;
     }
@@ -69,89 +71,57 @@ export function ContactFoot() {
         setBrief("");
         setWebsite("");
       } else {
-        setErrorMsg(data.message ?? "Something went wrong.");
+        setErrorMsg(data.message ?? form.errors.submission);
         setStatus("error");
       }
     } catch (error) {
       setErrorMsg(
-        error instanceof Error && error.message === "Contact form is not configured."
+        error instanceof Error && error.message === form.errors.unconfigured
           ? error.message
           : error instanceof DOMException && error.name === "TimeoutError"
-            ? "That took too long. Please try again."
-            : "Network error. Please try again.",
+            ? form.errors.timeout
+            : form.errors.network,
       );
       setStatus("error");
     }
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 border-t border-border bg-card/60">
-      <div className="mx-auto max-w-6xl px-6 pb-10 pt-20 md:pt-28">
-        <div className="grid gap-12 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <div className="mb-3 label-mono text-accent">
-              Contact
-            </div>
-            <h2 className="mb-6 text-4xl md:text-5xl">
-              Let&rsquo;s talk<span className="text-accent">.</span>
-            </h2>
-            <p className="mb-8 max-w-md text-base leading-relaxed text-muted-foreground">
-              Open to creative technologist, AI designer, and design engineer roles -
-              permanent or contract, remote from the UK with EU and US-East overlap.
-            </p>
-
-            <div className="flex flex-col items-start gap-3">
-              <a
-                href="/cv"
-                className="inline-flex min-h-11 items-center gap-2 border border-foreground/25 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
-              >
-                View CV
-              </a>
-              <div className="flex items-center gap-x-4 sm:gap-x-6">
-                {[
-                  { label: "LinkedIn", href: siteProfile.linkedinUrl },
-                  { label: "GitHub", href: siteProfile.githubUrl },
-                  { label: "Dribbble", href: siteProfile.dribbbleUrl },
-                ].map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
-                  >
-                    {link.label} <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                ))}
-              </div>
+    <section id="contact" className="scroll-mt-20 bg-linen">
+      <div className="page-frame pb-8 pt-[clamp(4.5rem,7.5vw,7rem)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+          <div className="min-w-0">
+            <HomeSectionTitle title={contact.headline + contact.headlinePunctuation} className="mb-4" />
+            <div data-home-entry className="entry-detail contact-invite">
+              <img src="/profile-photo.webp" width={800} height={947} alt={contact.portraitAlt} loading="lazy" decoding="async" />
+              <p className="text-base leading-relaxed text-muted-foreground">{contact.introduction}</p>
             </div>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
             {status === "success" ? (
-              <div role="status" className="flex h-full flex-col justify-center border border-border bg-card p-8">
+              <div role="status" className="page-intro flex h-full flex-col justify-center rounded-panel border border-border bg-card p-8">
                 <div className="mb-2 label-mono text-accent">
-                  Message sent
+                  {contact.success.heading}
                 </div>
                 <p className="headline-font text-2xl text-foreground">
-                  Thanks for reaching out. I&rsquo;ll be in touch soon.
+                  {contact.success.message}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  My reply comes from a howecreative.co.uk address. If it hasn&rsquo;t arrived,
-                  please check your spam folder.
+                  {contact.success.replyHint}
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
                   className="-mb-3.5 mt-2.5 inline-flex min-h-11 w-fit items-center label-mono text-muted-foreground underline underline-offset-4 transition-colors hover:text-accent"
                 >
-                  Send another
+                  {contact.success.sendAnother}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
                 <label className="block">
-                  <span className={labelClasses}>Name</span>
+                  <span className={labelClasses}>{form.name}</span>
                   <input
                     type="text"
                     name="name"
@@ -164,7 +134,7 @@ export function ContactFoot() {
                   />
                 </label>
                 <label className="block">
-                  <span className={labelClasses}>Email</span>
+                  <span className={labelClasses}>{form.email}</span>
                   <input
                     type="email"
                     name="email"
@@ -176,18 +146,18 @@ export function ContactFoot() {
                   />
                 </label>
                 <label className="block md:col-span-2">
-                  <span className={labelClasses}>Role or project</span>
+                  <span className={labelClasses}>{form.projectType}</span>
                   <input
                     type="text"
                     name="projectType"
-                    placeholder="e.g. Creative technologist role, product concept, motion project"
+                    placeholder={form.projectPlaceholder}
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
                     className={`${inputClasses} placeholder:text-muted-foreground/60`}
                   />
                 </label>
                 <label className="block md:col-span-2">
-                  <span className={labelClasses}>Message</span>
+                  <span className={labelClasses}>{form.message}</span>
                   <textarea
                     name="brief"
                     rows={5}
@@ -209,7 +179,7 @@ export function ContactFoot() {
                   aria-hidden="true"
                 />
 
-                <div className="md:col-span-2">
+                <div className="max-[359px]:-mx-[16px] md:col-span-2">
                   <HCaptcha
                     ref={captchaRef}
                     sitekey={WEB3FORMS_HCAPTCHA_SITEKEY}
@@ -222,30 +192,49 @@ export function ContactFoot() {
 
                 <div className="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center md:justify-between">
                   <span className="meta-mono text-muted-foreground">
-                    {status === "error" ? (
-                      <span role="alert" className="text-accent">{errorMsg}</span>
-                    ) : (
-                      "Tell me what you're building"
-                    )}
+                    {status === "error" && <span role="alert" className="text-accent">{errorMsg}</span>}
                   </span>
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="bg-accent px-8 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+                    className="action-primary disabled:opacity-50"
                   >
-                    {status === "sending" ? "Sending…" : "Send message"}
+                    {status === "sending" ? form.sending : form.submit}
                   </button>
                 </div>
               </form>
             )}
           </div>
+          <div className="flex flex-col items-start gap-3 lg:col-start-1 lg:row-start-2">
+            <a
+              href="/cv"
+              className="action-secondary"
+            >
+              {contact.cvButton}
+            </a>
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6">
+              {[
+                { label: shared.linkedin, href: profile.linkedinUrl },
+                { label: shared.github, href: profile.githubUrl },
+                { label: shared.dribbble, href: profile.dribbbleUrl },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
+                >
+                  {link.label} <ArrowUpRight className="h-3 w-3" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         <footer className="mt-20 flex flex-col justify-between gap-3 border-t border-border pt-6 pb-2 meta-mono text-muted-foreground md:flex-row">
-          <span>© 2026 Stephen Howe · Norwich, UK - remote worldwide</span>
-          <a href="#work" className="-my-3 flex min-h-11 items-center transition-colors hover:text-accent">
-            I designed and built this site with AI-assisted tools - read the case study ↑
-          </a>
+          <span>{contact.footer.copyright}</span>
+          <span>{contact.footer.buildCredit}</span>
         </footer>
       </div>
     </section>

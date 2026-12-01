@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { errors } from '../../data/site-content.json'
 
 import { ResponsiveImage } from '../ResponsiveImage'
 
@@ -22,7 +23,7 @@ export function ImageWithFallback(
       style={style}
     >
       <div className="flex items-center justify-center w-full h-full">
-        <img src={ERROR_IMG_SRC} alt="Error loading image" {...rest} data-original-url={src} />
+        <img src={ERROR_IMG_SRC} alt={errors.imageFallback} {...rest} data-original-url={src} />
       </div>
     </div>
   ) : !src ? (

@@ -1,88 +1,408 @@
+import { useReadingMotion } from "../lib/scroll-reveal";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigationType } from "react-router";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
-import earlierWork from "../data/earlier-work.json";
-import { portfolioProjects, type ProjectMediaItem } from "../data/portfolio";
+import { archive, gallery } from "../data/site-content.json";
+import { type ProjectMediaItem } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { Lightbox } from "../concept/WorkIndex";
+import { Lightbox } from "../components/Lightbox";
+import { usePageGallery } from "../lib/usePageGallery";
 import { ContactFoot } from "../concept/ContactFoot";
+import { Film as FilmPlayer } from "../components/Film";
+import { imageRatio } from "../concept/StudyStory";
 import { usePageMeta } from "../lib/usePageMeta";
+import { navigationScrollBehavior } from "../lib/navigation-scroll";
 
-// A discipline line per study, so the index reads across practices.
-const DISCIPLINES: Record<string, string> = {
-  quiver: "Creative direction / Film and motion / AI production",
-  "solana-diary": "Brand systems / Code and systems / AI production",
-  "uncx-menu": "Product design / Brand systems",
-  "uncx-rebrand": "Creative direction / Brand systems",
-  "badger-club": "Product design / Code and systems",
-  "uncx-video-system": "Film and motion / Brand systems",
-  "uncx-academy": "Product design / Film and motion",
-  "noticia-lingo": "Product design / Code and systems",
-  "uncx-app-concepts": "Product design / Prototyping",
-  "ai-portfolio-system": "Creative direction / AI production",
-};
-
-const PROFILE = [
-  ["Direct the idea", "Turn an open brief into a visual language, a narrative and a clear standard for the work."],
-  ["Prototype the experience", "Use Figma, motion and interactive code to make decisions tangible before a full build."],
-  ["Build the system", "Connect interfaces, data, APIs and reusable components so the idea can operate repeatedly."],
-  ["Finish the output", "Produce the film, graphics, sound and final interaction with the craft needed to publish it."],
-] as const;
-
-type Viewer = { title: string; images: ProjectMediaItem[]; index: number } | null;
 
 const eyebrow = "label-mono";
 
-function Thumbs({ title, images, onOpen }: { title: string; images: ProjectMediaItem[]; onOpen: (index: number) => void }) {
+/** An earlier-work entry as stored. An image marked `aside` sits in the side
+ *  column; `density: "dense"` sets a long run of stills smaller. */
+type EarlierMedia = ProjectMediaItem & { aside?: boolean };
+type EarlierEntry = {
+  slug: string;
+  title: string;
+  era: string;
+  disciplines: string;
+  summary: string;
+  credit?: string;
+  density?: "dense";
+  media: EarlierMedia[];
+};
+
+function Film({ video, title, className = "" }: { video: ProjectMediaItem; title: string; className?: string }) {
   return (
-    <div className="grid grid-cols-3 content-start items-start gap-1.5 self-start sm:grid-cols-4 lg:grid-cols-6">
-      {images.map((media, index) => (
-        <button
-          key={media.src}
-          type="button"
-          onClick={() => onOpen(index)}
-          aria-label={`View larger: ${media.alt ?? title}`}
-          className="group/thumb block border border-border bg-card transition-colors hover:border-accent"
+    <FilmPlayer
+      media={video}
+      label={video.alt ?? title}
+      posterWidth={480}
+      captionLabel={archive.captionLanguage}
+      className={`aspect-video w-full ${className}`}
+    />
+  );
+}
+
+function Still({
+  media,
+  title,
+  onOpen,
+  className = "",
+}: {
+  media: ProjectMediaItem;
+  title: string;
+  onOpen: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`${gallery.viewLarger} ${media.alt ?? title}`}
+      style={{ aspectRatio: String(Math.max(0.5, imageRatio(media.src))) }}
+      className={`archive-still group/thumb block w-full overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent ${className}`}
+    >
+      <ImageWithFallback
+        src={media.src}
+        alt={media.alt ?? title}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top transition-opacity group-hover/thumb:opacity-85"
+      />
+    </button>
+  );
+}
+
+/**
+ * Media fills the width of its column: in a grid of three (two on tablets,
+ * one on phones), a last row that would be short shares the full width, so a
+ * lone film runs full width and a pair splits it in half. Use with
+ * `FILL_GRID` on the container.
+ */
+const FILL_GRID = "grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-6";
+export function fillSpan(index: number, count: number): string {
+  if (count === 4) return "sm:col-span-1 lg:col-span-3";
+  const lgLeft = count % 3;
+  const lg = lgLeft > 0 && index >= count - lgLeft ? (lgLeft === 1 ? "lg:col-span-6" : "lg:col-span-3") : "lg:col-span-2";
+  const sm = count % 2 === 1 && index === count - 1 ? "sm:col-span-2" : "sm:col-span-1";
+  return `${sm} ${lg}`;
+}
+
+/** Masonry columns capped at the number of pieces, so no column stands empty. */
+function fillColumns(count: number): string {
+  const sm = ["columns-1", "columns-1", "sm:columns-2", "sm:columns-3"][Math.min(count, 3)];
+  const lg = ["", "lg:columns-1", "lg:columns-2", "lg:columns-3", "lg:columns-4"][Math.min(count, 4)];
+  return `${count === 1 ? "columns-1" : "columns-2"} ${sm} ${lg}`;
+}
+
+/** Height of a piece per unit of its width. */
+const filmHeight = 9 / 16;
+const stillHeight = (m: ProjectMediaItem) => 1 / Math.max(0.5, imageRatio(m.src));
+
+/**
+ * The share of a masonry block left empty: pieces flow down `columns`
+ * columns in order, as CSS columns pour them, and every column is measured
+ * against the tallest.
+ */
+export function columnWaste(heights: readonly number[], columns: number): number {
+  const total = heights.reduce((a, b) => a + b, 0);
+  const fits = (limit: number) => {
+    let used = 1;
+    let run = 0;
+    for (const h of heights) {
+      if (run + h > limit && run > 0) {
+        used += 1;
+        run = 0;
+      }
+      run += h;
+    }
+    return used <= columns;
+  };
+  let low = Math.max(...heights);
+  let high = total;
+  for (let i = 0; i < 40; i++) {
+    const mid = (low + high) / 2;
+    if (fits(mid)) high = mid;
+    else low = mid;
+  }
+  return 1 - total / (columns * high);
+}
+
+/** Split `count` pieces into the fewest rows of at most `perRow`, as evenly as possible. */
+export function rowSizes(count: number, perRow: number): number[] {
+  const rows = Math.ceil(count / perRow);
+  return Array.from({ length: rows }, (_, i) => Math.floor(count / rows) + (i < count % rows ? 1 : 0));
+}
+
+type Piece = { kind: "film"; media: ProjectMediaItem } | { kind: "still"; media: EarlierMedia };
+
+/**
+ * A row's media, organised rather than poured in, and always filling the
+ * width of its column. Films and stills sit side by side when their heights
+ * match: the films in a grid on the left, the stills in a column on the
+ * right, with any films the stills cannot match running beneath. When the
+ * stills would outrun the films, the films lead and the stills follow. A few
+ * pieces share one row edge to edge; pieces of one shape fill rows of three;
+ * mixed shapes pour into columns, or, where columns would leave gaps, into
+ * rows sized so each row ends level. A long run of stills can be set dense.
+ */
+function MediaGrid({
+  title,
+  videos = [],
+  images,
+  dense = false,
+  onOpen,
+}: {
+  title: string;
+  videos?: ProjectMediaItem[];
+  images: EarlierMedia[];
+  dense?: boolean;
+  onOpen: (index: number) => void;
+}) {
+  const openOf = (media: ProjectMediaItem) => () => onOpen(images.indexOf(media));
+  const landscape = (m: ProjectMediaItem) => {
+    const r = imageRatio(m.src);
+    return r >= 1.5 && r <= 2.1;
+  };
+  // Landscape stills that outnumber the films share one even grid with them.
+  const uniform =
+    videos.length > 0 &&
+    images.length > Math.ceil(videos.length / 2) + 1 &&
+    images.every(landscape);
+  if (uniform) {
+    const count = videos.length + images.length;
+    return (
+      <div data-testid="media-grid" className={FILL_GRID}>
+        {videos.map((video, i) => (
+          <Film key={video.src} video={video} title={title} className={fillSpan(i, count)} />
+        ))}
+        {images.map((media, i) => (
+          <button
+            key={media.src}
+            type="button"
+            onClick={openOf(media)}
+            aria-label={`${gallery.viewLarger} ${media.alt ?? title}`}
+            className={`group/thumb block aspect-video overflow-hidden rounded-control border border-border bg-foreground transition-colors hover:border-accent ${fillSpan(videos.length + i, count)}`}
+          >
+            <ImageWithFallback
+              src={media.src}
+              alt={media.alt ?? title}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-opacity group-hover/thumb:opacity-85"
+            />
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  // Films beside stills: a landscape still in the third column is one film
+  // row high. Only as many film rows go beside as the stills are tall; the
+  // rest run beneath. If the stills are far taller than the films, the
+  // films lead instead.
+  const manyFilms = videos.length >= 3 && images.length > 0;
+  const stillRows = images.reduce((sum, m) => sum + stillHeight(m) / filmHeight, 0);
+  const besideCount = Math.min(videos.length, Math.max(1, Math.round(stillRows)) * 2);
+  const filmsBeside = manyFilms && videos.length - besideCount >= 3 ? videos.slice(0, besideCount) : videos;
+  const filmSplit = manyFilms && stillRows <= Math.ceil(filmsBeside.length / 2) * 1.25 + 0.25;
+  const filmsFirst = manyFilms && !filmSplit;
+  const filmsBelow = filmSplit ? videos.slice(filmsBeside.length) : [];
+
+  const aside = filmSplit ? images : videos.length > 0 ? [] : images.filter((m) => m.aside);
+  const main = filmSplit ? [] : images.filter((m) => videos.length > 0 || !m.aside);
+  const split = aside.length > 0 && (videos.length > 0 || main.length > 0);
+  const inlineFilms = filmSplit || filmsFirst || main.length === 0 ? [] : videos;
+  const pieces: Piece[] = [
+    ...inlineFilms.map((media): Piece => ({ kind: "film", media })),
+    ...main.map((media): Piece => ({ kind: "still", media })),
+  ];
+  const heightOf = (p: Piece) => (p.kind === "film" ? filmHeight : stillHeight(p.media));
+
+  const oneRow = !dense && pieces.length > 0 && pieces.length <= 4;
+  const ratios = main.map((m) => imageRatio(m.src));
+  const evenShapes =
+    !oneRow && !dense && inlineFilms.length === 0 && ratios.length > 0 && Math.max(...ratios) / Math.min(...ratios) < 1.08;
+  const columnCount = dense ? 6 : Math.min(pieces.length, split ? 3 : 4);
+  const poured =
+    !oneRow && !evenShapes && pieces.length > 0 && columnWaste(pieces.map(heightOf), columnCount) < 0.12;
+  const rows = !oneRow && !evenShapes && !poured && pieces.length > 0;
+
+  const renderPiece = (p: Piece, className = "") =>
+    p.kind === "film" ? (
+      <Film key={p.media.src} video={p.media} title={title} className={className} />
+    ) : (
+      <Still key={p.media.src} media={p.media} title={title} onOpen={openOf(p.media)} className={className} />
+    );
+  // Columns sized by each piece's width per unit of height, so a row ends level.
+  const levelColumns = (widths: readonly number[]) =>
+    ({ "--cols": widths.map((w) => `minmax(0,${w.toFixed(3)}fr)`).join(" ") }) as React.CSSProperties;
+
+  const rowGroups: Piece[][] = [];
+  if (rows) {
+    let at = 0;
+    for (const size of rowSizes(pieces.length, columnCount)) {
+      rowGroups.push(pieces.slice(at, at + size));
+      at += size;
+    }
+  }
+  const columns = filmSplit ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]";
+
+  return (
+    <div data-testid="media-grid" className={split ? `grid gap-2 lg:items-start ${columns}` : "space-y-2"}>
+      {(images.length === 0 || filmsFirst) && (
+        // Films on their own run three to a row (four make two pairs); a
+        // short last row fills the width.
+        <div className={FILL_GRID}>
+          {videos.map((video, i) => (
+            <Film key={video.src} video={video} title={title} className={fillSpan(i, videos.length)} />
+          ))}
+        </div>
+      )}
+      {filmSplit && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {filmsBeside.map((video, i) => (
+            <Film
+              key={video.src}
+              video={video}
+              title={title}
+              className={filmsBeside.length % 2 === 1 && i === filmsBeside.length - 1 ? "sm:col-span-2" : ""}
+            />
+          ))}
+        </div>
+      )}
+      {oneRow && (
+        // A few pieces share one row edge to edge: any films stacked in one
+        // column, each still in its own, all ending level.
+        <div
+          className="grid grid-cols-1 gap-2 sm:[grid-template-columns:var(--cols)]"
+          style={levelColumns([
+            ...(inlineFilms.length > 0 ? [1 / (inlineFilms.length * filmHeight)] : []),
+            ...main.map((m) => 1 / stillHeight(m)),
+          ])}
         >
-          <ImageWithFallback
-            src={media.src}
-            alt={media.alt ?? title}
-            loading="lazy"
-            decoding="async"
-            className="aspect-square w-full object-cover transition-opacity group-hover/thumb:opacity-85"
-          />
-        </button>
-      ))}
+          {inlineFilms.length > 0 && (
+            <div className="grid gap-2">{inlineFilms.map((video) => <Film key={video.src} video={video} title={title} />)}</div>
+          )}
+          {main.map((media) => (
+            <Still key={media.src} media={media} title={title} onOpen={openOf(media)} />
+          ))}
+        </div>
+      )}
+      {evenShapes && (
+        <div className={FILL_GRID}>
+          {main.map((media, i) => (
+            <Still key={media.src} media={media} title={title} onOpen={openOf(media)} className={fillSpan(i, main.length)} />
+          ))}
+        </div>
+      )}
+      {poured && (
+        <div className={dense ? "columns-3 gap-2 sm:columns-5 lg:columns-6" : `gap-2 ${fillColumns(columnCount)}`}>
+          {pieces.map((p) => renderPiece(p, "mb-2 break-inside-avoid"))}
+        </div>
+      )}
+      {rows && (
+        <div className="space-y-2">
+          {rowGroups.map((group) => (
+            <div
+              key={group[0].media.src}
+              className={`grid gap-2 sm:[grid-template-columns:var(--cols)] ${dense ? "grid-cols-2" : "grid-cols-1"}`}
+              style={levelColumns(group.map((p) => 1 / heightOf(p)))}
+            >
+              {group.map((p) => renderPiece(p))}
+            </div>
+          ))}
+        </div>
+      )}
+      {aside.length > 0 && (
+        // One column: wide banners and logos read better stacked at full width.
+        <div>
+          {aside.map((media) => (
+            <Still key={media.src} media={media} title={title} onOpen={openOf(media)} className="mb-2" />
+          ))}
+        </div>
+      )}
+      {filmsBelow.length > 0 && (
+        <div className={`${FILL_GRID} lg:col-span-2`}>
+          {filmsBelow.map((video, i) => (
+            <Film key={video.src} video={video} title={title} className={fillSpan(i, filmsBelow.length)} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
-function Row({ year, title, disciplines, children }: { year: string; title: string; disciplines: string; children: React.ReactNode }) {
+const setRowClosing = (row: HTMLDetailsElement, closing: boolean) => {
+  row.toggleAttribute("data-closing", closing);
+  if (row.lastElementChild instanceof HTMLElement) row.lastElementChild.inert = closing;
+};
+
+const setRowTravelDuration = (row: HTMLDetailsElement, canStyleDisclosure: boolean) => {
+  const content = row.lastElementChild?.firstElementChild;
+  if (!(content instanceof HTMLElement)) return;
+  const wasOpen = row.open;
+  // Measure the full inner grid, even when the outer panel is clipped.
+  row.setAttribute("data-measuring", "");
+  if (!canStyleDisclosure && !wasOpen) row.open = true;
+  const distance = content.getBoundingClientRect().height;
+  if (!canStyleDisclosure && !wasOpen) row.open = false;
+  row.removeAttribute("data-measuring");
+
+  // One CSS pixel per millisecond keeps the same pace for short and tall rows.
+  row.style.setProperty("--archive-travel", `${Math.round(distance)}ms`);
+  row.setAttribute("data-paced", "");
+};
+
+function Row({
+  year,
+  title,
+  disciplines,
+  onToggle,
+  children,
+}: {
+  year: string;
+  title: string;
+  disciplines: string;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
   return (
-    <details className="group/row border-t border-border last:border-b">
-      <summary className="group/summary grid cursor-pointer list-none grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
-        <span className={`${eyebrow} text-muted-foreground`}>{year}</span>
+    <details
+      data-home-entry
+      className="archive-row group/row scroll-mt-[calc(3.5rem+1px)]"
+      onToggle={(event) => {
+        const row = event.currentTarget;
+        if (!row.open) {
+          if (!row.hasAttribute("data-closing")) row.removeAttribute("data-paced");
+          row.querySelectorAll("video").forEach((video) => {
+            if (!video.paused) video.pause();
+          });
+        }
+        onToggle();
+      }}
+    >
+      <summary className="entry-row group/summary grid cursor-pointer list-none border-t border-border grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:items-center md:gap-x-6 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
+        {/* On phones a two-line date spans both lines, so the disciplines sit tight under the title. */}
+        <span className={`${eyebrow} row-span-2 text-muted-foreground sm:row-span-1 sm:whitespace-nowrap`}>{year}</span>
         <h3 className="text-lg leading-snug text-foreground transition-colors group-hover/summary:text-accent sm:text-xl">{title}</h3>
         <span className="col-start-2 text-sm text-muted-foreground sm:col-start-auto">{disciplines}</span>
         <Plus
           aria-hidden="true"
-          className="col-start-3 row-start-1 h-4 w-4 text-muted-foreground transition-transform group-open/row:rotate-45 sm:col-start-4"
+          className="archive-indicator col-start-3 row-start-1 h-4 w-4 text-accent group-open/row:rotate-45 sm:col-start-4"
         />
       </summary>
-      <div className="grid gap-6 pb-8 sm:pl-[7rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">{children}</div>
+      {/* The words run along the top; everything to look at sits beneath them. */}
+      <div className="archive-panel min-h-0">
+        <div className="grid gap-6 pb-8 sm:pl-[7rem] md:pl-[7.5rem]">{children}</div>
+      </div>
     </details>
   );
 }
 
 export function Archive() {
-  const [viewer, setViewer] = useState<Viewer>(null);
-  // The thumbnail that opened the viewer, so focus returns to it on close.
-  const opener = useRef<HTMLElement | null>(null);
-  const open = useCallback((title: string, images: ProjectMediaItem[], index: number) => {
-    opener.current = document.activeElement as HTMLElement | null;
-    setViewer({ title, images, index });
-  }, []);
+  const reading = useReadingMotion();
+  const { viewer, open, close, step } = usePageGallery();
 
   // Back and Forward (POP) restore the position the visitor left; only a fresh
   // visit starts at the top.
@@ -92,150 +412,134 @@ export function Archive() {
   }, [navigationType]);
 
   usePageMeta({
-    title: "Work archive - Stephen Howe",
-    description:
-      "The full archive has every project in one index, with earlier work from 2009 and its original credits.",
+    title: archive.title,
+    description: archive.description,
     path: "/archive",
   });
 
-  // The viewer covers the page, so hold the page still behind it. iOS Safari
-  // ignores overflow on body alone, so the root element is locked as well.
-  const isOpen = viewer !== null;
-  useEffect(() => {
-    if (!isOpen) return;
-    const root = document.documentElement;
-    const previous = [root.style.overflow, document.body.style.overflow];
-    root.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    return () => {
-      [root.style.overflow, document.body.style.overflow] = previous;
-    };
-  }, [isOpen]);
+  // Open all / Close all: the label follows the rows, however they were opened.
+  const entries = archive.entries as EarlierEntry[];
+  const listRef = useRef<HTMLDivElement>(null);
+  const [allOpen, setAllOpen] = useState(false);
+  const rows = useCallback(() => [...(listRef.current?.querySelectorAll("details") ?? [])], []);
+  const syncOpen = useCallback(() => setAllOpen(rows().every((row) => row.open)), [rows]);
 
-  const close = useCallback(() => {
-    setViewer(null);
-    opener.current?.focus();
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const finishOnReduction = () => {
+      if (!reducedMotion?.matches) return;
+      list.querySelectorAll<HTMLDetailsElement>("details[data-closing]").forEach((row) => {
+        setRowClosing(row, false);
+        row.removeAttribute("data-paced");
+      });
+    };
+    const finishClosure = (event: AnimationEvent) => {
+      if (event.animationName !== "archive-collapse" || !(event.target instanceof HTMLElement)) return;
+      const panel = event.target;
+      const row = panel.parentElement;
+      if (!(row instanceof HTMLDetailsElement)) return;
+      // A rapid reopen and close may have replaced the cancelled animation.
+      if (event.type === "animationcancel" && panel.getAnimations().some(
+        (animation) => animation instanceof CSSAnimation && animation.animationName === event.animationName,
+      )) return;
+      setRowClosing(row, false);
+      if (!row.open) row.removeAttribute("data-paced");
+    };
+    list.addEventListener("animationend", finishClosure);
+    list.addEventListener("animationcancel", finishClosure);
+    reducedMotion?.addEventListener?.("change", finishOnReduction);
+    return () => {
+      list.removeEventListener("animationend", finishClosure);
+      list.removeEventListener("animationcancel", finishClosure);
+      reducedMotion?.removeEventListener?.("change", finishOnReduction);
+    };
   }, []);
-  const step = useCallback(
-    (delta: number) =>
-      setViewer((v) => (v ? { ...v, index: (v.index + delta + v.images.length) % v.images.length } : v)),
-    [],
-  );
+
+  const toggleAll = () => {
+    const next = !allOpen;
+    // Apply the bulk change without opening or closing every media grid in motion.
+    listRef.current?.setAttribute("data-instant", "");
+    for (const row of rows()) {
+      setRowClosing(row, false);
+      row.removeAttribute("data-paced");
+      row.open = next;
+    }
+    setAllOpen(next);
+  };
 
   return (
-    <div className="w-full">
-      <header className="mx-auto max-w-6xl px-6 pb-14 pt-32 md:pb-20 md:pt-40">
-        <p className={`${eyebrow} mb-4 text-accent`}>Archive · Selected and earlier work</p>
-        <h1 className="max-w-3xl text-4xl leading-tight md:text-6xl">
-          Different disciplines.
-          <br />
-          One working practice.
-        </h1>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-          Art direction, product design, moving image and code. Every project here, current and earlier, with the
-          detail one level down.
-        </p>
-      </header>
-
-      <section aria-labelledby="current-title" className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-          <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h2 id="current-title" className="text-3xl md:text-4xl">
-              Current work
-            </h2>
-            <span className={`${eyebrow} text-muted-foreground`}>2021 to now · {portfolioProjects.length} projects</span>
-          </div>
-          {portfolioProjects.map((project) => {
-            // Stills only: the films belong in the case study.
-            const stills = (project.media ?? []).filter((m) => m.type === "image").slice(0, 6);
-            return (
-              <Row key={project.slug} year={project.year} title={project.title} disciplines={DISCIPLINES[project.slug] ?? ""}>
-                <div className="space-y-3">
-                  <p className="text-sm leading-relaxed text-foreground/90">{project.fullDescription}</p>
-                  <p className={`${eyebrow} text-muted-foreground`}>
-                    {project.role} / {project.client} / {project.status}
-                  </p>
-                  <Link
-                    to={`/?study=${project.slug}`}
-                    // Marked as opened from a list, so closing the study returns here.
-                    state={{ studyFromGrid: true }}
-                    className={`${eyebrow} inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-accent`}
-                  >
-                    Read the full case study <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-                {stills.length > 0 && (
-                  <Thumbs
-                    title={project.title}
-                    images={stills}
-                    onOpen={(index) => open(project.title, stills, index)}
-                  />
-                )}
-              </Row>
-            );
-          })}
-        </div>
-      </section>
-
-      <section aria-labelledby="profile-title" className="border-t border-border bg-card/60">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-          <p className={`${eyebrow} mb-3 text-accent`}>How the disciplines connect</p>
-          <h2 id="profile-title" className="mb-10 max-w-2xl text-3xl md:text-4xl">
-            The value is in the handover between skills.
-          </h2>
-          <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {PROFILE.map(([title, body]) => (
-              <article key={title} className="bg-background p-5">
-                <h3 className="mb-2 text-lg">{title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="earlier-title" className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-          <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h2 id="earlier-title" className="text-3xl md:text-4xl">
-              Earlier work
-            </h2>
-            <span className={`${eyebrow} text-muted-foreground`}>2009 to 2018</span>
-          </div>
-          <p className="mb-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Music, culture, hospitality and the early web, shown with its original context and credits.
+    <div ref={reading} className="w-full">
+      <section aria-labelledby="earlier-title" className="page-frame pb-16 pt-28 md:pb-24 md:pt-36">
+        <div className="page-intro">
+          <p className={`${eyebrow} mb-4 text-secondary`}>{archive.label}</p>
+          {/* The same split-colour title as the homepage sections. */}
+          <h1 id="earlier-title" className="home-section-title">
+            {archive.heading.slice(0, archive.heading.lastIndexOf(" ") + 1)}
+            <span className="text-accent">{archive.heading.slice(archive.heading.lastIndexOf(" ") + 1)}</span>
+          </h1>
+          <p className="section-lede">
+            {archive.introduction}{" "}
+            <Link to="/#work" className="text-accent underline underline-offset-4">
+              {archive.recentWorkLink}
+            </Link>{archive.introductionPunctuation}
           </p>
-          {earlierWork.map((entry) => {
-            const media = entry.media as ProjectMediaItem[];
+        </div>
+        <div className="mt-10 flex items-baseline justify-between gap-4 pb-3">
+          <span className={`${eyebrow} text-muted-foreground`}>
+            {entries.length} {archive.projectCount}
+          </span>
+          <button
+            type="button"
+            onClick={toggleAll}
+            aria-pressed={allOpen}
+            className="action-link"
+          >
+            {allOpen ? archive.closeAll : archive.openAll}
+          </button>
+        </div>
+        <div
+          ref={listRef}
+          className="archive-list"
+          onClickCapture={(event) => {
+            if (!(event.target instanceof Element)) return;
+            const summary = event.target.closest("summary");
+            const row = summary?.parentElement;
+            if (!summary || !(row instanceof HTMLDetailsElement)) return;
+            const list = event.currentTarget;
+            const motion = window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ?? false;
+            const canStyleDisclosure = window.CSS?.supports?.("selector(details::details-content)") ?? false;
+            if (motion) setRowTravelDuration(row, canStyleDisclosure);
+            setRowClosing(row, motion && canStyleDisclosure && row.open);
+            list.removeAttribute("data-instant");
+            if (!row.open && window.matchMedia?.("(max-width: 639px)").matches) {
+              // Wait for the summary's native click action to open the row.
+              window.requestAnimationFrame(() => {
+                if (row.open && row.isConnected && !list.hasAttribute("data-instant")) {
+                  row.scrollIntoView({ behavior: navigationScrollBehavior(), block: "start" });
+                }
+              });
+            }
+          }}
+        >
+          {entries.map((entry) => {
+            const media = entry.media;
             const images = media.filter((m) => m.type === "image");
             const videos = media.filter((m) => m.type === "video");
             return (
-              <Row key={entry.slug} year={entry.era} title={entry.title} disciplines={entry.disciplines}>
-                <div className="space-y-3">
-                  <p className="text-sm leading-relaxed text-foreground/90">{entry.summary}</p>
-                  <p className={`${eyebrow} text-muted-foreground`}>{entry.credit}</p>
-                </div>
-                <div className="space-y-3 self-start">
-                  {videos.map((video) => (
-                    <video
-                      key={video.src}
-                      src={video.src}
-                      poster={video.poster}
-                      controls
-                      playsInline
-                      preload="none"
-                      aria-label={video.alt ?? entry.title}
-                      className="aspect-video w-full border border-border bg-black"
-                    />
-                  ))}
-                  {images.length > 0 && (
-                    <Thumbs
-                      title={entry.title}
-                      images={images}
-                      onOpen={(index) => open(entry.title, images, index)}
-                    />
-                  )}
-                </div>
+              <Row key={entry.slug} year={entry.era} title={entry.title} disciplines={entry.disciplines} onToggle={syncOpen}>
+                {/* One paragraph under the title: what it was, then who made what. */}
+                <p className="max-w-[62ch] text-sm leading-relaxed text-foreground/90">
+                  {entry.summary}{entry.credit && ` ${entry.credit}`}
+                </p>
+                <MediaGrid
+                  title={entry.title}
+                  videos={videos}
+                  images={images}
+                  dense={entry.density === "dense"}
+                  onOpen={(index) => open(entry.title, images, index)}
+                />
               </Row>
             );
           })}

@@ -1,127 +1,250 @@
-import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
+import { Pause, Play, SkipBack } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
+import { portfolioProjects } from "../data/portfolio";
 
-import { siteProfile } from "../data/portfolio";
-import { CAREER_START, UNCX_END, UNCX_START, tenureSince, yearsSince } from "../lib/tenure";
-import { PlotterMark } from "./PlotterMark";
+import { home } from "../data/site-content.json";
 
-// Every figure names where it came from: a stat with no employer attached
-// reads like current work, which is misleading across a 21-year career.
-// The two duration figures are computed from real dates: the career figure
-// keeps counting, the UNCX one is fixed by the role's end date.
-function buildMetrics() {
-  const now = new Date();
-  return [
-    { value: `${yearsSince(CAREER_START, now)} yrs`, label: "in design & tech" },
-    { value: tenureSince(UNCX_START, UNCX_END), label: "lead designer, UNCX" },
-    { value: "30", label: "games at Switch Studios" },
-    { value: "200+", label: "videos at UNCX" },
-  ] as const;
+const PORTRAIT = "(max-aspect-ratio: 1/1)";
+const MOTION = "(prefers-reduced-motion: reduce)";
+const POSTER_HOLD_MS = 8000;
+const reelFile = (portrait: boolean, extension: "mp4" | "jpg") =>
+  `/masthead/reel-hero-${portrait ? "phone" : "wide"}.${extension}?v=23-ledger`;
+
+function cueForTime(seconds: number): number {
+  const next = home.showreel.cues.findIndex((cue) => cue.at > seconds);
+  return next < 0 ? home.showreel.cues.length - 1 : Math.max(0, next - 1);
 }
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 10 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-
 export function Masthead() {
-  const metrics = buildMetrics();
+  const { headline, summary } = home.hero;
+  const { controls, play, pause, rewind, label } = home.showreel;
+  const hero = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  // Explicit playback overrides the system preference. An explicit pause
+  // survives scrolling out of view and returning to the reel.
+  const preference = useRef<"automatic" | "play" | "pause">("automatic");
+  const restart = useRef(false);
+  const holdTimer = useRef<number | undefined>(undefined);
+  const restoreTime = useRef<number | null>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const [changingSource, setChangingSource] = useState(false);
+  const [params] = useSearchParams();
+  const studyOpen = portfolioProjects.some((project) => project.slug === params.get("study"));
+  const [status, setStatus] = useState<"poster" | "playing" | "paused" | "holding" | "ended">("poster");
+
+  const lastCue = useRef(0);
+  const [cueIndex, setCueIndex] = useState(0);
+  const cue = home.showreel.cues[status === "poster" ? 0 : cueIndex];
+
+  function position(seconds: number, duration: number) {
+    const next = cueForTime(seconds);
+    if (next !== lastCue.current) {
+      lastCue.current = next;
+      setCueIndex(next);
+    }
+    if (progress.current && Number.isFinite(duration) && duration > 0) {
+      progress.current.style.transform = `scaleX(${Math.min(1, seconds / duration)})`;
+    }
+  }
+
+  function selectSource(element: HTMLVideoElement) {
+    const source = reelFile(window.matchMedia(PORTRAIT).matches, "mp4");
+    if (element.getAttribute("src") === source) return;
+    restoreTime.current ??= element.currentTime;
+    setChangingSource(true);
+    element.preload = "auto";
+    element.src = source;
+  }
+
+  function cancelHold() {
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = undefined;
+  }
+
+  function startVideo(element: HTMLVideoElement) {
+    cancelHold();
+    selectSource(element);
+    if (restart.current) {
+      if (restoreTime.current !== null) restoreTime.current = 0;
+      element.currentTime = 0;
+      restart.current = false;
+    }
+    // Muted autoplay can still be refused by a browser or low-power mode.
+    // The poster and manual play control then remain available.
+    element.muted = true;
+    void element.play().catch(() => {
+      if (element.paused) setStatus((previous) => previous === "poster" ? "poster" : "paused");
+    });
+  }
+
+  useEffect(() => {
+    const section = hero.current;
+    const element = video.current;
+    if (!section || !element) return;
+    const motion = window.matchMedia(MOTION);
+    const portrait = window.matchMedia(PORTRAIT);
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let visible = false;
+    if (studyOpen) element.pause();
+
+    const syncPlayback = () => {
+      const allowed = preference.current === "play" ||
+        (preference.current === "automatic" && !motion.matches && !connection?.saveData);
+      if (!visible || document.hidden || studyOpen) {
+        cancelHold();
+        element.pause();
+        return;
+      }
+      if (element.hasAttribute("src") && (allowed || preference.current === "pause")) selectSource(element);
+      if (restart.current) {
+        if (!allowed || motion.matches || connection?.saveData) {
+          cancelHold();
+          setStatus("ended");
+        } else if (holdTimer.current === undefined) {
+          setStatus("holding");
+          holdTimer.current = window.setTimeout(() => {
+            holdTimer.current = undefined;
+            if (visible && !document.hidden && !studyOpen && !motion.matches &&
+                !connection?.saveData && preference.current !== "pause") startVideo(element);
+          }, POSTER_HOLD_MS);
+        }
+      } else if (allowed) startVideo(element);
+      else element.pause();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = (entry?.isIntersecting ?? false) && (entry?.intersectionRatio ?? 0) >= .18;
+      syncPlayback();
+    }, { threshold: 0.18 });
+    const onMotionChange = () => {
+      if (motion.matches) {
+        preference.current = "automatic";
+        element.pause();
+        setStatus("poster");
+      }
+      syncPlayback();
+    };
+
+    let frameId: number | undefined;
+    const onFrame: VideoFrameRequestCallback = (_, frame) => {
+      position(frame.mediaTime, element.duration);
+      frameId = element.requestVideoFrameCallback(onFrame);
+    };
+    if (typeof element.requestVideoFrameCallback === "function") frameId = element.requestVideoFrameCallback(onFrame);
+
+    const onEnded = () => {
+      restart.current = true;
+      setStatus("ended");
+      syncPlayback();
+    };
+    element.addEventListener("ended", onEnded);
+    observer.observe(section);
+    motion.addEventListener("change", onMotionChange);
+    portrait.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      if (frameId !== undefined) element.cancelVideoFrameCallback(frameId);
+      cancelHold();
+      element.removeEventListener("ended", onEnded);
+      observer.disconnect();
+      motion.removeEventListener("change", onMotionChange);
+      portrait.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+    };
+  }, [studyOpen]);
+
+  const toggle = () => {
+    if (!video.current) return;
+    if (status === "holding") {
+      cancelHold();
+      preference.current = "pause";
+      setStatus("ended");
+      return;
+    }
+    if (video.current.paused) {
+      preference.current = "play";
+      if (restart.current) setStatus("poster");
+      startVideo(video.current);
+    } else {
+      preference.current = "pause";
+      video.current.pause();
+    }
+  };
+
+  const running = status === "playing" || status === "holding";
+  const Icon = running ? Pause : Play;
+
+  const startFromBeginning = () => {
+    const element = video.current;
+    if (!element) return;
+    preference.current = "play";
+    restart.current = true;
+    position(0, element.duration);
+    startVideo(element);
+  };
 
   return (
-    <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-16 pt-28 md:pb-24 md:pt-36">
-      <div className="grid items-stretch gap-12 lg:grid-cols-12">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="flex flex-col justify-between gap-8 lg:col-span-7"
-        >
-          <div className="flex flex-col gap-7">
-            <motion.div variants={item}>
-              <span className="inline-flex items-center gap-2 border border-border bg-card px-3 py-1.5 label-mono text-muted-foreground">
-                <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-accent" />
-                Open to roles &amp; contracts - remote,&nbsp;UK
-              </span>
-            </motion.div>
-
-            <motion.h1
-              variants={item}
-              className="max-w-[14ch] text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.04]"
-            >
-              I turn complex briefs into <em className="italic text-accent">creative work</em>
-              <span className="text-accent">.</span>
-            </motion.h1>
-
-            <motion.p variants={item} className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Stephen Howe - Creative Technologist. I combine design, motion, 3D and
-              AI-assisted development to explore ideas, build prototypes and bring them to life.
-            </motion.p>
-
-            <motion.div variants={item} className="flex flex-wrap items-center gap-3">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="inline-flex items-center gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-              >
-                Get in touch
-              </a>
-              <a
-                href="/cv"
-                className="inline-flex items-center gap-2 border border-foreground/25 px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
-              >
-                View CV
-              </a>
-              <span className="flex items-center gap-4 sm:pl-2">
-                <a
-                  href={siteProfile.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
-                >
-                  LinkedIn <ArrowUpRight className="h-3 w-3" />
-                </a>
-                <a
-                  href={siteProfile.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 meta-mono text-muted-foreground transition-colors hover:text-accent"
-                >
-                  GitHub <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </span>
-            </motion.div>
-          </div>
-
-          <motion.dl variants={item} className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-x-4">
-            {metrics.map((metric) => (
-              <div key={metric.label} className="flex flex-col">
-                <dt className="flex-1 label-mono leading-tight text-muted-foreground">
-                  {metric.label}
-                </dt>
-                <dd className="headline-font mt-1 whitespace-nowrap text-xl leading-none text-foreground md:text-2xl">
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
-          className="min-h-[340px] lg:col-span-5 lg:min-h-0"
-        >
-          <PlotterMark />
-        </motion.div>
+    <section id="top" ref={hero} data-nav-surface="reel" aria-labelledby="masthead-title" className="masthead">
+      <div className="masthead-film" data-project={cue?.project}>
+        <picture aria-hidden="true">
+          <source media={PORTRAIT} srcSet={reelFile(true, "jpg")} />
+          <img src={reelFile(false, "jpg")} alt="" fetchPriority="high" />
+        </picture>
+        <video ref={video} aria-label={label} muted playsInline preload="none"
+          data-visible={!changingSource && status !== "poster"}
+          onLoadedMetadata={(event) => {
+            const element = event.currentTarget;
+            const time = restoreTime.current ?? 0;
+            restoreTime.current = null;
+            if (time > 0 && Number.isFinite(element.duration)) {
+              // The final sample remains seekable in a paused replacement source.
+              element.currentTime = Math.min(time, Math.max(0, element.duration - .018));
+            } else {
+              setChangingSource(false);
+            }
+          }}
+          onSeeked={(event) => {
+            setChangingSource(false);
+            position(event.currentTarget.currentTime, event.currentTarget.duration);
+          }}
+          onPlaying={() => setStatus("playing")}
+          onPause={() => setStatus((previous) => previous === "playing" ? "paused" : previous)}
+          onError={() => setStatus("poster")}
+          onTimeUpdate={(event) => {
+            const { currentTime, duration } = event.currentTarget;
+            if (typeof event.currentTarget.requestVideoFrameCallback !== "function") position(currentTime, duration);
+          }}
+        />
       </div>
+      <div className="page-frame masthead-inner">
+        <div className="masthead-copy">
+          <div className="masthead-words">
+            <h1 id="masthead-title">
+              <span className="masthead-line">{headline.opening}</span>{" "}
+              <span className="masthead-line">{headline.secondLine}</span>{" "}
+              <span className="masthead-line text-accent">{headline.accent}{headline.punctuation}</span>
+            </h1>
+            <p className="masthead-summary">{summary}</p>
+          </div>
+        </div>
+        <div className="masthead-rail">
+          {cue && (
+            <p key={cue.at} className="masthead-credit">
+              <strong>{cue.project}</strong><span>{cue.detail}</span>
+            </p>
+          )}
+          <div className="reel-controls" role="group" aria-label={controls}>
+            <span aria-hidden="true">{controls}</span>
+            <button type="button" className="reel-control" onClick={startFromBeginning} aria-label={rewind} title={rewind}>
+              <SkipBack className="size-4" aria-hidden="true" />
+            </button>
+            <button type="button" className="reel-control" onClick={toggle} aria-label={running ? pause : play} title={running ? pause : play}>
+              <Icon className="size-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <span ref={progress} className="masthead-progress" aria-hidden="true" />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { imageVariants, neededWidth, srcSetFor, variantUrl } from "./responsive-image";
+import { imageVariants, neededWidth, posterUrl, srcSetFor, variantUrl } from "./responsive-image";
 
 describe("responsive images", () => {
   it("lists every copy in the srcset with the original as the widest", () => {
@@ -32,14 +32,27 @@ describe("responsive images", () => {
   });
 
   it("keeps an image version on every retina candidate", () => {
-    const src = "/case-studies/uncx-rebrand/card.webp?v=7838be0d";
-    expect(imageVariants(src)?.w).toBe(1600);
-    expect(variantUrl(src, 960)).toBe("/case-studies/uncx-rebrand/thumbs/card-960.webp?v=7838be0d");
+    const src = "/case-studies/sapien/promo-phones.webp?v=7838be0d";
+    expect(imageVariants(src)?.w).toBe(1920);
+    expect(variantUrl(src, 960)).toBe("/case-studies/sapien/thumbs/promo-phones-960.webp?v=7838be0d");
     expect(srcSetFor(src)).toBe([
-      "/case-studies/uncx-rebrand/thumbs/card-480.webp?v=7838be0d 480w",
-      "/case-studies/uncx-rebrand/thumbs/card-960.webp?v=7838be0d 960w",
-      `${src} 1600w`,
+      "/case-studies/sapien/thumbs/promo-phones-480.webp?v=7838be0d 480w",
+      "/case-studies/sapien/thumbs/promo-phones-960.webp?v=7838be0d 960w",
+      "/case-studies/sapien/thumbs/promo-phones-1440.webp?v=7838be0d 1440w",
+      `${src} 1920w`,
     ].join(", "));
+  });
+
+  it("serves a film poster as the smallest copy that fills its box", () => {
+    const poster = "/case-studies/quiver/advanced.poster.jpg";
+    expect(posterUrl(poster, 480)).toBe("/case-studies/quiver/thumbs/advanced.poster-480.webp");
+    expect(posterUrl(poster, 700)).toBe("/case-studies/quiver/thumbs/advanced.poster-960.webp");
+    expect(posterUrl(poster, 4000)).toBe(poster);
+  });
+
+  it("leaves a poster without copies, or no poster, as it is", () => {
+    expect(posterUrl("/case-studies/none/missing.poster.jpg", 480)).toBe("/case-studies/none/missing.poster.jpg");
+    expect(posterUrl(undefined, 480)).toBeUndefined();
   });
 
   it("asks for the cropped width when a wide image covers a square", () => {

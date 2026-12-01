@@ -42,6 +42,17 @@ export function srcSetFor(src: string): string | undefined {
 }
 
 /**
+ * A film's poster at the smallest pre-generated width that covers `width`
+ * pixels. A `poster` attribute takes one URL, not a `srcset`, so the caller
+ * names the widest the poster is drawn; the original is the fallback.
+ */
+export function posterUrl(poster: string | undefined, width: number): string | undefined {
+  if (!poster) return undefined;
+  const fit = imageVariants(poster)?.v.find((w) => w >= width);
+  return fit ? variantUrl(poster, fit) : poster;
+}
+
+/**
  * CSS pixels of image width needed to fill a box, given how the image is
  * fitted. `cover` crops, so a wide image in a tall box needs more than the
  * box width; `contain` and the rest never need more than the box.

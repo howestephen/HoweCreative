@@ -1,0 +1,3992 @@
+{
+  "profile": {
+    "displayName": "Stephen Howe",
+    "role": "Creative Technologist",
+    "githubUrl": "https://github.com/howestephen",
+    "linkedinUrl": "https://www.linkedin.com/in/howestephen/",
+    "dribbbleUrl": "https://dribbble.com/howestephen"
+  },
+  "navigation": {
+    "skipToMain": "Skip to main content",
+    "sections": [
+      {
+        "label": "Work",
+        "target": "work"
+      },
+      {
+        "label": "Process",
+        "target": "capabilities"
+      },
+      {
+        "label": "Career history",
+        "target": "experience"
+      }
+    ],
+    "cv": "CV",
+    "contact": "Contact"
+  },
+  "home": {
+    "hero": {
+      "headline": {
+        "opening": "I turn complex",
+        "secondLine": "briefs into",
+        "accent": "creative work",
+        "punctuation": "."
+      },
+      "summary": "Creative technologist working across art direction, motion, 3D and AI-assisted development."
+    },
+    "showreel": {
+      "label": "Work in motion",
+      "controls": "Video",
+      "play": "Play video",
+      "pause": "Pause video",
+      "rewind": "Restart video",
+      "cues": [
+        { "at": 0, "project": "Quiver", "detail": "Art direction and AI filmmaking" },
+        { "at": 5.48, "project": "Solana Diary", "detail": "Editorial design for API news and data" },
+        { "at": 13.12, "project": "UNCX Prototyping", "detail": "App flows and wired launchpad prototypes" },
+        { "at": 22.84, "project": "UNCX Video System", "detail": "Launch films, lock announcements and Academy" },
+        { "at": 29.88, "project": "UNCX 3D Library", "detail": "Modelling and animating the 3D library" },
+        { "at": 36.80, "project": "Tombland", "detail": "Art direction and editing for two music videos" },
+        { "at": 43.36, "project": "Dancing Robot", "detail": "C4D + Mixamo character animation" },
+        { "at": 46.76, "project": "Quiver", "detail": "Art direction and AI filmmaking" }
+      ]
+    },
+    "work": {
+      "heading": "Selected work",
+      "archiveButton": "Earlier work archive"
+    },
+    "capabilities": {
+      "heading": "How I work",
+      "introduction": "I research the idea, build prototypes, and define the constraints early. This helps make decisions tangible for stakeholders. Design, motion, audio, 3D, and code are tools that give me different ways to solve a problem.",
+      "practices": [
+        {
+          "title": "Explore, then concept",
+          "body": "I work from the brief through concepts and experiments to a prototype or finished piece. Making ideas tangible helps people judge what is worth developing further. The Quiver brief included a name, a logo and a concept for an ident. I tested what a local model could render dependably and used the constraints to guide the art direction.",
+          "project": "quiver",
+          "samples": [
+            { "src": "/case-studies/quiver/end-shot-plate.webp", "label": "Source still" },
+            { "src": "/case-studies/quiver/end-card.webp", "label": "Film end frame" }
+          ]
+        },
+        {
+          "title": "Trade-offs are the design",
+          "body": "Every project above lists its compromises. That's deliberate. The constraints are where the real decisions live, and the compromises help define the solution. At UNCX, functional Figma prototypes meant stakeholders could rapidly respond to a dynamic marketplace and pivot into new products, with a clear understanding of product depth and build timelines.",
+          "project": "uncx-app-concepts",
+          "samples": [
+            { "src": "/case-studies/uncx-app-concepts/tg-presale-flow-2.webp", "label": "Flow map" },
+            { "src": "/case-studies/uncx-app-concepts/telegram-chatbot-flows.webp", "label": "Chat screens" }
+          ]
+        },
+        {
+          "title": "Tools serve the idea",
+          "body": "I build templates, tools and automation where they make the work repeatable and consistent. Creative direction, judgement and approvals stay with me. For Solana Diary, code populated my designs with live data, and every post waited for my approval in Telegram before posting to the social channel.",
+          "project": "solana-diary",
+          "samples": [
+            { "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp", "label": "Editor review" },
+            { "src": "/case-studies/solana-diary/news-card-zec-mythos-audit.webp", "label": "Published edition" }
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "heading": "Career history",
+      "tenure": "{years} years in design and technology.",
+      "showRecent": "Show recent roles only",
+      "showEarlier": "Show {count} earlier roles",
+      "educationHeading": "Education & recognition",
+      "roles": [
+        {
+          "years": "2021-26",
+          "role": "Lead Designer, UNCX Network",
+          "note": "Sole designer across brand, marketing, and product for a multi-chain DeFi protocol. Managed multiple rebrands and produced 200+ videos."
+        },
+        {
+          "years": "2018-21",
+          "role": "Designer, Switch Studios",
+          "note": "Designer embedded in an Agile dev team, reporting to the studio art lead. 30 HTML5 casino games shipped."
+        },
+        {
+          "years": "2016-18",
+          "role": "Designer & Animator, howecreative.co.uk",
+          "note": "Freelance video, animation, and web design for clients in the UK and internationally."
+        },
+        {
+          "years": "2014-16",
+          "role": "2nd Line Support Technician, Qtac Solutions",
+          "note": "Senior support for payroll software that filed to HMRC. Trained apprentices, rebuilt the company website, and contributed to marketing assets."
+        },
+        {
+          "years": "2012-16",
+          "role": "Web & Social Media Manager, Burger Theory",
+          "note": "Website build, social media and marketing for a street-food startup from day one, working pop-ups at festivals, events and pubs."
+        },
+        {
+          "years": "2011-12",
+          "role": "Venue & Promotions Manager, Hot Biscuit",
+          "note": "Assistant manager of two of the company's three Brighton music venues: listings, artist liaison, posters, promotion and staff management."
+        },
+        {
+          "years": "2009-11",
+          "role": "Brand Manager, 412 Promotions",
+          "note": "Website designer, features editor, retail and brand manager for a culture magazine and events company."
+        },
+        {
+          "years": "2008-09",
+          "role": "Junior Helpdesk Technician, Right Click Computers",
+          "note": "Remote technical support and server rebuilds for entertainment machines in ~150 UK universities."
+        },
+        {
+          "years": "2007-08",
+          "role": "Database Technician, BBC",
+          "note": "Core BBC Vision-database migration and cleansing at BBC Television Centre in White City."
+        },
+        {
+          "years": "2005-06",
+          "role": "Web Manager & Graphic Designer, Good Salon Guide",
+          "note": "Office network admin, graphic design, and building websites for clients using a custom in-house PHP CMS system."
+        }
+      ],
+      "qualifications": [
+        {
+          "title": "BSc (Hons) Entertainment Technology, First Class",
+          "institution": "University of Portsmouth",
+          "year": "2007",
+          "detail": "The only First Class Honours on the course, and winner of the IBM Prize for Best Creative Technologies Project. My final dissertation received a grade of 90%, the highest in the department that year."
+        },
+        {
+          "title": "Full Stack Coding Bootcamp",
+          "institution": "Tech Educators, 12 weeks intensive",
+          "year": "2024",
+          "detail": "A twelve-week intensive course covering modern full-stack development with React, Next.js, Node.js, PostgreSQL, and Supabase. I finished with an average score equivalent to a first-class degree, and now use these skills every day to build my own apps alongside my design work."
+        }
+      ]
+    }
+  },
+  "contact": {
+    "headline": "Let’s talk",
+    "headlinePunctuation": ".",
+    "portraitAlt": "Stephen Howe",
+    "introduction": "I’m open to roles and freelance projects in AI art direction, multidisciplinary design and creative prototyping. I work remotely from the UK with EU and US East Coast overlap.",
+    "cvButton": "View CV",
+    "success": {
+      "heading": "Message sent",
+      "message": "Thanks for reaching out. I’ll be in touch soon.",
+      "replyHint": "My reply comes from a howecreative.co.uk address. If it hasn’t arrived, please check your spam folder.",
+      "sendAnother": "Send another"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "projectType": "Role or project",
+      "projectPlaceholder": "e.g. Creative technologist role, product concept, motion project",
+      "message": "Message",
+      "sending": "Sending…",
+      "submit": "Send message",
+      "errors": {
+        "captcha": "Please complete the captcha.",
+        "submission": "Something went wrong.",
+        "unconfigured": "Contact form is not configured.",
+        "timeout": "That took too long. Please try again.",
+        "network": "Network error. Please try again."
+      }
+    },
+    "footer": {
+      "copyright": "© 2026 Stephen Howe · Norwich, UK - remote worldwide",
+      "buildCredit": "Designed and built with AI-assisted tools"
+    }
+  },
+  "cv": {
+    "title": "Stephen Howe - CV",
+    "description": "Creative technologist with 20+ years connecting brand, 3D, motion, product design and front-end development.",
+    "actionsLabel": "CV actions",
+    "print": "Print / Save as PDF",
+    "back": "← Back to portfolio",
+    "location": "Norwich, UK",
+    "remote": "Remote: UK / EU / US-East",
+    "availability": "Open to permanent & contract",
+    "summaryHeading": "Professional Summary",
+    "summary": "Creative technologist with 20+ years in design and technology. I spent five years as the sole designer at UNCX Network, working across brand, marketing and product UI, and producing more than 200 videos. For Quiver, I directed four launch films using locally generated footage. For Solana Diary, I designed the brand, used AI to build the pipeline, and retained human approvals at publishing gates.",
+    "projectsHeading": "Selected Projects",
+    "skillsHeading": "Skills",
+    "experienceHeading": "Experience",
+    "earlierExperienceHeading": "Earlier Experience",
+    "earlierExperienceDates": "2005 - 2016",
+    "educationHeading": "Education & Certifications",
+    "degree": {
+      "title": "BSc (Hons) Entertainment Technology, First Class",
+      "detail": "- University of Portsmouth, 2007.",
+      "recognition": "Only First Class Honours on the course; IBM Prize for Best Creative Technologies Project; dissertation graded 90% - highest in the department that year."
+    },
+    "bootcamp": {
+      "title": "Full Stack Coding Bootcamp",
+      "detail": "- Tech Educators, March 2024. 12-week intensive covering React, Next.js, Node.js, PostgreSQL and Supabase."
+    },
+    "languagesHeading": "Languages",
+    "languages": "English: native. Spanish: working proficiency.",
+    "experience": [
+      {
+        "title": "Lead Designer",
+        "company": "UNCX Network",
+        "sector": "multi-chain DeFi protocol",
+        "dates": "November 2021 - November 2026 | Remote",
+        "context": "The only designer in the company, owning all creative output from brand to product.",
+        "bullets": [
+          "Led the 2022 rebrand from Unicrypt to UNCX Network, directed an outside studio on the 2024 rebrand and completed the website, Academy and 10+ pages in-house; designed 5+ sub-brands",
+          "Designed wireframes and UI concepts for 10+ applications, with 3-4 shipped to production; mapped token-tool and Telegram workflows in FigJam and Figma",
+          "Designed a variable-driven Figma design system for cross-product navigation, used across the product suite for about six months",
+          "Produced 200+ tutorials, explainers and launch videos, including 30+ for UNCX Academy, and built the 3D and motion template system behind them"
+        ]
+      },
+      {
+        "title": "Designer",
+        "company": "Switch Studios",
+        "sector": "HTML5 casino games",
+        "dates": "July 2018 - June 2021 | Ipswich",
+        "context": "Embedded designer in a development team shipping HTML5 casino games to market.",
+        "bullets": [
+          "Delivered design and production assets for 30 games, 20+ of which went live, as an embedded member of the development team",
+          "Created graphics, animation, 3D and launch marketing packs (50+ videos); built sprite sheets and committed work directly through Git and SVN",
+          "Supported localisation into multiple languages, accessibility adaptations and asset QA across concurrent releases"
+        ]
+      },
+      {
+        "title": "Designer & Animator",
+        "company": "Howe Creative",
+        "sector": "freelance",
+        "dates": "May 2016 - August 2018",
+        "context": "Ran my own studio, delivering video, animation and web projects for international clients.",
+        "bullets": [
+          "Delivered video, motion graphics and web projects, including 150+ videos for one corporate-learning client by January 2018",
+          "Filmed, edited and delivered a 6.5-hour chef-training course and internal website for Chalet Chardons in partnership with the company's head chef",
+          "Produced music videos and explainers with rotoscoping and colour grading; improved website UI, content and SEO for international leisure clients"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Quiver launch films",
+        "dates": "2026 | Client work for a UNCX partner",
+        "body": "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude or Codex queuing scenes in ComfyUI while Codex produced the source images. Composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable template system."
+      },
+      {
+        "title": "Solana Diary",
+        "dates": "2026 | Solo build for a UNCX partner",
+        "body": "Designed the identity and built the pipeline: seven Railway services ranking, tracking, and populating on-chain data and news into custom templates for X. A rate-limited data layer on free-tier APIs, a rendering engine filling 15+ Figma-designed templates with live data, and a Telegram flow where I could approve or edit every asset before it was published."
+      },
+      {
+        "title": "AI development framework",
+        "dates": "2026 | Own tooling",
+        "body": "The system I build with on Mac and Windows: Claude Code, Codex, and Cursor working within one consistent framework. Project templates with lifecycle levels and retrofit procedures. A suite of hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards, and documentation alignment procedures. With full security and testing assurance, mutation testing, and hosted CI via GitHub Actions and CircleCI."
+      }
+    ],
+    "earlierExperience": [
+      {
+        "role": "2nd Line Support Technician & website redesign",
+        "company": "Qtac Solutions",
+        "dates": "2014 - 2016"
+      },
+      {
+        "role": "Web & Social Media Manager (concurrent)",
+        "company": "Burger Theory",
+        "dates": "2012 - 2016"
+      },
+      {
+        "role": "Venue & Promotions Manager",
+        "company": "Hot Biscuit",
+        "dates": "2011 - 2012"
+      },
+      {
+        "role": "Brand Manager",
+        "company": "412 Promotions",
+        "dates": "2009 - 2011"
+      },
+      {
+        "role": "Junior Helpdesk Technician",
+        "company": "Right Click Computers",
+        "dates": "2008 - 2009"
+      },
+      {
+        "role": "Database Technician",
+        "company": "BBC",
+        "dates": "2007 - 2008"
+      },
+      {
+        "role": "Web Manager & Graphic Designer",
+        "company": "Good Salon Guide",
+        "dates": "2005 - 2006"
+      }
+    ],
+    "skills": [
+      {
+        "title": "Creative production",
+        "body": "Art direction, brand identity, 3D, motion design, Cinema 4D, Redshift, X-Particles, After Effects, Premiere Pro, Photoshop, Illustrator, Ableton Live, Audition"
+      },
+      {
+        "title": "Local and generative AI",
+        "body": "LM Studio, Hermes and other local LLMs, ComfyUI (image, video and audio), Wan 2.2, ElevenLabs, AI music generation, automated publishing with human-in-the-loop approval, API integration"
+      },
+      {
+        "title": "Product and interaction design",
+        "body": "UI/UX, user flows, wireframing, rapid prototyping, Figma, FigJam, design systems, component libraries, developer handoff, Agile and Scrum"
+      },
+      {
+        "title": "AI-assisted development",
+        "body": "Claude Code, Codex, Cursor, OpenCode, agentic build workflows, Claude Code hooks (PreToolUse, PostToolUse, SessionStart, Stop), Git hooks (pre-commit, commit-msg, pre-push), multi-agent review and audit, CLAUDE.md and AGENTS.md rule systems, skills and subagents"
+      },
+      {
+        "title": "Development",
+        "body": "React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Node.js, Three.js / React Three Fiber, GSAP, Git, Bash, Vercel"
+      },
+      {
+        "title": "Testing, data and CI",
+        "body": "Vitest, Jest, Playwright, Sentry, accessibility testing (axe), property-based and mutation testing, GitHub Actions, CircleCI, Supabase, PostgreSQL, row-level security, Google OAuth"
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Email",
+        "value": "contact@howecreative.co.uk",
+        "href": "mailto:contact@howecreative.co.uk"
+      },
+      {
+        "label": "Web",
+        "value": "howecreative.co.uk",
+        "href": "https://howecreative.co.uk"
+      },
+      {
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/howestephen",
+        "href": "https://www.linkedin.com/in/howestephen"
+      },
+      {
+        "label": "GitHub",
+        "value": "github.com/howestephen",
+        "href": "https://github.com/howestephen"
+      }
+    ]
+  },
+  "archive": {
+    "label": "Archive",
+    "heading": "Earlier work",
+    "title": "Work archive - Stephen Howe",
+    "description": "Earlier work by Stephen Howe from 2005 to 2024, including university films, brand identities, training films, event print and websites.",
+    "introduction": "University films, freelance projects and earlier in-house work. Open a project to see the work and my role. For recent projects, see the",
+    "recentWorkLink": "current case studies",
+    "introductionPunctuation": ".",
+    "projectCount": "projects / 2005 to 2024",
+    "openAll": "Open all",
+    "closeAll": "Close all",
+    "captionLanguage": "English",
+    "entries": [
+      {
+        "slug": "kaleio",
+        "title": "Kaleio",
+        "era": "2024",
+        "disciplines": "Motion / 3D / Video",
+        "summary": "A promotional film for Kaleio. The client rejected the video.",
+        "credit": "Film by Stephen Howe. The Kaleio logo and brand are the client's own.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/kaleio/kaleio-promo.mp4",
+            "poster": "/earlier-work/kaleio/kaleio-promo.poster.jpg",
+            "alt": "Kaleio promotional film"
+          }
+        ]
+      },
+      {
+        "slug": "x-trending",
+        "title": "X-Trending",
+        "era": "2024",
+        "disciplines": "Logo design / Brand / 3D / Motion",
+        "summary": "A UNCX sub-brand that helped projects trend on X. I designed both of its identities: X-Trending, with a logo built from the X mark, and xTrend, with a liquid pink-to-green look.",
+        "credit": "Logo, brand, 3D and motion by Stephen Howe at UNCX Network.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/x-trending/glass-loop.mp4",
+            "poster": "/earlier-work/x-trending/glass-loop.poster.jpg",
+            "alt": "X-Trending glass loop film"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/x-trending/competition-promo.mp4",
+            "poster": "/earlier-work/x-trending/competition-promo.poster.jpg",
+            "alt": "X-Trending competition promo film"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/logo.webp",
+            "alt": "X-Trending logo"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/reasons-to-ape.webp",
+            "alt": "Reasons to ape X-Trending: growth, exposure, community"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/liquid-background.webp",
+            "alt": "xTrend liquid pink-and-green background artwork"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/xtrend-mark-3d.webp",
+            "alt": "xTrend 3D logomark"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/xtrend-mark-lines.webp",
+            "alt": "xTrend logomark in pink-to-green lines"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/x-trending/brand-logos.webp",
+            "alt": "xTrend brand sheet: logo set"
+          }
+        ]
+      },
+      {
+        "slug": "uncx-first-rebrand",
+        "title": "First UNCX rebrand",
+        "era": "2023 - 2024",
+        "disciplines": "Brand / 3D / Motion",
+        "summary": "After the rename, I developed the UNCX look through 2023 and 2024 with glass and chrome 3D and heavier type. This was the in-house refresh before the later studio rebrand.",
+        "credit": "I handled the brand design, 3D, motion and editing as sole designer at UNCX Network.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/v3-promo.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/v3-promo.poster.jpg",
+            "alt": "Lockers v3 promo film, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/product-spotlight-lockers.poster.jpg",
+            "alt": "Product spotlight film: liquidity lockers, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/staking-and-farming.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/staking-and-farming.poster.jpg",
+            "alt": "Product spotlight film: staking and farming, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/roadmap-timeline.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/roadmap-timeline.poster.jpg",
+            "alt": "Roadmap film with 3D product icons, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/v2-teaser.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/v2-teaser.poster.jpg",
+            "alt": "UNCX v2 teaser film, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/telos-integration.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/telos-integration.poster.jpg",
+            "alt": "Telos integration film, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/the-graph-partnership.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/the-graph-partnership.poster.jpg",
+            "alt": "The Graph partnership announcement film, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/token-minter-announcement.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/token-minter-announcement.poster.jpg",
+            "alt": "Token minter launch announcement film, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/stealth-launch-announcement.poster.jpg",
+            "alt": "Stealth launch app announcement film, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/glass-lock-ad.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/glass-lock-ad.poster.jpg",
+            "alt": "Glass lock advert, square format, first UNCX rebrand, 2023 to 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/glass-emblem-ad.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/glass-emblem-ad.poster.jpg",
+            "alt": "Rotating glass emblem advert, square format, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/ethcc-2024.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/ethcc-2024.poster.jpg",
+            "alt": "EthCC 2024 glitch animation, square format, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/erc404.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/erc404.poster.jpg",
+            "alt": "ERC-404 chrome coin loop, square format, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/time-to-lock-liquidity.poster.jpg",
+            "alt": "Time To Lock Liquidity: an early experiment in AI animation, made in ComfyUI"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/glass-cubes.webp",
+            "alt": "Glass cube composition, 3D render, first UNCX rebrand, 2024"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/nft-minter-3d.webp",
+            "alt": "3D NFT minter illustration, UNCX Network, 2023"
+          }
+        ]
+      },
+      {
+        "slug": "early-unicrypt-uncx",
+        "title": "Early Unicrypt / UNCX Network",
+        "era": "2021 - 2023",
+        "disciplines": "Brand / 3D / Motion",
+        "summary": "I made launch films, announcements and a staking and farming promo for Unicrypt Network. For the late-2022 rename, I designed the UNCX logo and kept the existing green and purple palette, lightly retuned.",
+        "credit": "I handled the brand design, 3D, motion and editing as sole designer.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/staking-services-promo.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/staking-services-promo.poster.jpg",
+            "alt": "Staking and farming services promo film, green 3D on purple and blue, Unicrypt Network, 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/avax-summit-launch-promo.poster.jpg",
+            "alt": "Avalanche launch announcement film, Unicrypt Network, 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/staking-promo.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/staking-promo.poster.jpg",
+            "alt": "Staking launch teaser film, Unicrypt Network, 2021 to 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.mp4",
+            "poster": "/earlier-work/uncx-unicrypt/dogechain-launch-teaser.poster.jpg",
+            "alt": "Dogechain launch teaser film, Unicrypt Network, 2022"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/v2-migration-promo.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/v2-migration-promo.poster.jpg",
+            "alt": "Lockers v2 migration promo film, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/token2049.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/token2049.poster.jpg",
+            "alt": "Token2049 event film, first UNCX Network brand, 2023"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/uncx-first-rebrand/eoy-statistics.mp4",
+            "poster": "/earlier-work/uncx-first-rebrand/eoy-statistics.poster.jpg",
+            "alt": "2023 end of year statistics film, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/staking-rewards-in-uncx.webp",
+            "alt": "Staking rewards announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/the-graph-marketplace.webp",
+            "alt": "The Graph marketplace announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/goerli-testnet-unicrypt.webp",
+            "alt": "Goerli testnet integration graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/dogechain-presale.webp",
+            "alt": "Dogechain presale announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-unicrypt/ama-cheesus.webp",
+            "alt": "AMA announcement graphic, Unicrypt Network, 2022"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/ethcc-paris-2023.webp",
+            "alt": "EthCC Paris event graphic, first UNCX Network brand, 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/consensus.webp",
+            "alt": "Consensus 2023 event graphic, first UNCX Network brand, 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/arbitrum-launch.webp",
+            "alt": "Arbitrum launch announcement graphic, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/roadmap-cover.webp",
+            "alt": "UNCX roadmap cover graphic, first UNCX Network brand, 2022 to 2023"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/uncx-first-rebrand/ethprague-web3berlin-2023.webp",
+            "alt": "ETH Prague and Web3 Berlin event graphic, first UNCX Network brand, 2023"
+          }
+        ]
+      },
+      {
+        "slug": "streamm",
+        "title": "StreAMM",
+        "era": "2022",
+        "disciplines": "Logo design / 3D",
+        "summary": "Logo design and 3D logo renders for StreAMM, an external team UNCX worked with.",
+        "credit": "Logo and 3D renders by Stephen Howe. Final marks only.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-hexagon.webp",
+            "alt": "StreAMM logo as a 3D hexagon"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-button.webp",
+            "alt": "StreAMM logo as a 3D button"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-circle.webp",
+            "alt": "StreAMM logo cut into a 3D disc on a mesh backing"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-s.webp",
+            "alt": "StreAMM S mark as a free-standing 3D form"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-3d-s-2.webp",
+            "alt": "StreAMM S mark as a free-standing 3D form, smoother finish"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-stacked.webp",
+            "alt": "StreAMM stacked logo",
+            "aside": true
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-horizontal.webp",
+            "alt": "StreAMM horizontal logo",
+            "aside": true
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/streamm/logo-icon.webp",
+            "alt": "StreAMM icon on its own",
+            "aside": true
+          }
+        ]
+      },
+      {
+        "slug": "mide-video",
+        "title": "Míde Houlihan - Scarecrow video",
+        "era": "2019 - 2020",
+        "disciplines": "Filming / Editing / Music video",
+        "summary": "I filmed and edited this short-notice promo for musician Míde Houlihan.",
+        "credit": "Shown here as stills from the finished film.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/mide-video/frame-01.webp",
+            "alt": "Mide video frame, opening"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/mide-video/frame-05.webp",
+            "alt": "Mide video frame, second scene"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/mide-video/frame-03.webp",
+            "alt": "Mide video frame"
+          }
+        ]
+      },
+      {
+        "slug": "chalet-chardons-host-training",
+        "title": "Chalet Chardons host training",
+        "era": "2018",
+        "disciplines": "Video production / Digital training",
+        "summary": "Three films for chalet hosts on cleaning bedrooms and bathrooms, making beds and preparing rooms for guests. The films are shown in full.",
+        "credit": "A member of the Chalet Chardons host team demonstrates each task. I handled filming, editing and motion graphics.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.mp4",
+            "poster": "/earlier-work/chalet-chardons-host-training/daily-bedroom-clean.poster.jpg",
+            "alt": "Host training film: the daily bedroom clean, from the cleaning kit to a finished room"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons-host-training/daily-bathroom-clean.mp4",
+            "poster": "/earlier-work/chalet-chardons-host-training/daily-bathroom-clean.poster.jpg",
+            "alt": "Host training film: the daily bathroom clean, shower, basin, toilet and floor"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons-host-training/how-to-make-a-bed.mp4",
+            "poster": "/earlier-work/chalet-chardons-host-training/how-to-make-a-bed.poster.jpg",
+            "alt": "Host training film: how to make a bed properly, finished with rolled towels"
+          }
+        ]
+      },
+      {
+        "slug": "book-your-wellness",
+        "title": "Book Your Wellness",
+        "era": "2016 - 2018",
+        "disciplines": "Web / User experience / Visual design",
+        "summary": "My freelance work covered page layouts and interface graphics for this wellness marketplace. Shown here are the animated logo, a booking walkthrough from search to a retreat page, and the sign-up page design.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/book-your-wellness/animated-logo.mp4",
+            "poster": "/earlier-work/book-your-wellness/animated-logo.poster.jpg",
+            "alt": "Book Your Wellness animated logo"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/book-your-wellness/booking-walkthrough.mp4",
+            "poster": "/earlier-work/book-your-wellness/booking-walkthrough.poster.jpg",
+            "alt": "Book Your Wellness booking walkthrough, from search to a retreat page"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/book-your-wellness/signup-page.webp",
+            "alt": "Book Your Wellness sign-up page design"
+          }
+        ]
+      },
+      {
+        "slug": "a-walk-to-stoke-park",
+        "title": "A Walk To Stoke Park",
+        "era": "2017",
+        "disciplines": "Filming / Editing",
+        "summary": "A short travel film, shot and edited as a personal project.",
+        "credit": "Filmed and edited by Stephen Howe.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/stoke-park/a-walk-to-stoke-park.mp4",
+            "poster": "/earlier-work/stoke-park/a-walk-to-stoke-park.poster.jpg",
+            "alt": "A Walk To Stoke Park, travel film, 2017"
+          }
+        ]
+      },
+      {
+        "slug": "chalet-chardons",
+        "title": "Chalet Chardons chef training",
+        "era": "2017",
+        "disciplines": "Video production / Digital training",
+        "summary": "I made a digital training course for chalet chefs covering a week of kitchen operations, filmed in a chalet over several weeks. This selection includes course excerpts and a retrospective.",
+        "credit": "Head chef Maciek 'Magic' Dolasinski provided the recipes and training content. I handled filming, editing, motion graphics and the website.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/chef-training.mp4",
+            "poster": "/earlier-work/chalet-chardons/chef-training-poster.jpg",
+            "alt": "Chef training project retrospective, 2017"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/clip-head-chef.mp4",
+            "poster": "/earlier-work/chalet-chardons/clip-head-chef.poster.jpg",
+            "alt": "Clip from the course introduction: head chef Maciek talking to the camera"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/clip-store-room.mp4",
+            "poster": "/earlier-work/chalet-chardons/clip-store-room.poster.jpg",
+            "alt": "Clip from the stores and fridges film: the store room shelves, with on-screen store room advice"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/chalet-chardons/clip-cake-mix.mp4",
+            "poster": "/earlier-work/chalet-chardons/clip-cake-mix.poster.jpg",
+            "alt": "Clip from the course: making the cake mix"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/christmas-banner.webp",
+            "alt": "Website carousel banner: a white Christmas at Chardons"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/late-season-bargains.webp",
+            "alt": "Website carousel banner: late season bargains"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/january-offer-banner.webp",
+            "alt": "Website carousel banner: January sale"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/summer-banner.webp",
+            "alt": "Website carousel banner: summer in Tignes"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/chalet-page-banner.webp",
+            "alt": "Website carousel banner: chalets from budget to luxury"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/chalet-chardons/tripadvisor-carousel.webp",
+            "alt": "Website carousel banner: TripAdvisor rankings"
+          }
+        ]
+      },
+      {
+        "slug": "qtac",
+        "title": "Qtac",
+        "era": "2015 - 2016",
+        "disciplines": "Web design / Technical implementation",
+        "summary": "Supporting users of Qtac's payroll software gave me the product knowledge to redesign the company website.",
+        "credit": "I redesigned and built the site in-house. The images come from archived captures.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/qtac/homepage.webp",
+            "alt": "Qtac website redesign, archived homepage"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/qtac/accountants.webp",
+            "alt": "Qtac accountants page"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/qtac/payroll.webp",
+            "alt": "Qtac payroll product page"
+          }
+        ]
+      },
+      {
+        "slug": "burger-theory",
+        "title": "Burger Theory",
+        "era": "2012 - 2016",
+        "disciplines": "Web development / Promotion / Events",
+        "summary": "From early pop-ups to festival trading: website implementation in HTML and CSS, promotional materials and an ongoing web and social presence for a growing street-food business.",
+        "credit": "Core brand identity and supplied website visual design by the founder's father. Website implementation, promotional graphics and web/social management by Stephen Howe.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/about.webp",
+            "alt": "Burger Theory website: about"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/booking.webp",
+            "alt": "Burger Theory website: booking"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/events.webp",
+            "alt": "Burger Theory website: events"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/locations.webp",
+            "alt": "Burger Theory website: locations"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/menu.webp",
+            "alt": "Burger Theory website: menu"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/homepage.webp",
+            "alt": "Burger Theory website: home"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/happiness-poster.webp",
+            "alt": "Burger Theory promotional poster: Happiness"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/burger-theory/cows-poster.webp",
+            "alt": "Burger Theory promotional poster: Cows"
+          }
+        ]
+      },
+      {
+        "slug": "hot-biscuit",
+        "density": "dense",
+        "title": "Hot Biscuit",
+        "era": "2011 - 2012",
+        "disciplines": "Graphic design / Music / Events",
+        "summary": "Listings, artist liaison, posters and promotion across three Brighton music venues, while managing two of them and their staff.",
+        "credit": "Promotional design by Stephen Howe as Venue & Promotions Manager. Historical print work, shown as originally made.",
+        "media": [
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/turin-brakes.webp",
+            "alt": "Turin Brakes concert poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/xuma-listings.webp",
+            "alt": "Xuma August event listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-flyer.webp",
+            "alt": "Sidewinder promotional flyer"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-listings.webp",
+            "alt": "Sidewinder December event listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/hot-biscuit-fridays.webp",
+            "alt": "Hot Biscuit Fridays poster for Sidewinder, with a cartoon biscuit character"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-july-listings.webp",
+            "alt": "Sidewinder July listings in black and white"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/xuma-july-listings.webp",
+            "alt": "Xuma July event listings in a gilt frame on red wallpaper"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/jazzman.webp",
+            "alt": "Jazzman Gerald poster for The Fortune Of War, with a photo collage of records"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-september-listings.webp",
+            "alt": "Sidewinder September listings with ink drawings of birds"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/derriere.webp",
+            "alt": "Derriere live night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/fip-djs-from-paris.webp",
+            "alt": "FIP DJs from Paris poster for Sidewinder and The Fortune Of War"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/ice-cream-beats.webp",
+            "alt": "Ice Cream Beats launch night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-october-listings.webp",
+            "alt": "Sidewinder October listings with a fox drawing"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/halloween.webp",
+            "alt": "Halloween at the Sidewinder poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-november-listings.webp",
+            "alt": "Sidewinder November listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/stac-wah-wah-45s.webp",
+            "alt": "Wah Wah 45s label showcase poster featuring Stac"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/bbe-records-night.webp",
+            "alt": "BBE Records night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/turin-brakes-early-version.webp",
+            "alt": "Earlier version of the Turin Brakes concert poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-christmas-opening-times.webp",
+            "alt": "Sidewinder festive season opening times"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/new-years-eve.webp",
+            "alt": "Sidewinder New Year's Eve residents party poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-january-listings.webp",
+            "alt": "Sidewinder January listings"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/happy-mondays.webp",
+            "alt": "Happy Mondays drinks offer poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/spotify-saturdays.webp",
+            "alt": "Spotify Saturdays playlist competition poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/retro-games-night.webp",
+            "alt": "Old school games night poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/weekly-events.webp",
+            "alt": "Sidewinder weekly events, four nights on one sheet"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/sidewinder-weekly-programme.webp",
+            "alt": "Sidewinder weekly programme, Monday to Sunday"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/mothers-day.webp",
+            "alt": "Mother's Day Sunday roast menu poster for Sidewinder"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/st-patricks-day.webp",
+            "alt": "Sidewinder St Patrick's Day poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/hot-biscuit/open-mic-nights.webp",
+            "alt": "Sidewinder open mic nights poster with a drawing of two guitarists"
+          }
+        ]
+      },
+      {
+        "slug": "412-promotions",
+        "title": "412 Promotions",
+        "era": "2009 - 2011",
+        "disciplines": "Editorial / Graphic design / Culture",
+        "summary": "Design and brand management for an independent shop and online culture publication: web graphics, editorial, event photography, promotional design and managing contributing writers.",
+        "credit": "Design and editorial work by Stephen Howe as Brand Manager. This selection shows surviving print and promotional material.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/412-promotions/amar-graffiti.mp4",
+            "poster": "/earlier-work/412-promotions/amar-graffiti.poster.jpg",
+            "alt": "Amar graffiti film for 412 Promotions"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/hope-and-glory.webp",
+            "alt": "Hope and Glory flyer, reverse"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/412-sessions.webp",
+            "alt": "412 Sessions event flyer"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/kung-fu.webp",
+            "alt": "Kung Fu vs 412 poster"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/play-and-display.webp",
+            "alt": "Play and Display promotional design"
+          },
+          {
+            "type": "image",
+            "src": "/earlier-work/412-promotions/shop-flyer.webp",
+            "alt": "412 shop flyer: get fashion, get music, get art, with the online shop features"
+          }
+        ]
+      },
+      {
+        "slug": "early-films",
+        "title": "Early films",
+        "era": "2005 - 2009",
+        "disciplines": "Direction / Audio / Editing",
+        "summary": "Stephen Howe worked across directing, audio and editing on all three university films.",
+        "media": [
+          {
+            "type": "video",
+            "src": "/earlier-work/early-films/one-mans-work.mp4",
+            "poster": "/earlier-work/early-films/one-mans-work.poster.jpg",
+            "captions": "/earlier-work/early-films/one-mans-work.en.vtt",
+            "alt": "One Man's Work, Another Man's Play, university documentary"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/early-films/explosion-museum.mp4",
+            "poster": "/earlier-work/early-films/explosion-museum.poster.jpg",
+            "alt": "Explosion Museum, university film"
+          },
+          {
+            "type": "video",
+            "src": "/earlier-work/early-films/portsmouth-library.mp4",
+            "poster": "/earlier-work/early-films/portsmouth-library.poster.jpg",
+            "alt": "New Portsmouth University Library, university film"
+          }
+        ]
+      }
+    ]
+  },
+  "study": {
+    "facts": {
+      "role": "Role",
+      "client": "Client",
+      "year": "Year",
+      "status": "Status"
+    },
+    "toolsLabel": "Tools and skills",
+    "additionalImages": "Inside the work",
+    "more": "more",
+    "filmStrip": {
+      "label": "Films",
+      "unit": "film"
+    },
+    "scrollLeft": "Scroll {section} left",
+    "scrollRight": "Scroll {section} right",
+    "chapters": {
+      "brief": "The brief",
+      "approach": "The approach",
+      "result": "The result"
+    }
+  },
+  "gallery": {
+    "label": "gallery",
+    "viewLarger": "View larger:",
+    "previous": "Previous image",
+    "next": "Next image",
+    "of": "of",
+    "image": "image",
+    "images": "images",
+    "close": "Close"
+  },
+  "shared": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "dribbble": "Dribbble",
+    "loadingCv": "Loading CV…",
+    "playFilm": "Play"
+  },
+  "errors": {
+    "imageFallback": "Error loading image",
+    "interfaceTitle": "Interface Error",
+    "renderFailure": "The page failed while rendering.",
+    "portfolioFailure": "Something went wrong while rendering the portfolio.",
+    "recovery": "Interface Recovery",
+    "backToPortfolio": "Back to the portfolio",
+    "reload": "Reload"
+  },
+  "metadata": {
+    "title": "Stephen Howe · Creative Technologist - Design, Motion, 3D & Prototypes",
+    "description": "Creative technologist combining design, motion, 3D and AI-assisted development to turn complex briefs into prototypes and creative work. Norwich, UK.",
+    "socialTitle": "Stephen Howe · Creative Technologist",
+    "siteName": "Stephen Howe · Creative Technologist",
+    "person": {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Stephen Howe",
+      "jobTitle": "Creative Technologist",
+      "url": "https://howecreative.co.uk/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Norwich",
+        "addressCountry": "GB"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/howestephen/",
+        "https://github.com/howestephen",
+        "https://dribbble.com/howestephen"
+      ],
+      "knowsAbout": [
+        "Creative technology",
+        "AI-assisted development",
+        "Generative asset pipelines",
+        "Brand systems",
+        "Product design",
+        "3D and motion design"
+      ]
+    }
+  },
+  "caseStudies": {
+    "projects": [
+      {
+        "slug": "quiver",
+        "title": "Quiver",
+        "category": "Creative Direction",
+        "year": "2026",
+        "status": "Complete",
+        "shortDescription": "Four launch films built around a hooded archer, from the first script to the final cut.",
+        "disciplines": [
+          "Art direction",
+          "AI filmmaking",
+          "Motion design"
+        ],
+        "fullDescription": "I created four launch films for Quiver launchpad, a small team that partnered with UNCX. I took the work from an existing logo, product and rough ident reference through art direction, generated footage, motion design and the final edit.",
+        "tags": [
+          "Art Direction",
+          "Generative AI",
+          "ComfyUI",
+          "ChatGPT Images",
+          "Claude",
+          "Shot Planning",
+          "After Effects",
+          "Motion Design",
+          "Video Editing",
+          "AI Audio",
+          "Production Scripting"
+        ],
+        "image": "/case-studies/quiver/banner-hall.webp?v=b649c3e2",
+        "role": "Creative direction, script, AI imagery and footage, motion, edit and audio",
+        "client": "Quiver, a UNCX partner",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "Quiver was the client. The whole brief was a name, a logo and a rough generated ident, with a request for something like it. I designed the character, made the website banners and handled the script, art direction, generation workflow, motion design, editing and audio."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "The film had to feel like one intentional world across generated footage, product messages, motion graphics and music. The risk was reliability and repeatability: the bowstring had to make physical sense, and cloud models would stray as much as local models."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- Each scene needed several attempts, too costly on cloud subscription services\n- Local inference on one RTX 4090, with the preparation and storage requirements that entails\n- Product messages had to stay legible over dark, atmospheric footage"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Test what character and movement the local model could render dependably, then set the look around it: black and white, simple motion, in place of the ident's colour\n- Generate the shots locally with Wan 2.2 in ComfyUI, allowing at least three attempts per scene, up to ten for some complex moments\n- Use matched start and end frames for the arrow impacts and a separate source composition for the hooded archer\n- Queue ComfyUI scenes with Claude or Codex and prepare source images with Codex\n- Use AI-assisted scripts to assemble four edits in After Effects from shared production assets"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- Time instead of money: several local renders per usable scene\n- Retries for easily missed details, such as finger position and depth ordering\n- Some poses and movements were simplified to keep the model's target isolated and its output reliable"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "Four finished 16:9 films at 1920 x 1080 and 24 fps: a 42-second basic and a 58-second advanced explanation, each with and without phone imagery, plus a structured footage library and a reusable After Effects production system."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Keeping the model's job small, one element at a time in a black-and-white style, made generation dependable. The failures that remained, mainly bowstring logic and unwanted faces, were achievable with repeated attempts."
+          }
+        ],
+        "media": [
+          {
+            "type": "video",
+            "src": "/case-studies/quiver/advanced-with-phone.mp4",
+            "poster": "/case-studies/quiver/advanced-with-phone.poster.jpg",
+            "alt": "Quiver advanced film with phone imagery, 58 seconds, including AI-generated music"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/quiver/basic-with-phone.mp4",
+            "poster": "/case-studies/quiver/basic-with-phone.poster.jpg",
+            "alt": "Quiver basic film with phone imagery, 42 seconds, including AI-generated music"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/quiver/advanced.mp4",
+            "poster": "/case-studies/quiver/advanced.poster.jpg",
+            "alt": "Quiver advanced film without phone imagery, 58 seconds, including AI-generated music"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/quiver/basic.mp4",
+            "poster": "/case-studies/quiver/basic.poster.jpg",
+            "alt": "Quiver basic film without phone imagery, 42 seconds, including AI-generated music"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/quiver/evidence-impact.mp4",
+            "poster": "/case-studies/quiver/evidence-impact.poster.jpg",
+            "alt": "Quiver impact test generated between matched empty and arrow-end source plates"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/quiver/evidence-archer.mp4",
+            "poster": "/case-studies/quiver/evidence-archer.poster.jpg",
+            "alt": "Quiver local inference test of a hooded archer prepared from a controlled source composition"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/hood-detail.webp",
+            "alt": "Quiver film still: close detail of the hooded figure"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/bow-detail.webp",
+            "alt": "Quiver film still: the bow and arrow, central to planning physically legible action"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-portrait.webp",
+            "alt": "Quiver film still: a hooded archer in directional light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-iron-door-empty.webp",
+            "alt": "Quiver impact plate: the iron door, empty"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-iron-door-arrow.webp",
+            "alt": "Quiver impact plate: the same iron door with the arrow struck"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-full-draw-close.webp",
+            "alt": "Quiver film still: close on the draw, arrow nocked"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/buy-enforcement.webp",
+            "alt": "Quiver film still: buy-enforcement message within the visual treatment"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/launch-control.webp",
+            "alt": "Quiver film still: launch-control message and art direction"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/banner-hall.webp",
+            "alt": "Quiver website banner: hooded archers beneath the emblem banner"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-palisade-empty.webp",
+            "alt": "Quiver impact plate: the palisade, empty"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-source.webp",
+            "alt": "Quiver source composition for the hooded archer at full draw, prepared before local generation"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/rules-no-phone.webp",
+            "alt": "Quiver film frame: the launch-rules message over the amphora, in the edit without phone imagery"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/end-card.webp",
+            "alt": "Quiver film end card: the archer at full draw beside the Quiver mark"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/end-shot-plate.webp",
+            "alt": "Source still for the Quiver end shot: the archer under a shaft of light, before titles"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/introducing.webp",
+            "alt": "Quiver film frame: the introduction over an arrow struck in a timber post"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-full-draw-right.webp",
+            "alt": "Quiver film still: the archer at full draw, facing right"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-aim-upward.webp",
+            "alt": "Quiver film still: the archer aiming upward at full draw"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/archer-over-shoulder.webp",
+            "alt": "Quiver film still: over the shoulder of the archer at full draw"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-amphora-empty.webp",
+            "alt": "Quiver impact plate: the amphora, empty"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-amphora-arrow.webp",
+            "alt": "Quiver impact plate: the same amphora with the arrow struck"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/launch-rules.webp",
+            "alt": "Quiver film still: launch-rules message with the phone interface"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-target-empty.webp",
+            "alt": "Quiver impact plate: the worn target, empty"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-target-arrow.webp",
+            "alt": "Quiver impact plate: the same worn target with the arrow struck"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/quiver/plate-palisade-arrow.webp",
+            "alt": "Quiver impact plate: the palisade with the arrow struck"
+          }
+        ],
+        "story": {
+          "headline": "Four launch films from one production workflow.",
+          "accent": "one production workflow.",
+          "brief": {
+            "images": [
+              "/case-studies/quiver/banner-hall.webp",
+              "/case-studies/quiver/hood-detail.webp"
+            ],
+            "caption": "The website banner and the hooded character I designed from the client's name and logo. Keeping the face hidden and the bowstring consistent were the main challenges."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/quiver/plate-palisade-empty.webp",
+              "/case-studies/quiver/plate-palisade-arrow.webp"
+            ],
+            "feature": "/case-studies/quiver/archer-source.webp",
+            "caption": "Each arrow impact was generated using a matched empty plate and the same plate with the arrow."
+          },
+          "result": {
+            "images": [
+              "/case-studies/quiver/launch-rules.webp"
+            ],
+            "caption": "A product features page from the finished edit, with the launch interface on the phone and the complex concepts reduced down to simple, clear messaging."
+          }
+        }
+      },
+      {
+        "slug": "sapien",
+        "title": "Sapien",
+        "category": "Launch Films",
+        "year": "2025-2026",
+        "status": "Complete",
+        "shortDescription": "Launch films, feature shorts and tutorials for a new memecoin launchpad.",
+        "disciplines": [
+          "Scriptwriting",
+          "Motion design",
+          "Remotion"
+        ],
+        "fullDescription": "I developed the video concept, wrote the scripts and made the social films for Sapien, a memecoin launchpad and UNCX partner. The set included a promo, a launch film, feature shorts, tutorials and a later series of redesigned shorts.",
+        "tags": [
+          "Concept",
+          "Scriptwriting",
+          "Motion Design",
+          "Video Editing",
+          "Social Video",
+          "Remotion",
+          "Claude"
+        ],
+        "image": "/case-studies/sapien/promo-phones.webp?v=f98da9d5",
+        "cardImage": "/case-studies/sapien/launch-film-cover.webp?v=986cfec9",
+        "role": "Concept, scripts, motion design and edit",
+        "client": "Sapien, a UNCX partner",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "I developed and produced the video series from concept through to edit. The product and brandmark were Sapien's."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "Sapien needed content for their social media. It needed video to argue the idea, show the product and educate technical users in a specific domain."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- The team wanted to lead with the UI visuals\n- A new product, so every script had to explain as well as persuade\n- The films had to demonstrate complex features quickly while engaging the audience"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Lead with the argument: the problem with memecoin launches before the product\n- One short per product feature, so one message fits one post\n- Rebuild the later shorts in code with Claude and Remotion"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- The feature shorts share one layout, trading variety for steady output"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "A complete video set, from promo to tutorials, in one dark and mint visual language, enabling more audience engagement and feature demonstration to new users."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Having control over scripts means I can tailor the wording to the edit and vice versa: a line that does not keep pace when animated is optimised in favour of clearer messaging."
+          }
+        ],
+        "media": [
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/launch-video.mp4",
+            "poster": "/case-studies/sapien/launch-video.poster.jpg",
+            "alt": "Sapien launch film, 52 seconds"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/promo.mp4",
+            "poster": "/case-studies/sapien/promo.poster.jpg",
+            "alt": "Sapien promo film, 83 seconds"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/raydium.mp4",
+            "poster": "/case-studies/sapien/raydium.poster.jpg",
+            "alt": "Sapien feature short: Raydium"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/bubblemaps.mp4",
+            "poster": "/case-studies/sapien/bubblemaps.poster.jpg",
+            "alt": "Sapien feature short: Bubblemaps"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/chart-never-rests.mp4",
+            "poster": "/case-studies/sapien/chart-never-rests.poster.jpg",
+            "alt": "The Chart Never Rests, a redesigned short built with Claude and Remotion"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/humans-not-bots.mp4",
+            "poster": "/case-studies/sapien/humans-not-bots.poster.jpg",
+            "alt": "Humans Not Bots, a redesigned short built with Claude and Remotion"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/entry-is-a-right.mp4",
+            "poster": "/case-studies/sapien/entry-is-a-right.poster.jpg",
+            "alt": "Entry Is A Right, a redesigned short built with Claude and Remotion"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/sapien/tutorial-simple-launch.mp4",
+            "poster": "/case-studies/sapien/tutorial-simple-launch.poster.jpg",
+            "alt": "Sapien tutorial: a simple launch"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/promo-phone-pits.webp",
+            "alt": "Promo frame: the product on a phone, with angled type"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/promo-phones.webp",
+            "alt": "Promo frame: a field of phones showing the product"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/redesign-graduation.webp",
+            "alt": "Redesigned short: the opening question over a chart"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/redesign-chart.webp",
+            "alt": "Redesigned short: the product chart under the headline"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/promo-emergence.webp",
+            "alt": "Promo frame: a network drawn in black on mint"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/brief-argue.webp",
+            "alt": "Sapien promo frame: a single line of the argument in black type on mint"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/brief-show.webp",
+            "alt": "Sapien launch film frame: the launch settings on a phone beside the bonding-curve headline"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/brief-teach.webp",
+            "alt": "Sapien tutorial frame: launch configuration beside the live preview, with an arrow marking the curve"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/short-bubblemaps.webp",
+            "alt": "Sapien feature short: the Bubblemaps message beside the product on a phone"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/short-raydium.webp",
+            "alt": "Sapien feature short: the Raydium message on the same layout"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/promo-launchpad.webp",
+            "alt": "Sapien promo frame: the product on two phones beside the line A leaderless memecoin launchpad"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/launch-phones.webp",
+            "alt": "Sapien launch film frame: a field of phones showing pools and charts"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/sapien/redesign-bots.webp",
+            "alt": "Redesigned short: the question about bots over a group of purple robot icons"
+          },
+          { "type": "image", "src": "/case-studies/sapien/launch-live.webp", "alt": "Launch film frame: Sapien is live, beside a wall of product screens" },
+          { "type": "image", "src": "/case-studies/sapien/launch-bonding.webp", "alt": "Launch film frame: customisable bonding curves beside a token page on a phone" },
+          { "type": "image", "src": "/case-studies/sapien/launch-supply.webp", "alt": "Launch film frame: launch with any supply configuration" },
+          { "type": "image", "src": "/case-studies/sapien/launch-fan.webp", "alt": "Launch film frame: five product screens fanned out behind a phone" },
+          { "type": "image", "src": "/case-studies/sapien/launch-wallets.webp", "alt": "Launch film frame: generate new wallets with a label" },
+          { "type": "image", "src": "/case-studies/sapien/launch-gate.webp", "alt": "Launch film frame: gate access with flexible controls" },
+          { "type": "image", "src": "/case-studies/sapien/launch-docs.webp", "alt": "Launch film frame: the documentation on two phones" },
+          { "type": "image", "src": "/case-studies/sapien/launch-end.webp", "alt": "Launch film end card: the Sapien logo over three phones" },
+          { "type": "image", "src": "/case-studies/sapien/promo-bitcoin.webp", "alt": "Promo frame: Bitcoin had no insiders, in white type on mint" },
+          { "type": "image", "src": "/case-studies/sapien/promo-memes.webp", "alt": "Promo frame: memes should be the same, as the network starts to grow" },
+          { "type": "image", "src": "/case-studies/sapien/promo-no-insiders.webp", "alt": "Promo frame: no insiders, no bundles, no hidden control, over the network" },
+          { "type": "image", "src": "/case-studies/sapien/promo-winners.webp", "alt": "Promo frame: a stack of phones with angled type about pre-arranged winners" },
+          { "type": "image", "src": "/case-studies/sapien/promo-rules.webp", "alt": "Promo frame: three illustrated rules, no dev control, no allocation games, no farming meta" },
+          { "type": "image", "src": "/case-studies/sapien/promo-community.webp", "alt": "Promo frame: three figures over the line about the community making a token win" },
+          { "type": "image", "src": "/case-studies/sapien/promo-pits.webp", "alt": "Promo frame: welcome to The Pits, beside the game on a phone" },
+          { "type": "image", "src": "/case-studies/sapien/promo-end.webp", "alt": "Promo end card: the site address over a repeating Sapien logo pattern" },
+          { "type": "image", "src": "/case-studies/sapien/tutorial-title.webp", "alt": "Tutorial title card: Sapien tutorial, simple launch" },
+          { "type": "image", "src": "/case-studies/sapien/tutorial-create.webp", "alt": "Tutorial frame: a hand-drawn arrow points at the token details form" },
+          { "type": "image", "src": "/case-studies/sapien/tutorial-supply.webp", "alt": "Tutorial frame: an arrow points at the supply slider" },
+          { "type": "image", "src": "/case-studies/sapien/tutorial-launch.webp", "alt": "Tutorial frame: an arrow points at the launch button" },
+          { "type": "image", "src": "/case-studies/sapien/tutorial-trade.webp", "alt": "Tutorial frame: the token's trading page after launch" },
+          { "type": "image", "src": "/case-studies/sapien/bubblemaps-maps.webp", "alt": "Bubblemaps short: interactive maps of wallet connections on a phone" },
+          { "type": "image", "src": "/case-studies/sapien/bubblemaps-launch.webp", "alt": "Bubblemaps short: the closing message beside the map on a phone" },
+          { "type": "image", "src": "/case-studies/sapien/raydium-pool.webp", "alt": "Raydium short: the liquidity pool message beside a token page" },
+          { "type": "image", "src": "/case-studies/sapien/raydium-layers.webp", "alt": "Raydium short: no synthetic layers, over the Raydium logo" },
+          { "type": "image", "src": "/case-studies/sapien/chart-title.webp", "alt": "Redesigned short title: The Chart Never Rests" },
+          { "type": "image", "src": "/case-studies/sapien/chart-one-contract.webp", "alt": "Redesigned short: one contract, one chart, zero resets" },
+          { "type": "image", "src": "/case-studies/sapien/bots-door.webp", "alt": "Redesigned short: one door into the raise, with a figure stepping through" },
+          { "type": "image", "src": "/case-studies/sapien/bots-title.webp", "alt": "Redesigned short title: Humans Not Bots" },
+          { "type": "image", "src": "/case-studies/sapien/bots-interface.webp", "alt": "Redesigned short: one interface, human entry only, no backdoors" },
+          { "type": "image", "src": "/case-studies/sapien/entry-auction.webp", "alt": "Redesigned short: a queue of figures and a barred one, over the whale auction question" },
+          { "type": "image", "src": "/case-studies/sapien/entry-wallet.webp", "alt": "Redesigned short: a wallet marked two SOL only" },
+          { "type": "image", "src": "/case-studies/sapien/entry-title.webp", "alt": "Redesigned short title: Entry Is A Right, Not An Auction" },
+          { "type": "image", "src": "/case-studies/sapien/entry-one-wallet.webp", "alt": "Redesigned short: one wallet, one limit, no exceptions" }
+        ],
+        "story": {
+          "headline": "Lead with the argument, then the product.",
+          "accent": "then the product.",
+          "brief": {
+            "images": [
+              "/case-studies/sapien/brief-argue.webp",
+              "/case-studies/sapien/brief-show.webp",
+              "/case-studies/sapien/brief-teach.webp"
+            ],
+            "caption": "Three jobs for one series: argue the idea in the promo, show the product in the launch film, teach it in the tutorials."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/sapien/short-bubblemaps.webp",
+              "/case-studies/sapien/short-raydium.webp",
+              "/case-studies/sapien/redesign-graduation.webp"
+            ],
+            "caption": "Two feature shorts on the shared layout, one message each, and a later short rebuilt in code with Claude and Remotion that opens on the question."
+          },
+          "result": {
+            "images": [
+              "/case-studies/sapien/launch-phones.webp"
+            ],
+            "caption": "A frame from the launch film, in the dark and mint visual language."
+          }
+        }
+      },
+      {
+        "slug": "solana-diary",
+        "title": "Solana Diary",
+        "category": "Automated Publishing",
+        "year": "2026",
+        "status": "Archived",
+        "shortDescription": "A daily publishing system that turned live data into posts I could edit and approve from my phone.",
+        "disciplines": [
+          "Design systems",
+          "Data visualisation",
+          "Automation"
+        ],
+        "fullDescription": "An automated media pipeline for Solana Diary, a UNCX partner project: seven services that turned live on-chain data and news into on-brand posts for X, each approved by me from Telegram before it published.",
+        "tags": [
+          "Automation",
+          "Media Pipeline",
+          "Solana",
+          "Railway",
+          "Rate Limiting",
+          "Telegram Bot API",
+          "X API",
+          "Design System",
+          "Figma",
+          "Grok"
+        ],
+        "image": "/case-studies/solana-diary/Figma Project Screenshot.webp?v=f44f9015",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/twitter-header.webp",
+            "alt": "Solana Diary brand - logo and banner"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/profile-mark.webp",
+            "alt": "Solana Diary profile mark: the open-book symbol in a gradient ring"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/SOLANA_DIARY_LOGO.webp",
+            "alt": "Solana Diary logo lockup"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/x-page-screenshot.webp",
+            "alt": "The live @solana_diary account on X"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/Single Token - 01.webp",
+            "alt": "Single-token spotlight - high-volume breakout alert"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/Token Warning - 01.webp",
+            "alt": "Security alert - token flagged as a confirmed rug"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/single_pool_spotlight__2026-06-15__id7115__render.webp",
+            "alt": "Pool spotlight alert"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/single_pool_spotlight__2026-06-16__id7452__render.webp",
+            "alt": "Pool spotlight alert - second example"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/trending_memecoins_48h__2026-06-12__id6901__POSTED.webp",
+            "alt": "Posted trending-memecoins data card"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/biggest_movers_48h__2026-06-13__id6926__render.webp",
+            "alt": "Biggest movers 48h - rendered data card"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/new_launches_48h__2026-06-17__id8695__render.webp",
+            "alt": "New launches 48h - rendered data card"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/holder_growth_leaders_7d__2026-06-09__id6817__POSTED.webp",
+            "alt": "Posted holder-growth leaderboard with rugcheck scores"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/Week Ahead Watchlist - 01.webp",
+            "alt": "Week-ahead watchlist - tokens to watch, posted Mondays"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/liquidity_flows_7d__2026-06-16__id7258__render.webp",
+            "alt": "Liquidity flows 7d - rendered data card"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/top_trading_apps_fees_30d__2026-06-10__id6852__POSTED.webp",
+            "alt": "Posted top-trading-apps fees leaderboard"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/diary_insights_7d__2026-06-11__id6884__render.webp",
+            "alt": "Diary insights 7d - what the data tells us"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/news_cards__2026-05-18__id5078__MORGAN-STANLEY-BOOSTS-SOLANA-ETF-STAKE-TO-29__POSTED.webp",
+            "alt": "Posted news card - Morgan Stanley boosts its Solana ETF stake"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/news_cards__2026-05-22__id5201__USDF-STABLECOIN-LAUNCHES-ON-SOLANA-WITH-COIN__POSTED.webp",
+            "alt": "Posted news card - USDF stablecoin launches on Solana"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/news_cards__2026-06-04__id5665__X402-AI-ECONOMY-TOPS-50M-VOLUME-IN-UNDER-A-M__POSTED.webp",
+            "alt": "Posted news card - x402 AI economy tops 50M volume"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/news_cards__2026-06-11__id6873__COLLECTOR-CRYPT-HITS-9.6M-DAILY-ATH-IN-PACK__POSTED.webp",
+            "alt": "Posted news card - Collector Crypt daily ATH"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/Figma Project Components.webp",
+            "alt": "Figma component library behind the post templates"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/Figma Project Screenshot.webp",
+            "alt": "The Figma template system - every post family on one type and colour system"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/layout-approaches.webp",
+            "alt": "Four layout approaches explored for the ranked data posts"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/diary weekly schedule.webp",
+            "alt": "Automated weekly posting schedule across three daily slots"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/Example Telegram News Approval 01.webp",
+            "alt": "Telegram approval - scored story suggestions with post controls"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/news-card-zec-mythos-audit.webp",
+            "alt": "News card - ZEC jumps 20% after an AI audit finds no new bugs"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/solana-diary/Example Telegram News Approval 02.webp",
+            "alt": "Telegram approval - second example of the review flow"
+          }
+        ],
+        "story": {
+          "headline": "Live data, designed for a daily deadline.",
+          "accent": "daily deadline.",
+          "brief": {
+            "images": [
+              "/case-studies/solana-diary/SOLANA_DIARY_LOGO.webp",
+              "/case-studies/solana-diary/diary weekly schedule.webp"
+            ],
+            "caption": "The identity I designed for a fixed name, and the weekly schedule: three posting slots a day, each filled by a different post family."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/solana-diary/Figma Project Components.webp",
+              "/case-studies/solana-diary/trending_memecoins_48h__2026-06-12__id6901__POSTED.webp"
+            ],
+            "feature": "/case-studies/solana-diary/Example Telegram News Approval 01.webp",
+            "caption": "A Figma component library, and a posted card that code filled from it with live data."
+          },
+          "result": {
+            "images": [
+              "/case-studies/solana-diary/Figma Project Screenshot.webp"
+            ],
+            "caption": "The Figma template system: every post family on one type and colour system."
+          }
+        },
+        "role": "Solo build - brand, design system & engineering",
+        "client": "Solana Diary, a UNCX partner",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "The project aimed to gain traction in Solana marketing on X. I built the code and graphics systems and designed every asset: the identity, post templates, backend and approval flow."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "The project needed fresh market data and news throughout the day. Every post needed an editorial review for unreliable figures or risky token promotions."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- Free-tier APIs only to begin with\n- The name and positioning were fixed before I worked with the team\n- X as the single distribution channel"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Review and approve every post in Telegram before publication\n- Use code to fill Figma-designed templates with live data\n- Prefer APIs like Dexscreener with per-second limits and pace calls to stay within the free tiers"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- Human approval on every post capped throughput in exchange for safety and quality standards\n- The magazine-style web front end was paused during the backend rewrite\n- The team wanted a brand feel that was similar to an existing product in the marketplace\n - The pre-post assets had to be editable to ensure only safe and accurate content was published"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "Seven Railway services ran the daily publishing workflow across roughly 15 post formats. X later permanently suspended the account, citing impersonation. The project name was close to that of an established brand."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Platform risk is a product constraint from day one. When you automate publishing, the uniqueness of the brand name and its competition in the marketplace need to be considered alongside the technical and design challenges. The project was a success in terms of design and engineering, but the brand name was too close to an established brand, leading to account suspension."
+          }
+        ]
+      },
+      {
+        "slug": "uncx-menu",
+        "unlisted": true,
+        "title": "UNCX Unified Menu",
+        "category": "Interface System",
+        "year": "2026",
+        "status": "Shipped, since replaced",
+        "shortDescription": "One navigation system for an entire product suite - researched, variable-driven, signed off, built and live for about six months.",
+        "fullDescription": "I designed a shared Figma navigation component for the UNCX homepage, Academy and product suite. It gave the development team one hierarchy and component structure to implement across the products.",
+        "tags": [
+          "Figma",
+          "Design Systems",
+          "UI/UX",
+          "Prototyping",
+          "Research"
+        ],
+        "image": "/case-studies/uncx-menu/card.webp?v=67190270",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/menu-components.webp",
+            "alt": "Menu component library"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/menu-open-phone.webp",
+            "alt": "The unified menu open on a phone"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/prototypes-open.webp",
+            "alt": "Menu prototypes (open state)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/prototypes-closed.webp",
+            "alt": "Menu prototypes (closed state)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/research.webp",
+            "alt": "Menu research and analysis"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/concepting.webp",
+            "alt": "Menu concepting phase"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/contents-concept.webp",
+            "alt": "Menu contents concept"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-menu/variables-setup.webp",
+            "alt": "Figma variables setup"
+          }
+        ],
+        "story": {
+          "headline": "Making a complex product suite navigable.",
+          "accent": "product suite navigable.",
+          "brief": {
+            "images": [
+              "/case-studies/uncx-menu/research.webp"
+            ],
+            "caption": "Menu research and analysis."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/uncx-menu/concepting.webp",
+              "/case-studies/uncx-menu/contents-concept.webp"
+            ],
+            "feature": "/case-studies/uncx-menu/menu-open-phone.webp",
+            "caption": "Concepting the hierarchy: menu layouts and the contents of each product group."
+          },
+          "result": {
+            "images": [
+              "/case-studies/uncx-menu/prototypes-open.webp"
+            ],
+            "caption": "The menu prototype open on desktop."
+          }
+        },
+        "role": "Systems Designer / Design Engineer",
+        "client": "UNCX Network",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "At UNCX Network, I researched the navigation, defined the hierarchy, designed the Figma component and wrote the implementation specification."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "Users moving between EVM tools, Solana products, the Academy and the homepage met a different menu every time. One system had to work across many products and sub-brands."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- Specialised products: the menu had to explain each one without slowing experts down\n- Some products earned far more and needed priority without devaluing the rest"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Definitive hierarchy levels, with revenue-generating products given visual priority\n- Mildly educational: short descriptions teach newcomers while experts scan past\n- Configurable content slots, so every product context uses the same component"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- Non-value-generating menu options were de-prioritised\n- The design kept evolving in build; developers have since adapted the mobile version"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "The development team implemented the menu across the product suite using the shared hierarchy and structure. It was live for about six months, until the team redesigned the navigation themselves."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Navigation hierarchy is a business decision as much as a UX one. In a developer-led team the structure and reasoning outlast the details, so make them clearest in the handoff."
+          }
+        ]
+      },
+      {
+        "slug": "uncx-rebrand",
+        "title": "UNCX Company Rebrand",
+        "category": "Brand System",
+        "year": "2022-2026",
+        "status": "Complete",
+        "shortDescription": "A new identity for Unicrypt, carried through the UNCX website and its campaigns.",
+        "disciplines": [
+          "Brand identity",
+          "Studio direction",
+          "Web design"
+        ],
+        "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing green and purple, lightly retuned. I developed the glass and chrome look in-house through 2023 and 2024. For the later rebrand I briefed and directed an external studio, which designed the website and a set of abstract 3D shapes. Everything else, including the outstanding website, Academy and brand designs, I made in-house.",
+        "tags": [
+          "Figma",
+          "Cinema 4D",
+          "Redshift",
+          "Adobe Illustrator",
+          "Adobe Photoshop",
+          "Brand Systems",
+          "Visual Design",
+          "Web Design",
+          "Art Direction"
+        ],
+        "image": "/case-studies/uncx-rebrand/youtube-cover.webp?v=fda2376f",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/uncx-logotype.webp",
+            "alt": "UNCX Network logotype"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/logo-square.webp",
+            "alt": "UNCX logo square mark"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/brand-colours.webp",
+            "alt": "UNCX brand colours: the primary palette and a colour for each service"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/rebrand-designs.webp",
+            "alt": "Rebrand design variations"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/brand-designs.webp",
+            "alt": "Brand design explorations"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/youtube-cover.webp",
+            "alt": "UNCX Network YouTube cover with the new logo and 3D artwork"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/how-deep-is-your-lock.webp",
+            "alt": "Marketing post, 2026: How Deep Is Your Lock"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/design-the-drop.webp",
+            "alt": "Marketing post, 2026: Design The Drop"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/pick-your-pressure.webp",
+            "alt": "Marketing post, 2026: Pick Your Pressure"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/public-by-default.webp",
+            "alt": "Marketing post, 2026: Public By Default"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/rules-at-deploy.webp",
+            "alt": "Marketing post, 2026: Rules At Deploy"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/vest-by-group.webp",
+            "alt": "Marketing post, 2026: Vest By Group"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/chains.webp",
+            "alt": "Multi-chain visual identity"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/portfolio-scanners.webp",
+            "alt": "Portfolio scanner designs"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/locking-solana.webp",
+            "alt": "Locking - Solana design"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/minting-step-one.webp",
+            "alt": "Minting is step one"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/zk-rollups.webp",
+            "alt": "ZK Rollups explained"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/dat-design.webp",
+            "alt": "DAT design concept"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/stablecoins.webp",
+            "alt": "Stablecoins design"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/spotlight-taobot.webp",
+            "alt": "Project spotlight graphic: Taobot"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/spotlight-eagle-ai.webp",
+            "alt": "Project spotlight graphic: Eagle AI"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/spotlight-archai.webp",
+            "alt": "Project spotlight graphic: ArchAI"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/spotlight-edel-finance.webp",
+            "alt": "Project spotlight graphic: EDEL Finance"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/chain-based-design.webp",
+            "alt": "Chain-based design system"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/monthly-recap-july-2025.webp",
+            "alt": "Monthly recap graphic, July 2025"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/monthly-recap-feb-2026.webp",
+            "alt": "Monthly recap graphic, February 2026"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/homepage.webp",
+            "alt": "UNCX website homepage, designed by the outside studio to my brief"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/homepage-section-2.webp",
+            "alt": "Website homepage: the UNCX Launchpad section"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/homepage-section-3.webp",
+            "alt": "Website homepage: the Token Minter section"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/welcome-banner.webp",
+            "alt": "Launch banner: Welcome to the new UNCX Network"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/beta-app-migration.webp",
+            "alt": "Announcement graphic for the beta app migration"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/staking-pools-refilled.webp",
+            "alt": "Announcement graphic for refilled staking pools"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/article-liquidity-locking-solana.webp",
+            "alt": "Article banner for liquidity locking on Solana"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/marketing/article-token-minter.webp",
+            "alt": "Article banner listing Token Minter features"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/launchpad.webp",
+            "alt": "Website launchpad page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/launchpad-section-2.webp",
+            "alt": "Website launchpad page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/token-vesting.webp",
+            "alt": "Website token vesting page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/token-vesting-section-2.webp",
+            "alt": "Website token vesting page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/token-minter.webp",
+            "alt": "Website token minter page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/token-minter-section-2.webp",
+            "alt": "Website token minter page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/staking-farming.webp",
+            "alt": "Website staking & farming page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/staking-farming-section-2.webp",
+            "alt": "Website staking & farming page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/uncx-token.webp",
+            "alt": "Website UNCX token page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/uncx-token-section-2.webp",
+            "alt": "Website UNCX token page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/network.webp",
+            "alt": "Website network page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/network-section-2.webp",
+            "alt": "Website network page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/team.webp",
+            "alt": "Website team page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/team-section-2.webp",
+            "alt": "Website team page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/blog.webp",
+            "alt": "Website blog article page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-rebrand/website/blog-page.webp",
+            "alt": "Website blog listing"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/eoy-2025-roundup.mp4",
+            "alt": "UNCX end of year roundup, 2025",
+            "poster": "/case-studies/uncx-rebrand/eoy-2025-roundup.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/monthly-december-recap.mp4",
+            "alt": "Monthly recap film, December",
+            "poster": "/case-studies/uncx-rebrand/monthly-december-recap.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/pancakeswap-infinity.mp4",
+            "alt": "PancakeSwap Infinity integration film",
+            "poster": "/case-studies/uncx-rebrand/pancakeswap-infinity.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/aerodrome-update.mp4",
+            "alt": "Aerodrome update film",
+            "poster": "/case-studies/uncx-rebrand/aerodrome-update.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/rugcheck-integration.mp4",
+            "alt": "Rugcheck integration film",
+            "poster": "/case-studies/uncx-rebrand/rugcheck-integration.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/disperser-app-release.mp4",
+            "alt": "Disperser app release film",
+            "poster": "/case-studies/uncx-rebrand/disperser-app-release.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/solana-vesting-teaser.mp4",
+            "alt": "Solana vesting teaser, square format",
+            "poster": "/case-studies/uncx-rebrand/solana-vesting-teaser.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-rebrand/uncx-services.mp4",
+            "alt": "UNCX services film, square format",
+            "poster": "/case-studies/uncx-rebrand/uncx-services.poster.jpg"
+          }
+        ],
+        "story": {
+          "headline": "One identity across a growing ecosystem.",
+          "accent": "a growing ecosystem.",
+          "brief": {
+            "images": [
+              "/case-studies/uncx-rebrand/uncx-logotype.webp"
+            ],
+            "caption": "The UNCX logo I designed for the rename from Unicrypt, in the existing colours."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/uncx-rebrand/chains.webp",
+              "/case-studies/uncx-rebrand/locking-solana.webp",
+              "/case-studies/uncx-rebrand/welcome-banner.webp"
+            ],
+            "feature": "/case-studies/uncx-rebrand/brand-colours.webp",
+            "caption": "Glass and chrome artwork I designed, and my launch banner for the new site. The abstract 3D shapes behind the banner came from the outside studio."
+          },
+          "result": {
+            "images": [
+              "/case-studies/uncx-rebrand/website/homepage.webp"
+            ],
+            "caption": "The website home page in the finished brand."
+          }
+        },
+        "role": "Creative Director / Brand Lead",
+        "client": "UNCX Network",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "As UNCX's in-house designer, I designed the logo and updated the marketing and website for the rename. I developed the next look myself, then wrote the brief and directed the outside studio for the later rebrand."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "The brand had to move from Unicrypt to UNCX, then mature: inconsistent product treatments, no systemised colour or typography, and marketing that did not match the product UI."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- 2022: a short-notice name change and logo redesign with a short runway\n- 2024: directing an external studio without deep knowledge of the brand or products\n- Several development subteams had to implement consistently"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Design the 2022 logo around the existing palette and work with an outside developer on the website\n- Introduce glass and chrome 3D and heavier type in the in-house refresh\n- Brief and direct the external studio on the later system, then finish the remaining brand, website and Academy designs in-house"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- The 2022 change favoured speed over a complete system, which the 2024 phase delivered\n- Consistent output and implementation across teams meant managing the handoff processes myself\n - Alignment with the upcoming UNCX Academy brand and launch also had to be factored into the roadmap\n - Final polish, design changes and content population were easier to handle myself than to direct externally, so I kept those in-house for speed and consistency"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "A modern design system and visual language across the website, Academy and marketing output. Guidelines, Figma component libraries, 10+ website page designs, marketing templates and established motion design principles."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Sometimes the best way to get a project over the line is to handle the final deliverables yourself. When you have the domain and the implementation knowledge, it's easier to take ownership of the blockers than to rely on those who are siloed into one domain speciality."
+          }
+        ]
+      },
+      {
+        "slug": "badger-club",
+        "unlisted": true,
+        "title": "Badger Club App",
+        "category": "Product System",
+        "year": "2026",
+        "status": "In Development",
+        "shortDescription": "Personal project in development: a badge-tracking app I am designing and building with AI-assisted tools.",
+        "fullDescription": "A personal project in development: a badge-tracking app for group leaders, which I am designing and building. Leaders manage progress and messages; families see progress and contact the leader without an account.",
+        "tags": [
+          "React",
+          "Next.js",
+          "Supabase",
+          "Resend",
+          "Cloudflare",
+          "Vercel",
+          "Google Auth",
+          "Systems Design",
+          "Product"
+        ],
+        "image": "/case-studies/badger-club/card.webp?v=821afcb6",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-public-home.webp",
+            "alt": "Public homepage"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-home-dark.webp",
+            "alt": "Leader home: the sett at a glance, messages and quick actions (dark)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-family-progress-dark.webp",
+            "alt": "A child's progress page for families (dark)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-family-categories-dark.webp",
+            "alt": "Badge categories on the progress page (dark)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-badgers-dark.webp",
+            "alt": "Badgers list with search, sorting and progress export (dark)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/database-schema.webp",
+            "alt": "Database schema design"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/resend-email-setup.webp",
+            "alt": "Resend email integration setup"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-home.webp",
+            "alt": "Leader home (light)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-family-progress.webp",
+            "alt": "A child's progress page for families (light)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-family-progress-phone.webp",
+            "alt": "A child's progress page at phone width"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-family-categories.webp",
+            "alt": "Badge categories on the progress page (light)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-badgers.webp",
+            "alt": "Badgers list (light)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-thread.webp",
+            "alt": "A parent's message in the leader inbox, with the reply box"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-family-message.webp",
+            "alt": "Parents message the leader without an account"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-family-message-phone.webp",
+            "alt": "The parent contact form at phone width"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/badger-club/badger-settings.webp",
+            "alt": "Leader settings and profile picture"
+          }
+        ],
+        "story": {
+          "headline": "Less administration. More achievement.",
+          "accent": "More achievement.",
+          "brief": {
+            "images": [
+              "/case-studies/badger-club/database-schema.webp"
+            ],
+            "caption": "Database schema design."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/badger-club/badger-family-progress-phone.webp",
+              "/case-studies/badger-club/badger-family-message-phone.webp"
+            ],
+            "feature": "/case-studies/badger-club/badger-thread.webp",
+            "caption": "Families at phone width: a child's progress page and the contact form, with no account."
+          },
+          "result": {
+            "images": [
+              "/case-studies/badger-club/badger-home-dark.webp"
+            ],
+            "caption": "The leader home, dark theme."
+          }
+        },
+        "role": "Product Designer / Developer",
+        "client": "Personal Project",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "I cover product design, React frontend, Supabase data model, Google authentication, Resend email and Cloudflare security."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "Badge tracking relied on spreadsheets, paper records and patchy contact with parents, with leaders carrying the whole admin burden."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- Legal and complexity limits on accounts for parents and children\n- A solo build, so scope had to stay controllable"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Leader-only accounts: families see progress through shareable links, with no sign-up\n- Messaging by audience: leaders get an in-app inbox, parents get email\n- Atomised build phases, so AI-assisted development did not drift"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- The original multi-user platform was dropped\n- A fully mirrored inbox was simplified to reduce Resend complexity"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "The idea came from a group leader, and leaders who saw an earlier version said it was what they needed. The current version remains in development: handling children's data properly takes most of the remaining work before launch."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Removing accounts was the strongest product decision: fewer barriers for families mattered more than more features."
+          }
+        ]
+      },
+      {
+        "slug": "uncx-video-system",
+        "title": "UNCX Video & 3D System",
+        "category": "Media System",
+        "year": "2022-2026",
+        "status": "Complete",
+        "shortDescription": "Reusable scenes and materials for 200+ UNCX launch videos, explainers and tutorials.",
+        "disciplines": [
+          "Cinema 4D",
+          "Redshift",
+          "After Effects"
+        ],
+        "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates, a Redshift material library and an established visual language and modelling logic. I used it on launches, explainers, tutorials and partner work.",
+        "tags": [
+          "Cinema 4D",
+          "Redshift",
+          "After Effects",
+          "Adobe Illustrator",
+          "Adobe Photoshop",
+          "Motion System",
+          "Brand Design"
+        ],
+        "image": "/case-studies/uncx-video-system/film-wall.webp?v=c1a56944",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/film-wall.webp",
+            "alt": "A wall of frames from UNCX launch films, explainers, updates and Academy videos"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-chain-lock-templates.webp",
+            "alt": "One lock scene rendered for Arbitrum, Ethereum and Solana from a single chain template"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-onchain-exchange.webp",
+            "alt": "3D render: an on-chain exchange"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-impermanent-loss-pool.webp",
+            "alt": "3D render: a liquidity pool of tokens"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-smart-contract-stamp.webp",
+            "alt": "3D render: a smart contract stamped audited"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-fundraising-laptop.webp",
+            "alt": "3D render: the future of fundraising on a laptop"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-electric-city.webp",
+            "alt": "3D render: a layer 2 city"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-token-tower.webp",
+            "alt": "3D render: a tower of UNCX tokens"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/3d-asset.webp",
+            "alt": "3D asset render"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/artwork-token-tower.webp",
+            "alt": "3D render: token tower"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/artwork-future-of-fundraising.webp",
+            "alt": "3D render: future of fundraising"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/artwork-vesting-wallet.webp",
+            "alt": "3D render: vesting wallet"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/youtube-thumbnails.webp",
+            "alt": "YouTube thumbnail designs"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/lock-announcements-all-67.webp",
+            "alt": "One frame from each of 67 lock announcement films"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/after-effects-pipeline.webp",
+            "alt": "After Effects project with an explainer cut into numbered scenes and a shared template folder"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/lock-alert-frame.webp",
+            "alt": "Square lock alert film frame for WAGMI Games"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/launch-film-frame.webp",
+            "alt": "Frame from the Meteora launch film: locks sitting on the price bins"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/after-effects-ui.webp",
+            "alt": "After Effects UI and compositions"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/cinema4d-viewport.webp",
+            "alt": "Cinema 4D viewport and 3D scene"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/c4d-ui-layers.webp",
+            "alt": "Cinema 4D layers panel"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/c4d-ui-rigging.webp",
+            "alt": "Cinema 4D rigging setup"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/ae-files-1.webp",
+            "alt": "After Effects project files"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/ae-files-2.webp",
+            "alt": "After Effects project files 2"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/video-files.webp",
+            "alt": "Video file management"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/render-slippage-swap.webp",
+            "alt": "3D render: a swap with its slippage"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/artwork-solana-lock.webp",
+            "alt": "3D render: Solana lock"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/artwork-lock-solana-2026.webp",
+            "alt": "3D render: the UNCX lock for Solana, 2026"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/artwork-stealth-launch.webp",
+            "alt": "3D render: stealth launch"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-video-system/c4d-ui-takes.webp",
+            "alt": "Cinema 4D takes system"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/token-minter-launch.mp4",
+            "alt": "Token Minter Launch Video",
+            "poster": "/case-studies/uncx-video-system/token-minter-launch.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/meteora-launch.mp4",
+            "poster": "/case-studies/uncx-video-system/meteora-launch.poster.jpg",
+            "alt": "Meteora launch film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/hyperswap-integration.mp4",
+            "alt": "HyperSwap Integration video",
+            "poster": "/case-studies/uncx-video-system/hyperswap-integration.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/vesting-app-release.mp4",
+            "alt": "Vesting App Release Video",
+            "poster": "/case-studies/uncx-video-system/vesting-app-release.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/solana-locks-launch.mp4",
+            "poster": "/case-studies/uncx-video-system/solana-locks-launch.poster.jpg",
+            "alt": "Solana Lockers launch, square format"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/robinhood-chain-launch.mp4",
+            "poster": "/case-studies/uncx-video-system/robinhood-chain-launch.poster.jpg",
+            "alt": "Robinhood Chain launch, square format"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/lock-announcement-rise.mp4",
+            "alt": "Lock Announcement - RISE",
+            "poster": "/case-studies/uncx-video-system/lock-announcement-rise.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/lock-announcement-wagmi-games.mp4",
+            "alt": "Lock Announcement - WAGMI Games",
+            "poster": "/case-studies/uncx-video-system/lock-announcement-wagmi-games.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/loop-wall.mp4",
+            "alt": "Twelve 3D loops made for UNCX Academy films, playing together. Silent",
+            "poster": "/case-studies/uncx-video-system/loop-wall.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/ethcc-2025.mp4",
+            "poster": "/case-studies/uncx-video-system/ethcc-2025.poster.jpg",
+            "alt": "EthCC 2025 post-event film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-video-system/avalanche-summit.mp4",
+            "poster": "/case-studies/uncx-video-system/avalanche-summit.poster.jpg",
+            "alt": "Avalanche Summit post-event film"
+          }
+        ],
+        "story": {
+          "headline": "A visual world. A repeatable workflow.",
+          "accent": "A repeatable workflow.",
+          "brief": {
+            "images": [
+              "/case-studies/uncx-video-system/lock-alert-frame.webp",
+              "/case-studies/uncx-video-system/launch-film-frame.webp"
+            ],
+            "caption": "Formats ranged from ten-second square lock alerts to launch films of over forty seconds."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/uncx-video-system/after-effects-pipeline.webp",
+              "/case-studies/uncx-video-system/cinema4d-viewport.webp"
+            ],
+            "feature": "/case-studies/uncx-video-system/render-chain-lock-templates.webp",
+            "caption": "Scenes built in order against the script in After Effects, and the Cinema 4D light studio shared between scenes."
+          },
+          "result": {
+            "images": [
+              "/case-studies/uncx-video-system/film-wall.webp"
+            ],
+            "caption": "Frames from UNCX launch films, explainers, updates and Academy videos."
+          }
+        },
+        "role": "Creative Technologist / Motion Lead",
+        "client": "UNCX Network",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "In-house at UNCX Network. I designed and ran the whole pipeline alongside my other design and brand management responsibilities."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "Before I joined UNCX/Unicrypt, the company had no brand consistency. Over time I built the brand, then the video system, led rebrands, and then extended it to sub-brands like UNCX Academy."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- The system needed to be repeatable and extendable\n- The nature of the business is fast-paced, so assets had to be made quickly\n - The marketplace is busy, so we had to stand out from the generic Web3 branding approaches\n - As the inventor of the liquidity locking concept, we needed to present as authoritative but approachable"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Agree script lengths and formatting early so each film fits the available production time\n- Reuse Cinema 4D scenes, camera rigs and Redshift materials for recurring visuals \n - Target a design language that was domain-relevant but simple to produce\n- Start a code-based version with ElevenLabs, Remotion and Blender, which ended with the role"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- The creative aspect of inventing new 3D designs on a nearly weekly basis was a process bottleneck, so assets had to be reused where possible\n - Using assets from SVG databases helped simplify the asset creation process, leaving time for the more complex scene builds"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "Cinema 4D scene templates, After Effects project structures, Redshift material libraries and thumbnail templates, used for 200+ videos at UNCX Network, including EthCC 2025 and Avalanche Summit event films."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Manual 3D, finding a visual analogy for every line of script, put a hard limit on how many videos could be in progress at once. Automating everything around it taught me to spend creative energy only where it is needed."
+          }
+        ]
+      },
+      {
+        "slug": "uncx-academy",
+        "title": "UNCX Academy Brand & Platform",
+        "category": "Platform System",
+        "year": "2025",
+        "status": "Complete",
+        "shortDescription": "A DeFi learning site that brings articles, films and a glossary into one place.",
+        "disciplines": [
+          "Platform design",
+          "Figma",
+          "Editorial graphics"
+        ],
+        "fullDescription": "I wrote the brief for UNCX's DeFi learning site. An external design team built the site to my spec, then I brought it in-house and designed extra page content and visuals to get it over the finish line.",
+        "tags": [
+          "Figma",
+          "Cinema 4D",
+          "Redshift",
+          "Adobe Photoshop",
+          "Brand Design",
+          "Platform Design",
+          "Content Systems",
+          "UI/UX"
+        ],
+        "image": "/case-studies/uncx-academy/main-page-comparison.webp?v=51fcb8dd",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/logotype-black.webp",
+            "alt": "UNCX Academy logotype"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/logo-design.webp",
+            "alt": "Logo design process"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/main-page-comparison.webp",
+            "alt": "Academy home page: the Figma design beside the live site"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/articles-home-comparison.webp",
+            "alt": "Articles page: the Figma design beside the live site"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/article-page-comparison.webp",
+            "alt": "Article page: the Figma design beside the live site"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/videos-home-comparison.webp",
+            "alt": "Videos page: the Figma design beside the live site"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/glossary-home-comparison.webp",
+            "alt": "Glossary page: the Figma design beside the live site"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/articles-overview.webp",
+            "alt": "Articles overview page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/components.webp",
+            "alt": "Component library delivered by the external studio"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/articles-home-hero.webp",
+            "alt": "UNCX Academy articles home page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/videos-home-hero.webp",
+            "alt": "UNCX Academy videos home page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/glossary-home-hero.webp",
+            "alt": "UNCX Academy glossary page with its static hero graphic"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/main-page-figma-vs-live.webp",
+            "alt": "My Figma design for the Academy home page beside the live site"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/article-page-hero.webp",
+            "alt": "A live Academy article with the cover I designed"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/introducing-uncx-academy.webp",
+            "alt": "Launch graphic introducing UNCX Academy"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-why-lock-your-liquidity.webp",
+            "alt": "Article cover: Why lock your liquidity"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-what-lock-data-shows.webp",
+            "alt": "Article cover: What lock data actually shows you"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-oracles-in-defi.webp",
+            "alt": "Article cover: Oracles in DeFi"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-vesting-schedules.webp",
+            "alt": "Article cover: How to design vesting schedules people trust"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-academy/cover-lifecycle-of-a-lock.webp",
+            "alt": "Article cover: The lifecycle of a Robinhood V3 lock"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/promo-video.mp4",
+            "alt": "Academy promo video",
+            "poster": "/case-studies/uncx-academy/promo-video.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/no-code-token-minter.mp4",
+            "alt": "No-Code Token Minter",
+            "poster": "/case-studies/uncx-academy/no-code-token-minter.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/tutorial-lp-locking.mp4",
+            "alt": "LP Locking tutorial",
+            "poster": "/case-studies/uncx-academy/tutorial-lp-locking.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/stealth-launches.mp4",
+            "alt": "Stealth Launches",
+            "poster": "/case-studies/uncx-academy/stealth-launches.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/liquidity-in-defi.mp4",
+            "alt": "Liquidity in DeFi",
+            "poster": "/case-studies/uncx-academy/liquidity-in-defi.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/impermanent-loss.mp4",
+            "poster": "/case-studies/uncx-academy/impermanent-loss.poster.jpg",
+            "alt": "Impermanent Loss explainer"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/slippage-in-defi.mp4",
+            "poster": "/case-studies/uncx-academy/slippage-in-defi.poster.jpg",
+            "alt": "What Is Slippage in DeFi explainer"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/flash-loans-defi.mp4",
+            "alt": "Flash Loans in DeFi",
+            "poster": "/case-studies/uncx-academy/flash-loans-defi.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/l2-evolution.mp4",
+            "alt": "L2 Evolution",
+            "poster": "/case-studies/uncx-academy/l2-evolution.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/multichain-uncx.mp4",
+            "alt": "Multichain UNCX",
+            "poster": "/case-studies/uncx-academy/multichain-uncx.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/ais-impact-on-web3.mp4",
+            "alt": "AI's Impact On Web3",
+            "poster": "/case-studies/uncx-academy/ais-impact-on-web3.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/blockchains-explained-ethereum.mp4",
+            "poster": "/case-studies/uncx-academy/blockchains-explained-ethereum.poster.jpg",
+            "alt": "Blockchains Explained: Ethereum, one of an eleven-chain series"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/blockchains-explained-base.mp4",
+            "alt": "Blockchains Explained - BASE",
+            "poster": "/case-studies/uncx-academy/blockchains-explained-base.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/blockchains-explained-avalanche.mp4",
+            "alt": "Blockchains Explained - Avalanche",
+            "poster": "/case-studies/uncx-academy/blockchains-explained-avalanche.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/blockchains-explained-bnb-chain.mp4",
+            "alt": "Blockchains Explained - BNB Chain",
+            "poster": "/case-studies/uncx-academy/blockchains-explained-bnb-chain.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/chain-spotlight-sei.mp4",
+            "alt": "Chain Spotlight - SEI",
+            "poster": "/case-studies/uncx-academy/chain-spotlight-sei.poster.jpg"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/uncx-academy/arbitrum-spotlight.mp4",
+            "alt": "Chain Spotlight - Arbitrum",
+            "poster": "/case-studies/uncx-academy/arbitrum-spotlight.poster.jpg"
+          }
+        ],
+        "story": {
+          "headline": "An easier way into a complex subject.",
+          "accent": "a complex subject.",
+          "brief": {
+            "images": [
+              "/case-studies/uncx-academy/logotype-black.webp",
+              "/case-studies/uncx-academy/components.webp"
+            ],
+            "caption": "The logotype and component library the external studio delivered to my brief."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/uncx-academy/articles-home-hero.webp",
+              "/case-studies/uncx-academy/videos-home-hero.webp"
+            ],
+            "feature": "/case-studies/uncx-academy/glossary-home-hero.webp",
+            "caption": "Page designs for the articles and videos sections, built on the studio's components."
+          },
+          "result": {
+            "images": [
+              "/case-studies/uncx-academy/article-page-hero.webp"
+            ],
+            "caption": "A live Academy article with the cover I designed."
+          }
+        },
+        "role": "Brand & Product Designer",
+        "client": "UNCX Network",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "I wrote the brief and specification. An external studio delivered the logo, site design, and component library. I completed the final polish, brought it in-house and helped an internal developer bring the site live."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "DeFi education was scattered across blog posts, YouTube and documentation, with no unified platform, visual language or learning structure. We also needed more long-form social media content."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- The external team lacked the product context for content-specific designs\n- The platform had to align with the parent UNCX brand\n - The brand had to leave space for expansion without adding too much additional workload to the marketing and design teams in-house"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- A tighter handoff than the rebrand: external foundations, in-house content design\n- Platform and video content built from the same brand specification\n - Grow the site complexity as the content grows: no heavy animation until we had a library of established content"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "\n - The Academy launched with static hero images and minimal page animations so we could focus on video content\n - The external team didn't know what to include, so I took ownership to get the site completed \n - Templates for all output to keep production overheads low"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "An in-house developer built the final Academy page from Figma page designs that I took from the external team and delivered. The site was still running when I left the company and had a substantial level of content across articles and videos."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Lessons from one external engagement carried straight into the next: the handoff process mattered as much as the design. Sometimes, what should save you time instead reallocates your time to dealing with knowledge gaps and technical challenges."
+          }
+        ]
+      },
+      {
+        "slug": "noticia-lingo",
+        "unlisted": true,
+        "title": "Noticia Lingo App",
+        "category": "Product System",
+        "year": "2026",
+        "status": "In Development",
+        "shortDescription": "Personal project in development: a language-learning app that turns real news into interactive lessons.",
+        "fullDescription": "A personal project in development: a language-learning app that turns real news into lessons, starting with English speakers learning Spanish.",
+        "tags": [
+          "React",
+          "Next.js",
+          "Supabase",
+          "Google Auth",
+          "Product Design"
+        ],
+        "image": "/case-studies/noticia-lingo/card.webp?v=50fadbbe",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/noticia-landing.webp",
+            "alt": "Signed-out landing hero"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/noticia-landing-full.webp",
+            "alt": "Full landing page"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/noticia-landing-full-section-2.webp",
+            "alt": "Full landing page (section)"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/noticia-feed-portrait.webp",
+            "alt": "Learner dashboard: today's lessons, daily goal and streak"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/noticia-exercise.webp",
+            "alt": "Comprehension exercise built from the article"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/noticia-settings.webp",
+            "alt": "Settings for reminder time, languages and learning level"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/noticia-login.webp",
+            "alt": "Login with email or Google"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/noticia-lingo/database-schema.webp",
+            "alt": "Database schema"
+          }
+        ],
+        "story": {
+          "headline": "Learn a language through the world around you.",
+          "accent": "the world around you.",
+          "brief": {
+            "images": [
+              "/case-studies/noticia-lingo/noticia-landing-full.webp"
+            ],
+            "caption": "The landing page sets out the problem: why language apps feel like a chore."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/noticia-lingo/noticia-feed-portrait.webp",
+              "/case-studies/noticia-lingo/noticia-exercise.webp"
+            ],
+            "feature": "/case-studies/noticia-lingo/database-schema.webp",
+            "caption": "Lessons built from news: today's lessons, then a comprehension exercise from the article."
+          },
+          "result": {
+            "images": [
+              "/case-studies/noticia-lingo/noticia-landing.webp"
+            ],
+            "caption": "The signed-out landing page."
+          }
+        },
+        "role": "Product Designer / Developer",
+        "client": "Personal Project",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "I'm designing and building the app myself with AI-assisted tools. My work covers the React interface, the lesson interactions and the data behind them."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "Language apps rely on decontextualised flashcards and drills, and learners lose motivation when content feels disconnected from real usage."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- Lessons have to work against any news article, not fixed question-and-answer pairs\n- Launching legally in the US and EU requires compliance work first\n- Hosting costs need to stay low now and scale later"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Multilingual from the start: new languages need grammar and tooling, not a rewrite\n- Lessons as reusable puzzle logic that works against any article\n- Move from Supabase and Vercel to Neon, and potentially Cloudflare, to cut costs"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- More time up front in exchange for a simpler path once there are users"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "The lesson types and difficulty levels are built. Personalised news is still being specified. The app is in development."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Architecture, compliance and hosting are cheap to decide before launch and expensive after it. This project and Badger Club both feed my AI product template."
+          }
+        ]
+      },
+      {
+        "slug": "uncx-app-concepts",
+        "title": "UNCX App Prototyping",
+        "category": "Product Concepting",
+        "year": "2021-2026",
+        "status": "Prototype work",
+        "shortDescription": "Working Figma prototypes that helped UNCX decide which product ideas to build.",
+        "disciplines": [
+          "User flows",
+          "Figma",
+          "Interaction design"
+        ],
+        "fullDescription": "Five years of product concepts for UNCX Network: token minting, launchpads, Telegram bots, NFT tooling and more. Much of the value was deciding early whether a product was worth building at all, and whether what could be delivered internally matched stakeholder expectations.",
+        "tags": [
+          "Figma",
+          "FigJam",
+          "Prototyping",
+          "UX Design",
+          "Wireframing",
+          "Product"
+        ],
+        "image": "/case-studies/uncx-app-concepts/stealth-launch-flow-cover.webp?v=4daff3ad",
+        "media": [
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/launchpad-prototypes.webp",
+            "alt": "Launchpad concept prototypes"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp",
+            "alt": "Token minter prototyping"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/tg-bot-flow-2.webp",
+            "alt": "Telegram bot flow 2"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/nft-minting-designs.webp",
+            "alt": "NFT minting app designs"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/launchpad-components.webp",
+            "alt": "Launchpad component designs"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/tg-presale-flow-2.webp",
+            "alt": "Telegram presale flow 2"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/telegram-chatbot-flows.webp",
+            "alt": "Telegram chatbot flow designs"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/tg-apebot-flow.webp",
+            "alt": "Telegram apebot flow"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/tg-presale-flow-1.webp",
+            "alt": "Telegram presale flow 1"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/tg-bot-flow.webp",
+            "alt": "Telegram bot flow"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/vesting-flow-wireframes.webp",
+            "alt": "Token vesting flow wireframes"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/wireframing-v3-lockers.webp",
+            "alt": "LP locker and token vesting lock and withdraw flows"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/stealth-launch-concepts.webp",
+            "alt": "Stealth launch concepts"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/blueprint-minter.webp",
+            "alt": "Blueprint minter design"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/blueprint-minter-2.webp",
+            "alt": "Blueprint minter iteration"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/blueprint-desktop-token-basics.webp",
+            "alt": "Blueprint minter desktop concept - token basics step"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/nft-minter-trait-preview.webp",
+            "alt": "NFT minter trait preview step"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minter-slide.webp",
+            "alt": "Token minter concept slide"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minting-concept-2.webp",
+            "alt": "Token minting concept iteration"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/live-minter-phone.webp",
+            "alt": "The live UNCX Token Minter on a phone, at the minting options step"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/stealth-launch-admin.webp",
+            "alt": "Stealth launch admin prototype"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/token-minter-flow-crop.webp",
+            "alt": "Token Minter prototype in Figma: welcome, token details and blueprint picker screens joined by flow wires"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/nft-traits-creator-crop.webp",
+            "alt": "NFT collection creator screens, from collection details through traits to the confirmation"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/blueprint-token-basics-card.webp",
+            "alt": "Desktop Token Minter card asking for token name, symbol and supply"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/ilo-v7-flow-diagrams.webp",
+            "alt": "Launchpad flow diagrams"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/ilo-v7-spec-crop.webp",
+            "alt": "FigJam notes specifying the ILO V7 create presale flow: routers per chain, contribution tokens, locking and vesting options"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/uncx-app-concepts/stealth-launch-flow-cover.webp",
+            "alt": "Stealth launch admin pages prototyped in Figma, every screen wired to the next"
+          }
+        ],
+        "story": {
+          "headline": "Working out the interaction before the build.",
+          "accent": "before the build.",
+          "brief": {
+            "images": [
+              "/case-studies/uncx-app-concepts/tg-bot-flow-2.webp"
+            ],
+            "caption": "The UNCX Telegram app mapped command by command, with every message, button and web view, before any screens were designed."
+          },
+          "approach": {
+            "images": [
+              "/case-studies/uncx-app-concepts/launchpad-prototypes.webp"
+            ],
+            "feature": "/case-studies/uncx-app-concepts/token-minter-prototyping.webp",
+            "caption": "The launchpad prototyped in Figma: presale creation, listings, user admin and super-user screens wired together so the whole flow could be clicked through."
+          },
+          "result": {
+            "images": [
+              "/case-studies/uncx-app-concepts/nft-minting-designs.webp"
+            ],
+            "caption": "The NFT collection creator: landing, service picker, traits and graphics, and the presale and mint creator."
+          }
+        },
+        "role": "Systems Designer / Product Prototyper",
+        "client": "UNCX Network",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "In-house at UNCX Network, 2021 to 2026. I produced route layouts, flow diagrams, wireframes and interactive Figma prototypes so features could be judged before development committed."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "The co-founders and product manager were often negotiating potential products and features. I would work with the PM to help him demonstrate the concept being proposed."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- Requirements arrived gradually as projects developed\n- Novel DeFi processes with no established UX conventions to reference\n- Products were often in new domains, so established solutions were hard to find"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Start from the route layout, then work out interactions in FigJam flow diagrams\n- Show stakeholders a system's limits and depth early, so they could judge the build\n- Use component libraries early, but rebuild and customise with stakeholder commitment \n - Keep a cross-project design system so output stays on-brand early"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- Many projects never started: concepting showed the time cost outweighed a small product\n - In Web3 the market moves fast, and what's top priority today may be old news tomorrow\n- Approved concepts often had to be rebuilt to shake off the boilerplate feel\n - Products would often be built by developers using component libraries, and Figma designs would serve only as demonstration internally"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "I designed flows, wireframes or prototypes for 10+ app concepts at UNCX, including multiple token minters, launchpads, Telegram products, and NFT builders. Some reached production, albeit rebuilt in component libraries. Others stopped at the concept stage."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "Product design systems only become useful when you have decided what you are building. In a fast-paced startup, accept that a design may never leave the concepting stage."
+          }
+        ]
+      },
+      {
+        "slug": "tombland",
+        "title": "Tombland",
+        "category": "Music Video",
+        "year": "2024",
+        "status": "Complete",
+        "shortDescription": "Two music videos cut from licensed stock, each with its own implied story and visual language.",
+        "disciplines": [
+          "Footage research",
+          "Editing",
+          "Colour grading"
+        ],
+        "fullDescription": "I produced two music videos for Tombland entirely from licensed stock footage. I chose the shots, gave each film its own aesthetic and cut the video to the tracks.",
+        "tags": [
+          "Music Video",
+          "Art Direction",
+          "Footage Research",
+          "Video Editing",
+          "Grading"
+        ],
+        "image": "/case-studies/tombland/make-me-want-it-stones.webp?v=8856ebd7",
+        "role": "Concept, footage selection, edit and grading",
+        "client": "Tombland",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "Client work: I set each concept, chose the footage for it, cut it and styled the picture. The Tombland logo and the music are the artist's own."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "The artist wanted something abstract and had no footage. Footage from different sources had to feel like one film and fit the character of the track."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- No original footage, and every shot had to be licensed\n- Footage from many sources had to read as one film"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- Red light on black for Perfect Words; black and white with leading text for Make Me Want It\n- Cut the footage to the music, so the edit carries the rhythm, and keep it dark \n - Allow the audience to create their own narrative but hint at the subject matter"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- Each concept was shaped around the stock footage that could be found\n - Stock footage had to feel consistent, so human character use had to be restrained"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "Two finished music videos, each over three minutes, delivered in 4K."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "A strict palette and defined aesthetic can help to unify unrelated footage. Also, creative decisions don't always have to be consistent: an audience will infer their own meaning when the content is presented in a way that allows them freedom of imagination."
+          }
+        ],
+        "media": [
+          {
+            "type": "video",
+            "src": "/case-studies/tombland/perfect-words.mp4",
+            "poster": "/case-studies/tombland/perfect-words.poster.jpg",
+            "alt": "Tombland, Perfect Words. Music video, 3 minutes 32 seconds"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/tombland/make-me-want-it.mp4",
+            "poster": "/case-studies/tombland/make-me-want-it.poster.jpg",
+            "alt": "Tombland, Make Me Want It. Music video, 3 minutes 42 seconds"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-city.webp",
+            "alt": "Perfect Words: a city at night, reduced to points of light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-structure.webp",
+            "alt": "Perfect Words: an industrial structure in red and white light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-aerial.webp",
+            "alt": "Perfect Words: roads from the air in red light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-interchange.webp",
+            "alt": "Perfect Words: a motorway interchange from above in red light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-rails.webp",
+            "alt": "Perfect Words: railway tracks running towards a tower"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-lights.webp",
+            "alt": "Perfect Words: red and white traffic lights out of focus"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-escalators.webp",
+            "alt": "Perfect Words: crowds blurred on a bank of escalators"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-highway.webp",
+            "alt": "Perfect Words: a motorway at night with red light trails"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-tunnel.webp",
+            "alt": "Perfect Words: a tunnel streaked into lines of white light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-flyover.webp",
+            "alt": "Perfect Words: light trails on a curving city flyover"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-stairwell.webp",
+            "alt": "Perfect Words: a figure on a stairwell under a red-framed glass roof"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-streaks.webp",
+            "alt": "Perfect Words: white light streaks meeting at a vanishing point"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-sunset.webp",
+            "alt": "Perfect Words: a skyline under a red and white sky"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/perfect-words-title.webp",
+            "alt": "Perfect Words: the opening title card"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-city.webp",
+            "alt": "Make Me Want It: a city junction in black and white"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-stones.webp",
+            "alt": "Make Me Want It: standing stones under a night sky"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-earth.webp",
+            "alt": "Make Me Want It: the Earth from space in black and white"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-eye.webp",
+            "alt": "Make Me Want It: an eye in close-up, speckled with light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-blocks.webp",
+            "alt": "Make Me Want It: chrome blocks tumbling on black"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-ring.webp",
+            "alt": "Make Me Want It: a ring of white light"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-spheres.webp",
+            "alt": "Make Me Want It: rows of striped spheres"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-chrome.webp",
+            "alt": "Make Me Want It: liquid chrome"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-scan.webp",
+            "alt": "Make Me Want It: a brain scan on black"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-spiral.webp",
+            "alt": "Make Me Want It: a chrome spiral"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-columns.webp",
+            "alt": "Make Me Want It: three columns of white dots"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-clock.webp",
+            "alt": "Make Me Want It: a clock face in close-up"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/tombland/make-me-want-it-shapes.webp",
+            "alt": "Make Me Want It: rounded 3D shapes in grey light"
+          }
+        ],
+        "story": {
+          "headline": "Stock footage, styled until it belongs.",
+          "accent": "until it belongs.",
+          "approach": {
+            "images": [
+              "/case-studies/tombland/perfect-words-structure.webp",
+              "/case-studies/tombland/make-me-want-it-stones.webp"
+            ],
+            "caption": "One palette per film: red light on black for Perfect Words, black and white for Make Me Want It."
+          },
+          "result": {
+            "images": [
+              "/case-studies/tombland/make-me-want-it-city.webp"
+            ],
+            "caption": "A still from the finished Make Me Want It video."
+          }
+        }
+      },
+      {
+        "slug": "switch-studios",
+        "title": "Switch Studios Blackjack",
+        "category": "Game Marketing",
+        "year": "2018-2021",
+        "status": "Released",
+        "shortDescription": "Release films and marketing packs for a family of blackjack games.",
+        "disciplines": [
+          "Promotional films",
+          "Motion design",
+          "Marketing artwork"
+        ],
+        "fullDescription": "Promotional films and marketing packs for the Switch Studios blackjack suite that formed part of a much larger B2B marketing pack.",
+        "tags": [
+          "Motion Design",
+          "Video Editing",
+          "Marketing Packs",
+          "Game Assets"
+        ],
+        "image": "/case-studies/switch-studios/european-devices.webp?v=75b84bf8",
+        "role": "Promotional films, marketing packs and in-game logo placement",
+        "client": "Switch Studios",
+        "overlaySections": [
+          {
+            "id": "context",
+            "title": "Context and role",
+            "body": "As an in-house designer at Switch Studios from July 2018 to June 2021, I was embedded in the blackjack team and was responsible for producing the promotional films and marketing packs. I reported to the studio's lead artist, who designed the logos and the approach the product team's designers implemented."
+          },
+          {
+            "id": "problem",
+            "title": "Problem",
+            "body": "The games had to belong to one family: each title with its own name and colour, sharing the same features and promise, all assets feeling like they are from the same studio."
+          },
+          {
+            "id": "constraints",
+            "title": "Constraints",
+            "body": "- The logos had to be used as designed\n- Only publicly released material can be shown here"
+          },
+          {
+            "id": "decisions",
+            "title": "Key decisions",
+            "body": "- One film structure across the suite, so every game is introduced the same way\n- Show the game on desktop, tablet and phone in every film\n - All games were released internationally, so all assets had to go through translation processes"
+          },
+          {
+            "id": "compromises",
+            "title": "Compromises",
+            "body": "- Each title differs mainly in its colour, logo and features"
+          },
+          {
+            "id": "outcome",
+            "title": "Outcome",
+            "body": "Released promotional films and marketing packs across the suite. The first film here plays a scene from six of them side by side, without sound."
+          },
+          {
+            "id": "learning",
+            "title": "What I learned",
+            "body": "A shared format across all marketing packs, shared templates and brand designs make a product suite quicker to launch and easier to recognise as one family. Bespoke assets should live where they add value and not where the time cost outweighs the return."
+          }
+        ],
+        "media": [
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/blackjack-suite.mp4",
+            "poster": "/case-studies/switch-studios/blackjack-suite.poster.jpg",
+            "alt": "Six blackjack films side by side, a different scene from each. Silent"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/vegas-strip-blackjack.mp4",
+            "poster": "/case-studies/switch-studios/vegas-strip-blackjack.poster.jpg",
+            "alt": "Vegas Strip Blackjack promotional film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/vegas-downtown-blackjack.mp4",
+            "poster": "/case-studies/switch-studios/vegas-downtown-blackjack.poster.jpg",
+            "alt": "Vegas Downtown Blackjack promotional film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/vegas-single-deck-blackjack.mp4",
+            "poster": "/case-studies/switch-studios/vegas-single-deck-blackjack.poster.jpg",
+            "alt": "Vegas Single Deck Blackjack promotional film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/atlantic-city-blackjack.mp4",
+            "poster": "/case-studies/switch-studios/atlantic-city-blackjack.poster.jpg",
+            "alt": "Atlantic City Blackjack promotional film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/classic-blackjack.mp4",
+            "poster": "/case-studies/switch-studios/classic-blackjack.poster.jpg",
+            "alt": "Classic Blackjack promotional film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/european-blackjack.mp4",
+            "poster": "/case-studies/switch-studios/european-blackjack.poster.jpg",
+            "alt": "European Blackjack promotional film"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/european-blackjack-features.mp4",
+            "poster": "/case-studies/switch-studios/european-blackjack-features.poster.jpg",
+            "alt": "European Blackjack features preview"
+          },
+          {
+            "type": "video",
+            "src": "/case-studies/switch-studios/european-blackjack-rules.mp4",
+            "poster": "/case-studies/switch-studios/european-blackjack-rules.poster.jpg",
+            "alt": "European Blackjack rules preview"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/switch-studios/european-devices.webp",
+            "alt": "European Blackjack on desktop, tablet and phone"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/switch-studios/european-phones.webp",
+            "alt": "European Blackjack features on phones"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/switch-studios/european-rules.webp",
+            "alt": "European Blackjack rules preview frame"
+          },
+          {
+            "type": "image",
+            "src": "/case-studies/switch-studios/european-table.webp",
+            "alt": "European Blackjack table in play"
+          },
+          { "type": "image", "src": "/case-studies/switch-studios/atlantic-city-logo.webp", "alt": "Atlantic City Blackjack title frame" },
+          { "type": "image", "src": "/case-studies/switch-studios/classic-logo.webp", "alt": "Classic Blackjack title frame" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-downtown-logo.webp", "alt": "Vegas Downtown Blackjack title frame" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-strip-logo.webp", "alt": "Vegas Strip Blackjack title frame" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-single-deck-logo.webp", "alt": "Vegas Single Deck Blackjack title frame" },
+          { "type": "image", "src": "/case-studies/switch-studios/european-logo.webp", "alt": "European Blackjack title frame" },
+          { "type": "image", "src": "/case-studies/switch-studios/table-room.webp", "alt": "The opening shot: a blackjack table in a dark room" },
+          { "type": "image", "src": "/case-studies/switch-studios/atlantic-city-table.webp", "alt": "Atlantic City Blackjack: the table from above" },
+          { "type": "image", "src": "/case-studies/switch-studios/classic-table.webp", "alt": "Classic Blackjack: the table from above" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-downtown-table.webp", "alt": "Vegas Downtown Blackjack: the table from above" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-strip-table.webp", "alt": "Vegas Strip Blackjack: the table from above" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-single-deck-table.webp", "alt": "Vegas Single Deck Blackjack: the table from above" },
+          { "type": "image", "src": "/case-studies/switch-studios/atlantic-city-devices.webp", "alt": "Atlantic City Blackjack on desktop, tablet and phone" },
+          { "type": "image", "src": "/case-studies/switch-studios/classic-devices.webp", "alt": "Classic Blackjack on desktop, tablet and phone" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-downtown-devices.webp", "alt": "Vegas Downtown Blackjack on desktop, tablet and phone" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-strip-devices.webp", "alt": "Vegas Strip Blackjack on desktop, tablet and phone" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-single-deck-devices.webp", "alt": "Vegas Single Deck Blackjack on desktop, tablet and phone" },
+          { "type": "image", "src": "/case-studies/switch-studios/classic-phones.webp", "alt": "Classic Blackjack features on phones" },
+          { "type": "image", "src": "/case-studies/switch-studios/vegas-strip-phones.webp", "alt": "Vegas Strip Blackjack features on phones" },
+          { "type": "image", "src": "/case-studies/switch-studios/european-features.webp", "alt": "European Blackjack: split hands, insurance and double down on phones" },
+          { "type": "image", "src": "/case-studies/switch-studios/european-tablets.webp", "alt": "European Blackjack: left-hand and turbo modes on tablets" },
+          { "type": "image", "src": "/case-studies/switch-studios/european-win.webp", "alt": "European Blackjack: a winning hand at the table" },
+          { "type": "image", "src": "/case-studies/switch-studios/european-turbo.webp", "alt": "European Blackjack features preview: turbo mode" }
+        ],
+        "story": {
+          "headline": "One film structure for a family of games.",
+          "accent": "family of games.",
+          "approach": {
+            "images": [
+              "/case-studies/switch-studios/european-devices.webp",
+              "/case-studies/switch-studios/european-phones.webp"
+            ],
+            "caption": "European Blackjack on desktop, tablet and phone, and its features on phones."
+          },
+          "result": {
+            "images": [
+              "/case-studies/switch-studios/european-table.webp"
+            ],
+            "caption": "A frame from the European Blackjack films: the table in play."
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+import { contact } from "../data/site-content.json";
+
 export type ContactPayload = {
   name: string;
   email: string;
@@ -31,7 +33,7 @@ export function createContactRequest(
 
   if (transport === "client") {
     if (!publicAccessKey) {
-      throw new Error("Contact form is not configured.");
+      throw new Error(contact.form.errors.unconfigured);
     }
 
     return {

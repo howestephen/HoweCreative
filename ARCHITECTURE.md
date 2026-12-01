@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L2+
-updated: 2026-11-15
+updated: 2026-11-23
 ---
 
 # ARCHITECTURE
@@ -14,7 +14,8 @@ Keep it current in the same commit as any structural change.
 ## System shape
 
 A static Vite + React single-page site served from Vercel. Content comes from
-`site-content.json` through a typed adapter; the only server code is the
+`src/app/data/site-content.json` through named imports and a typed project
+adapter. The only server code is the
 optional contact functions in `api/`. The browser talks to Web3Forms for
 contact delivery, either directly or through `api/contact.ts`. The detail is
 under Current Repo below.
@@ -30,10 +31,10 @@ under Current Repo below.
 
 ## Data
 
-No database. Content lives in `site-content.json` (structured project facts),
-`src/app/data/image-variants.json` (generated image sizes) and the components
-named under Current Repo. Only a code change writes them; nothing writes at
-runtime.
+No database. Site copy, project facts, media references and CV content live
+in `src/app/data/site-content.json`. The build uses that document for the
+homepage's static metadata. Generated image sizes live in
+`src/app/data/image-variants.json`. Neither file is written at runtime.
 
 ## External integrations
 
@@ -59,12 +60,12 @@ Current runtime boundaries:
 - active homepage: `src/app/concept/`
 - standalone printable CV: `src/app/pages/CV.tsx`
 - typed content adapter: `src/app/data/portfolio.ts`
-- primary content model: `site-content.json`
+- primary content model: `src/app/data/site-content.json`
 - optional contact API fallback: `api/contact.ts`
 - deployment target: Vercel
 
 The CV route is lazy-loaded so its long career-history module does not block the
-homepage. The active editorial homepage uses Canvas 2D for its generative mark.
+homepage. The active editorial homepage uses Canvas 2D for its generative mark. `StudyCover` shares the project artwork between the index and image-led study openings. Paired practice images, the archive and study galleries reuse `Lightbox`. The two standalone page galleries share scroll locking and focus restoration through `usePageGallery`.
 
 Case-study images are served responsively. `scripts/build-thumbs.mjs`
 writes WebP copies at standard widths into each folder's `thumbs/` and
@@ -91,10 +92,10 @@ not send until it is solved. The token goes to Web3Forms as
 `h-captcha-response`; Web3Forms enforces it once hCaptcha is switched on for the
 form in its dashboard. The server mode does not forward the token yet.
 
-Career facts have multiple audience-specific presentations. Structured project
-facts live in `site-content.json`; homepage career summaries live in
-`Method.tsx`; the complete application document lives in `CV.tsx`. Repeated
-dates, titles, and metrics must be audited as one content change.
+The home, case study and CV sections of the content document present career
+facts for different audiences. Review repeated dates, titles and metrics
+together. Case study section IDs determine their chapter placement, so a
+heading can be edited independently of its ID.
 
 There is no Solana monitor, Telegram bot, Postgres pipeline, or Railway worker
 runtime code in this repo.

@@ -2,23 +2,27 @@ import { useEffect } from "react";
 import { Masthead } from "../concept/Masthead";
 import { WorkIndex } from "../concept/WorkIndex";
 import { Capabilities } from "../concept/Capabilities";
-import { Method } from "../concept/Method";
+import { Experience } from "../concept/Experience";
 import { ContactFoot } from "../concept/ContactFoot";
+import { scrollToSection } from "../lib/navigation-scroll";
+
+import { useReadingMotion } from "../lib/scroll-reveal";
 
 export function Home() {
+  const root = useReadingMotion();
   // Arriving from another page with #section (the header links on the
   // archive), scroll to it once the page has rendered.
   useEffect(() => {
-    const target = window.location.hash.slice(1);
-    if (target) document.getElementById(target)?.scrollIntoView({ block: "start" });
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section) scrollToSection(section, "instant");
   }, []);
 
   return (
-    <div className="w-full">
+    <div ref={root} className="w-full">
       <Masthead />
       <WorkIndex />
       <Capabilities />
-      <Method />
+      <Experience />
       <ContactFoot />
     </div>
   );

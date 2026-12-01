@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, type RouteObject } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,10 +8,11 @@ import { Layout } from "./components/Layout";
 import { Capabilities } from "./concept/Capabilities";
 import { ContactFoot } from "./concept/ContactFoot";
 import { Masthead } from "./concept/Masthead";
-import { Method } from "./concept/Method";
+import { Experience } from "./concept/Experience";
 import { WorkIndex } from "./concept/WorkIndex";
-import { portfolioProjects } from "./data/portfolio";
 import { imageVariants } from "./lib/responsive-image";
+import { home, study } from "./data/site-content.json";
+import { portfolioProjects } from "./data/portfolio";
 import { CV } from "./pages/CV";
 
 // jsdom has no layout, so these assert the classes and rules that produce it.
@@ -73,39 +74,34 @@ describe("label styles (R1)", () => {
   it("defines the label and meta styles once and uses no other mono tracking on the site", () => {
     expect(THEME.match(/@utility label-mono/g)).toHaveLength(1);
     expect(THEME.match(/@utility meta-mono/g)).toHaveLength(1);
-    let uses = 0;
     for (const file of sources(SRC)) {
       // The CV is a print document with its own type scale.
       if (file.endsWith("pages/CV.tsx")) continue;
       const text = readFileSync(file, "utf8");
       expect(text, file).not.toMatch(/tracking-\[/);
       expect(text, file).not.toMatch(/font-mono text-\[/);
-      uses += (text.match(/(^|[\s"'`])(label|meta)-mono(?=[\s"'`])/g) ?? []).length;
     }
-    expect(uses).toBeGreaterThanOrEqual(30);
+    render(<Experience />);
+    expect(screen.getByText(home.experience.roles[0].years)).toHaveClass("meta-mono");
   });
 });
 
 describe("tablet layout", () => {
-  it("L1: puts the hero stats in two columns in the lg band and four from xl", () => {
-    renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    const dl = document.querySelector("#top dl")!;
-    // xl:gap-x-4 leaves the widest value 6px of room in its 1280px cell.
-    for (const cls of ["grid-cols-2", "sm:grid-cols-4", "lg:grid-cols-2", "xl:grid-cols-4", "xl:gap-x-4"]) {
-      expect(dl.className).toMatch(has(cls));
-    }
+  it("keeps production figures with the jobs that earned them", () => {
+    render(<Experience />);
+    const roles = within(document.getElementById("career-roles")!).getAllByRole("listitem");
+    expect(roles[0]).toHaveTextContent(/UNCX Network.*200\+ videos/);
+    expect(roles[1]).toHaveTextContent(/Switch Studios.*30 HTML5 casino games shipped/);
   });
 
-  it("shows the UNCX stat as 5 yrs, fixed at the role's end date", () => {
+  it("keeps the career span current and qualification details available", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
-      for (const now of ["2026-11-02", "2031-06-15"]) {
-        vi.setSystemTime(new Date(now));
-        renderRoutes("/", [{ path: "/", Component: Masthead }]);
-        const label = screen.getByText("lead designer, UNCX");
-        expect(label.nextElementSibling!.textContent).toBe("5 yrs");
-        cleanup();
-      }
+      vi.setSystemTime(new Date(2031, 5, 15));
+      render(<Experience />);
+      expect(screen.getByText(/26 years in design and technology/)).toBeVisible();
+      expect(screen.getByText(home.experience.qualifications[0].title)).toBeVisible();
+      expect(screen.getByText(home.experience.qualifications[0].detail)).toBeVisible();
     } finally {
       vi.useRealTimers();
     }
@@ -117,111 +113,235 @@ describe("tablet layout", () => {
     expect(document.body.textContent).not.toMatch(/Present/);
   });
 
-  it("L2: shows the header brand suffix only from lg", () => {
-    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: null }] }]);
-    const suffix = screen.getByText(/- Creative Technologist/);
-    expect(suffix.className).toMatch(has("hidden"));
-    expect(suffix.className).toMatch(has("lg:inline"));
-    expect(suffix.className).not.toMatch(/(^|\s)(sm|md):inline/);
+  it("lays the title and summary over the reel, with routes to the work and contact", () => {
+    renderRoutes("/", [{ path: "/", Component: Layout, children: [{ index: true, element: <Masthead /> }] }]);
+    const header = screen.getByRole("banner");
+    expect(within(header).getByRole("link", { name: "Stephen Howe" })).toHaveAttribute("href", "/");
+    expect(within(header).getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
+    expect(within(header).getByRole("link", { name: "CV" })).toHaveAttribute("href", "/cv");
+    expect(within(header).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
+    const masthead = document.getElementById("top")!;
+    const headline = within(masthead).getByRole("heading", { level: 1, name: "I turn complex briefs into creative work." });
+    expect(headline).toBeVisible();
+    expect(Array.from(headline.querySelectorAll(".text-accent"), phrase => phrase.textContent)).toEqual(["creative work."]);
+    expect(headline.querySelector("em")).toBeNull();
+    expect(within(masthead).getByText(home.hero.summary)).toBeVisible();
+    expect(within(masthead).queryByRole("link", { name: home.work.heading })).toBeNull();
+    expect(masthead.querySelector("video")).toHaveAttribute("aria-label", home.showreel.label);
+    expect(masthead.querySelector("video")).toHaveAttribute("playsinline");
+    expect(masthead.querySelector("picture source")).toHaveAttribute("srcset", expect.stringMatching(/^\/masthead\/reel-hero-phone\.jpg\?v=/));
+    const reel = masthead.querySelector("video")!;
+    const film = masthead.querySelector(".masthead-film")!;
+    expect(film).toHaveAttribute("data-project", "Quiver");
+    expect(reel).toHaveAttribute("data-visible", "false");
+    fireEvent.playing(reel);
+    for (const [time, credit] of [
+      [3.84, "Art direction and AI filmmaking"],
+      [5.48, "Editorial design for API news and data"],
+      [13.12, "App flows and wired launchpad prototypes"],
+      [22.84, "Launch films, lock announcements and Academy"],
+      [29.88, "Modelling and animating the 3D library"],
+      [36.80, "Art direction and editing for two music videos"],
+      [43.36, "C4D + Mixamo character animation"],
+      [46.76, "Art direction and AI filmmaking"],
+    ] as const) {
+      reel.currentTime = time;
+      fireEvent.timeUpdate(reel);
+      expect(within(masthead).getByText(credit)).toBeVisible();
+      expect(film.getAttribute("data-project")).toBe(masthead.querySelector(".masthead-credit strong")?.textContent);
+    }
+    expect(reel).toHaveAttribute("data-visible", "true");
+    fireEvent.ended(reel);
+    expect(reel).toHaveAttribute("data-visible", "true");
+    expect(within(masthead).getByRole("button", { name: home.showreel.play })).toBeVisible();
+    // One opening, no second introduction under it.
+    expect(document.querySelectorAll("main section")).toHaveLength(1);
+    expect(within(masthead).getAllByRole("button")).toHaveLength(2);
   });
 
-  it("L3 and R6: keeps What I do in one column until lg and lets the tool line wrap", () => {
-    render(<Capabilities />);
-    const headings = screen.getAllByRole("heading", { level: 3 });
-    const grid = headings[0]!.parentElement!.parentElement!;
-    expect(grid.className).toMatch(has("lg:grid-cols-3"));
-    expect(grid.className).not.toMatch(/(^|\s)(sm|md):grid-cols-/);
-    for (const h3 of headings) {
-      expect(h3.className).toMatch(has("lg:min-h-[2.75em]"));
-      expect(h3.className).not.toMatch(/(^|\s)min-h-/);
-      expect(h3.parentElement!.lastElementChild!.className).not.toMatch(has("whitespace-nowrap"));
+  it("holds the home frame before replay and lets the visitor stop the next loop", () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    vi.useFakeTimers();
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(private notify: (entries: { isIntersecting: boolean; intersectionRatio: number }[]) => void) {}
+      observe() { this.notify([{ isIntersecting: true, intersectionRatio: 1 }]); }
+      disconnect() {}
+    });
+    try {
+      renderRoutes("/", [{ path: "/", Component: Masthead }]);
+      const reel = screen.getByLabelText(home.showreel.label) as HTMLVideoElement;
+      fireEvent.playing(reel);
+      fireEvent.ended(reel);
+      play.mockClear();
+      act(() => vi.advanceTimersByTime(7999));
+      expect(play).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(1));
+      expect(play).toHaveBeenCalledOnce();
+      fireEvent.playing(reel);
+      fireEvent.ended(reel);
+      fireEvent.click(screen.getByRole("button", { name: home.showreel.pause }));
+      act(() => vi.advanceTimersByTime(10000));
+      expect(play).toHaveBeenCalledOnce();
+      reel.currentTime = 21;
+      fireEvent.click(screen.getByRole("button", { name: home.showreel.rewind }));
+      expect(play).toHaveBeenCalledTimes(2);
+      expect(reel.currentTime).toBe(0);
+    } finally {
+      cleanup();
+      vi.useRealTimers();
+      play.mockRestore();
+      pause.mockRestore();
     }
   });
 
-  it("L4: spans only an odd last card across both tablet columns", () => {
-    renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
-    const cards = [...document.querySelectorAll("#work ol > li")];
-    expect(cards).toHaveLength(portfolioProjects.length);
-    const last = cards[cards.length - 1]!;
-    const spanning = cards.filter((li) => has("lg:col-span-1").test(li.className));
-    const oddTail = (portfolioProjects.length - 1) % 2 === 1;
-    expect(spanning).toEqual(oddTail ? [last] : []);
-    if (oddTail) {
-      expect(last.className).toMatch(has("sm:col-span-2"));
-      const button = last.querySelector("button")!;
-      // Side by side in the tablet band, back to a stacked card on desktop.
-      for (const cls of ["flex", "flex-col", "sm:grid", "sm:grid-cols-5", "lg:flex"]) {
-        expect(button.className, cls).toMatch(has(cls));
+  it("shows working materials and the related study for each practice", () => {
+    renderRoutes("/", [{ path: "/", Component: Capabilities }]);
+    expect(screen.getByText(home.capabilities.introduction)).toBeVisible();
+    expect(screen.getAllByRole("img")).toHaveLength(6);
+    home.capabilities.practices.forEach((practice) => {
+      const project = portfolioProjects.find((item) => item.slug === practice.project)!;
+      expect(screen.getByRole("heading", { name: practice.title })).toBeVisible();
+      expect(screen.getByText(practice.body)).toBeVisible();
+      expect(screen.getByRole("link", { name: project.title })).toHaveAttribute("href", `/?study=${project.slug}`);
+      for (const sample of practice.samples) {
+        const media = project.media?.find((item) => item.type === "image" && item.src === sample.src);
+        if (!media) throw new Error(`Missing study image: ${sample.src}`);
+        const image = screen.getByRole("img", { name: media.alt });
+        expect(image).toHaveAttribute("width", String(imageVariants(media.src)!.w));
+        expect(screen.getByText(sample.label)).toBeVisible();
       }
-      const [image, text] = [...button.children];
-      expect(image!.className).toMatch(has("sm:col-span-3"));
-      expect(text!.className).toMatch(has("sm:col-span-2"));
-    }
-    for (const li of cards.slice(1, -1)) {
-      expect(li.querySelector("button")!.className).not.toMatch(/(^|\s)sm:grid/);
-    }
+    });
   });
+
+  it("opens a working material and returns focus to it on close", () => {
+    renderRoutes("/", [{ path: "/", Component: Capabilities }]);
+    const [first, second] = home.capabilities.practices[0]!.samples;
+    const project = portfolioProjects.find((item) => item.slug === home.capabilities.practices[0]!.project);
+    const alt = project?.media?.find((item) => item.src === second!.src)?.alt;
+    expect(alt).toBeTruthy();
+    const opener = screen.getByRole("button", { name: `View larger: ${alt}` });
+    fireEvent.click(opener);
+    const viewer = screen.getByRole("dialog", { name: `${home.capabilities.heading} gallery` });
+    expect(within(viewer).getByRole("img")).toHaveAttribute("src", second!.src);
+    expect(document.documentElement.style.overflow).toBe("hidden");
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+    expect(within(viewer).getByRole("img")).toHaveAttribute("src", first!.src);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(opener).toHaveFocus();
+    expect(document.documentElement.style.overflow).not.toBe("hidden");
+  });
+
+  it("returns focus to the practice link after closing its study", async () => {
+    renderRoutes("/", [{ path: "/", element: <><WorkIndex /><Capabilities /></> }]);
+    const opener = screen.getByRole("link", { name: "Solana Diary" });
+    fireEvent.click(opener);
+    const panel = await screen.findByRole("dialog", { name: "Solana Diary" });
+    fireEvent.click(within(panel).getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(opener).toHaveFocus());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
 });
 
 describe("refinements", () => {
-  it("R2: gives every section intro the same gap to its content", () => {
-    render(<Capabilities />);
+  it("places the earlier work archive after the selected studies", () => {
     renderRoutes("/", [{ path: "/", Component: WorkIndex }]);
-    const intros = [
-      screen.getByText(/Start with the brief/),
-      screen.getByText(/Delivered work for employers and clients/),
-    ];
-    for (const p of intros) expect(p.className).toMatch(has("mb-12"));
+    const studies = screen.getByRole("list");
+    const archive = screen.getByRole("link", { name: "Earlier work archive" });
+    expect(studies.nextElementSibling).toBe(archive);
+    expect(archive).toHaveAttribute("href", "/archive");
   });
 
-  it("R3: sets the education institution lines at the relaxed body line-height", () => {
-    render(<Method />);
-    for (const name of [/University of Portsmouth/, /Tech Educators/]) {
-      expect(screen.getByText(name).className).toMatch(has("leading-relaxed"));
+  it("R3: sets career and education in one dated list, with the notes at the relaxed line-height", () => {
+    render(<Experience />);
+    const rows = document.querySelectorAll(".career-row");
+    expect(rows).toHaveLength(3 + home.experience.qualifications.length);
+    for (const row of rows) {
+      expect(row).toHaveClass("entry-row");
+      expect(row.parentElement).toHaveAttribute("data-home-entry");
+      expect(row.querySelector("[data-home-entry], .entry-detail")).toBeNull();
+    }
+    for (const qualification of home.experience.qualifications) {
+      expect(screen.getByText(qualification.institution)).toBeVisible();
+      expect(screen.getByText(qualification.detail).className).toMatch(has("leading-relaxed"));
     }
   });
 
   it("R4: balances h1 and h2 and keeps the place name on one line", () => {
     expect(THEME).toMatch(/h1,\s*h2\s*\{\s*text-wrap:\s*balance;/);
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    expect(screen.getByText(/Open to roles/).textContent).toContain("remote, UK");
+    expect(screen.getByText(home.hero.summary)).toBeVisible();
+    expect(screen.queryByText(/open to roles and contracts/i)).toBeNull();
   });
 
-  it("R5: starts the phone link row at the column edge and keeps the contact links on one row", () => {
+  it("keeps the social links and portrait together and the masthead to video controls", async () => {
     renderRoutes("/", [{ path: "/", Component: Masthead }]);
-    const row = screen.getByRole("link", { name: /LinkedIn/ }).parentElement!;
-    expect(row.className).not.toMatch(/(^|\s)pl-/);
+    const masthead = document.getElementById("top")!;
+    expect(await within(masthead).findByRole("group", { name: home.showreel.controls })).toBeVisible();
+    expect(within(masthead).queryByRole("link")).toBeNull();
+    expect(within(masthead).getAllByRole("button")).toHaveLength(2);
+    expect(masthead.querySelector(".masthead-rail .masthead-credit")).toBeVisible();
+    expect(masthead.querySelector("video[controls]")).toBeNull();
     render(<ContactFoot />);
     const contact = document.getElementById("contact")!;
+    expect(within(contact).getByRole("img", { name: "Stephen Howe" })).toHaveAttribute("src", "/profile-photo.webp");
     const links = ["LinkedIn", "GitHub", "Dribbble"].map(
       (name) => [...contact.querySelectorAll("a")].find((a) => a.textContent?.includes(name))!,
     );
     const parent = links[0]!.parentElement!;
     for (const link of links) expect(link.parentElement).toBe(parent);
-    expect(parent.className).not.toMatch(has("flex-wrap"));
+    expect(parent.className).toMatch(has("flex-wrap"));
     // 24px gaps overflow a 320px phone; 16px fits.
     expect(parent.className).toMatch(has("gap-x-4"));
     expect(parent.className).toMatch(has("sm:gap-x-6"));
     expect(parent.querySelector('a[href="/cv"]')).toBeNull();
   });
 
-  it("R7: sizes the study banner to the card image's own ratio", () => {
-    const project = portfolioProjects.find((p) => p.slug === "uncx-rebrand")!;
-    const meta = imageVariants(project.image)!;
-    expect(meta).toBeDefined();
-    renderRoutes("/?study=uncx-rebrand", [{ path: "/", Component: WorkIndex }]);
-    const banner = screen.getByTestId("study-banner");
-    expect(banner.style.aspectRatio).toBe(`${meta.w} / ${meta.h}`);
-    expect(banner.style.getPropertyValue("--banner-ratio")).toBe(String(meta.w / meta.h));
-    expect(banner.className).not.toMatch(/aspect-\[/);
-    // Never taller than the old banner: 16:10, 5:2 and 3:1 of the column.
-    for (const cls of [
-      "max-w-[calc(100%*var(--banner-ratio)/1.6)]",
-      "sm:max-w-[calc(100%*var(--banner-ratio)/2.5)]",
-      "lg:max-w-[calc(100%*var(--banner-ratio)/3)]",
-      "mx-auto",
-    ]) {
-      expect(banner.className, cls).toMatch(has(cls));
+  it("R7: gives every study the same full-width 16:9 header, captioned by its facts, above the text", () => {
+    for (const project of portfolioProjects) {
+      renderRoutes(`/?study=${project.slug}`, [{ path: "/", Component: WorkIndex }]);
+      const dialog = screen.getByRole("dialog", { name: project.title });
+      const header =
+        project.media?.[0]?.type === "video" ? dialog.querySelector<HTMLElement>(".film")! : screen.getByTestId("study-banner").querySelector<HTMLElement>("[data-cover]")!;
+      expect(header.className, project.slug).toMatch(has("aspect-video"));
+      expect(header.className, project.slug).toMatch(has("w-full"));
+      const facts = within(dialog).getByTestId("study-facts");
+      for (const value of [project.role, project.client, project.year, project.status]) {
+        expect(within(facts).getAllByText(value).length, `${project.slug}: ${value}`).toBeGreaterThan(0);
+      }
+      // Header, then facts, then the written text, then the media rows.
+      const text = within(dialog).getByText(project.fullDescription);
+      expect(header.compareDocumentPosition(facts) & 4, project.slug).toBeTruthy();
+      expect(facts.compareDocumentPosition(text) & 4, project.slug).toBeTruthy();
+      cleanup();
+    }
+  });
+
+  it("R7b: tells every study in three chapters, the result inverted", () => {
+    for (const project of portfolioProjects) {
+      renderRoutes(`/?study=${project.slug}`, [{ path: "/", Component: WorkIndex }]);
+      const dialog = screen.getByRole("dialog", { name: project.title });
+      const chapters = within(dialog).getAllByRole("article");
+      expect(chapters.map((c) => c.getAttribute("aria-label")), project.slug).toEqual([
+        "The brief",
+        "The approach",
+        "The result",
+      ]);
+      expect(chapters[2].className, project.slug).toMatch(has("bg-foreground"));
+      if (project.tags.length) {
+        const tags = within(dialog).getByRole("list", { name: study.toolsLabel });
+        expect(chapters[2].parentElement?.nextElementSibling).toBe(tags);
+        expect(within(tags).getAllByRole("listitem").map(item => item.textContent)).toEqual(project.tags);
+        const gallery = within(dialog).queryByRole("region", { name: study.additionalImages });
+        if (gallery) expect(tags.compareDocumentPosition(gallery) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      }
+      // Each section sits in its chapter.
+      expect(within(chapters[0]).getByRole("region", { name: "Problem" })).toBeInTheDocument();
+      expect(within(chapters[1]).getByRole("region", { name: "Key decisions" })).toBeInTheDocument();
+      expect(within(chapters[2]).getByRole("region", { name: "Outcome" })).toBeInTheDocument();
+      cleanup();
     }
   });
 
@@ -229,13 +349,13 @@ describe("refinements", () => {
     renderRoutes("/cv", [{ path: "/cv", Component: CV }]);
     const nav = screen.getByRole("navigation", { name: "CV actions" });
     const main = document.querySelector(".cv-page main")!;
-    // Same width and padding as the column, so the buttons end on its edge.
-    for (const cls of ["absolute", "inset-x-0", "mx-auto", "max-w-[780px]", "px-6", "justify-end", "print:hidden"]) {
+    // A row of its own above the sheet, ending on the sheet's edges.
+    for (const cls of ["mx-auto", "max-w-[828px]", "sm:px-6", "justify-between", "print:hidden"]) {
       expect(nav.className, cls).toMatch(has(cls));
     }
-    for (const cls of ["max-w-[780px]", "px-6", "mx-auto"]) expect(main.className, cls).toMatch(has(cls));
-    // Fixed controls covered the CV's right-aligned dates when scrolled.
-    expect(nav.className).not.toMatch(has("fixed"));
-    expect(nav.parentElement!.className).toMatch(has("relative"));
+    for (const cls of ["max-w-[780px]", "sm:mx-auto", "print:border-0", "print:p-0"]) expect(main.className, cls).toMatch(has(cls));
+    // Fixed or overlaid controls covered the CV's name and dates.
+    for (const cls of ["fixed", "absolute", "sticky"]) expect(nav.className).not.toMatch(has(cls));
+    expect(nav.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
