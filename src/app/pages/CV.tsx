@@ -10,7 +10,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 // device as the site, so the CV and the portfolio look like one system.
 const SECTION_HEADING =
   "flex items-center gap-3 font-mono text-[11px] uppercase print:text-[10px] tracking-[0.2em] text-accent after:h-px after:flex-1 after:bg-accent/25";
-const BULLET_LIST = "mt-1.5 space-y-1 print:space-y-0.5 text-[13px] leading-snug text-neutral-700 cv-bullets";
+const BULLET_LIST = "mt-1.5 space-y-1 print:space-y-0.5 text-[13px] leading-snug print:leading-normal text-neutral-700 cv-bullets";
 const ENTRY_META = "whitespace-nowrap font-mono text-[11px] text-neutral-500";
 
 // Scoped, page-local style overrides.
@@ -42,6 +42,12 @@ const CV_STYLES = `
   .cv-page {
     font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     letter-spacing: normal;
+  }
+
+  /* No single word left alone on a paragraph's last line. */
+  .cv-page main p,
+  .cv-page main li {
+    text-wrap-style: pretty;
   }
 
   .cv-page p,
@@ -169,7 +175,7 @@ export function CV() {
       <main className="mx-3 max-w-[780px] rounded-panel border border-border bg-white px-5 py-8 sm:mx-auto sm:px-12 sm:py-12 print:mx-0 print:max-w-none print:rounded-none print:border-0 print:p-0">
         {/* Masthead: name set large in the site's display serif, with a heavy
             accent rule beneath it. One strong graphic gesture, no ornament. */}
-        <header className="page-intro mb-5 break-inside-avoid print:mb-4">
+        <header className="page-intro mb-5 break-inside-avoid print:mb-7">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             <div>
               <h1 className="text-[2.6rem] leading-[1.05] sm:text-5xl print:text-5xl">{profile.displayName}</h1>
@@ -177,7 +183,7 @@ export function CV() {
                 {profile.role}
               </p>
             </div>
-            <p className="font-mono text-[11px] uppercase print:text-[10px] leading-relaxed tracking-[0.14em] text-neutral-500">
+            <p className="whitespace-nowrap font-mono text-[11px] uppercase print:text-[10px] leading-relaxed tracking-[0.14em] text-neutral-500">
               {cv.location}
               <br />
               {cv.remote}
@@ -213,29 +219,31 @@ export function CV() {
           </div>
         </header>
 
-        <h2 className={`${SECTION_HEADING} mb-3`}>{cv.summaryHeading}</h2>
-        <p className="mb-6 border-l-2 border-accent pl-4 text-[14px] leading-relaxed text-neutral-800 print:mb-5 print:leading-normal">
+        {/* Page one in print has room to spare, so it is set with more air
+            than page two: a larger summary, open leading and wider gaps. */}
+        <h2 className={`${SECTION_HEADING} mb-3 print:mb-4`}>{cv.summaryHeading}</h2>
+        <p className="mb-6 border-l-2 border-accent pl-4 text-[14px] leading-relaxed text-neutral-800 print:mb-9 print:text-[15px]">
           {cv.summary}
         </p>
 
         {/* Page one in print: what I do now. The projects and skills are the
             evidence for the creative technologist title, so they lead. */}
-        <section className="mb-6 print:mb-5">
+        <section className="mb-6 print:mb-9">
           <h2 className={SECTION_HEADING}>{cv.projectsHeading}</h2>
           {cv.projects.map((project) => (
-            <article key={project.title} className="mt-3 break-inside-avoid">
+            <article key={project.title} className="mt-3 break-inside-avoid print:mt-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-[15px]">{project.title}</h3>
                 <p className={ENTRY_META}>{project.dates}</p>
               </div>
-              <p className="mt-1 text-[13px] leading-snug text-neutral-700">{project.body}</p>
+              <p className="mt-1 text-[13px] leading-snug text-neutral-700 print:mt-1.5 print:leading-relaxed">{project.body}</p>
             </article>
           ))}
         </section>
 
         <section className="mb-6 break-inside-avoid">
           <h2 className={SECTION_HEADING}>{cv.skillsHeading}</h2>
-          <div className="mt-3 space-y-1.5 text-[12.5px] leading-snug text-neutral-700">
+          <div className="mt-3 space-y-1.5 text-[12.5px] leading-snug text-neutral-700 print:mt-5 print:space-y-3 print:text-[13px] print:leading-relaxed">
             {cv.skills.map((group) => (
               <p key={group.title}>
                 <span className="font-semibold text-neutral-900">{group.title}:</span> {group.body}
@@ -268,10 +276,7 @@ export function CV() {
           ))}
 
           <article className="mt-5 break-inside-avoid print:mt-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="text-base">{cv.earlierExperienceHeading}</h3>
-              <p className={ENTRY_META}>{cv.earlierExperienceDates}</p>
-            </div>
+            <h3 className="text-base">{cv.earlierExperienceHeading}</h3>
             <ul className="mt-1.5 grid gap-x-6 text-[12.5px] leading-snug text-neutral-700 sm:grid-cols-2 print:grid-cols-1">
               {cv.earlierExperience.map((item) => (
                 <li

@@ -104,7 +104,7 @@
         {
           "years": "2018-21",
           "role": "Designer, Switch Studios",
-          "note": "Designer embedded in an Agile dev team, reporting to the studio art lead. 30 HTML5 casino games shipped."
+          "note": "Designer embedded in an Agile dev team, reporting to the studio art lead. Worked on 30 HTML5 casino games, 20 of which went live."
         },
         {
           "years": "2016-18",
@@ -206,12 +206,11 @@
     "remote": "Remote: UK / EU / US-East",
     "availability": "Open to permanent & contract",
     "summaryHeading": "Professional Summary",
-    "summary": "Creative technologist with 20+ years in design and technology. I spent five years as the sole designer at UNCX Network, working across brand, marketing and product UI, and producing more than 200 videos. For Quiver, I directed four launch films using locally generated footage. For Solana Diary, I designed the brand, used AI to build the pipeline, and retained human approvals at publishing gates.",
+    "summary": "Creative technologist with 20+ years in design and technology. I turn complex briefs into concepts, prototypes and finished creative work, across art direction, motion, 3D and AI-assisted development. I spent five years as the sole designer at UNCX Network, covering brand, marketing and product UI and producing more than 200 videos.",
     "projectsHeading": "Selected Projects",
     "skillsHeading": "Skills",
     "experienceHeading": "Experience",
     "earlierExperienceHeading": "Earlier Experience",
-    "earlierExperienceDates": "2005 - 2016",
     "educationHeading": "Education & Certifications",
     "degree": {
       "title": "BSc (Hons) Entertainment Technology, First Class",
@@ -233,7 +232,7 @@
         "context": "The only designer in the company, owning all creative output from brand to product.",
         "bullets": [
           "Led the 2022 rebrand from Unicrypt to UNCX Network, directed an outside studio on the 2024 rebrand and completed the website, Academy and 10+ pages in-house; designed 5+ sub-brands",
-          "Designed wireframes and UI concepts for 10+ applications, with 3-4 shipped to production; mapped token-tool and Telegram workflows in FigJam and Figma",
+          "Worked with the product manager and co-founders on new product concepts, mapping token-tool and Telegram workflows in FigJam and Figma",
           "Designed a variable-driven Figma design system for cross-product navigation, used across the product suite for about six months",
           "Produced 200+ tutorials, explainers and launch videos, including 30+ for UNCX Academy, and built the 3D and motion template system behind them"
         ]
@@ -245,7 +244,7 @@
         "dates": "July 2018 - June 2021 | Ipswich",
         "context": "Embedded designer in a development team shipping HTML5 casino games to market.",
         "bullets": [
-          "Delivered design and production assets for 30 games, 20+ of which went live, as an embedded member of the development team",
+          "Delivered design and production assets for 30 games, 20 of which went live, as an embedded member of the development team",
           "Created graphics, animation, 3D and launch marketing packs (50+ videos); built sprite sheets and committed work directly through Git and SVN",
           "Supported localisation into multiple languages, accessibility adaptations and asset QA across concurrent releases"
         ]
@@ -267,17 +266,17 @@
       {
         "title": "Quiver launch films",
         "dates": "2026 | Client work for a UNCX partner",
-        "body": "Four launch films from a sparse brief, owning script, art direction, generation, motion, edit and audio. Generated locally with Wan 2.2 in ComfyUI on an RTX 4090, with Claude or Codex queuing scenes in ComfyUI while Codex produced the source images. Composited in After Effects with AI-assisted scripts that built scene comps, text precomps and shared 2.5D depth, so all four edits came from one reusable template system."
+        "body": "Four launch films from a sparse brief: a name, a logo and a rough ident. I owned the script, art direction, generated footage, motion, edit and audio. The footage was generated locally with Wan 2.2 in ComfyUI, and I set the look around what the model could render dependably. All four edits came from one reusable After Effects production system."
       },
       {
         "title": "Solana Diary",
         "dates": "2026 | Solo build for a UNCX partner",
-        "body": "Designed the identity and built the pipeline: seven Railway services ranking, tracking, and populating on-chain data and news into custom templates for X. A rate-limited data layer on free-tier APIs, a rendering engine filling 15+ Figma-designed templates with live data, and a Telegram flow where I could approve or edit every asset before it was published."
+        "body": "An automated media pipeline for X, built with AI tools. I designed the identity and 15+ Figma post templates, then built the services that filled them with live on-chain data and news. I approved or edited every post in Telegram before it was published."
       },
       {
-        "title": "AI development framework",
-        "dates": "2026 | Own tooling",
-        "body": "The system I build with on Mac and Windows: Claude Code, Codex, and Cursor working within one consistent framework. Project templates with lifecycle levels and retrofit procedures. A suite of hooks, from Claude Code PreToolUse hooks to Git pre-commit, commit-msg and pre-push hooks, running secret and publication scans, main-branch push guards, and documentation alignment procedures. It includes security and publication scans, mutation testing, and hosted CI via GitHub Actions and CircleCI."
+        "title": "UNCX app prototyping",
+        "dates": "2021 - 2026 | UNCX Network",
+        "body": "Route layouts, flow diagrams, wireframes and interactive Figma prototypes for 10+ app concepts, including token minters, launchpads, Telegram products and NFT builders. The prototypes let stakeholders judge a product's depth and build time before development committed. 3-4 of the concepts reached production."
       }
     ],
     "earlierExperience": [
@@ -319,28 +318,20 @@
     ],
     "skills": [
       {
-        "title": "Creative production",
-        "body": "Art direction, brand identity, 3D, motion design, Cinema 4D, Redshift, X-Particles, After Effects, Premiere Pro, Photoshop, Illustrator, Ableton Live, Audition"
+        "title": "Creative direction and production",
+        "body": "Art direction, brand identity, 3D, motion design, video editing, Cinema 4D, Redshift, X-Particles, After Effects, Premiere Pro, Photoshop, Illustrator, Ableton Live, Audition"
       },
       {
-        "title": "Local and generative AI",
-        "body": "LM Studio, Hermes and other local LLMs, ComfyUI (image, video and audio), Wan 2.2, ElevenLabs, AI music generation, automated publishing with human-in-the-loop approval, API integration"
-      },
-      {
-        "title": "Product and interaction design",
+        "title": "Product and prototyping",
         "body": "UI/UX, user flows, wireframing, rapid prototyping, Figma, FigJam, design systems, component libraries, developer handoff, Agile and Scrum"
       },
       {
+        "title": "Generative AI and workflows",
+        "body": "ComfyUI (image, video and audio), Wan 2.2, ElevenLabs, AI music generation, LM Studio and local LLMs, automated publishing with human approval, API integration"
+      },
+      {
         "title": "AI-assisted development",
-        "body": "Claude Code, Codex, Cursor, OpenCode, agentic build workflows, Claude Code hooks (PreToolUse, PostToolUse, SessionStart, Stop), Git hooks (pre-commit, commit-msg, pre-push), multi-agent review and audit, CLAUDE.md and AGENTS.md rule systems, skills and subagents"
-      },
-      {
-        "title": "Development",
-        "body": "React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Node.js, Three.js / React Three Fiber, GSAP, Git, Bash, Vercel"
-      },
-      {
-        "title": "Testing, data and CI",
-        "body": "Vitest, Jest, Playwright, Sentry, accessibility testing (axe), property-based and mutation testing, GitHub Actions, CircleCI, Supabase, PostgreSQL, row-level security, Google OAuth"
+        "body": "Claude Code, Codex and Cursor, used to build with React, Next.js, TypeScript, Tailwind CSS, Node.js, Three.js / React Three Fiber, GSAP, Supabase and PostgreSQL. Reusable project templates with automated quality checks and tests (Vitest, Playwright), Git and Vercel"
       }
     ],
     "contacts": [

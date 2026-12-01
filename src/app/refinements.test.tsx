@@ -91,7 +91,7 @@ describe("tablet layout", () => {
     render(<Experience />);
     const roles = within(document.getElementById("career-roles")!).getAllByRole("listitem");
     expect(roles[0]).toHaveTextContent(/UNCX Network.*200\+ videos/);
-    expect(roles[1]).toHaveTextContent(/Switch Studios.*30 HTML5 casino games shipped/);
+    expect(roles[1]).toHaveTextContent(/Switch Studios.*30 HTML5 casino games, 20 of which went live/);
   });
 
   it("keeps the career span current and qualification details available", () => {
