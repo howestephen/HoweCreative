@@ -70,7 +70,7 @@ describe("security and cache headers (B-3, B-5)", () => {
 
   it("caches hashed assets for a year and media for a day", () => {
     expect(headersFor("/assets/(.*)")["cache-control"]).toBe("public, max-age=31536000, immutable");
-    for (const folder of ["case-studies", "earlier-work", "portrait"]) {
+    for (const folder of ["case-studies", "earlier-work", "portrait", "masthead"]) {
       expect(headersFor(`/${folder}/(.*)`)["cache-control"]).toBe("public, max-age=86400, stale-while-revalidate=604800");
     }
   });
