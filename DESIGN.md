@@ -59,7 +59,7 @@ form announces success and failure. Social profiles sit together in Contact.
 - Study opening  -  the study headline in Fraunces with closing words in red, followed by a summary up to 65 characters wide per line
 - Chapter (`StudyChapters`)  -  The brief, The approach, The result: a bordered block with a red number and title, the sections, and a row of the study's chosen images at their own shapes; the result is the dark block and reuses the approach chapter's closing row: outcome and reflection in the page's body type beside one landscape image in equal columns; labels use the chapter number's red; on phones the writing comes first and the image follows
 - Fact cell (`factCell`)  -  the role leads the caption. Year and status fit their values, with client on its own row on the narrowest phones.
-- Tags (`tag-line`)  -  the study's tools and skills as one line in the brand red, following the result chapter and before the supporting films and stills
+- Tags (`tagChip`)  -  the study's tools and skills as chips in the brand red on a red tint, following the result chapter and before the supporting films and stills
 - Inside the work  -  every image the chapters do not show: on a grid when they share one shape, so rows line up, otherwise in columns at each image's own shape
 - Film row (`ScrollStrip`)  -  an Embla carousel of films at one height, with arrows and a position bar
 
@@ -70,8 +70,10 @@ the foreground colour `#191714`, not a separate near-black.
 
 Homepage layout rules live in `src/styles/home.css`. Every section uses the
 same parts: a split-colour title, an optional lede (`section-lede`), then one
-grid or one ruled list. Lists of disciplines, tools and study tags share the
-`tag-line` style: brand-red text separated by slashes, never filled chips.
+grid or one ruled list. Disciplines on the homepage cards use the `tag-line`
+style: brand-red text separated by slashes. A study's tools and skills are
+chips (`tagChip`), part of the site's block system; never replace them with
+plain text.
 The site has one red, the accent; no second red is used for text.
 The fixed navigation uses light text over the masthead and How I work.
 The colour switches as the bottom edge of the navigation crosses each section.

@@ -7,7 +7,7 @@ import { HomeSectionTitle } from "../components/HomeSectionTitle";
 import { Dialog } from "@base-ui/react/dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { StudyCard, StudyCover } from "./StudyCard";
-import { factCell, type FactWidth } from "./study-styles";
+import { factCell, tagChip, type FactWidth } from "./study-styles";
 import { imageRatio, StudyChapters, storyImages } from "./StudyStory";
 
 import {
@@ -224,8 +224,12 @@ function StudyDetail({
         <StudyChapters project={project} onOpenImage={openBySrc} />
 
         {project.tags.length > 0 && (
-          <ul aria-label={study.toolsLabel} className="tag-line mt-6">
-            {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+          <ul aria-label={study.toolsLabel} className="mt-6 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <li key={tag} className={tagChip()}>
+                {tag}
+              </li>
+            ))}
           </ul>
         )}
       </div>
