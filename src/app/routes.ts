@@ -1,4 +1,6 @@
+import { createElement } from "react";
 import { createBrowserRouter } from "react-router";
+import { reels } from "./data/site-content.json";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { CVRoute } from "./cv-route";
 import { Layout } from "./components/Layout";
@@ -21,5 +23,15 @@ export const router = createBrowserRouter([
     path: "/cv",
     Component: CVRoute,
     ErrorBoundary: AppErrorBoundary
-  }
+  },
+  // Unlisted showreel share pages, one per film, each loaded only when opened.
+  // Any other /reel/ address falls through to the ordinary not-found page.
+  ...reels.films.map((film) => ({
+    path: `/reel/${film.slug}`,
+    ErrorBoundary: AppErrorBoundary,
+    lazy: async () => {
+      const { Reel } = await import("./pages/Reel");
+      return { Component: () => createElement(Reel, { film }) };
+    }
+  }))
 ]);

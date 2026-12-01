@@ -45,6 +45,9 @@ Open:
   on `fix/video-captions`.
 - Decide on the 15 images the September image review marked CUT.
 - Send a test message through the production contact form.
+- [x] **Unlisted showreel pages (1 December 2026).** The four standalone
+  reels play at `/reel/<slug>`, unlinked and noindex, full quality from R2
+  (ARCHITECTURE.md, External integrations).
 - Print preview `/cv` in Safari.
 - At 320px the hCaptcha widget (a fixed 302px) makes the page scroll
   sideways; hCaptcha's compact size would fit.
@@ -272,6 +275,9 @@ secrets remain). Agents check the Vercel Git settings themselves.
   free tier.
 - [x] Approve a publication-scan exception for `vercel.json` (the scan read
   header names as secrets). Approved and added 1 December 2026.
+- [S] Optional: move the howecreative.co.uk DNS from IONOS to Cloudflare so
+  the showreels (and later the heavy films) serve from a media subdomain
+  instead of the rate-limited r2.dev address.
 - [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
@@ -287,40 +293,31 @@ Closed 1 December 2026:
 
 - [x] Review the 20 November asset pass on the preview and say what to
   change, including the marketing stills chosen for the rebrand study.
-  Settled; closed 1 December 2026.
 - [x] Supply the UNCX marketing graphic that uses the node-cubes transfer
   render (May 2024) with text: Portfolio Assets holds only the bare renders,
   and no Marketing, announcement or film file matches (searched 21 November).
-  Settled; closed 1 December 2026.
 - [x] Supply the Mide film's source file (it is not in Portfolio Assets) so
   its ending can be trimmed and it can go on the site.
-  Settled; closed 1 December 2026.
 - [x] Confirm the periods shown on the earlier UNCX films.
-  Settled; closed 1 December 2026.
 - [x] Say whether to add the shortlisted UNCX archive pieces (22 November):
   six announcements (Multichain, Arbitrum grant, Camelot, Unicrypt coming to
   Solana, green Cheesus, EEA) and six films (FC Nõmme, IOTA product update,
   AVAX validator, Update loading teaser, Token2049 2024, lockers-v2 banner).
-  Settled; closed 1 December 2026.
 - [x] X-Trending archive entry (added 21 November, from the Dribbble stills
   in `~/Videos/Grok Showreel (reference)/reference-stills/` and two films):
   confirm its year and which identity came first, X-Trending or xTrend. Its
   full source folder is only on the Alexandria drive
   (`UNCX 2026 Archive Final/Assets/_Sub Brands/xTrend/`); copy it into
   Portfolio Assets if uncropped brand pages are wanted.
-  Settled; closed 1 December 2026.
 - [x] Paused, to return to: choose bento-era marketing graphics for the
   main rebrand case study. Candidates are the 2024-dated files in
   `Other/UNCX/Marketing/` (Hello Labs product banners, announcements, article
   banners, launch, lock posts, project spotlights); they belong to the full
   rebrand, not the archive (21 November).
-  Settled; closed 1 December 2026.
 - [x] Include the draft English captions for One Man's Work, Another Man's
   Play in the copy review before publication.
-  Settled; closed 1 December 2026.
 - [x] Decide whether Portsmouth Power News (8 minutes) goes on the site
   whole, as an excerpt or not at all.
-  Settled; closed 1 December 2026.
 - [x] Rule on the Switch Studios stills, piece by piece, before any is shown.
   A standing rule, kept in the local rules file, not a task (1 December 2026).
 - [x] Delete the old publication-scan token secret under Actions in the GitHub

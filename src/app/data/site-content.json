@@ -1207,6 +1207,18 @@
     "loadingCv": "Loading CV…",
     "playFilm": "Play"
   },
+  "reels": {
+    "mediaBase": "https://pub-22d65c19309e4ab49c4407143f21de15.r2.dev/reels/",
+    "back": "View the portfolio",
+    "contact": "Get in touch",
+    "description": "A showreel by Stephen Howe, Creative Technologist.",
+    "films": [
+      { "slug": "showreel", "title": "Showreel", "length": "1:17" },
+      { "slug": "creative-technologist", "title": "Creative Technologist reel", "length": "1:01" },
+      { "slug": "motion-3d", "title": "Motion and 3D reel", "length": "1:16" },
+      { "slug": "short", "title": "Short showreel", "length": "0:31" }
+    ]
+  },
   "errors": {
     "imageFallback": "Error loading image",
     "interfaceTitle": "Interface Error",

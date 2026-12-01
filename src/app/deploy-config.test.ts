@@ -66,6 +66,12 @@ describe("security and cache headers (B-3, B-5)", () => {
     expect(csp).toMatch(/frame-src[^;]*https:\/\/\*\.hcaptcha\.com/);
     expect(csp).toMatch(/connect-src[^;]*https:\/\/api\.web3forms\.com/);
     expect(csp).not.toMatch(/unsafe-eval|googleapis|gstatic/);
+    // The unlisted showreels stream from the R2 bucket's public address only.
+    expect(csp).toMatch(/media-src 'self' https:\/\/pub-22d65c19309e4ab49c4407143f21de15\.r2\.dev;/);
+  });
+
+  it("keeps the unlisted showreel pages out of search", () => {
+    expect(headersFor("/reel/(.*)")["x-robots-tag"]).toBe("noindex, nofollow");
   });
 
   it("caches hashed assets for a year and media for a day", () => {
