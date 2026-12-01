@@ -1213,9 +1213,9 @@
     "description": "A showreel by Stephen Howe, Creative Technologist.",
     "index": { "title": "Showreels", "copy": "Copy link", "copied": "Copied" },
     "films": [
-      { "slug": "showreel", "title": "Showreel", "length": "1:17" },
+      { "slug": "showreel", "title": "Showreel", "length": "1:16" },
       { "slug": "creative-technologist", "title": "Creative Technologist reel", "length": "1:01" },
-      { "slug": "motion-3d", "title": "Motion and 3D reel", "length": "1:16" },
+      { "slug": "motion-3d", "title": "Motion and 3D reel", "length": "1:15" },
       { "slug": "short", "title": "Short showreel", "length": "0:31" }
     ]
   },

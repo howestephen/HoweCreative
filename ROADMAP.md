@@ -48,6 +48,9 @@ Open:
 - [x] **Unlisted showreel pages (1 December 2026).** The four standalone
   reels play at `/reel/<slug>`, unlinked and noindex, full quality from R2
   (ARCHITECTURE.md, External integrations); `/reel` lists them with copy links.
+  Duration labels match the player’s whole-second display: master 1:16,
+  Creative Technologist 1:01, Motion and 3D 1:15, short 0:31. Verified
+  against all four published R2 files; all ten reel-page tests pass.
 - Print preview `/cv` in Safari.
 - At 320px the hCaptcha widget (a fixed 302px) makes the page scroll
   sideways; hCaptcha's compact size would fit.
