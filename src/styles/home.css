@@ -95,6 +95,8 @@
   text-wrap: pretty;
 }
 .masthead h1, .study-card h3, .study-popup > .sticky h2 { letter-spacing: normal; }
+/* Optical spacing for the italic closing line only. */
+.masthead h1 .masthead-line:last-child { margin-top: -.05lh; }
 .masthead-summary {
   margin-top: clamp(.8rem, 2.5svh, 1.65rem);
   max-width: 44ch;

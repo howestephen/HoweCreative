@@ -1270,7 +1270,8 @@
         "disciplines": [
           "Art direction",
           "AI filmmaking",
-          "Motion design"
+          "Motion design",
+          "ComfyUI"
         ],
         "fullDescription": "I created four launch films for Quiver launchpad, a small team that partnered with UNCX. I took the work from an existing logo, product and rough ident reference through art direction, generated footage, motion design and the final edit.",
         "tags": [
@@ -1520,7 +1521,8 @@
         "disciplines": [
           "Scriptwriting",
           "Motion design",
-          "Remotion"
+          "After Effects",
+          "Video Editing"
         ],
         "fullDescription": "I developed the video concept, wrote the scripts and made the social films for Sapien, a memecoin launchpad and UNCX partner. The set included a promo, a launch film, feature shorts, tutorials and a later series of redesigned shorts.",
         "tags": [
@@ -1529,6 +1531,7 @@
           "Motion Design",
           "Video Editing",
           "Social Video",
+          "After Effects",
           "Remotion",
           "Claude"
         ],
@@ -1759,7 +1762,8 @@
         "disciplines": [
           "Design systems",
           "Data visualisation",
-          "Automation"
+          "Automation",
+          "Figma"
         ],
         "fullDescription": "An automated media pipeline for Solana Diary, a UNCX partner project: seven services that turned live on-chain data and news into on-brand posts for X, each approved by me from Telegram before it published.",
         "tags": [
@@ -2110,7 +2114,8 @@
         "disciplines": [
           "Brand identity",
           "Studio direction",
-          "Web design"
+          "Web design",
+          "Cinema 4D"
         ],
         "fullDescription": "I designed the UNCX logo for the 2022 rename and kept the existing green and purple, lightly retuned. I developed the glass and chrome look in-house through 2023 and 2024. For the later rebrand I briefed and directed an external studio, which designed the website and a set of abstract 3D shapes. Everything else, including the outstanding website, Academy and brand designs, I made in-house.",
         "tags": [
@@ -2667,7 +2672,8 @@
         "disciplines": [
           "Cinema 4D",
           "Redshift",
-          "After Effects"
+          "After Effects",
+          "Motion System"
         ],
         "fullDescription": "I built an in-house video production system for UNCX, with shared Cinema 4D scenes, After Effects templates, a Redshift material library and an established visual language and modelling logic. I used it on launches, explainers, tutorials and partner work.",
         "tags": [
@@ -2968,7 +2974,8 @@
         "disciplines": [
           "Platform design",
           "Figma",
-          "Editorial graphics"
+          "Editorial graphics",
+          "Content Systems"
         ],
         "fullDescription": "I wrote the brief for UNCX's DeFi learning site. An external design team built the site to my spec, then I brought it in-house and designed extra page content and visuals to get it over the finish line.",
         "tags": [
@@ -3384,7 +3391,8 @@
         "disciplines": [
           "User flows",
           "Figma",
-          "Interaction design"
+          "Interaction design",
+          "Prototyping"
         ],
         "fullDescription": "Five years of product concepts for UNCX Network: token minting, launchpads, Telegram bots, NFT tooling and more. Much of the value was deciding early whether a product was worth building at all, and whether what could be delivered internally matched stakeholder expectations.",
         "tags": [
@@ -3606,7 +3614,8 @@
         "disciplines": [
           "Footage research",
           "Editing",
-          "Colour grading"
+          "Colour grading",
+          "Art Direction"
         ],
         "fullDescription": "I produced two music videos for Tombland entirely from licensed stock footage. I chose the shots, gave each film its own aesthetic and cut the video to the tracks.",
         "tags": [
@@ -3833,7 +3842,8 @@
         "disciplines": [
           "Promotional films",
           "Motion design",
-          "Marketing artwork"
+          "Marketing artwork",
+          "Video Editing"
         ],
         "fullDescription": "Promotional films and marketing packs for the Switch Studios blackjack suite that formed part of a much larger B2B marketing pack.",
         "tags": [

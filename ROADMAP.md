@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-12-01
+updated: 2026-12-02
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -10,6 +10,10 @@ generated_from: conversation
 # ROADMAP
 
 ## Current Milestone
+
+- [x] Cards: four evidence-backed badges; Sapien emphasises After Effects,
+  Solana Diary includes Figma. Hero: italic closing line, 5% tighter spacing.
+  Checks passed.
 
 `3.1 Maintain the live editorial site`
 

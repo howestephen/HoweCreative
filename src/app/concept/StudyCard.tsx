@@ -61,9 +61,9 @@ export function StudyCard({ project, onOpen, cardRef }: {
           <p id={`${captionId}-teaser`} className="work-summary mt-2 max-w-[51ch] text-[15px] leading-relaxed text-muted-foreground">
             {project.shortDescription}
           </p>
-          <p id={`${captionId}-disciplines`} className="mt-auto flex flex-wrap gap-1.5 pt-4">
+          <p id={`${captionId}-disciplines`} className="mt-auto grid auto-rows-fr grid-cols-2 gap-1.5 pt-4">
             {project.disciplines?.map((discipline, index) => (
-              <span key={discipline} className={tagChip()}>
+              <span key={discipline} className={`${tagChip()} flex min-w-0 items-center justify-center text-center`}>
                 {index > 0 && <span className="sr-only">, </span>}{discipline}
               </span>
             ))}

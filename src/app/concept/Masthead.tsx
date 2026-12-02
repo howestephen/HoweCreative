@@ -223,7 +223,7 @@ export function Masthead() {
             <h1 id="masthead-title">
               <span className="masthead-line">{headline.opening}</span>{" "}
               <span className="masthead-line">{headline.secondLine}</span>{" "}
-              <span className="masthead-line text-accent">{headline.accent}{headline.punctuation}</span>
+              <span className="masthead-line text-accent italic">{headline.accent}{headline.punctuation}</span>
             </h1>
             <p className="masthead-summary">{summary}</p>
           </div>

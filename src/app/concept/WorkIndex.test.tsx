@@ -53,11 +53,18 @@ describe("WorkIndex", () => {
       expect(image).toHaveAttribute("src", project.cardImage ?? project.image);
       if (project.cardImage) expect(card.querySelector(".cover-detail")).toBeNull();
       expect(project.media?.some((item) => item.src === project.image.split("?")[0])).toBe(true);
-      expect(project.disciplines?.length).toBeGreaterThanOrEqual(2);
-      expect(project.disciplines?.length).toBeLessThanOrEqual(4);
+      expect(project.disciplines).toHaveLength(4);
       project.disciplines?.forEach((value) => expect(card).toHaveTextContent(value));
     }
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("emphasises the main production tools on Sapien and Solana Diary", () => {
+    renderAt("/");
+    const sapien = screen.getByRole("button", { name: "Sapien" });
+    expect(sapien).toHaveTextContent("After Effects");
+    expect(sapien).not.toHaveTextContent("Remotion");
+    expect(screen.getByRole("button", { name: "Solana Diary" })).toHaveTextContent("Figma");
   });
 
   it("opens a study in a dialog and records it in the URL", async () => {

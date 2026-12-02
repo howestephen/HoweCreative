@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-12-01
+updated: 2026-12-02
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -68,12 +68,17 @@ the foreground colour `#191714`, not a separate near-black.
 
 ### Homepage
 
+The hero’s final “creative work” line uses the italic Fraunces face and
+brand red to distinguish it from the upright lines above. Its top margin is
+-0.05 line heights for optical balance with the second line.
+
 Homepage layout rules live in `src/styles/home.css`. Every section uses the
 same parts: a split-colour title, an optional lede (`section-lede`), then one
-grid or one ruled list. Disciplines on the homepage cards use the `tag-line`
-style: brand-red text separated by slashes. A study's tools and skills are
-chips (`tagChip`), part of the site's block system; never replace them with
-plain text.
+grid or one ruled list. Homepage cards show four relevant tools or skills
+in a two-column grid using the same `tagChip` styling as the case-study
+badges. Choose additions from the documented project work; prioritise the
+main production tools over minor experiments. The case study retains its
+fuller tools and skills list. Never replace these chips with plain text.
 The site has one red, the accent; no second red is used for text, on dark
 grounds included. There, small labels use softened paper and links use paper
 text with a red underline, as Contact does in the header.
