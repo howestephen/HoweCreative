@@ -19,6 +19,7 @@ it("focuses a section before scrolling it into view", () => {
   try {
     scrollToSection(section, "instant");
     expect(section).toHaveAttribute("tabindex", "-1");
+    expect(section.style.outline).toContain("none");
     expect(section.scrollIntoView).toHaveBeenCalledWith({ behavior: "instant", block: "start" });
   } finally {
     section.remove();

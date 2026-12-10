@@ -4,7 +4,12 @@ export const navigationScrollBehavior = (): ScrollBehavior =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 
 export const scrollToSection = (section: HTMLElement, behavior = navigationScrollBehavior()) => {
-  if (section.tabIndex < 0) section.tabIndex = -1;
+  if (section.tabIndex < 0) {
+    section.tabIndex = -1;
+    // Focus moves here for screen readers and Tab order. A section is not a
+    // control, so it never draws the site's focus ring.
+    section.style.outline = "none";
+  }
   section.focus({ preventScroll: true });
   section.scrollIntoView({ behavior, block: "start" });
 };
