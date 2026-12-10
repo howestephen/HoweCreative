@@ -49,12 +49,12 @@ describe("deploy config", () => {
   });
 
   it("sends www visitors to the one main address for good", () => {
-    expect(vercel.redirects?.[0]).toEqual({
-      source: "/:path*",
-      has: [{ type: "host", value: "www.howecreative.co.uk" }],
-      destination: "https://howecreative.co.uk/:path*",
-      permanent: true,
-    });
+    // Vercel's "/:path*" does not match the bare home address (seen live), so it has its own rule.
+    const has = [{ type: "host", value: "www.howecreative.co.uk" }];
+    expect(vercel.redirects?.slice(0, 2)).toEqual([
+      { source: "/", has, destination: "https://howecreative.co.uk/", permanent: true },
+      { source: "/:path*", has, destination: "https://howecreative.co.uk/:path*", permanent: true },
+    ]);
   });
 
   it.each([["/index.html", "/"], ["/archive.html", "/archive"], ["/cv.html", "/cv"]])("sends %s to its clean address", (source, destination) => {

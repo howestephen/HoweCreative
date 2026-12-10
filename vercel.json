@@ -6,6 +6,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.howecreative.co.uk" }],
+      "destination": "https://howecreative.co.uk/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.howecreative.co.uk" }],
       "destination": "https://howecreative.co.uk/:path*",
