@@ -281,8 +281,8 @@ secrets remain). Agents check the Vercel Git settings themselves.
 - [S] Optional: move the howecreative.co.uk DNS from IONOS to Cloudflare so
   the showreels (and later the heavy films) serve from a media subdomain
   instead of the rate-limited r2.dev address.
-- [S] In Google Search Console, request indexing of the home page, so the
-  December search changes are picked up sooner.
+- [x] In Google Search Console, request indexing of the home page, so the
+  December search changes are picked up sooner. Done 10 December 2026.
 - [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
