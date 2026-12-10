@@ -42,9 +42,9 @@ describe("static files (WP-7)", () => {
     expect(robots).toMatch(/^Allow: \/$/m);
   });
 
-  it("serves a sitemap listing the pages meant for search, and no study", () => {
+  it("serves a sitemap listing only the home page", () => {
     const locs = [...read("public/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toEqual(["/", "/archive", "/cv"].map((path) => ORIGIN + path));
+    expect(locs).toEqual([`${ORIGIN}/`]);
   });
 
   it("links the touch icon, a PNG favicon and the manifest from index.html", () => {
@@ -158,6 +158,13 @@ describe("per-route metadata (WP-7)", () => {
   it.each(portfolioProjects.map((project) => project.slug))("keeps the %s study available by link and out of search", (slug) => {
     renderAt(`/?study=${slug}`);
     expect(canonical()).toBe(`${ORIGIN}/?study=${slug}`);
+    expect(meta('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+    cleanup();
+    expect(meta('meta[name="robots"]')).toBeNull();
+  });
+
+  it.each(["/archive", "/cv"])("keeps %s out of search, and lifts that on leaving", (path) => {
+    renderAt(path);
     expect(meta('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
     cleanup();
     expect(meta('meta[name="robots"]')).toBeNull();

@@ -99,15 +99,17 @@ describe("security and cache headers (B-3, B-5)", () => {
     expect(headersFor("/reel(/.*)?")["x-robots-tag"]).toBe("noindex, nofollow");
   });
 
-  it("keeps studies and their images out of search, and only those", () => {
+  it("keeps the CV, archive, studies and their images out of search, never the home page", () => {
     const study = [{ type: "query", key: "study" }];
     expect(rules.filter((rule) => rule.source === "/")).toEqual([
       { source: "/", missing: study, headers: [{ key: "Link", value: '<https://howecreative.co.uk/>; rel="canonical"' }] },
       { source: "/", has: study, headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ]);
-    expect(headersFor("/case-studies/(.*)")["x-robots-tag"]).toBe("noindex");
+    for (const source of ["/(archive|cv)", "/case-studies/(.*)", "/earlier-work/(.*)"]) {
+      expect(headersFor(source)["x-robots-tag"], source).toBe("noindex");
+    }
     const blocked = rules.filter((rule) => rule.headers.some((h) => h.key === "X-Robots-Tag")).map((rule) => rule.source);
-    expect(blocked.sort()).toEqual(["/", "/(shell|404).html", "/case-studies/(.*)", "/reel(/.*)?"]);
+    expect(blocked.sort()).toEqual(["/", "/(archive|cv)", "/(shell|404).html", "/case-studies/(.*)", "/earlier-work/(.*)", "/reel(/.*)?"]);
   });
 
   it("caches hashed assets for a year and media for a day", () => {

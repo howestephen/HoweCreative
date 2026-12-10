@@ -145,6 +145,7 @@ export function CV() {
     title: cv.title,
     description: cv.description,
     path: "/cv",
+    noIndex: true,
   });
 
   return (

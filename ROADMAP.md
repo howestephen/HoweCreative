@@ -58,10 +58,9 @@ Open:
 - Print preview `/cv` in Safari.
 - [x] At 320px the hCaptcha widget (a fixed 302px) made the page scroll
   sideways. It now fits; checked on the live site, 10 December 2026.
-- [x] **Search, accessibility and speed pass (10 December 2026).** Case
-  studies are out of search; the home page, archive and CV stay in, with a
-  title and description led by name, role and place (ARCHITECTURE.md, Pages
-  and search). The home page and archive are rendered at build time, `www`
+- [x] **Search, accessibility and speed pass (10 December 2026).** Only
+  the home page is in search, its title and description led by name, role and
+  place; CV, archive and studies are out (ARCHITECTURE.md, Pages and search). The home page and archive are rendered at build time, `www`
   redirects to the bare domain and unknown addresses return 404. Form fields
   have stronger borders and placeholders, and archive headings are in order.
   Same-server mobile test: main content in 2.7 s, from 3.9 s. Still open for
@@ -282,8 +281,8 @@ secrets remain). Agents check the Vercel Git settings themselves.
 - [S] Optional: move the howecreative.co.uk DNS from IONOS to Cloudflare so
   the showreels (and later the heavy films) serve from a media subdomain
   instead of the rate-limited r2.dev address.
-- [S] In Google Search Console, resubmit `sitemap.xml` and request indexing of
-  the home page, so the December search changes are picked up sooner.
+- [S] In Google Search Console, request indexing of the home page, so the
+  December search changes are picked up sooner.
 - [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
@@ -617,8 +616,8 @@ the kit's text with the project's own rules kept under headed sections.
   (home, archive, CV and each study; no redesign URLs), a `usePageMeta` hook
   gives the archive, CV and each open study their own title, description,
   canonical and Open Graph tags, `trailingSlash` is off, and an Apple touch
-  icon, PNG favicon and web manifest are linked. Since 10 December 2026 studies
-  are no longer in the sitemap (ARCHITECTURE.md, Pages and search).
+  icon, PNG favicon and web manifest are linked. Since 10 December 2026 the
+  sitemap lists only the home page (ARCHITECTURE.md, Pages and search).
 - ✓ Audit fixes, 5 October 2026 (WP-9): the contact form and API reject malformed or over-long input with a clear message, and a hung send times out after 15 seconds.
 - ✓ Audit fixes, 5 October 2026 (WP-8): Fraunces, Instrument Sans and IBM Plex Mono
   are bundled from Fontsource packages instead of Google Fonts, with the body and

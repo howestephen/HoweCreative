@@ -45,13 +45,14 @@ The build writes five HTML files (`src/app/prerender.tsx`, run by the
 `src/main.tsx` takes over the rendered markup when it matches the address and
 draws the page from scratch otherwise.
 
-Search policy (10 December 2026): the home page, archive and CV are for
-search; case studies are reached from the site or by direct link only.
+Search policy (10 December 2026): only the home page is for search, because it
+says who Stephen is and what he does. The CV (it carries an email address), the
+archive and case studies are reached from the site or by direct link only.
 
-- `/?study=<slug>` sends `X-Robots-Tag: noindex`, and the page adds the same
-  robots tag. Files under `/case-studies/` send it too, which keeps study
-  images out of image search.
-- Studies are not blocked in `robots.txt`: a crawler has to fetch the page to
+- `/cv`, `/archive` and `/?study=<slug>` send `X-Robots-Tag: noindex`, and the
+  page adds the same robots tag. Files under `/case-studies/` and
+  `/earlier-work/` send it too, which keeps project images out of image search.
+- None of these are blocked in `robots.txt`: a crawler has to fetch the page to
   see the noindex.
 - The home page's canonical address is a `Link` header, not a tag, because
   studies share its HTML file. `www` redirects permanently to the bare domain.

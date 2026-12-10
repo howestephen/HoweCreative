@@ -415,6 +415,7 @@ export function Archive() {
     title: archive.title,
     description: archive.description,
     path: "/archive",
+    noIndex: true,
   });
 
   // Open all / Close all: the label follows the rows, however they were opened.
