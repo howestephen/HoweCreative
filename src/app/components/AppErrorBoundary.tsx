@@ -27,7 +27,7 @@ export function AppErrorBoundary() {
         : errors.portfolioFailure;
 
   return (
-    <div className="min-h-screen bg-background px-6 py-16 text-foreground/90">
+    <main className="min-h-screen bg-background px-6 py-16 text-foreground/90">
       <div className="mx-auto max-w-3xl rounded-panel border border-border bg-card/95 p-8">
         <div className="mb-4 label-mono text-accent">
           {errors.recovery}
@@ -51,6 +51,6 @@ export function AppErrorBoundary() {
           </button>
         )}
       </div>
-    </div>
+    </main>
   );
 }

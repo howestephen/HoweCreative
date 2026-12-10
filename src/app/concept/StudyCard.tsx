@@ -4,6 +4,10 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import type { PortfolioProject } from "../data/portfolio";
 import { tagChip } from "./study-styles";
 
+/** The card's width in each grid, so the right copy loads before the page's
+ *  scripts have measured it. */
+const CARD_SIZES = "(min-width: 62rem) 352px, (min-width: 40rem) 50vw, calc(100vw - 48px)";
+
 /** The cover is also the opening plate for studies without a lead film. */
 export function StudyCover({ project, decorative = false }: { project: PortfolioProject; decorative?: boolean }) {
   const cardImage = decorative ? project.cardImage : undefined;
@@ -19,13 +23,13 @@ export function StudyCover({ project, decorative = false }: { project: Portfolio
       <div className="study-card-art absolute inset-0">
         {detail && (
           <ImageWithFallback
-            className="cover-detail" src={detail} alt={imageAlt(detail)}
+            className="cover-detail" src={detail} alt={imageAlt(detail)} sizes={decorative ? CARD_SIZES : undefined}
             loading={decorative ? "lazy" : "eager"} decoding="async"
           />
         )}
         <ImageWithFallback
           className={`cover-image block h-full w-full ${project.unlisted ? "object-contain" : "object-cover"}`}
-          src={image} alt={imageAlt(image)}
+          src={image} alt={imageAlt(image)} sizes={decorative ? CARD_SIZES : undefined}
           loading={decorative ? "lazy" : "eager"} decoding="async"
         />
       </div>

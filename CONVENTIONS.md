@@ -13,7 +13,7 @@ each, added the moment something bites twice. (Proven pattern: Blender
 gotchas recurred in 6 of 28 sessions until written down - zero after.)
 
 - `.npmrc` sets `legacy-peer-deps=true`, which React 19 peer ranges need; CI installs with it too.
-- Adding a study to `site-content.json` also needs a `sitemap.xml` entry; a test checks.
+- Case studies stay out of search and out of `sitemap.xml`; a new page route needs its own rewrite in `vercel.json`, or it returns 404 (ARCHITECTURE.md, Pages and search).
 - **Override of Product platform: this site stays on Vercel.** It is the portfolio, not a product that moves to Cloudflare and Neon; Vercel is its deliberate host (CLAUDE.md, Hosting). The Vercel build policy below applies in full through `scripts/vercel-main-only.json`.
 ## Preservation review
 

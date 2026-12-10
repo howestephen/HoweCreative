@@ -20,7 +20,7 @@ import { gallery, home, profile, study } from "../data/site-content.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { imageVariants } from "../lib/responsive-image";
 import { Film } from "../components/Film";
-import { usePageMeta } from "../lib/usePageMeta";
+import { homeMeta, usePageMeta } from "../lib/usePageMeta";
 
 const { work } = home;
 
@@ -405,12 +405,14 @@ export function WorkIndex() {
   if (openIndex >= 0 && displayedIndex !== openIndex) setDisplayedIndex(openIndex);
   const displayedProject = portfolioProjects[displayedIndex];
 
-  usePageMeta(openProject && {
+  // Studies are reached from the site or a shared link, never from a search:
+  // the home page is the one meant to rank. vercel.json sends the same rule.
+  usePageMeta(openProject ? {
     title: `${openProject.title} - ${profile.displayName}`,
     description: openProject.shortDescription,
     path: `/?study=${openProject.slug}`,
-    noIndex: openProject.unlisted,
-  });
+    noIndex: true,
+  } : homeMeta);
 
   const openStudy = (slug: string) => {
     const next = new URLSearchParams(searchParams);
@@ -468,7 +470,8 @@ export function WorkIndex() {
   }, []);
 
   return (
-    <section id="work" className="scroll-mt-14 border-y border-border bg-card">
+    // data-nosnippet keeps client names out of the text Google shows for the page.
+    <section id="work" data-nosnippet="" className="scroll-mt-14 border-y border-border bg-card">
       <div className="page-frame section-space">
         <HomeSectionTitle title={work.heading} className="mb-7 sm:mb-10" />
         <ol className="work-collection">

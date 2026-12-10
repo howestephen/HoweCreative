@@ -1229,16 +1229,21 @@
     "reload": "Reload"
   },
   "metadata": {
-    "title": "Stephen Howe · Creative Technologist - Design, Motion, 3D & Prototypes",
-    "description": "Creative technologist combining design, motion, 3D and AI-assisted development to turn complex briefs into prototypes and creative work. Norwich, UK.",
+    "title": "Stephen Howe · Creative Technologist & Designer, Norwich UK",
+    "description": "Stephen Howe is a creative technologist and multidisciplinary designer in Norwich, UK, working across art direction, motion, 3D and AI-assisted development.",
     "socialTitle": "Stephen Howe · Creative Technologist",
     "siteName": "Stephen Howe · Creative Technologist",
     "person": {
-      "@context": "https://schema.org",
       "@type": "Person",
       "name": "Stephen Howe",
       "jobTitle": "Creative Technologist",
+      "description": "Creative technologist and multidisciplinary designer working across art direction, motion, 3D and AI-assisted development.",
       "url": "https://howecreative.co.uk/",
+      "image": "https://howecreative.co.uk/profile-photo.webp",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Portsmouth"
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Norwich",
@@ -1254,7 +1259,12 @@
         "Generative asset pipelines",
         "Brand systems",
         "Product design",
-        "3D and motion design"
+        "Prototyping",
+        "Art direction",
+        "Graphic design",
+        "Motion design",
+        "3D design",
+        "Video production"
       ]
     }
   },

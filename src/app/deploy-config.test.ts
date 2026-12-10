@@ -36,6 +36,31 @@ describe("deploy config", () => {
     for (const rewrite of rewrites) expect(rewrite.destination, rewrite.source).toMatch(/^\/(?!\/)/);
   });
 
+  it("maps only real pages, so any other address is a 404", () => {
+    const { rewrites } = JSON.parse(readFileSync(resolve(root, "vercel.json"), "utf8")) as {
+      rewrites: { source: string; destination: string }[];
+    };
+    expect(Object.fromEntries(rewrites.map((r) => [r.source, r.destination]))).toEqual({
+      "/archive": "/archive.html",
+      "/cv": "/cv.html",
+      "/reel": "/shell.html",
+      "/reel/:slug": "/shell.html",
+    });
+  });
+
+  it("sends www visitors to the one main address for good", () => {
+    expect(vercel.redirects?.[0]).toEqual({
+      source: "/:path*",
+      has: [{ type: "host", value: "www.howecreative.co.uk" }],
+      destination: "https://howecreative.co.uk/:path*",
+      permanent: true,
+    });
+  });
+
+  it.each([["/index.html", "/"], ["/archive.html", "/archive"], ["/cv.html", "/cv"]])("sends %s to its clean address", (source, destination) => {
+    expect(vercel.redirects).toContainEqual({ source, destination, permanent: true });
+  });
+
   it("keeps crawlers out of the redesign preview", () => {
     const robots = readFileSync(resolve(root, "public/robots.txt"), "utf8");
     expect(robots).toMatch(/^User-agent: \*$/m);
@@ -72,6 +97,17 @@ describe("security and cache headers (B-3, B-5)", () => {
 
   it("keeps the unlisted showreel pages out of search", () => {
     expect(headersFor("/reel(/.*)?")["x-robots-tag"]).toBe("noindex, nofollow");
+  });
+
+  it("keeps studies and their images out of search, and only those", () => {
+    const study = [{ type: "query", key: "study" }];
+    expect(rules.filter((rule) => rule.source === "/")).toEqual([
+      { source: "/", missing: study, headers: [{ key: "Link", value: '<https://howecreative.co.uk/>; rel="canonical"' }] },
+      { source: "/", has: study, headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ]);
+    expect(headersFor("/case-studies/(.*)")["x-robots-tag"]).toBe("noindex");
+    const blocked = rules.filter((rule) => rule.headers.some((h) => h.key === "X-Robots-Tag")).map((rule) => rule.source);
+    expect(blocked.sort()).toEqual(["/", "/(shell|404).html", "/case-studies/(.*)", "/reel(/.*)?"]);
   });
 
   it("caches hashed assets for a year and media for a day", () => {

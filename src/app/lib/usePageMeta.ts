@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { metadata } from "../data/site-content.json";
 
 export const ORIGIN = "https://howecreative.co.uk";
 
@@ -7,7 +8,16 @@ export type PageMeta = {
   description: string;
   /** Path and query on the site, such as "/archive" or "/?study=quiver". */
   path: string;
+  /** Title for link previews, where it differs from the page title. */
+  socialTitle?: string;
   noIndex?: boolean;
+};
+
+export const homeMeta: PageMeta = {
+  title: metadata.title,
+  description: metadata.description,
+  socialTitle: metadata.socialTitle,
+  path: "/",
 };
 
 type Slot = { selector: string; create: () => HTMLElement; attr: string };
@@ -25,20 +35,19 @@ function slot(tag: "meta" | "link", key: string, value: string, attr: string): S
 }
 
 /** Sets the title, description, canonical and Open Graph tags for the current
- *  route or study, and restores the previous metadata when it closes. The
- *  tags in index.html describe the home page and stay the fallback. */
-export function usePageMeta(meta?: PageMeta) {
-  const { title, description, path, noIndex } = meta ?? {};
+ *  route or study, and restores the previous metadata when it closes. Each
+ *  page's HTML file already carries its own tags (prerender.tsx); this keeps
+ *  them right while moving between pages. */
+export function usePageMeta({ title, description, path, socialTitle = title, noIndex }: PageMeta) {
   useEffect(() => {
-    if (title === undefined || description === undefined || path === undefined) return;
     const url = ORIGIN + path;
     const updates: [Slot, string][] = [
       [slot("meta", "name", "description", "content"), description],
       [slot("link", "rel", "canonical", "href"), url],
       [slot("meta", "property", "og:url", "content"), url],
-      [slot("meta", "property", "og:title", "content"), title],
+      [slot("meta", "property", "og:title", "content"), socialTitle],
       [slot("meta", "property", "og:description", "content"), description],
-      [slot("meta", "name", "twitter:title", "content"), title],
+      [slot("meta", "name", "twitter:title", "content"), socialTitle],
       [slot("meta", "name", "twitter:description", "content"), description],
     ];
 
@@ -66,5 +75,5 @@ export function usePageMeta(meta?: PageMeta) {
       document.title = previousTitle;
       for (const restore of undo.reverse()) restore();
     };
-  }, [title, description, path, noIndex]);
+  }, [title, description, path, socialTitle, noIndex]);
 }

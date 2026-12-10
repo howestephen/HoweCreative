@@ -34,7 +34,8 @@ export function Experience() {
       <div className="page-frame section-space">
         <div id="experience" className="scroll-mt-24">
           <HomeSectionTitle id="experience-heading" title={experience.heading} />
-          <div data-home-entry className="entry-detail"><p className="section-lede">{tenure}</p></div>
+          {/* The built page may be a year behind the browser's count each May; keep its text, not redraw the page. */}
+          <div data-home-entry className="entry-detail"><p suppressHydrationWarning className="section-lede">{tenure}</p></div>
         </div>
 
         <ol id="career-roles" className="career-list">

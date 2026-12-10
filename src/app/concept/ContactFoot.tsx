@@ -16,7 +16,7 @@ import {
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputClasses =
-  "w-full rounded-control border border-border bg-card px-4 py-3 text-sm text-foreground transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "w-full rounded-control border border-foreground/55 bg-card px-4 py-3 text-sm text-foreground transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const labelClasses =
   "mb-2 block label-mono text-muted-foreground";
 const { form } = contact;
@@ -35,6 +35,10 @@ export function ContactFoot() {
   // contact section comes within a couple of screens of the viewport.
   const sectionRef = useRef<HTMLElement>(null);
   const [captchaNear, setCaptchaNear] = useState(false);
+  // The form is in the built HTML. Until this script runs, sending it would
+  // put the visitor's details in the address bar, so it cannot be used yet.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -142,7 +146,7 @@ export function ContactFoot() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} onFocus={() => setCaptchaNear(true)} className="grid gap-5 md:grid-cols-2">
+              <form inert={!ready} onSubmit={handleSubmit} onFocus={() => setCaptchaNear(true)} className="grid gap-5 md:grid-cols-2">
                 <label className="block">
                   <span className={labelClasses}>{form.name}</span>
                   <input
@@ -176,7 +180,7 @@ export function ContactFoot() {
                     placeholder={form.projectPlaceholder}
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className={`${inputClasses} placeholder:text-muted-foreground/60`}
+                    className={`${inputClasses} placeholder:text-muted-foreground`}
                   />
                 </label>
                 <label className="block md:col-span-2">

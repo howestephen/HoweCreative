@@ -6,7 +6,8 @@ import { jumpToSection, navigationScrollBehavior } from "../lib/navigation-scrol
 export function Layout() {
   const { pathname } = useLocation();
   const header = useRef<HTMLElement>(null);
-  const [surface, setSurface] = useState<string>();
+  // The home page opens over the film, so its built HTML starts that way too.
+  const [surface, setSurface] = useState<string | undefined>("reel");
 
   useLayoutEffect(() => {
     if (pathname !== "/") return;

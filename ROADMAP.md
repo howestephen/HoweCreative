@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-12-02
+updated: 2026-12-10
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -56,8 +56,16 @@ Open:
   Creative Technologist 1:01, Motion and 3D 1:15, short 0:31. Verified
   against all four published R2 files; all ten reel-page tests pass.
 - Print preview `/cv` in Safari.
-- At 320px the hCaptcha widget (a fixed 302px) makes the page scroll
-  sideways; hCaptcha's compact size would fit.
+- [x] At 320px the hCaptcha widget (a fixed 302px) made the page scroll
+  sideways. It now fits; checked on the live site, 10 December 2026.
+- [x] **Search, accessibility and speed pass (10 December 2026).** Case
+  studies are out of search; the home page, archive and CV stay in, with a
+  title and description led by name, role and place (ARCHITECTURE.md, Pages
+  and search). The home page and archive are rendered at build time, `www`
+  redirects to the bare domain and unknown addresses return 404. Form fields
+  have stronger borders and placeholders, and archive headings are in order.
+  Same-server mobile test: main content in 2.7 s, from 3.9 s. Still open for
+  accessibility: the video captions above.
 
 ## Asset pass from Portfolio Assets - 20 November 2026
 
@@ -190,23 +198,13 @@ Source: the sorted Portfolio Assets folder, reviewed from its contact sheets.
   full-length page captures are capped. The three practice descriptions are
   draft wording for the owner's copy review. Checked at 1365, 820, 393 and
   320 px; 182 tests, typecheck and lint pass.
-- [x] Showreel in the masthead, 24 November 2026 (private branch). The
-  public-safe 30-second reel from the career-search project leads the
-  homepage, cut to 25 seconds without its name card and its closing contact
-  card, silent and looping. It replaces the generative drawing, which is
-  retired from the page (the component is in the branch history at e8ab710).
-  Study text, the archive title and the on-screen CV follow the homepage
-  system. The other three reels stay with the job applications: they include
-  work the short reel leaves out for public use. 187 tests, typecheck and
-  lint pass; autoplay checked in Chrome and the Safari engine.
-- [x] Live masthead composition, 24 November 2026 (private branch). The
-  masthead film is replaced by a Remotion composition played in the page
-  (decision D001, `specs/decisions/2026-11-24-remotion-masthead.md`): prints
-  of the work land on the page's own paper around the headline, with a wide
-  layout and a phone layout from one composition. The earlier boxed film and
-  its files are removed. This is an example for the owner's review; tiles do
-  not yet open their studies. 187 tests, typecheck and lint pass; checked in
-  Chrome at 1365, 820 and 393 px and in the Safari engine at phone size.
+- [x] Showreel in the masthead, 24 November 2026, since replaced: a silent
+  25-second cut took over from the generative drawing (component in history at
+  e8ab710). Study text, the archive title and the on-screen CV follow the
+  homepage system.
+- [x] Live masthead composition, 24 November 2026, since replaced: a Remotion
+  composition played in the page (decision D001,
+  `specs/decisions/2026-11-24-remotion-masthead.md`).
 
 - [x] Choreographed masthead for the private branch, 24 November 2026.
   The Remotion sequence grows a pair of UNCX films into a 49-film wall
@@ -284,6 +282,8 @@ secrets remain). Agents check the Vercel Git settings themselves.
 - [S] Optional: move the howecreative.co.uk DNS from IONOS to Cloudflare so
   the showreels (and later the heavy films) serve from a media subdomain
   instead of the rate-limited r2.dev address.
+- [S] In Google Search Console, resubmit `sitemap.xml` and request indexing of
+  the home page, so the December search changes are picked up sooner.
 - [S] Print the CV from an iPhone and confirm it is two pages.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
@@ -617,8 +617,8 @@ the kit's text with the project's own rules kept under headed sections.
   (home, archive, CV and each study; no redesign URLs), a `usePageMeta` hook
   gives the archive, CV and each open study their own title, description,
   canonical and Open Graph tags, `trailingSlash` is off, and an Apple touch
-  icon, PNG favicon and web manifest are linked. Add a study to the sitemap
-  when adding it to `src/app/data/site-content.json` (a test checks).
+  icon, PNG favicon and web manifest are linked. Since 10 December 2026 studies
+  are no longer in the sitemap (ARCHITECTURE.md, Pages and search).
 - ✓ Audit fixes, 5 October 2026 (WP-9): the contact form and API reject malformed or over-long input with a clear message, and a hung send times out after 15 seconds.
 - ✓ Audit fixes, 5 October 2026 (WP-8): Fraunces, Instrument Sans and IBM Plex Mono
   are bundled from Fontsource packages instead of Google Fonts, with the body and

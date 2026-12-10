@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { createBrowserRouter } from "react-router";
+import type { RouteObject } from "react-router";
 import { reels } from "./data/site-content.json";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { CVRoute } from "./cv-route";
@@ -7,7 +7,7 @@ import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Archive } from "./pages/Archive";
 
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Layout,
@@ -40,4 +40,4 @@ export const router = createBrowserRouter([
       return { Component: () => createElement(Reel, { film }) };
     }
   }))
-]);
+];

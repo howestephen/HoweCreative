@@ -385,7 +385,7 @@ function Row({
       <summary className="entry-row group/summary grid cursor-pointer list-none border-t border-border grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:items-center md:gap-x-6 sm:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
         {/* On phones a two-line date spans both lines, so the disciplines sit tight under the title. */}
         <span className={`${eyebrow} row-span-2 text-muted-foreground sm:row-span-1 sm:whitespace-nowrap`}>{year}</span>
-        <h3 className="text-lg leading-snug text-foreground transition-colors group-hover/summary:text-accent sm:text-xl">{title}</h3>
+        <h2 className="text-wrap text-lg leading-snug text-foreground transition-colors group-hover/summary:text-accent sm:text-xl">{title}</h2>
         <span className="col-start-2 text-sm text-muted-foreground sm:col-start-auto">{disciplines}</span>
         <Plus
           aria-hidden="true"

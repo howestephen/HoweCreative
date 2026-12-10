@@ -6,6 +6,15 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.howecreative.co.uk" }],
+      "destination": "https://howecreative.co.uk/:path*",
+      "permanent": true
+    },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/archive.html", "destination": "/archive", "permanent": true },
+    { "source": "/cv.html", "destination": "/cv", "permanent": true },
+    {
       "source": "/work/:slug",
       "destination": "/?study=:slug",
       "permanent": false
@@ -17,10 +26,10 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/archive", "destination": "/archive.html" },
+    { "source": "/cv", "destination": "/cv.html" },
+    { "source": "/reel", "destination": "/shell.html" },
+    { "source": "/reel/:slug", "destination": "/shell.html" }
   ],
   "git": {
     "deploymentEnabled": {
@@ -59,6 +68,35 @@
       ]
     },
     {
+      "source": "/",
+      "missing": [{ "type": "query", "key": "study" }],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://howecreative.co.uk/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "study" }],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(shell|404).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -70,6 +108,10 @@
     {
       "source": "/case-studies/(.*)",
       "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"

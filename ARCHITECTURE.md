@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L2+
-updated: 2026-11-23
+updated: 2026-12-10
 ---
 
 # ARCHITECTURE
@@ -28,6 +28,34 @@ under Current Repo below.
 | `api/contact.ts` | Vercel serverless function | Web3Forms | Server delivery mode; paid-plan fallback |
 | `api/contact-key.ts` | Vercel serverless function | none | Returns the public form identifier to builds without the key |
 | `scripts/build-thumbs.mjs` | Local, before commit | `public/` images | Writes responsive copies and `image-variants.json` |
+
+## Pages and search
+
+The build writes five HTML files (`src/app/prerender.tsx`, run by the
+`prerender` plugin in `vite.config.ts`); `vercel.json` maps addresses to them.
+
+| File | Serves | Contents |
+|---|---|---|
+| `index.html` | `/` and `/?study=<slug>` | Home page, rendered |
+| `archive.html` | `/archive` | Archive, rendered, own title and description |
+| `cv.html` | `/cv` | Own title and description; the text is drawn in the browser so the email address stays out of the file |
+| `shell.html` | `/reel`, `/reel/<slug>` | Empty page for the browser to fill |
+| `404.html` | any other address, with a 404 status | Empty page for the browser to fill |
+
+`src/main.tsx` takes over the rendered markup when it matches the address and
+draws the page from scratch otherwise.
+
+Search policy (10 December 2026): the home page, archive and CV are for
+search; case studies are reached from the site or by direct link only.
+
+- `/?study=<slug>` sends `X-Robots-Tag: noindex`, and the page adds the same
+  robots tag. Files under `/case-studies/` send it too, which keeps study
+  images out of image search.
+- Studies are not blocked in `robots.txt`: a crawler has to fetch the page to
+  see the noindex.
+- The home page's canonical address is a `Link` header, not a tag, because
+  studies share its HTML file. `www` redirects permanently to the bare domain.
+- `#work` carries `data-nosnippet`, so card text is not quoted in results.
 
 ## Data
 
