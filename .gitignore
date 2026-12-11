@@ -19,6 +19,8 @@ assets-archive/
 **/.claude/worktrees/
 .remember/
 **/.codex/config.toml
+# Codex's local copy of the project skills (the tracked copy is .claude/skills)
+/.agents/
 .playwright-mcp/
 
 # agent scratch space: hook 8 ignores leftovers here; empty it when done
