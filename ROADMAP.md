@@ -53,6 +53,11 @@ generated_from: conversation
 - [S] Enable Dependabot alerts on the repository (still off on 1 December).
 - [S] Optional: set DMARC to `quarantine` at IONOS; confirm hCaptcha is on
   in Web3Forms.
+- [S] Design pass, one stage at a time: review the accessibility stage. The
+  design approval, copy review and merge of 1 December 2026 are on record;
+  this review is not, so the task stays open. Stages:
+  [docs/changelog.md](docs/changelog.md#design-pass-stages-recorded-24-december-2026).
+  The independent design review under Tasks does not replace it.
 - [S] Complete the shared allowance record (the kit's COST_CONTROLS.md), then
   connect the project in CircleCI: GitHub App, triggers "Pushes to default
   branch" and "Pushes to open non-draft PRs", auto-cancel on.

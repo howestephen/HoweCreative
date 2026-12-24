@@ -29,9 +29,13 @@ Completed work, newest first. Entries before 24 December 2026 moved here from RO
 |---|---|---|
 | 2026-12-24 | Rule documents moved to the shorter shared template; the completed record moved here from ROADMAP.md | `chore/shorter-template` |
 
-## Closed on evidence, 24 December 2026
+## Design pass stages, recorded 24 December 2026
 
-- [x] Design pass, one stage at a time with Stephen's review after each:
+- [ ] Design pass, one stage at a time with Stephen's review after each.
+  Not closed: the design approval, copy review and merge of 1 December 2026
+  are on record, but no owner review of the accessibility stage is, so the
+  task stays open on [ROADMAP.md](../ROADMAP.md#stephen) for that review.
+  The stages as recorded:
   interaction polish is ready for review on the preview. Native archive rows
   expand and collapse smoothly, study dialogs ease in and out, and the home,
   archive and CV have entrances and button feedback. Archive timing follows

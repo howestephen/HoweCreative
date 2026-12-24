@@ -36,7 +36,7 @@ generated_from: conversation
 - Keep exactly two long-lived branches: `main` and the single active redesign branch. Retire merged or superseded branches immediately; tag anything worth keeping instead of leaving a branch (19 July 2026).
 - Exception until Stephen decides the redesign direction (13 November 2026): `fix/video-captions` waits for a proofread, and `claude/showreel-redesign` (rejected 11 November) stays local only, never pushed. Retiring or tagging it is Stephen's call.
 - Only `main` is live. `codex/creative-technologist-portfolio` is kept for further work but not deployed: the `howecreative-particle` Vercel project is disconnected from Git, and main routes no path to it. Reconnecting it is Stephen's call (2 November 2026).
-- Carry the same agent guidance on `main` and the redesign branch: CLAUDE.md, CONVENTIONS.md, AGENTS.md, the kit documents, `.claude/rules/`, `handoffs/TEMPLATE.md`, `scripts/validate*` and `.claude/launch.json`. Change it on both in the same task (12 October 2026), except where ROADMAP.md records that the other branch waits.
+- Carry the same agent guidance on `main` and the redesign branch: CLAUDE.md, CONVENTIONS.md, AGENTS.md, the kit documents, `.claude/rules/`, `handoffs/TEMPLATE.md`, `scripts/validate*` and `.claude/launch.json`. Change it on both in the same task (12 October 2026). One exception: under the order of work agreed on 20 November 2026 ([ROADMAP.md](ROADMAP.md#now-in-this-order)), `codex/creative-technologist-portfolio` waits, and takes the guidance when work on it resumes.
 
 ### Working and checking
 
