@@ -3,7 +3,7 @@ status: dormant
 author: stephen+claude
 activates: at L2 if the project uses canonical prompts, prompt templates, or reusable AI-facing assets
 level: L2 (conditional on AI)
-updated: 2026-10-30
+updated: 2026-11-19
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
@@ -11,9 +11,15 @@ generated_from: conversation
 
 # PROMPT_ASSETS
 
-Use this file to track the reusable prompts, context blocks, schemas, and AI-facing assets that shape project behaviour.
+## How to update
 
-This is not a dumping ground for every experimental prompt. It is the inventory of prompts and related assets that matter to the system.
+- Add one asset block per reusable product prompt or related asset.
+- Link prompt source files unless the prompt is short and stable enough to record here.
+- Record behaviour changes and their required evaluation in the asset block.
+
+- Inventory reusable prompts, context blocks and schemas used by the product.
+
+- Exclude throwaway experiments from the canonical inventory.
 
 ## 0. Purpose
 
@@ -27,8 +33,6 @@ This file exists to answer:
 - what output contract it should satisfy
 - what evals or review standards apply
 
-If prompts are scattered and undocumented, future agents will break behaviour by accident.
-
 ## 1. What Counts As A Prompt Asset
 
 Include:
@@ -40,7 +44,7 @@ Include:
 - reusable context builders
 - style guides for generation
 - retrieval context assembly rules
-- agent role instructions that materially affect output
+- product agent role instructions that materially affect output
 
 Exclude:
 
@@ -93,8 +97,6 @@ If prompt behaviour changes in a meaningful way, record:
 - what eval or review should be rerun
 - whether downstream output expectations changed
 
-If the project uses prompt files in code, prefer linking to them here rather than pasting the full text unless the prompt is short and stable.
-
 When an asset becomes obsolete, mark it as `deprecated` instead of silently removing its existence from project memory if downstream systems may still reference it.
 
 ## 5. Related Assets
@@ -109,22 +111,3 @@ Track related assets such as:
 - allowed tool lists
 - retrieval source lists
 - output examples
-
-## 6. Starter Example
-
-### Prompt Asset: lesson-generation core prompt
-
-- Status: active
-- Canonicality: canonical
-- Purpose: transform a source article into a leveled lesson draft
-- Location: `prompts/lesson-generation.md`
-- Owner: product + content workflow
-- Used by: lesson generation pipeline
-- Required inputs: article content, target level, lesson length target
-- Optional inputs: topic focus, vocabulary target, learner interests
-- Output contract: structured lesson draft with summary, vocabulary, exercises, and review section
-- Model assumptions: primary model supports consistent structured output
-- Safety constraints: must stay faithful to source content and avoid unsupported claims
-- Related evals: article-to-lesson generation rubric in `EVALS.md`
-- Related roadmap milestone: 1.2 learner content generation
-- Notes: rerun regression set after changing schema or output section order

@@ -1,4 +1,8 @@
 {
+  "claudeMdExcludes": [
+    "**/Repos/CLAUDE.md",
+    "**/Repos/personal/CLAUDE.md"
+  ],
   "permissions": {
     "deny": [
       "mcp__0b48f370-14b7-4679-9834-7c9436240990__*",

@@ -3,13 +3,18 @@ status: dormant
 author: stephen+claude
 domain: blockchain
 level: applies at L1+
-updated: 2026-10-30
+updated: 2026-12-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
 ---
 
 # DOMAIN_BLOCKCHAIN  -  Blockchain / Smart Contracts Addendum
+
+## How to update
+
+- Add only confirmed domain requirements under the applicable heading.
+- Keep shared rules in their base document and project choices in ONBOARDING.md.
 
 ## Level overrides
 
@@ -42,11 +47,11 @@ generated_from: conversation
 - KYC/AML if user deposits or withdrawals exist
 - Tax treatment per jurisdiction
 
-## Paradigm overrides (from `ENGINEERING.md` §0A)
+## Paradigm overrides (from `.claude/rules/code.md`)
 
 - Solidity / Vyper / Rust conventions apply instead of TS style rules where relevant
-- Foundry test style, not Jest
-- No arrow-function equivalent in Solidity
+- Use the chosen contract toolchain for contract tests.
+- Apply the base web rules to any accompanying web code.
 
 ## Watchouts
 

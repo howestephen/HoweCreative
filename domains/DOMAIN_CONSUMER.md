@@ -3,13 +3,18 @@ status: active
 author: stephen+claude
 domain: consumer
 level: L1+
-updated: 2026-10-30
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T14:00Z
 generated_from: conversation
 ---
 
 # DOMAIN_CONSUMER  -  Consumer App Addendum
+
+## How to update
+
+- Add only confirmed domain requirements under the applicable heading.
+- Keep shared rules in their base document and project choices in ONBOARDING.md.
 
 Default domain for most projects. Uses the base level map  -  no overrides.
 
@@ -18,7 +23,8 @@ Default domain for most projects. Uses the base level map  -  no overrides.
 ### L1 additions
 
 - Mobile-first considered from day one (even if desktop is primary surface)
-- Anonymous analytics from first usable build (wrapped in consent at L3)
+- Apply privacy and consent controls before collecting analytics from the first usable build
+- Collect only anonymous analytics from the first usable build.
 - Feature-flag infrastructure chosen before first public build
 
 ### L2 additions

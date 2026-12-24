@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 # Howe Creative - Portfolio v2.0
@@ -39,7 +39,7 @@ npm run build
 
 The site is previewed through the house preview controller, which serves the
 built `dist` with `vite preview` on port 5175 and reports the Tailscale link to
-share in `status` (see CLAUDE.md). Rebuild to see changes.
+share in `status` (see CONVENTIONS.md, Working and checking). Rebuild to see changes.
 
 Set the existing Web3Forms form identifier:
 

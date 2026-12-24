@@ -3,7 +3,7 @@ status: dormant
 author: stephen+claude
 activates: at L2  -  when the project has staging/prod separation, non-trivial deploys, or needs feature-flag discipline
 level: L2
-updated: 2026-10-30
+updated: 2026-12-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
@@ -11,7 +11,7 @@ generated_from: conversation
 
 # RELEASE  -  Environments, Deployment, and Rollout
 
-Defines how code moves from local to production, how releases are gated, and how rollback works.
+- Record the project's deployment, rollout and rollback procedures.
 
 ## 0. Environments
 
@@ -21,14 +21,14 @@ Defines how code moves from local to production, how releases are gated, and how
 | (staging) | pre-prod validation | (url) | (source) | (who) |
 | (prod) | live | (url) | prod | (who) |
 
-Rules:
-- Never copy prod data into non-prod without anonymisation.
+- Anonymise production data before copying it to non-production.
 - Never test destructive operations against prod.
+- Before a live operation with multiple possible targets, confirm the active account, project and environment match the authorised target.
 
 ## 1. Branching and deployment flow
 
 - Trunk-based / GitFlow / other: (pick one)
-- Default branch: (main / master)
+- Follow [CLAUDE.md](./CLAUDE.md#git) for branch and live-release approvals.
 - Release branches used: yes / no
 - Tags used for releases: yes / no
 
@@ -39,12 +39,7 @@ Deployment triggers:
 
 ## 2. Required checks before merge
 
-- lint
-- typecheck
-- unit tests
-- integration tests
-- build
-- (any others  -  bundle size, secret scan, SBOM)
+- Follow [QUALITY.md](./QUALITY.md#7-quality-gates) for shared and project-specific merge and release checks.
 
 ## 3. Feature flags
 
@@ -55,7 +50,7 @@ Deployment triggers:
 
 ## 4. Rollout strategy
 
-For risky changes:
+- Record the rollout plan for risky changes.
 
 - Blue/green / canary / percentage rollout / feature flag
 - Health check window:
@@ -64,13 +59,14 @@ For risky changes:
 
 ## 5. Rollback procedure
 
-Step-by-step. Tested at least once per quarter.
+- Document the rollback procedure step by step.
+- From the first live release, test rollback at least once per quarter.
 
 1. (command or action)
 2. (command or action)
 3. (verify)
 
-Time budget for rollback decision: (e.g. 5 min from alert)
+- Time budget for rollback decision: (e.g. 5 min from alert)
 
 ## 6. Release notes / changelog
 
@@ -80,19 +76,17 @@ Time budget for rollback decision: (e.g. 5 min from alert)
 
 ## 7. Pre-release checklist
 
-Only fill when a release is imminent.
+- Complete this checklist when a release is imminent.
 
 - [ ] migration dry-run
 - [ ] rollback tested
 - [ ] monitoring in place
-- [ ] on-call coverage arranged
+- [ ] incident contact named, with on-call cover only where INCIDENT_RESPONSE.md records one
 - [ ] customer-facing changelog drafted
 - [ ] roadmap and relevant specs updated
 
 ## 8. Change triggers
 
-Update this file when:
-- a new environment is added
-- the branching model changes
-- a rollback fails or surfaces a gap
-- SLO breaches force a new gate
+- Update this file when environments, branching, rollback or SLO breaches change the release procedure.
+- Add one table row for each environment.
+- Record actual deploy triggers, rollout decisions and rollback steps in their respective sections.

@@ -2,245 +2,134 @@
 status: active
 author: stephen+claude
 level: ALL
-updated: 2026-11-15
+updated: 2026-12-24
 ---
 
 # CLAUDE.md - project rules
 
-Read CONVENTIONS.md on every task, including documentation-only work. Its
-canonical house standards and code enforcement acceptance apply at every level.
-
-## 0. One rules file
-
-`CLAUDE.md` governs every agent. `AGENTS.md` is a pointer, never another rules
-file: separate copies drifted and misdirected a project for four months
-(`_projects-admin/DECISIONS.md`, 2026-08-19).
-
-## 0A. Autonomy
-
-A project may tighten or loosen these defaults, never silently.
-
-Git workflow: CONVENTIONS.md (main needs Stephen's approval from L3; paid services run inside an approved allowance). Gates and milestone
-review always apply.
-- Subagents run in combination, capped by tier: one top-tier, two Opus, four Sonnet or below. Specs, reviews and audits go to the most capable model available, and a serious audit to the other model family (Astra for Claude's work, Fable for Astra's); implementation on a written brief goes to the cheapest tier that fits. Never delegate work a command or direct read can do. Follow RULES 2.1 and the installed guard.
-- This repository is public: before any push, run the Privacy check below.
-
-## 1. Start-Up Loop
-
-Before making changes, read in this order:
-
-1. [ONBOARDING.md](./ONBOARDING.md)
-2. [CONVENTIONS.md](./CONVENTIONS.md)
-3. [ROADMAP.md](./ROADMAP.md)
-4. [LEVELS.md](./LEVELS.md) §0 to §5
-5. [GOVERNANCE.md](./GOVERNANCE.md) §0 to §3
-
-Read these only when the task needs them:
-
-- The selected milestone's spec at `specs/milestones/` (depth: §1B)
-- [PLAN.md](./PLAN.md) only if the milestone is part of a programme (3+ milestone cross-cutting initiative)
-- [ENGINEERING.md](./ENGINEERING.md) including §0A "Paradigm Defaults"; always when touching code
-- Active domain addendum(s) from `domains/DOMAIN_*.md`, declared in `ONBOARDING.md`
-- The current `handoffs/` work item, when resuming previously started work
-- [ARCHITECTURE.md](./ARCHITECTURE.md) when touching code
-- The active plan in `docs/plans/` (local only) if the roadmap task names one
-- **Level-gated conditional reads** (only if active level ≥ doc's LEVEL):
-    - L1+: [DESIGN.md](./DESIGN.md) when the work touches UI/UX; when the work adds or changes an external service: services are reached by their CLI; the spend gate config (`_projects-admin/hooks/spend-gate.config.json`) lists paid and free operations
-    - L2+: [QUALITY.md](./QUALITY.md); [REVIEW.md](./REVIEW.md) (and when a formal review gate applies); `METRICS.md`, `RELEASE.md`, `COST_CONTROLS.md` (tracking); `security/` folder (basics; or earlier if domain forces); [EVALS.md](./EVALS.md), [PROMPT_ASSETS.md](./PROMPT_ASSETS.md) if project uses AI
-    - L3+: `LEGAL.md`, `COMPLIANCE.md`, `INCIDENT_RESPONSE.md` (launch-gate scope); `ACCESSIBILITY.md` (basics); `SAFETY.md`, `AI_COMPLIANCE.md` (labelling, if AI output is shown)
-    - L4+: the full `security/`, `COST_CONTROLS.md`, `ACCESSIBILITY.md`, `SAFETY.md`, `AI_COMPLIANCE.md`, `COMPLIANCE.md`, `LEGAL.md` and `INCIDENT_RESPONSE.md`
-    - L5: `MARKET_MATRIX.md`
-- Skip archived docs, and dormant docs until their level activates them, except the parts other files require earlier: QUALITY.md §9 (feature triggers), COST_CONTROLS.md's shared allowance record, and every domain addendum ONBOARDING.md declares active.
-
-Then inspect the relevant implementation, identify the smallest coherent milestone, and confirm the validation path before editing.
-
-## 1A. Level Transition Rule
-
-Before any roadmap task, scan it for a level trigger (`LEVELS.md` §3). If one is hit, **STOP**, propose activation as `LEVELS.md` §5 lists, wait for explicit user confirmation, then run the Level Transition Playbook in `GOVERNANCE.md` §5.
-
-## 1B. Spec Discipline Gate
-
-Never implement against a spec below the level's required depth (`LEVELS.md` §6, `GOVERNANCE.md` §9.4). If the spec is too shallow, **STOP** and flesh it out first as an atomic task.
-
-## 2. Scope Control
-
-One coherent milestone at a time, no unrelated refactors mixed in. Complete missing prerequisites as a named sub-milestone, or document the blocker and do not continue blindly.
-
-## 3. Required Workflow Loop
-
-Inspect, plan, implement, test and audit to the change's rigour tier
-(CONVENTIONS.md: rigour follows risk), fix failures and findings, update docs
-and roadmap, report. A change takes the highest tier it touches.
-Every audit finding that is a bug, and every piece of Stephen's review or UI
-feedback, is fixed with a real commit; a low finding that is polish is fixed
-if quick. Never skip steps. Define the
-task envelope before work; update `PLAN.md` first if the roadmap cannot safely
-coordinate substantial work.
-
-## 4. Implementation Rules
-
-- Follow the Paradigm Defaults in `ENGINEERING.md` §0A; domain overrides apply per `domains/DOMAIN_*.md` (e.g. Solidity for blockchain, class-based ECS for games, Pydantic for Python services).
-- Keep modules small, domain logic out of presentation components, service/query boundaries explicit rather than duplicated ad hoc calls; choose structure per product (feature-first by default).
-- Default stack: TypeScript + React + Tailwind with Next.js or Vite, plus Python where JS is not the best fit, hosted on Cloudflare with Neon Postgres (CONVENTIONS.md, product platform); other choices need a project-specific reason.
-
-## 4A. Sandbox, Approvals, And Services
-
-Prefer lower-risk Codex operating modes: `workspace-write` plus `on-request` for normal local implementation, `read-only` plus `on-request` for audit or research, `workspace-write` plus `untrusted` when stricter auto-read is needed. Avoid `danger-full-access` plus `never` unless the task truly requires it and the risk is understood.
-
-Reach external services through their CLI: command allowlists, the spend gate and release approval cover CLI commands, and nothing is designed around MCP tool permissions. MCP servers are not used, bar the two deliberate ones (Context7 and vp0); the trust matrix is archived at `_projects-admin/templates/ai-product-base/_archive/MCP_TRUST_MATRIX.md` and comes back, project-scoped, scoped or read-only, if a project brings one back.
-
-## 4B. Skills To Reach For
-
-These skills are installed for every project. Claude Code drops skill descriptions from its listing when there are many, least-used first, so agents miss them unless reminded: before design, UI or motion work, name the skill you will use and invoke it (the `/name` ones only run when called).
-
-- Design foundation (DESIGN.md "Library layers"): `/pick-ui-library` for the library per layer, `frontend-design` for visual direction, `/prototype` for several genuinely different directions behind a picker (it asks how many).
-- Interaction and motion: `emil-design-eng` (polish), `animate` (one animation), `choreograph` (several elements together), `gestures` (drag, swipe, sheets), `animation-performance` (jank), `animation-vocabulary` (naming an effect).
-- Motion review: `/review-animations` (one change), `find-animation-opportunities` and `improve-animations` (read-only surveys), `remove-animations` (cuts motion after approval).
-- States and phones: `break-ui` (worst-case data behind a dev toggle), `mobile-native` (mobile web fixes).
-- Taste: `/learn-taste` turns design corrections into neutral rules in DESIGN.md.
-
-## 5. Validation Requirements
-
-Use the repository's actual validation commands at the rigour tier and timing
-CONVENTIONS.md sets (changed tests while working, the complete suite before a
-merge to main or on CI). Report omitted checks and why; retain verifiable
-evidence, not claims.
-
-## 6. Testing Requirements
-
-- Add or update unit tests for pure logic, integration tests for service and data boundaries, and e2e tests when user-visible flows change.
-- Significant behaviour changes need a test delta unless truly non-behavioural.
-- Note any missing test layer; update any eval or grading layer when behaviour meaningfully changes.
-
-## 6A. Post-Task Governance Loop
-
-Runs after **every** substantive task: follow `GOVERNANCE.md` §3 (target <5 min; consistently longer is a governance concern: the system is too heavy).
-
-## 7. Documentation Requirements
-
-When a change affects behaviour, architecture, workflow, or priorities, update [ROADMAP.md](./ROADMAP.md), [ONBOARDING.md](./ONBOARDING.md) if project understanding changes, and any other relevant project docs. Never spread the same content across docs: `ONBOARDING.md` stable context; `ROADMAP.md` execution state; `PLAN.md` large-work planning; `QUALITY.md` quality bar, evidence, release gates; `ENGINEERING.md` default stack plus cross-stack typing, boundary, security and validation rules; `REVIEW.md` findings and accepted risks; `EVALS.md` AI quality checks; `PROMPT_ASSETS.md` prompts and AI context.
-
-## 8. Stop-And-Fix Behaviour
-
-Stop and fix on: failing validation caused by your changes, contradictory roadmap assumptions, unclear data model or security rules, missing environment requirements that invalidate the task, or hidden coupling that makes the change unsafe.
-
-Never hack around a problem (CONVENTIONS.md). A TODO is allowed only when Stephen explicitly accepts the risk, with a roadmap reference on the same line. A missing tool, approval or sandbox limit is recorded, not improvised around.
-
-## 9. Definition Of Done
-
-Done requires implementation complete, tests added or updated where the change's rigour tier calls for them, validation run, docs and roadmap updated, remaining risks documented. Substantial tasks also: linked `PLAN.md` content updated or marked obsolete; any required review outcome current, any accepted risk explicit.
-
-## 10. Roadmap Update Rules
-
-Every substantial task leaves the roadmap accurate to the actual outcome: status, scope, why it matters, the path, validation, risks, deferred work, next step. Every task, ad-hoc work included, ends by bringing the `## Stephen` list of `[S]` owner actions up to date in the same change (what only he can now do added, done items removed); the Dashboard reads it. Improve thin items; never reduce rich entries to shallow status bullets. Stable context goes in `ONBOARDING.md`; a validation, trust, or tool change updates both.
-
-## 11. Publication Safety
-
-Everything tracked must be suitable for disclosure: record conversational
-input as neutral decisions, requirements, constraints or technical rationale;
-never quote private comments, preserve abusive language, describe the user's
-emotional delivery, or commit personal contact details or machine paths.
-Credentials never enter Git, including comments, tests and fixtures labelled
-fake or example. Private transcripts stay outside the repository; ignoring a
-tracked file does not remove it or its history.
-
-## 12. Subagents And Parallel Work
-
-Subagents follow the caps in §0A. The main agent keeps requirements, decisions, and final outputs; subagents return summaries, not transcript dumps.
-
-## 13. Final Reporting Format
-
-Report briefly: what changed, what ran and what did not, remaining risks. Anything Stephen must answer or do goes last, on its own (CONVENTIONS.md, reply ending).
-
-## Project rules (Howe Creative)
-
-These apply on top of the sections above. Where one tightens a house default,
-it says so.
-
-### Hosting
-
-Vercel is this project's deliberate host: it is the portfolio, so CONVENTIONS.md's
-product-platform rule (Cloudflare and Neon) does not apply, and
-`scripts/vercel-main-only.json` stays. The default stack in §4 otherwise holds.
-
-### Copy
-
-- Site copy, UI strings and the CV use no en-dashes; use a plain hyphen "-"
-  instead.
-- Never describe Solana Diary (or similar work) as "autonomous" or as "an AI
-  system". It was an automated media pipeline with human Telegram approval,
-  built *with* AI tools. Grok was an optional, button-triggered assist.
-- Never invent or aggregate metrics without attribution. Every stat must name
-  the job or project it came from (e.g. "30 games shipped at Switch Studios").
-- Do not claim audience/follower numbers for Solana Diary; the reason is in
-  `CLAUDE.local.md`.
-
-### Assets
-
-- An asset no longer used on the site moves to `assets-archive/` (git-ignored,
-  stays on Stephen's machine) for reuse in future redesigns. All project
-  screenshots live in this repo.
-
-### Privacy
-
-- Stephen's email address and phone number must not appear in page copy,
-  metadata, or structured data. Contact goes through the form. The `/cv` page
-  is the one deliberate exception (email only).
-- `docs/private/` is git-ignored source material. Never commit or publish it.
-- The GitHub repository is public and holds the website only. Internal
-  working notes stay local and git-ignored (Stephen, 13 November 2026):
-  handoffs (all but `handoffs/TEMPLATE.md`), `docs/plans/`, `docs/reviews/`,
-  `_archive/` and setup notes for other systems. Never commit or push them;
-  check `gh repo view --json visibility` before any push.
-
-### Branches
-
-- Keep exactly two long-lived branches: `main` and the single active redesign
-  branch. Retire merged or superseded branches immediately; tag anything worth
-  keeping instead of leaving a branch.
-- Exception, 13 November 2026, until Stephen decides the redesign direction:
-  `fix/video-captions` waits for his proofread, and one concept branch
-  stays local only, never pushed: `claude/showreel-redesign` (rejected
-  11 November). Retiring or tagging it is his call.
-- Only `main` is live. `codex/creative-technologist-portfolio` is kept for
-  further work but not deployed: the `howecreative-particle` Vercel project is
-  disconnected from Git (2 November 2026), and main does not route any path to
-  it. Reconnecting it is Stephen's call.
-- Both branches carry the same agent guidance (this file, CONVENTIONS.md,
-  AGENTS.md, the kit documents, `handoffs/TEMPLATE.md`, `scripts/validate*`,
-  `.claude/launch.json`). Change it on both in the same task.
-
-### Verification
-
-- Before a merge to main: `npm run ci:pr` (typecheck, lint, all tests and
-  the production build), as CONVENTIONS.md sets for the complete suite.
-- The commit gate reads evidence for the `code_checks` in
-  `scripts/validate.config.json` (typecheck and lint, tests). Run
-  `python3.13 scripts/selftest_code_quality.py --evidence` before committing
-  code; matching evidence is reused. CircleCI runs `npm run ci:pr` on pull
-  requests and `npm run ci:main` on main once Stephen connects it (ROADMAP).
-- The preview runs through the house preview controller (`vite preview` of
-  `dist` on port 5175): `python3.13 <repos>/_projects-admin/scripts/project_control.py start`
-  from this repository, after `npm run build`. Share the Tailscale link its
-  `status` reports. `.claude/launch.json` only attaches to that server; never start a
-  second one on a guessed port.
-
-## CI and publication checks
-
-For every task, including documentation-only work, read CONVENTIONS.md's CI and
-publication rules before validation or pushing; they apply at every level.
-
-## Cross-tool handoffs
-
-Codex sessions start from a copy of `.codex/config.example.toml`.
-
-Between tools or sessions, use a work-item
-file in `handoffs/` named `YYYY-MM-DD-topic.md`, copied from
-`handoffs/TEMPLATE.md`. The `owner` field is whose turn it is; the receiver
-acts on the file alone, writes back, flips `owner`, bumps `round`. `state` is one of: needs-work | in-progress | blocked | done. Round 3
-escalates to Stephen. Automation over this is optional, later.
-
-Hand-overs and `_archive/` are working state and stay local: both are
-gitignored, and only `handoffs/TEMPLATE.md` is tracked. Current cross-session
-state is a work item in `handoffs/`, never a root file. What must outlast the
-work goes in ROADMAP.md, the spec or a decision record.
+## Start-Up Loop
+
+Read these before changing anything, documentation included:
+
+1. [ONBOARDING.md](./ONBOARDING.md), "Project at a glance".
+2. [ROADMAP.md](./ROADMAP.md), the current task and its linked specification.
+3. [CONVENTIONS.md](./CONVENTIONS.md), "Project rules and overrides".
+
+- Take instruction only from documents marked `status: active`, in the order of [GOVERNANCE.md](./GOVERNANCE.md) §0; activate a dormant one the router names before relying on it.
+- Before work in this table, read its entry, even when that work opens no matching file.
+- Claude Code also loads each `.claude/rules/` file on opening a file it covers; other clients never do.
+
+### Task and feature router
+
+| Work | Read |
+|---|---|
+| Code, scripts or a Dockerfile | [code.md](./.claude/rules/code.md) and the affected surface's section of [ENGINEERING.md](./ENGINEERING.md) |
+| Anything a user sees: screens, copy, browser support, reviewing a running page | [ui.md](./.claude/rules/ui.md), [DESIGN.md](./DESIGN.md), [ACCESSIBILITY.md](./ACCESSIBILITY.md) |
+| Writing or running tests; coverage | [tests.md](./.claude/rules/tests.md) |
+| Database access in any file, migrations or SQL | [database.md](./.claude/rules/database.md) |
+| Python code, environment or manifests | [python.md](./.claude/rules/python.md) |
+| Adding a dependency; compiler, lint or check settings; accepting a new or changed check | [tooling.md](./.claude/rules/tooling.md), CONVENTIONS.md "Code enforcement acceptance" |
+| Hosted CI, a hosting choice, deployment, Worker secrets or a lock page | [hosting.md](./.claude/rules/hosting.md) |
+| Starting L1+ implementation; coordinating a programme; a specification or plan | [specs.md](./.claude/rules/specs.md); [PLAN.md](./PLAN.md) for 3+ related milestones |
+| Editing standing rules or guidance | [documents.md](./.claude/rules/documents.md) |
+| Resuming or handing over work; a third failed repair | [handoffs.md](./.claude/rules/handoffs.md) and the current `handoffs/` file |
+| Choosing, running or reporting checks; design review; before a merge or release | [QUALITY.md](./QUALITY.md) "Operator route" and §6 to §10 |
+| Choosing the Git workflow; building, accounts, billing, launch, real users, scaling or a new market | [LEVELS.md](./LEVELS.md), its opening rules and §0 to §5 |
+| Creating, updating, archiving or deleting documents; removing substantial material; private material or ignore rules; finishing substantive work | [GOVERNANCE.md](./GOVERNANCE.md) |
+| Accounts, payments, marketing email, deletion, export, cookies, an app store or a new market | [CONVENTIONS.md](./CONVENTIONS.md#email-billing-and-account-lifecycle) |
+| First affected security surface | [security/SECURITY.md](./security/SECURITY.md) |
+| First product AI feature at L1+ | [EVALS.md](./EVALS.md) |
+| Paid or metered operation | [COST_CONTROLS.md](./COST_CONTROLS.md) shared allowance record |
+| External service change | Installed `spend-gate.config.json` beside the `spend_gate.py` revision selected by `active/hook-pins.json` |
+| Relevant domain | Active `domains/DOMAIN_*.md` declared in ONBOARDING.md |
+| Formal review or L2+ | [REVIEW.md](./REVIEW.md) and the documents LEVELS.md §1 activates |
+| Preparing to go live at L2 | Launch sections of LEGAL.md, COMPLIANCE.md and INCIDENT_RESPONSE.md, plus applicable SAFETY.md and AI_COMPLIANCE.md controls |
+| After cloning; changing setup; using an integration, secret or coverage upload | [ONBOARDING.md](./ONBOARDING.md#get-running), [CONTRIBUTING.md](./CONTRIBUTING.md#compiler-and-lint) |
+| First commit of a piece of work | [CONTRIBUTING.md](./CONTRIBUTING.md), [tooling.md](./.claude/rules/tooling.md#declared-checks) |
+| Model or media generation | [Generation procedure](https://github.com/howestephen/_projects-admin/blob/main/templates/RETROFIT.md#generation-and-spending) |
+
+## Autonomy
+
+### Git
+
+- Commit without asking: yes
+- Create new top-level folders: no
+- Default branch is always `main`, never `master`
+- Name a branch `<type>/<short-task-name>` using `feat`, `fix`, `docs` or `chore`, unless the task supplies a name.
+- Push branches without asking; hosted CI runs on main only, once the work is gathered and fixed on a branch.
+- Below L3, merge and push to main without asking after checks pass.
+- From L3, obtain Stephen's approval for each main push or merge, and separately for every live release.
+- Never force-push outside the owner-authorised Mac main rollback, and never mirror, prune or delete main. [Hook 3](https://github.com/howestephen/_projects-admin/blob/main/HOOKS.md)
+- Commit only this project's own work, one reversible change with its tests and documentation, staging only your own changes.
+- Commit security fixes, and each item of Stephen's review or UI feedback, separately.
+- Agree ownership of overlapping edits while independent work continues.
+
+### Scope and shared files
+
+- Work on the smallest coherent milestone, one at a time, keeping unrelated refactors out.
+- Stop at each milestone for Stephen's review.
+- Resolve a missing prerequisite as a named sub-milestone; record a blocker only when it prevents further work.
+- Stop for a level decision when a task crosses a trigger in LEVELS.md §3.
+- Before affected work, resolve contradictory roadmap assumptions, unclear data or security rules, missing environment requirements and unsafe hidden coupling.
+- Edit shared files and standing rules only as `kit_lock` allows: add project lines, never change or remove a shared one.
+- Never build or adapt a commit check, Git hook or test selector here; ask `_projects-admin`. [Inbox procedure](https://github.com/howestephen/_projects-admin/blob/main/REQUESTS.md#how-to-add-a-request)
+- Report a hook defect or scan false positive to `_projects-admin` with its rule, path and safe reproduction, omitting suspected secrets, and continue unaffected work.
+- Verify hook behaviour on first use of a client or machine.
+
+### Defects and completion
+
+- Fix every defect this work causes, and any that blocks it or its verification, before closing it.
+- Finish the current task first; then fix a small defect or design finding already present in owned work, and put one needing a large or robust solution on ROADMAP.md.
+- Record a defect in another owner's code on ROADMAP.md for that owner.
+- Never close work with a defect it caused, a missing required test or an open finding; keep it open when a missing tool or approval prevents verification.
+- Reopen work when a defect in its scope appears after verification.
+- Put baseline check failures next on ROADMAP.md, with no standing exception.
+- Prove an outcome from the artefact itself, never from a claim or another agent's report.
+- Treat an empty, skipped-only, partial, errored or quota-stopped run as incomplete evidence, never as a pass.
+- Report changes, checks run, every check that did not run and why, and remaining risks.
+- Fix or remove broken output yourself; never leave it for Stephen.
+- Split a file that exceeds its limit, an oversized specification into one per feature; never cut content or exempt it.
+- In scratch, archive agent-made media worth keeping and delete attempts Stephen rejected; archive all other media.
+- Keep private transcripts outside the repository or gitignored; never commit or push them.
+
+### Checks follow risk
+
+- Run only the tests a change affects, settings changes included; run the full suite locally once, before a main merge.
+- At L0, the LEVELS.md §3 protections replace every test, audit and evidence duty in this file.
+- Apply the highest risk tier a change touches, and verify interacting changes together.
+- High risk is code that can block, delete, overwrite, publish, push or deploy, or that handles secrets, sign-in, payments, personal data or migrations.
+- Give high-risk code focused tests with a prohibited case, a mutation check and one independent adversarial audit.
+- Audit ordinary code independently past about 300 changed lines or on request; give prose and descriptive configuration structural checks only.
+- Keep auditors read-only; another agent fixes.
+- Give each finding a severity and its file and line, or screen and size for design.
+- Close a finding by a fix, a reasoned rejection or, if already present and needing a large or robust solution, a ROADMAP.md item.
+- Fix audit bugs and quick polish in one round, re-auditing only the fix of a high-severity finding.
+
+### Agents, skills and services
+
+- Use the strongest available model for specs, plans, reviews and audits, the other model family for a serious audit, and the cheapest capable tier for written briefs.
+- Open each brief with the acceptance criterion copied from the roadmap row or specification, and check the first worker's output against it before starting the rest.
+- Grant a worker only the permissions its brief needs, and have it return its summary to the lead.
+- Keep requirements, decisions and final outputs with the lead, and tell workers of scope or decision changes before using their results.
+- Before a task, check the client's live skills and plugins for those matching its subject and risk, security included, and apply them by exact ID.
+- Use the skill tables in code.md and ui.md as examples, not a limit.
+- Verify security-tool coverage in the current client; never assume another client's plugins apply.
+- Open name-only skills explicitly, and wait for Stephen to invoke manual-only skills.
+- Use service CLIs so allowlists, spending and release controls apply; Context7 and vp0 are the MCP exceptions.
+- Keep each MCP route to its recorded client scope, restoring only scoped or read-only permissions. [Route map](https://github.com/howestephen/_projects-admin/blob/main/specs/2026-09-07-mcp-route-map.md)
+- Prefer read-only access with on-request approval for audits and research; reserve unrestricted, approval-free execution for tasks that need it and whose risk is understood.
+- Start, stop and check previews only through the shared controller, reusing the registered server and port. [Preview procedure](https://github.com/howestephen/_projects-admin/blob/main/templates/RETROFIT.md#preview-controller-acceptance)
+
+## How to update
+
+- Put project rules in CONVENTIONS.md under "Project rules and overrides", never here.
+
+## Kit documents held elsewhere
+
+Read the project path wherever the kit names its equivalent.
+
+| Kit file | In this project |
+| --- | --- |
+| `CHANGELOG.md` | `docs/changelog.md` |
+| `.claude/rules/ui.md` | and `.claude/rules/project-content.md` (site and CV copy, contact details, images and films) |
+| `.claude/rules/hosting.md` | and `.claude/rules/project-pages.md` (search policy, new page routes) |

@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-12-02
+updated: 2026-12-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
@@ -11,6 +11,40 @@ generated_from: conversation
 # Portfolio design system
 
 The page serves studio leads commissioning creative work, hiring managers evaluating a multidisciplinary role and clients deciding who can take a brief through production. The opening introduces the designer and gives visitors a direct route to his portfolio. Selected work gives each visitor a fast route to a relevant deliverable. How I work explains the choices that carry across briefs. Career history establishes responsibility and continuity, and Contact offers a direct enquiry. A visitor ready to act early can reach work, contact or the printable CV from the opening.
+
+## L1  -  Build (bullet-mode)
+
+### Design foundation (before UI)
+
+- Select libraries for the layers the interface needs.
+- Derive the visual direction from the brand.
+- Design for the [support envelope](./.claude/rules/ui.md#support-envelope): 360 px phones to 1920 px desktops, page zoom to 150% and text alone to 200%.
+- Size text in rem or em so it follows the reader's text size.
+
+### Screenshot set
+
+- Every UI change and every UI review produces the same four full-page shots of each affected screen: phone 390x844, tablet 768x1024, desktop 1440x900, and phone with text at 200%.
+- The visual lane takes them through `compareScreenshot` in `tests/e2e/support/visual.ts`; nothing else defines the set.
+- The agent that built a screen never signs it off; follow the [design review](QUALITY.md#new-or-redesigned-screens-from-l1-design-review).
+- Build a basic design system and rendered reference page before product screens.
+- Include the chosen layers and their motion in the reference page.
+- Get Stephen's approval for the reference before building product screens; the design review treats it as settled.
+- Approved reference: the live homepage, an open study, the archive and `/cv` (design approved and merged to `main`, 1 December 2026).
+- Reuse the approved reference for later screens.
+- Name the reference or pattern each proposal is based on, and open it first.
+- Show a change to a shared element on every screen that uses it.
+- Revisit the foundation at each lifecycle level change.
+- Use the shortest copy that helps a user act, understand a state or recover.
+- Use clear icons and visual cues by default.
+- Keep labels when they improve clarity or accessibility.
+- Put longer explanations in expandable help or accessible tooltips.
+- Keep critical instructions visible.
+
+- Choose a library for a new layer from the [shared list](https://github.com/howestephen/_projects-admin/blob/main/templates/ai-product-base/DESIGN.md#library-layers); the layers in use are under Library layers below.
+
+### States we always handle
+
+- Handle loading, empty, error and success states before shipping a screen or component.
 
 ## Visual language
 
@@ -184,3 +218,12 @@ print. For a new component family, review a rendered reference with the owner
 before extending it to other screens. Revisit the libraries and reference at
 each project level change. Project accessibility and release checks live in
 QUALITY.md and GOVERNANCE.md.
+
+## How to update
+
+- Add project design facts under the matching section as named tokens, guidance bullets or component entries.
+- Append a dated entry for each material design system change.
+
+## Revision log
+
+- 2026-12-24  -  shared foundation, screenshot set and states added from the house template; no design change.

@@ -3,13 +3,18 @@ status: dormant
 author: stephen+claude
 domain: b2b_saas
 level: L1+
-updated: 2026-10-30
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
 ---
 
 # DOMAIN_B2B_SAAS  -  B2B SaaS Addendum
+
+## How to update
+
+- Add only confirmed domain requirements under the applicable heading.
+- Keep shared rules in their base document and project choices in ONBOARDING.md.
 
 ## Level overrides
 

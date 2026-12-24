@@ -1,9 +1,8 @@
 ---
 status: active
 author: stephen+claude
-activates: when L2 consolidation begins, or when the project needs a shared cross-cutting quality bar
-level: L2
-updated: 2026-11-14
+level: L1+
+updated: 2026-12-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
@@ -11,271 +10,253 @@ generated_from: conversation
 
 # QUALITY
 
-Use this file to define the actual quality bar for the project.
+## Operator route
 
-This file is about what "good enough" means across the system, not just whether code compiles.
-
-It should make quality expectations explicit before work starts, not only after something breaks.
+- Select checks from §7 and §9 using the project's declared level and affected features.
+- Check installed tools against `scripts/assurance-tools.json`.
+- Run the applicable direct commands from §9.
 
 ## 0. Purpose
 
-Use this file to answer:
-
-- which quality dimensions matter most for this project
-- what minimum bar must be met before merge or release
-- what evidence should exist to prove that bar was met
-- which quality risks are currently accepted and why
-
-Do not use this file as a changelog or a dump of random test results.
+- Record the project's standing quality bar and the evidence that proves it.
 
 ## 1. When To Maintain This File
 
-Maintain this file when any of the following are true:
-
-- the project has multiple user-facing workflows
-- the project has material reliability, security, or data integrity risk
-- the project includes AI behaviour but also has non-AI quality requirements
-- the team needs a shared merge or release bar
-- the work spans multiple agents, contributors, or handoffs
-
-At L0 this file is not needed. If the project is serious enough to have roadmap discipline, it usually deserves an explicit quality bar as well.
-
-## 2. How This Differs From Other Core Docs
-
-Which doc holds what: CLAUDE.md §7. If a quality expectation is meant to stay true across multiple milestones, it belongs here instead of being copied into every roadmap item.
+- Populate the quality areas and applicable checks at L1 entry as the agent creating or retrofitting the project.
+- Update impacted areas when the feature or level changes.
 
 ## 3. Quality Philosophy
 
-Prefer quality standards that are:
-
-- visible
-- testable
-- proportional to risk
-- tied to real user or operational impact
-- supported by concrete evidence
-
-Avoid vague standards like:
-
-- "should be solid"
-- "needs polish"
-- "seems production-ready"
-
-If the bar matters, define how to tell whether it was met.
+- Define acceptance criteria by observable impact on users or the system.
 
 ## 4. Quality Areas
 
-Use one section per area that materially matters to the project.
-
-Common areas: functional correctness, workflow clarity, latency, reliability and failure handling, security and privacy, data integrity and migration safety, AI output quality, observability and recovery, documentation.
+- Keep one area per material workflow or risk.
 
 ### Quality Area: Name
 
 - Status:
-- Why it matters:
 - User or system affected:
 - Minimum bar:
 - Preferred target:
 - Evidence required:
 - Validation method:
 - Release impact if this fails:
-- Related roadmap milestone:
-- Related review:
-- Related evals:
-- Notes:
+- Related roadmap, review or evals:
 
 ## 5. Rigour And Level
 
-- The rigour tier of a change decides how much testing and review that change needs (`CONVENTIONS.md`, "Rigour follows risk").
-- The project's level (`LEVELS.md`) decides the coverage, suites and documentation the project carries, not the testing one change needs.
-
-When the level changes, update this file.
+- Choose the depth of checks for each change by its risk tier in [CLAUDE.md](./CLAUDE.md#checks-follow-risk), and coverage by level in [tests.md](./.claude/rules/tests.md#coverage).
 
 ## 6. Evidence Expectations
 
-Quality claims should point to concrete evidence.
-
-Good evidence may include:
-
-- lint, typecheck, test, and build results
-- screenshots or recorded user-flow checks
-- migration dry runs
-- load or latency measurements
-- regression-set output comparisons
-- eval results or rubric reviews
-- dashboards, logs, alerts, or smoke checks
-- runbooks or rollback notes for risky changes
-
-Prefer evidence that the next agent or reviewer can inspect quickly.
-
-Avoid "tested locally", "looks fine" and "manual review passed". Say what ran, on what scope, and what signal counted as success.
+- Record the checked revision.
+- Record the command, tool versions and environment.
+- Record exit status and duration.
+- Identify the actual files, cases or routes exercised.
+- State which boundary was real or mocked.
+- Link the report or artefact that shows the passing signal.
 
 ## 7. Quality Gates
 
-Define the minimum gate for each stage that matters.
-
 ### House Defaults: Commit, Merge, Release
 
-- **Commit.** The shared hook runs cheap staged checks (publication, CI
-  configuration, structure, deliverables) and reads evidence; it runs no
-  suite. Lint, typecheck and the tests for the affected behaviour need a
-  passing record: declare the project's own commands, where its tooling
-  lives, under `code_checks` in `scripts/validate.config.json`, then run
-  `<python> scripts/selftest_code_quality.py --evidence` before committing.
-  A record is bound to the check's files, config, lockfiles, declaration,
-  runtime versions and platform (`hooks/code_evidence_check.py` lists them).
-  Matching evidence is reused; a changed input reruns only the checks it
-  affects; a failed or skipped required check never satisfies the commit.
-- **Merge.** CircleCI runs the full unit suite and the production build on a
-  ready pull request, with lint and typecheck checked again on the submitted
-  revision. Run integration or browser checks before merge when the change
-  relies on them. Nothing repeats the local suite at push.
-- **Release.** The broader checks the release needs (cross-browser,
-  performance, migration, recovery), reusing matching evidence and rerunning
-  what changed; where merge deploys, they complete before merge.
-
-A test check can name `changed_command` with a `{files}` argument (for
-example `["pnpm", "exec", "vitest", "related", "--run", "{files}"]`, with
-`"cwd": "apps/web"`); it receives the changed covered files, relative to
-`cwd`, and the full `command` runs when config, lockfiles or the declaration
-changed. A check with `"required": false` may be recorded with `--evidence
-NAME --skip --why "..."`.
+- Run and pass the declared lint, typecheck and affected tests before committing.
+- Shared hooks repeat them at commit, with the staged structure, publication, CI and deliverable checks.
+- Declare the commands as [tooling.md](./.claude/rules/tooling.md#declared-checks) describes.
+- Use the local `npm run ci:pr` command to check a branch while working, not again beside the full suite; hosted CI does not run on pull requests.
 
 ### Before Merge
 
-At minimum, state:
+- Record the project's required checks, documentation and reviews.
+- Run any applicable integration or browser check that the change relies on.
+- Verify the application build before a deploying merge.
+- Resolve blocking findings before merging.
+- Apply formatting checks from L2 and bundle-size budgets when the project ships a web bundle.
 
-- which validation must pass
-- which docs must be updated
-- which reviews are required
-- which risks can be accepted temporarily
+#### Howe Creative acceptance criteria
+
+- A first-time visitor can answer who Stephen is, what the work is, what proves it, and how to make contact from the opening viewport.
+- Case studies expose meaningful detail with keyboard and touch input.
+- The page remains understandable with animation disabled.
+- `/cv` is readable on screen and exports cleanly without site chrome.
+- Contact submission succeeds in production and fails with a useful message.
+- Tests, typecheck, lint, and production build pass.
+- No redesign-specific regressions remain at common phone, tablet, and desktop widths before merge.
 
 ### Before Release
 
-State only what matters for the product:
-
-- release validation
-- operational checks
-- migration or data safety checks
-- monitoring or rollback readiness
-- approval or signoff requirements
-
-If the project is not yet at a release stage, say so explicitly.
+- Record the project's required validation, operational checks, migration safety, monitoring, rollback and approvals.
+- State explicitly when the project is not yet at a release stage.
+- Reuse matching evidence for release checks.
+- Pass the existing integration tests before a release merge.
+- Verify the build before a release merge.
+- Complete release checks before merge if merge deploys the release.
 
 ## 8. No Quality Debt
 
-There is no debt register. A quality gap, bug, security issue or missing test is fixed in the same work or becomes the next ROADMAP item, with a spec where the work needs one (CONVENTIONS.md, no parked problems). Nothing is recorded here as accepted or known debt; a defect in another owner's code is reported to that owner.
+- Leave no security gap, defective structure, lint or type failure or missing required test in finished work.
+- Follow the [defect rules](./CLAUDE.md#defects-and-completion) for defects that were already there or belong to another owner.
 
 ## 9. Change Triggers
 
-Update this file when:
-
-- the project's level changes
-- a new critical workflow is added
-- release expectations become stricter
-- the validation strategy changes materially
-- AI quality requirements change in a way that affects the overall bar
-- a repeated failure shows the current bar is too weak
+- Add or update one Quality Area block when the standing bar for a workflow or risk changes.
+- Give each area a measurable minimum and an evidence link.
+- Record project-specific merge and release checks under §7.
 
 ### Application assurance triggers
 
-Declare the active features and their evidence in the work spec when a
-feature is introduced or materially changed, from L1. The project's level sets the
-floor of suites and documentation. The feature sets the applicable checks
-immediately. How much testing and review one change gets is its rigour tier.
+- Declare applicable features and checks in the introducing or materially changing work spec from L1.
+- Use the relevant feature checks as soon as the feature exists.
 
 | Feature | Evidence at introduction |
 |---|---|
+| User interface | WCAG 2.2 AA checks for the affected journey, including keyboard, screen reader, zoom (page to 150%, text alone to 200%) and motion evidence in ACCESSIBILITY.md |
 | Accounts or privileged operations | Session expiry and revocation, role and ownership denials, allowed control, final state |
 | Tenants | Cross-tenant denied reads and writes through the real application and policy boundary |
 | Personal data | Export completeness, deletion and retention, redacted logs, preserved neighbouring data |
 | Billing | Provider test-mode entitlements, webhook replay and idempotency |
 | Jobs | Retry and recovery, failure alerts, duplicate execution and final side effects |
 | AI | Frozen quality cases, injection, privacy and an explicit call, token and cost budget |
-| Microphone | Permission denial, interruption and resource cleanup, including a real-device check |
-| Dockerfile or shipped image | Add the Trivy lane in the introducing change when the approved container rollout reaches the project |
+| Audio capture, when present | Permission denial, interruption and resource cleanup, including a real-device check |
+| Dockerfile or shipped image | Applicable Trivy scan in the authorised change introducing an image |
 
-L0 (Explore) requires no lanes, feature lanes included. From L1, run the
-strict compiler or Python baseline, lint, locked dependency verification,
-secrets protection, input validation and focused tests, with negative
-feature tests, regressions and integration wherever a service determines
-correctness. L2 builds the
-L3 release evidence before live traffic. Include critical browser/API
-journeys, accessibility and manual checks, selected visual comparisons,
-migration and recovery checks, security scans, threat modelling,
-authenticated local or staging DAST, targeted fuzzing
-and measured performance where applicable. L3 adds the privacy
-lifecycle and operational recovery dossier. L4 adds capacity,
-accessibility and compliance evidence at scale. L5 adds locale,
-Unicode, text expansion, dates, tax and residency evidence.
+#### Commit from L1
 
-For every required lane record the revision, command, exit status, elapsed
-time, tool versions, target environment, real or mocked boundary and
-artefact. Record reasons for inapplicable cases. Required failures, crashes,
-timeouts and unavailable tools block the lane. Capture denied actions
-and final side effects as well as an allowed control. Inspect coverage
-on critical changed code and preserve project floors.
+- Run native `npm run lint` and `npm run typecheck` for JS/TS lint and types; use `npm run check` for source-discovery acceptance.
+- Run `npm run ci:changed -- <changed files>` for the affected tests at commit.
+- Declare `test:browser:changed` when browser specs need the project's own stack; pass its file and reporter arguments to Playwright.
 
-At the assurance checkpoint, run
-`<python> "<repos>/_projects-admin/scripts/heavy.py" run -- <python>
-scripts/selftest_code_quality.py --assurance FILE` on a local JSON receipt. Set `level` (0 to 5), `has_code`, `revision`, `dirty` and `features` (use
-`accounts`, `tenancy`, `personal-data`, `billing`, `jobs`, `ai`,
-`microphone` and `container` where active). The checker lists the missing
-lane keys. Put each result under its key in `lanes` with `status`,
-`exit_code`, `duration_seconds`, `revision`, `dirty`, `command`, `environment`,
-`scope`, `tool_versions` and the local `artefact` path. Use a reason for a
-conditional level lane that is not applicable. Active features require
-passing receipts. The reviewer confirms the declarations, the intended
-revision, clean or dirty state and the substance of the artefacts. The
-checker verifies receipt structure and coverage of the declared lanes.
+#### Full-suite and merge checks from L1
 
-The static lane uses the product kit bridge. Locked-dependency evidence
-comes from the package manager's frozen install and audit. Secrets
-evidence comes from the house publication scanner and the applicable
-Gitleaks lane. Boundary evidence comes from the project's tests.
+- Run `npm run ci:main:full` once on this machine before a main merge; do not also run `ci:pr:full` or `test:coverage`, which it covers.
+- Expect `npm run test:coverage` to hold four measures at 100% per file at every level, though the rule starts at L2.
+- Keep `ci:hosted` to what CircleCI alone should prove: the clean install, the production build with its size check, and `test:smoke`. Lint, types, unit tests, coverage, advisories, databases, visual, WebKit and full browser suites stay local.
+- Tag the few journeys that load the main pages and need no database `@smoke`; the hosted run stays under ten minutes.
+- Record browser traces with `screenshots: false` and no video; WebKit frames captured while a Mac display sleeps can end the login session.
+- Run `npm run audit:osv` against the lockfile.
+- Run `npm run scan` with the house Semgrep rules and the packs listed in `.semgrep/packs.txt`.
+- Investigate each finding and fix genuine defects first. If the code is
+  correct and the finding remains, record the evidence and ask a different
+  agent to verify it independently. The shared Semgrep gate accepts one
+  approval per exact match from the protected review ledger. Inline
+  suppressions do not grant exemptions. Keep the complete native report.
+- Run `npm run secrets` to scan current copies of tracked files and untracked files that Git does not ignore.
 
-Affected tests are selected by the project's declared test check (§7,
-`changed_command`); its evidence record is the receipt for that lane.
+#### Retrofit
 
-Mutation testing applies to changes in the first rigour tier, scoped to
-the changed logic: start with one changed pure-logic scope per run and a
-15 to 30 minute local Stryker budget. Record the measured score and
-each meaningful survivor. Keep existing floors. For critical integration
-boundaries, seed one representative fault per applicable control
-(auth, ownership, billing, deletion and privacy), run a clean control and
-require every meaningful seeded fault to be detected. A crash does not
-count as detection. Record equivalent faults and why. Start property
-tests at 100 bounded examples and retain the seed and shrink path.
+- Have Admin run the one-time Git history audit in `_projects-admin/templates/RETROFIT.md`.
+- `npm run secrets:history` is the raw project scan for investigation. Retrofit
+  accepts only an Admin audit with zero unresolved findings and a retained
+  native report covering every reviewed occurrence.
 
-At lockfile change and before release, record the project's package
-audit including relevant development and build dependencies. Keep
-Gitleaks alongside the publication scan, Knip report-only at first,
-and one SBOM per release when the project adopts that release lane.
-Keep ZAP local or staging with checked-in configuration. Keep hosted
-pilots and CI activation on their separate milestones.
+#### Every layout, spacing or alignment change: grid snap check
+
+1. Open the page in Chrome/Playwright at every breakpoint declared in DESIGN.md (Layout patterns: columns, container `max-width`, padding and gutter per breakpoint). If DESIGN.md declares no grid, stop and report that; do not assume one.
+2. At each breakpoint, inject a temporary visual grid overlay with that breakpoint's columns, matching the page container's `max-width` and `padding`, so grid tracks are explicitly defined in the DOM.
+3. Run `getBoundingClientRect()` on the grid columns and on every modified layout block: the container, sections, cards and grid children.
+4. Verify that each block's `left` and `right` pixel coordinates match a grid column's `left` or `right` edge within `1px`. Check elements inside a block against the spacing scale in DESIGN.md, not against the columns.
+5. Any block outside `1px` fails the change: fix it and re-measure. Never report completion with a failing row.
+6. Remove the temporary grid overlay and output the element-to-column pixel table for every breakpoint before reporting completion.
+
+#### New or redesigned screens from L1: design review
+
+When to run it:
+
+- Run it once per piece of work, when the screens are finished, the other checks pass and the next step is showing Stephen or merging to main. Never run it per edit, per commit or while still building.
+- Use it for a new screen, a redesigned screen or a changed way of moving between screens, and for the DESIGN.md reference page before Stephen approves it.
+- Put every screen in that piece of work into one review.
+- Skip it at L0, and for smaller changes: copy, colour, spacing, or one control or panel altered on a screen that is otherwise the same. Use the grid snap check, check contrast where colour changed, and show Stephen the screenshot set; he signs those off.
+- Never review a screen twice unchanged, except in the one full review before L3. Record the screens and commit reviewed in the work's CHANGELOG.md row, and outside that L3 review skip any screen whose own files and shared styles have not changed since.
+- Repeat a review only when fixing its findings meant redesigning the screen. Otherwise check each fix against its finding yourself.
+
+How to run it:
+
+- Take the screenshot set of each affected screen before editing it, as the before version.
+- Dispatch one separate agent with the `impeccable-review` skill. The agent that built the screen never reviews it.
+- Fill in every line of the skill's brief, name the changed areas, and leave out your own opinion of the result.
+- From L2, leave expected visual-lane differences on the changed screens open until Stephen approves them, then update the baselines.
+
+What to do with the findings:
+
+- Reproduce each finding on the screen before acting on it.
+- Fix P0 to P2 findings in this change, and P3 when it takes minutes. Close the rest with a written reason.
+- Treat a finding marked `already there` as a defect already present under CLAUDE.md.
+- At a milestone or launch, fix all P0 to P2 findings on every reviewed screen before closing it.
+- Take any clash with an approved design to Stephen; DESIGN.md stays in force until he decides.
+- Show Stephen the screenshot set with the open questions and anything not checked.
+
+#### Every UI change from L2
+
+- Run `npm run test:visual` against the production build on every change that alters what a screen shows.
+- A normal run never writes a baseline; a missing or changed shot fails and the HTML report shows expected, actual and diff.
+- Write baselines only with `npm run test:visual:update`, and only for a change Stephen has approved visually.
+
+#### L2 milestone and affected features
+
+- Run `npm run arch` to check import cycles.
+- Run `npm run test:mutation` for changed pure logic at a 90% break mark.
+- Run `npm run test:e2e` against the production build.
+- Run `npm run test:a11y` against the production build.
+- Run the [design review](#new-or-redesigned-screens-from-l1-design-review) over critical-journey screens changed since their last recorded review. Run nothing when there are none.
+- Run `npm run perf` for Lighthouse budgets.
+- Run `npm run load` for k6 thresholds on an authorised local or staging target.
+- Run `npm run dast` on an authorised local or staging target.
+- Use targeted fuzzing where applicable.
+- Use authenticated DAST where applicable.
+- Run `npm run sbom` to emit CycloneDX.
+- Recheck locked dependencies with `npm run audit:osv` at the milestone.
+- Scan the whole tree with `npm run scan` at the milestone.
+- Run the project's applicable migration tests.
+
+#### Feature and language commands
+
+- Set PGSERVICE to the project-specific synthetic Neon test service before `npm run test:db`; keep credentials outside tracked files.
+- Test account and tenant access through the application as well as the database policy.
+- Use the [Compose fixture](https://github.com/howestephen/_projects-admin/blob/main/templates/ai-product-base/db/tests/README.md) for a disposable local PostgreSQL service.
+- Put project-written personal data cases behind `npm run test:privacy`.
+- Put project-written billing cases behind `npm run test:billing`.
+- Put project-written jobs cases behind `npm run test:jobs`.
+- Put project-written microphone cases behind `npm run test:capture`.
+- Use `npm run evals` for frozen product AI cases with assertions.
+- List each dependency lockfile explicitly with `-L` in `audit:osv`, including Python requirements where present, so an enclosing repository's ignore rules cannot hide the project.
+- For offline mock evals, set `PROMPTFOO_DISABLE_TELEMETRY=1`, `PROMPTFOO_DISABLE_UPDATE=1`, `PROMPTFOO_DISABLE_REMOTE_GENERATION=true`, `PROMPTFOO_DISABLE_SHARING=1` and `PROMPTFOO_SELF_HOSTED=1`; use a local mock provider and require exit 0 (failed assertions return 100 by default).
+- Run mypy and Ruff through the existing commit check wherever first-party Python exists, including mixed projects.
+- Use pytest and pytest-cov for Python coverage, branches included.
+- Run mutmut on macOS or Linux for changed pure Python logic.
+- Add privacy lifecycle and operational recovery evidence at L3.
+- Run the design review once over the main journeys from end to end before entering L3, including unchanged screens. From then on the milestone rule applies.
+- Add capacity, accessibility and compliance evidence at scale at L4.
+- Verify locale, Unicode, text expansion, dates, tax and residency at L5.
+- Use [COST_CONTROLS.md](./COST_CONTROLS.md) for hosted pilots.
+
+#### Pass criteria
+
+- Confirm that every required check covered its intended files, cases, rules or targets and produced a passing result.
+- Inspect native output for whatever the tool does not enforce itself.
+- Record the Admin history audit result in the project's assurance evidence.
+- Keep the native report for review.
+- Report native-tool limits and use the documented acceptance command.
+- Start property tests at 100 bounded runs.
+- Retain a failing property's seed and shrink path.
+- Reuse unchanged mutants; add `--force` for a milestone or after changing dependencies, configuration or imports.
+- Limit each mutation run to 400 mutants and 30 minutes.
+- Split larger Stryker work into direct runs.
+- Retain stricter project mutation floors.
+- Record meaningful surviving and equivalent mutations with reasons.
+- Detect every meaningful seeded fault.
+- Use hand-made forbidden twins for sign-in, ownership, billing, deletion and privacy.
 
 ## 10. Reporting Expectations
 
-When substantial work is reported, include:
-
-- which quality areas were affected
-- which evidence was gathered
-- what was not checked
-- whether any quality debt was created or removed
-- whether a review or release gate remains open
+- State which quality areas changed, link their evidence and report resolved findings.
+- Identify any review or release gate that remains open.
 
 ## 11. Lightweight Starter Example
 
-### Quality Area: lesson generation workflow
+### Quality Area: data transformation workflow
 
-- Status: active
-- Why it matters: it is the core user value path
-- User or system affected: learners and content reviewers
-- Minimum bar: generated lessons are structurally valid, faithful to source, and usable without heavy manual repair
-- Preferred target: most outputs need only light editorial adjustment
-- Evidence required: schema validation, regression examples, and rubric review
-- Validation method: rerun canonical generation cases and inspect representative outputs
-- Release impact if this fails: low trust in the core product experience
-- Related roadmap milestone: 1.2 learner content generation quality improvements
-- Related review: output quality review before release
-- Related evals: article-to-lesson generation rubric in `EVALS.md`
-- Notes: raise the bar before broad rollout, not after scaling reviewer load
+- Minimum bar: outputs match the declared schema and preserve the specified input information.
+- Evidence: fixed valid, invalid and boundary inputs with their expected outputs.
+- Release impact: failures keep the affected change open.
+- Related checks: the applicable feature checks in [§9](#9-change-triggers).

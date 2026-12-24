@@ -3,13 +3,18 @@ status: dormant
 author: stephen+claude
 activates: at L2  -  when commercial thinking starts and the project needs defined success signals + operational SLOs
 level: L2
-updated: 2026-10-30
+updated: 2026-11-19
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
 ---
 
 # METRICS  -  Product and Operational Signals
+
+## How to update
+
+- Declare each signal using its metric fields and measurement source.
+- Record the date and reason when a target changes.
 
 Defines what "working" means for this project  -  for users and for operators.
 
@@ -35,26 +40,31 @@ Both get declared here. Related roadmap milestones reference specific metrics fr
 Record only the dimensions that matter for this product.
 
 ### Happiness
+
 - Signal:
 - Measurement:
 - Target:
 
 ### Engagement
+
 - Signal:
 - Measurement:
 - Target:
 
 ### Adoption
+
 - Signal:
 - Measurement:
 - Target:
 
 ### Retention
+
 - Signal:
 - Measurement:
 - Target:
 
 ### Task success
+
 - Signal:
 - Measurement:
 - Target:
@@ -63,7 +73,8 @@ Record only the dimensions that matter for this product.
 
 One block per service or surface.
 
-### SLO: <name>
+### SLO: \<name\>
+
 - Indicator (SLI):
 - Target (SLO):
 - Error budget:
@@ -78,7 +89,7 @@ Named events the product emits. One row per event.
 |---|---|---|---|
 | (name) | (trigger) | (key props) | (which metric) |
 
-Naming convention: `<subject>.<verb>` (e.g. `user.signed_up`, `lesson.completed`).
+Name events `<subject>.<verb>`, for example `user.signed_up`.
 
 ## 5. AI quality signals (if applicable)
 
@@ -90,13 +101,12 @@ If the project uses AI features, track at least one quality signal per feature. 
 
 ## 6. Review cadence
 
-- Weekly: product metrics snapshot
-- Monthly: SLO compliance review
-- Per release: funnel diff, new events declared
+- Record each metric's review cadence once its target and data source exist.
 
 ## 7. Change triggers
 
 Update this file when:
+
 - a new user-facing workflow ships
 - the business model or pricing changes
 - a target fails for two consecutive review periods

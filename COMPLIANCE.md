@@ -2,14 +2,19 @@
 status: dormant
 author: stephen+claude
 activates: when processing personal data at scale, pre-public-launch, or domain forces earlier (fintech, health, B2B SaaS)
-level: L3 (launch-gate scope), L4 (full)
-updated: 2026-10-30
+level: L2 (pre-launch checks), L3 (live), L4 (full)
+updated: 2026-11-19
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
 ---
 
 # COMPLIANCE  -  Privacy and Regulatory Obligations
+
+## How to update
+
+- Record each data category, processing purpose and control in the matching field.
+- Link market-specific detail to MARKET_MATRIX.md when that document activates.
 
 ## Purpose (sketch)
 
@@ -30,4 +35,5 @@ Full per-market detail lives in `MARKET_MATRIX.md` at L5.
 
 ## When to flesh out
 
-Triggered by L3 entry (launch-gate scope: privacy basics, lawful basis, retention, processors); populated in full at L4. Start with the markets declared in `ONBOARDING.md` → "Target Markets".
+- Check privacy, lawful basis, retention and processors in the declared target markets before entering L3.
+- Complete the remaining compliance record at L4.

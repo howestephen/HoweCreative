@@ -2,13 +2,17 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-11-11
+updated: 2026-11-17
 ---
 
 # Web framework rules
 
-React, Tailwind, Vite and Next.js rules, moved out of `ENGINEERING.md` §3 to
-keep it within its word budget. The cross-stack baseline stays there.
+## How to update
+
+- Add confirmed framework rules under the matching framework heading.
+- Use one short statement per rule and omit cross-stack rules owned by ENGINEERING.md.
+
+- Apply ENGINEERING.md for cross-stack requirements.
 
 ## React Rules
 

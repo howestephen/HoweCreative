@@ -3,13 +3,18 @@ status: dormant
 author: stephen+claude
 activates: when the project operates in 2+ regulated markets simultaneously
 level: L5
-updated: 2026-10-30
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
 ---
 
 # MARKET_MATRIX  -  Per-Market Compliance Matrix
+
+## How to update
+
+- Add one row per market and applicable obligation.
+- Record the source, required control and verification for each row.
 
 ## Purpose (sketch)
 

@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: L0
-updated: 2026-11-14
+updated: 2026-11-19
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
@@ -10,20 +10,29 @@ generated_from: conversation
 
 # DISCOVERY  -  L0 Explore Toolkit
 
-A toolkit for L0 (Explore), not a required sequence. At L0 Stephen and the agent talk the idea through and make things freely (LEVELS.md §3). The agent offers a section below when it would help, or uses one when asked, and suggests writing down what was learned and decided as the idea firms up.
+## How to update
 
-When Stephen decides to build, the agent writes a short note of what was learned and the direction chosen (and a first spec if none exists yet). The level-activation forecast below is useful at that point.
+- Use only the sections relevant to the current exploration.
+- Record findings as concise bullets under their question.
+- Use the dated decision template for a finding that needs a lasting record.
+
+- Treat discovery as an optional L0 toolkit under LEVELS.md §3.
+- Offer relevant sections when useful or requested.
+- Record the learning and chosen direction when Stephen decides to build.
+- Complete and review the first L1 specification before implementation.
 
 ## How to use a section
 
-Pick the sections that help, in any order. For each, the agent asks the prompts, pushes back on vague answers (Mom Test discipline), and notes the outcome. The "Record as" lines are suggestions, not requirements.
+- Choose relevant sections in any order.
+- Ask concrete questions and record concise findings.
+- Treat suggested record names as optional examples.
 
 **Mom Test discipline:**
 
 - Ask about the user's life, not opinions about your idea
 - Ask about specifics in the past, not generics about the future
 - Talk less, listen more
-- Refuse to let the user describe features before problems
+- Establish the problem before recommending features
 
 ## 1. Problem Framing (JTBD)
 
@@ -31,20 +40,20 @@ Frame the work as a Job-to-be-Done.
 
 - What job is this product being hired for?
 - What is the user doing today instead?
-- When does the job arise? What triggers it?
+- What event triggers the job?
 - What does "getting the job done well" look like from the user's side?
 
-Record as a decision: `specs/decisions/D001-problem-framing.md`.
+Record as a decision: `specs/decisions/YYYY-MM-DD-problem-framing.md`.
 
 ## 2. User Shape
 
 Proto-persona + Jobs Stories.
 
-- Who specifically? Describe one concrete person, not a demographic.
-- Not who? State explicitly who this product is NOT for.
+- Describe one representative user.
+- State who the product excludes.
 - Jobs stories format: **When** [situation], **I want to** [motivation], **so I can** [outcome].
 
-Record as: `specs/decisions/D002-target-user.md`.
+Record as: `specs/decisions/YYYY-MM-DD-target-user.md`.
 
 ## 3. Value and Differentiation
 
@@ -55,7 +64,7 @@ Value Proposition Canvas.
 - What alternatives exist today? (Including doing nothing.)
 - Why this, over those alternatives? One sentence.
 
-Record as: `specs/decisions/D003-value-proposition.md`.
+Record as: `specs/decisions/YYYY-MM-DD-value-proposition.md`.
 
 ## 4. Lean Canvas (one-pager)
 
@@ -71,7 +80,7 @@ Fill nine blocks (Ash Maurya).
 8. Key metrics  -  what you'll watch
 9. Unfair advantage  -  hard to copy
 
-Record as: `specs/decisions/D004-lean-canvas.md`.
+Record as: `specs/decisions/YYYY-MM-DD-lean-canvas.md`.
 
 ## 5. PR-FAQ (Amazon working-backwards)
 
@@ -83,9 +92,9 @@ Write the launch press release you want to publish.
 - 3 customer quotes
 - 3 anticipated FAQ answers
 
-Rule: if the release is boring, kill the idea. Refine until someone would care enough to read it.
+- Refine the release draft until it expresses the product's value clearly.
 
-Record as: `specs/decisions/D005-pr-faq.md`.
+Record as: `specs/decisions/YYYY-MM-DD-pr-faq.md`.
 
 ## 6. Future-Risk Surfacing
 
@@ -100,7 +109,7 @@ Pull this forward now so L2 to L5 don't surprise you later. Answer explicitly:
 - **Jurisdictions where data will be stored:** Self-hosted? US cloud? EU cloud? Multi-region?
 - **Risk tolerance:** Side-project, bootstrap, venture-backed, regulated customer? Shapes how much compliance cost you can absorb.
 
-Record as: `specs/decisions/D006-future-risk.md`.
+Record as: `specs/decisions/YYYY-MM-DD-future-risk.md`.
 
 This section drives the **level-activation forecast**  -  which levels will be forced earlier than the base map (see `LEVELS.md` §4 Domain Axis and `domains/`).
 
@@ -113,7 +122,7 @@ Basecamp-style shaping.
 - **Rabbit holes:** Known traps. Explicitly off-limits.
 - **No-gos:** Features or directions you will not pursue even if tempting.
 
-Record as: `specs/decisions/D007-shape.md`.
+Record as: `specs/decisions/YYYY-MM-DD-shape.md`.
 
 ## 8. Success Definition
 
@@ -123,7 +132,7 @@ North Star Metric + HEART.
 - **HEART dimensions:** Happiness, Engagement, Adoption, Retention, Task success  -  one tracked per dimension if useful
 - **Explicit failure signal:** what would tell you to stop?
 
-Record as: `specs/decisions/D008-success.md`.
+Record as: `specs/decisions/YYYY-MM-DD-success.md`.
 
 ## Leaving L0
 
@@ -141,13 +150,14 @@ When Stephen decides to build:
    - "EU users + AI features → `AI_COMPLIANCE.md` is worked through before the launch gate at L3, not left to L4"
    - "No regulated surface → default level map applies"
 
-3. Hand off to L1: write the short note of what was learned and the direction chosen in the current `handoffs/` work item, plus a first spec if none exists. Start the first L1 milestone.
+3. Record the learning and chosen direction in the first specification or a dated decision record.
+4. Complete and review the first specification before starting L1 implementation.
 
-4. When no longer needed, mark this file `status: archived` with `note: answered - YYYY-MM-DD` and move it to `_archive/`.
+5. When no longer needed, archive this file intact under GOVERNANCE.md §4.
 
 ## When to revisit
 
-Decision records stay live in `specs/decisions/` until superseded. If a decision is revisited:
+- Keep current decisions in `specs/decisions/` until superseded.
 
-- The old one gets `status: superseded` + link to the new one, then moves to `specs/_archive/`
-- A new decision record takes the next sequential ID
+- Link the new decision to its predecessor and archive the predecessor intact under GOVERNANCE.md §4.
+- Name the new decision record with its date and topic.

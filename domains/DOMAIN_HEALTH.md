@@ -3,13 +3,18 @@ status: dormant
 author: stephen+claude
 domain: health
 level: applies at L1+
-updated: 2026-10-30
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T14:00Z
 generated_from: conversation
 ---
 
 # DOMAIN_HEALTH  -  Health / Clinical-Adjacent Addendum
+
+## How to update
+
+- Add only confirmed domain requirements under the applicable heading.
+- Keep shared rules in their base document and project choices in ONBOARDING.md.
 
 ## Level overrides
 
@@ -26,10 +31,11 @@ generated_from: conversation
 - HIPAA scope (if US)  -  are you a Covered Entity or Business Associate?
 - UK DSPT (Data Security and Protection Toolkit) applicability if NHS-adjacent
 
-### L2 additions
-
 - Encryption at rest from day one for all health data
 - Access logs immutable from day one
+
+### L2 additions
+
 - BAAs (Business Associate Agreements) for any US sub-processor handling PHI
 - Clinical safety case (DCB0129 / DCB0160) if UK NHS deployment
 - Safety hazard log

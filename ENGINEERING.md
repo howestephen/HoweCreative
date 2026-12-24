@@ -2,353 +2,193 @@
 status: active
 author: stephen+claude
 level: L1+
-updated: 2026-11-14
+updated: 2026-12-24
 ---
 
 # ENGINEERING
 
-Use this file for the default engineering baseline for new projects.
+## How to update
 
-It defines the preferred starting stack and the cross-stack rules for typed, secure, reviewable code. Override it only when product constraints clearly justify it.
+- Link architectural consequences to their decision from the project’s architecture guide.
+- Keep language, test, database, Python, tooling and hosting rules in `.claude/rules/`.
 
 ## 0A. Paradigm Defaults
 
-House-style preferences. Hard defaults are non-negotiable at L1. Soft defaults are strong preferences overridable per project with documented justification. Domain addenda in `domains/` may override these where the domain demands it. Python services use `pydantic` and `dataclass` models with strict `mypy` (§4). Any paradigm deviation must be declared in `ONBOARDING.md` under "Paradigm defaults" and justified in one line.
-
-Hard defaults: CONVENTIONS.md, Code baseline.
-
-### Soft defaults (L1 preferred, overridable)
-
-- Functional composition over classes; classes only when they materially improve design (state machines, domain entities with invariants, framework extension points)
-- Discriminated unions over boolean flags or sentinel values
-- Named exports over default exports
-- Colocate tests next to source (`foo.ts` + `foo.test.ts`)
-- Feature-first folder organisation over type-first (`features/checkout/` over `components/` + `services/`)
-- Absolute imports via path aliases (`@/lib/...`) over deep relative paths
+- Apply the soft defaults in [code.md](./.claude/rules/code.md) and relevant `domains/` addenda, keeping approved local overrides in CONVENTIONS.md with their decision references.
 
 ## 2. Trust And Boundaries
 
-### 2.1 Input Trust Model
+### Input and typing
 
-Treat all external data as untrusted, including:
+- Parse, validate and normalise untrusted input into trusted types at every external boundary, even with generated types.
+- Specify explicit API schemas.
+- Version external contracts where needed.
+- Define nullable and optional fields explicitly.
+- Use distinct shapes for unrelated concerns.
+- Serialise deliberately at egress.
+- Separate entry points, schemas, domain logic, orchestration, adapters and infrastructure.
+- Keep raw payloads, framework objects, files and SDK objects at the edge.
+- Isolate unavoidable typing gaps.
+- Verify runtime behaviour before a typing escape.
+- Narrow or convert weak types immediately.
+- Avoid broad assertions.
 
-- HTTP bodies, query params, route params, headers, cookies
-- local or session storage, browser messages, worker messages
-- env vars, CLI args, deserialised JSON, YAML, TOML, CSV
-- DB results unless already validated
-- third-party API responses and webhooks
-- uploaded files, blobs, and binary data
+### Configuration and access
 
-Required flow: parse -> validate -> normalise -> convert to trusted internal types -> use in domain logic.
+- Centralise configuration parsing and validation.
+- Separate public settings from server secrets.
+- Rotate shared or compromised secrets.
+- Trust internal callers only across enforced boundaries.
+- Put the caller's tenant key in every tenant query.
+- Test denied cross-tenant reads and writes.
+- Separate member, tenant-admin and support roles.
+- Log admin and support changes with actor, tenant, action and outcome.
+- Enable row-level security from day one for user or tenant data.
+- Add row-level policies to tables with user or tenant data.
+- Test each policy against access by the wrong user.
 
-### 2.2 Boundary Design
+### Dependencies and operations
 
-Keep clear layers:
+- Check every fallible call's result.
+- Catch only errors you can handle.
+- Include the operation, safe input context and cause in errors.
+- Clean up partial effects after failure.
+- Preserve completed independent steps after failure.
+- Never swallow errors.
+- Report each step's outcome accurately.
+- Reset interrupted work at job start-up.
+- Skip completed outputs on job reruns.
+- Define each external tool's relevant fields and ranges in its constraint file.
+- Validate tool settings mechanically against that file.
+- Instrument the failures and latencies named in METRICS.md.
+- Assign one alert owner and measured threshold per signal.
+- Design model routing, fallback and per-user rate limits.
+- Record those limits in COST_CONTROLS.md.
 
-- entrypoints: routes, handlers, CLI, jobs
-- schemas: parsing and validation
-- domain: business rules
-- services: orchestration
-- adapters: external APIs, SDKs, storage, browser or platform APIs
-- infra: framework, persistence, queues, cloud, caching
+### Sign-in and two-factor authentication
 
-Do not let framework objects or raw payloads leak deep into domain code.
-
-### 2.3 Exception Policy
-
-Weak typing is allowed only where the platform or library forces it, for example:
-
-- blobs, files, `FormData`, drag-and-drop
-- canvas or media APIs
-- dynamic SDKs with weak typings
-- dataframe-heavy Python code
-- legacy migration seams
-- reflection, metaprogramming, or generated code boundaries
-
-When you need an escape hatch:
-
-1. isolate the weak point
-2. add a short reason comment
-3. narrow or validate immediately
-4. convert to safe internal types
-5. do not let looseness spread
-
-### 2.4 Secrets And Config
-
-- Centralise config parsing and validation.
-- Separate public config from server-only secrets.
-- Fail fast on missing or malformed config.
-- Never expose secrets to client bundles.
-- Use scoped, least-privilege keys.
-- Rotate secrets when compromised or shared.
-
-### 2.5 Authentication And Authorisation
-
-Types do not enforce security. Check explicitly:
-
-- authentication
-- role or capability
-- resource ownership
-- tenant boundary
-- safe query scoping
-
-Never assume internal callers are trusted unless the architecture enforces it.
-
-### 2.6 Dependencies
-
-- Prefer maintained libraries with strong typings and a credible security history.
-- Avoid libraries that force broad `any` or `Any`, global mutable state, or unsafe HTML handling.
-- Pin or constrain versions sensibly.
-- Remove unused dependencies.
-- Wrap weak dependencies behind typed adapters.
-
-### 2.7 Failure Handling
-
-Handle exceptions where a call can fail: files, network, processes, parsing,
-external services. Check the result of every command and call before relying on
-it. An error carries context: what was attempted, on what input, and why it
-failed. Clean up what the failed step created. Report success only for what
-completed. Never swallow an error silently and never wrap code in a blanket
-try/catch; catch what you can handle and let the rest fail loudly. When a later
-step fails, keep the independent operations that already completed and say
-which did and did not.
+- When the product introduces accounts, use Google sign-in.
+- Count Google sign-in as one factor.
+- Restrict a signed-in account to enrolment and recovery routes until its second factor is verified.
+- Bind identity to the provider subject.
+- Verify provider claims.
+- Link accounts explicitly.
+- Specify enrolment, recovery, revocation and abuse controls in the account spec.
+- Justify actual session and step-up settings in the account spec.
+- Use the installed authentication and security skills.
+- Check current provider and library docs before choosing settings.
+- Consult the Better Auth candidate and open integration checks in `_projects-admin/specs/2026-11-16-sign-in-and-two-factor.md` (draft).
+- Test the Google callback on the chosen stack.
+- Test missing and invalid identity claims.
+- Test second-factor enrolment and challenge.
+- Test access denial before both factors pass.
+- Test recovery and role boundaries.
 
 ## 3. TypeScript, React, Tailwind, Vite, Next.js
 
-### 3.1 Required TypeScript Baseline
-
-Use `strict: true` and keep the compiler working for you, not around you. The shipped `tsconfig.json` is the baseline.
-
-Strict mode, `unknown`, suppression and runtime-validation rules: CONVENTIONS.md, Code baseline. Also:
-
-- Avoid broad assertions.
-- Exported functions should usually declare return types.
-- Prefer discriminated unions over boolean soup.
-
-### 3.2 Boundary Patterns
-
-Prefer typed adapters around:
-
-- fetch responses
-- local storage
-- URL and search params
-- form submissions
-- third-party SDK calls
-- browser APIs
-- file handling
-- worker messages
-
-### 3.3 Runtime Validation
-
-Recommended libraries: `zod`, `valibot`, `arktype`, plus env validation where appropriate.
-
-Validate:
-
-- API request and response data
-- server action input
-- route params and search params
-- env
-- `postMessage` payloads
-- storage payloads
-- file metadata
-- third-party API payloads
-
-### 3.4 Framework rules
-
-React, Tailwind, Vite and Next.js rules: `docs/web-framework-rules.md`.
-
-### 3.8 TypeScript Tooling
-
-The config is the rule; this section only says where it lives and what it
-cannot do. The kit ships `tsconfig.json`, `eslint.config.mjs`, pinned npm
-tooling and `scripts/check-code-quality.mjs`. Run `npm ci --ignore-scripts`,
-then `<python> "<repos>/_projects-admin/scripts/heavy.py" run -- npm run check`
-(`<python>` is `python3.13` on the Mac, `python` or `py` on the PC; see
-RETROFIT.md). For an existing project, merge these into its own
-tooling and never overwrite its package manifest or framework settings;
-dependency versions and the lockfile are reviewed together (TypeScript stays
-within the lint parser's supported range).
-
-- Compiler: the strict baseline including indexed-access and optional-property
-  checks; explicitly switching off a strict member flag is rejected.
-- Lint: type-aware strict rules; no explicit or inferred-unsafe `any`; exported
-  TS functions need return types; arrow functions, `const`, handled promises,
-  type imports; warnings fail. `@ts-ignore` and `@ts-nocheck` fail, and
-  `@ts-expect-error` needs a real explanation and must suppress something. No
-  inline ESLint disable; a genuine framework or generator exception is a narrow
-  reviewed change to the config.
-- Every first-party JS/TS file must be covered by both compiler and lint.
-  Discovery skips dependencies/builds, the two check files and generated agent
-  state (`.remember/`, `.cursor/`, `.claude/hooks-state/`, `.claude/worktrees/`,
-  including nested instances). Compiler exclusions match those runtime paths.
-  Git ignores also keep local agent configuration out of commits. Ordinary
-  first-party sources remain checked even if gitignored; project rules and shared
-  agent definitions stay versioned. Symlinks need a reviewed design. JS uses
-  JSDoc with `checkJs`.
-- An empty scaffold reports NOT APPLICABLE, which is not an application pass.
-  Missing tools with source present is a failure.
-- Before committing, the agent runs `scripts/selftest_code_quality.py
-  --evidence`; the commit refuses touched checks without a passing record
-  bound to the staged inputs (QUALITY §7). CircleCI's `ci:pr` and `ci:main`
-  repeat lint and typecheck on the submitted revision. Neither is independent
-  review. Monorepos and framework setups need a reviewed adaptation covering
-  every source project. Python has its own tools in §4.
+- Use typed boundary adapters.
+- Consider Valibot or ArkType outside the §8 baseline.
+- Follow [web framework rules](docs/web-framework-rules.md).
 
 ### 3.9 Which layer enforces a rule
 
-Compiler and lint own static code decisions; runtime schemas validate external
-data (parameterised driver calls, allowlisted identifiers, shell-free argument
-arrays; authorisation and tenant checks need negative integration tests, not
-types); documentation validators check structure and links, not truth; Git
-hooks and CI call shared checks and add lifecycle controls; an MCP server is
-transport while the underlying service owns permissions and honest errors.
-Report command, revision or dirty state, host, exit code and scope, and keep
-NOT APPLICABLE, UNTESTED and REVIEW PENDING distinct from PASS. Independent
-acceptance follows the change's rigour tier (CONVENTIONS.md, rigour follows risk).
+- Run compiler and lint for static checks.
+- Use schemas for runtime validation.
+- Allowlist query identifiers.
+- Pass shell-free argument arrays to subprocesses.
+- Test authorisation denials through integration tests.
+- Validate document structure and links.
+- Run shared checks and lifecycle gates through hooks and CI.
+- Assign MCP permissions and error reporting to the underlying service.
 
-## 4. Python
+### 3.10 Assurance tools
 
-### 4.1 Required Baseline
-
-Use type annotations everywhere plus runtime validation at boundaries.
-
-Use strict mypy, Ruff and pytest. Use Pydantic v2 and pydantic-settings
-where the component validates structured input or settings. Type function
-signatures and avoid `Any`. Prefer TypedDict, dataclasses, Protocol or
-Pydantic models. Keep casts narrow and give each
-`# type: ignore[code]` a reason.
-
-With the shipped `pyproject.toml`, run
-`<python> "<repos>/_projects-admin/scripts/heavy.py" run -- <python>
-scripts/selftest_code_quality.py --python-only` in the project's
-locked `.venv` for the mypy, Ruff and pytest baseline. Empty scaffolds
-report not applicable. Missing tools or config, failed tests and zero
-collected tests block. Mixed projects omit the flag for the manual baseline.
-From L1, before committing, the agent records passing evidence for the
-static checks and the affected tests (QUALITY §7; L0 needs none); CI runs the full suite on the pull
-request. Preserve stricter rules and justify
-suppressions.
-For critical-code coverage, include pytest-cov in the locked environment
-and use the bridge with `--python-coverage`. Keep any project floor in
-`[tool.coverage.report].fail_under` in pyproject.toml. The command applies
-that floor and writes `coverage/python.json` for the review receipt.
-
-### 4.2 Runtime Validation
-
-Use `pydantic` for request payloads, settings, webhooks, queue payloads, structured third-party responses, and file metadata wrappers.
-
-### 4.3 Stub Policy
-
-When a library lacks good typing, prefer this order:
-
-1. upgrade library
-2. install official or maintained stubs
-3. wrap it behind a typed adapter
-4. add minimal local `.pyi` stubs
-5. use narrow `cast()` or `type: ignore[...]` with a reason
-
-Useful stubs include `types-requests`, `types-python-dateutil`, `boto3-stubs`, and `pandas-stubs`.
-
-Local stubs must stay minimal, cover only the used surface area, and be removed if upstream improves. Do not add broad fake stubs that hide defects.
-
-### 4.4 Python Security Notes
-
-- Never trust deserialised input.
-- Avoid unsafe YAML loaders for untrusted content.
-- Never unpickle untrusted data.
-- Validate paths, filenames, file sizes, and content-type hints.
-- Keep subprocess calls tightly controlled and avoid shell injection.
-- Centralise config and fail fast.
-- Keep SDKs and raw DB result handling at the edge.
+- Run `dast:windows` for DAST on Windows.
+- Use kit settings and pins.
+- Write project assertions and synthetic fixtures.
+- Choose safe test targets.
+- Report host, command, revision or dirty state, exit code and scope.
+- Distinguish NOT APPLICABLE, UNTESTED and REVIEW PENDING from PASS.
 
 ## 5. Files, Uploads, And Binary Data
 
-Common exception area:
+- Sanitise filenames and paths.
+- Check names, extensions, sizes and content types against limits and allowlists.
+- Treat MIME hints as untrusted.
+- Convert raw file payloads into typed wrappers at the edge.
+- Choose media formats, codecs, storage and delivery before first use.
+- Verify a representative asset and playback path.
 
-- browser `Blob`, `File`, `ArrayBuffer`, `FormData`
-- uploads and downloads
-- drag-and-drop
-- object storage clients
-- image, audio, or video processing
-- archives and exports
-- CSV, XLSX, PDF, and media pipelines
+## 8. Decided Solutions
 
-Rules:
+- Apply these solutions to Cloudflare Workers, Neon Postgres and strict TypeScript.
+- Follow the project’s decision-record procedure when an approved platform choice changes.
+- Follow the platform rule in [hosting.md](./.claude/rules/hosting.md#product-platform) for personal and never-public projects.
 
-1. keep file handling at system edges
-2. validate filename, extension, MIME or content type, and size
-3. do not trust MIME hints alone
-4. convert raw payloads into typed internal wrappers quickly
-5. do not pass raw files, blobs, or SDK objects deep into business logic
-6. enforce size limits and allowlists
-7. sanitise filenames and path usage
-8. treat uploads as hostile
+### Validation and errors
 
-Assertions or ignores are legitimate only when platform typings are incomplete, SDK typings are wrong or missing, the runtime behaviour is known and checked, and the looseness is contained immediately. They are not a substitute for real validation.
+- Parse every boundary with Zod, including HTTP responses and AI output.
+- Parse the Worker environment into a typed object once at start-up.
+- Stop the Worker on missing configuration.
+- Use typed results inside the domain.
+- Map domain errors to a status and safe message in one edge handler.
+- Log error detail with the request ID.
+- Keep internal messages and stack traces out of responses.
 
-## 6. API And Schema Discipline
+### Jobs and webhooks
 
-- Every API boundary needs an explicit schema.
-- Internal domain models should not be raw transport payloads.
-- Normalise at ingress.
-- Serialize deliberately at egress.
-- Version external contracts where relevant.
-- Prefer explicit nullable or optional semantics.
-- Do not overload one shape for unrelated concerns.
-- In React or Next plus Python systems, validate on both ends. Generated types help, but they do not replace runtime validation.
+- Set `max_retries`, `retry_delay` and `dead_letter_queue` on each Cloudflare Queues consumer.
+- Include an idempotency key in every message.
+- Check the idempotency key in the database before the effect.
+- Use Cloudflare Workflows for restartable multi-step work.
+- Use cron triggers only to enqueue scheduled work.
+- Verify webhook signatures on the raw body before parsing.
+- Verify Stripe webhooks with `constructEventAsync`.
+- Verify Resend webhooks through Svix.
+- Reject old webhook timestamps.
+- Store event IDs to refuse replays.
+- Acknowledge webhooks promptly.
+- Enqueue webhook work.
 
-## 7. Testing Expectations
+### HTTP, rate limits and caching
 
-Typing is not a substitute for tests.
+- Set an explicit timeout with `AbortSignal.timeout` for outbound `fetch`.
+- Use bounded retries with backoff only for safe, idempotent calls.
+- Count security limits in the database for sign-in, two-factor, password reset and costly endpoints.
+- Reserve the Workers rate-limiting binding for general abuse throttling.
+- Disable caching by default.
+- Cache only public, non-personal responses.
+- Include every response dependency in the cache key.
+- Keep tenant data off edge caches.
 
-Always cover:
+### Files
 
-- boundary validation
-- permission and auth checks
-- adapter behaviour
-- malformed input
-- file or blob edge cases
-- schema transforms
-- regressions around previous type escapes
+- Presign short-lived R2 upload and download URLs in the Worker after ownership checks.
+- Generate R2 keys as `<tenant>/<id>`.
+- Verify size and type after upload and before use.
+- Delete the object when its record is deleted.
 
-At minimum:
+### AI
 
-- unit tests for domain logic
-- tests for parser and validator modules
-- tests for auth-sensitive routes or actions
-- tests for file handling and size or type enforcement
+- Call AI only server-side.
+- Use one adapter module per provider.
+- Name models in config.
+- Set per-call timeouts.
+- Cap tokens per call.
+- Cap cost per call.
+- Index shipped prompts in PROMPT_ASSETS.md.
+- Keep evals in EVALS.md.
 
-# House rules (settled 2026-08, authoritative)
+## Logging
 
-- **Database and RLS:** row-level security on from day one for anything with
-  users or tenants. Every table with user data has a policy and a test that
-  proves a wrong user sees nothing.
-- **Migrations:** never edit an applied migration; write a new one. Every
-  migration is reversible and tested against a copy of real-shaped data
-  before it touches production.
-- **Tool constraint files:** each external tool (Blender, ComfyUI, etc.) gets
-  a constraint file listing the fields that matter and their valid ranges;
-  proposed settings are validated against it mechanically, never by asking an
-  agent to recall the docs.
-- **Dead code:** deleted, never commented out. Git history is the archive.
-- **Fixtures and seed data:** projects with tests declare fixtures explicitly;
-  fixtures use inert non-credential placeholders, never credentials labelled fake.
-- **Idempotency and crash recovery:** every automated job skips finished
-  outputs on re-run and resets anything left mid-flight at startup
-  (`_projects-admin/PRINCIPLES.md`, principle 8).
-
-# Logging
-
-Structured logging. JSON Lines: one JSON object per line, UTF-8,
-appended - greppable by any tool.
-
-Required keys every line: `ts` (ISO-8601 UTC), `level`
-(debug|info|warn|error), `event` (stable slug), `msg` (sentence). Context as flat extra keys; never nested, never a secret.
-
-Destination `logs/<service>.jsonl`, gitignored, rotate 10MB/daily, keep
-7 days, local only.
-
-Schema: `{ts, level, event, msg, ...context}`. Context keys cannot
-overwrite the four required keys. Write to the file, not stdout. Rotation
-and redaction are the caller's responsibility (logrotate or size check;
-never pass a secret as context).
+- Append UTF-8 JSON Lines.
+- Include `ts` (UTC ISO 8601), `level` (`debug`, `info`, `warn` or `error`), `event` (stable slug) and `msg` (sentence) on every line.
+- Include a request ID in Worker events.
+- Keep context flat.
+- Prevent context from overriding required fields.
+- Use one redaction function for secrets and personal data.
+- Log to `console` in Workers.
+- Send errors to Sentry where configured.
+- Write local logs to gitignored `logs/<service>.jsonl`.
+- Rotate local logs at 10 MB or daily.
+- Keep local logs for seven days.

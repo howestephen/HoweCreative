@@ -1,15 +1,20 @@
 ---
 status: active
 author: stephen+claude
-level: L2+
-updated: 2026-12-10
+level: L1+
+updated: 2026-12-24
 ---
 
 # ARCHITECTURE
 
-How the project is shaped: the answer to the question most expensive for an
-agent to reconstruct from code. Activates at L2 (first real implementation).
-Keep it current in the same commit as any structural change.
+## How to update
+
+- Record the implemented components and boundaries in the matching sections.
+- Use one row per component and one statement per boundary or data flow.
+- Link approved departures to DECISIONS.md without repeating engineering defaults.
+
+- Read this document before structural, security or data-flow changes from L1.
+- Update it in the same commit as an architectural change.
 
 ## System shape
 
@@ -20,7 +25,7 @@ optional contact functions in `api/`. The browser talks to Web3Forms for
 contact delivery, either directly or through `api/contact.ts`. The detail is
 under Current Repo below.
 
-## Services / components
+## Components
 
 | Component | Runs where | Talks to | Notes |
 |---|---|---|---|
@@ -58,7 +63,13 @@ archive and case studies are reached from the site or by direct link only.
   studies share its HTML file. `www` redirects permanently to the bare domain.
 - `#work` carries `data-nosnippet`, so card text is not quoted in results.
 
-## Data
+## Trust boundaries
+
+- The contact form is the only untrusted input. In client mode the browser sends it straight to Web3Forms behind hCaptcha.
+- In server mode `api/contact.ts` rate-limits by address, rejects malformed or over-long fields and drops honeypot submissions before calling Web3Forms.
+- `WEB3FORMS_SERVER_ACCESS_KEY` stays on the server; `EMAIL_ACCESS_KEY` is a public form identifier.
+
+## Data flows
 
 No database. Site copy, project facts, media references and CV content live
 in `src/app/data/site-content.json`. The build uses that document for the
@@ -86,9 +97,18 @@ homepage's static metadata. Generated image sizes live in
   Cloudflare rates r2.dev for non-production use (rate-limited, uncached);
   a media subdomain needs the domain's DNS on Cloudflare (it is at IONOS).
 
+## Deployment topology
+
+- Production is Vercel, built from `main` only (`git.deploymentEnabled` in `vercel.json`); no other branch deploys.
+- Films are uploaded to R2 separately from a deployment.
+
+## Departures from ENGINEERING.md
+
+- Departure: hosted on Vercel, not Cloudflare. Decision: [DECISIONS.md](DECISIONS.md#2026-11-15---the-site-stays-on-vercel).
+
 ## Current Repo
 
-`HoweCreative` is currently:
+`HoweCreative` began as a generic Figma export and was refactored into a production portfolio. It is currently:
 
 - a Vite + React single-page portfolio
 - deployed to Vercel
@@ -166,6 +186,10 @@ The planned poster service should be treated as:
 - a separate deployable
 - a separate Railway service
 - a consumer of shared DB state rather than a direct caller of monitor internals
+
+The Solana publishing pipeline is represented here as portfolio content. Its
+Railway, Postgres, Telegram, and X runtime remains a separate deployable and
+must not be coupled to the Vercel portfolio.
 
 It should share:
 

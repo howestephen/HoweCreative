@@ -3,13 +3,18 @@ status: dormant
 author: stephen+claude
 domain: media_pipeline
 level: applies at L1+
-updated: 2026-10-30
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T14:00Z
 generated_from: conversation
 ---
 
 # DOMAIN_MEDIA_PIPELINE  -  Video / Audio / Image Pipeline Addendum
+
+## How to update
+
+- Add only confirmed domain requirements under the applicable heading.
+- Keep shared rules in their base document and project choices in ONBOARDING.md.
 
 ## Level overrides
 

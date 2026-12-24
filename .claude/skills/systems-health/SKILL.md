@@ -4,10 +4,15 @@ description: Audit this project's built systems (hooks, scripts, automations, do
 status: active
 author: stephen+claude
 created: 2026-09-04
-updated: 2026-11-10
+updated: 2026-11-17
 ---
 
 # Systems health / pruning audit
+
+## How to update
+
+- Update this shared procedure at the kit source.
+- Keep project findings in their owning documents and immediate roadmap tasks.
 
 You are auditing this project's own machinery: every hook, script,
 automation, config and doc that was ever built here. The question for each
@@ -17,19 +22,28 @@ built systems rot silently.)
 
 ## How to run it
 
-1. **Gates first.** Run `<python> scripts/validate.py`, then the
-   `scripts/selftest_*.py` suites through
+1. **Classify first.** For each artefact, state what it is and its risk
+   before choosing checks, following the house rigour tiers:
+   - gates and irreversible paths (code that can block work, delete, publish,
+     push or deploy, or handles secrets, sign-in, payments, personal data or
+     migrations): installed-form adversarial evidence;
+   - ordinary code: tests for its behaviour;
+   - text and configuration: only the structural checks.
+   Then run `<python> scripts/validate.py`, and run only the selftest of a
+   script this audit is actually examining. A full hook or selftest suite
+   needs an explicit owner request. Heavy runs go through
    `<python> "<repos>/_projects-admin/scripts/heavy.py" run -- ...`, in the
-   background. A failing gate or selftest is a FIX finding - the system is
-   broken, not dead.
+   background. A failing check is a FIX finding - the system is broken, not
+   dead.
 2. **Inventory.** List every script in `scripts/`, every scheduled/recurring
    job, every top-level doc.
 3. **Evidence of life, per item** - never guess:
    - last meaningful change: `git log -1 --format=%cs -- <path>`
    - does anything reference it: grep the repo for its name
    - do logs show it firing (hook logs, job logs, if the project keeps them)
-   - does its selftest exist and pass (a system without an adversarial test
-     is itself a finding)
+   - for a gate or irreversible path, does installed-form adversarial
+     evidence exist and pass (its absence is a finding); for ordinary code,
+     do tests for its behaviour pass
 4. **Classify each item:**
    - **KEEP** - working, referenced or recently used
    - **FIX** - broken but wanted (failing test, stale doc, dead link)

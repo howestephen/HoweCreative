@@ -1,9 +1,9 @@
 ---
 status: dormant
 author: stephen+claude
-activates: when EU launch (EAA from June 2025), US public sector, or target WCAG AA compliance
-level: L3 (basics), L4 (full)
-updated: 2026-10-30
+activates: at the first affected UI; broaden evidence for the applicable market and level
+level: L1 (affected UI), L3 (launch obligations), L4 (full)
+updated: 2026-12-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
@@ -11,9 +11,17 @@ generated_from: conversation
 
 # ACCESSIBILITY  -  WCAG AA, EAA, and Assistive Tech
 
+## How to update
+
+- Fill the conformance, testing and evidence fields for each affected interface.
+- Record each finding with its fix and verification evidence.
+
 ## Purpose (sketch)
 
-Defines accessibility obligations and how they are validated. WCAG A basics live in `DESIGN.md` from L2. This file covers AA compliance and regional legal obligations.
+- Check WCAG 2.2 AA from the first affected UI.
+- Test within the [support envelope](./.claude/rules/ui.md#support-envelope): text alone to 200% (1.4.4) and page zoom to 150%.
+- Record 1.4.10 reflow at 400% zoom as the envelope's standing departure, not a finding.
+- Follow DESIGN.md for design guidance and QUALITY.md for test commands.
 
 ## Sections to populate when activated
 
@@ -29,4 +37,4 @@ Defines accessibility obligations and how they are validated. WCAG A basics live
 
 ## When to flesh out
 
-Basic WCAG A checks on the main journeys belong to the L3 launch gate. The full file is triggered by L4 entry or earlier if EU market targeted. Accessibility review becomes a release gate.
+Record evidence for the affected UI from L1. At the L3 launch gate, verify WCAG 2.2 AA on the main journeys. Fill the wider record by L4, or earlier if targeting an EU market or when another market or contract requires it. Verify the applicable duty from a primary source. Accessibility review remains a release gate.

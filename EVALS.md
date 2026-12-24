@@ -1,9 +1,9 @@
 ---
 status: dormant
 author: stephen+claude
-activates: at L2 if the project includes AI-driven behaviour (prompts, generation, extraction, ranking, retrieval, agent workflows)
-level: L2 (conditional on AI)
-updated: 2026-10-30
+activates: at L1 when AI behaviour is introduced
+level: L1 (conditional on AI)
+updated: 2026-12-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
@@ -11,23 +11,32 @@ generated_from: conversation
 
 # EVALS
 
-Use this file when the project includes AI behaviour that must be judged, not just code that must compile.
-
-This file is optional for simple projects. It becomes important when prompts, model selection, retrieval, generation, ranking, extraction, classification, or agent workflows materially affect product quality.
+- Activate EVALS.md at the first product AI feature from L1.
 
 ## 0. Purpose
 
-This document defines how the project checks whether AI-assisted behaviour is actually good enough.
+- Define acceptance cases for product AI behaviour.
+- Apply CLAUDE.md to coding-agent behaviour.
+- Keep per-run results in evidence reports.
 
-Use it to make quality visible and repeatable.
+## Required tooling
 
-Do not use it as a random log of test runs.
+- Keep the L1 promptfoo settings, `promptfooconfig.yaml` and `evals` script from the kit.
+- Run `npm run evals` for applicable AI features.
+- Freeze cases.
+- Require assertions for evaluated cases.
+- Use deterministic assertions first.
+- Set an explicit call cap.
+- Run one request at a time.
+- Default to a local model endpoint.
+- Inspect results for every selected case.
+- Treat zero cases, provider failure or a quota stop as failed evidence.
 
 ## 1. When To Maintain This File
 
-Maintain this file when the project includes any of the following:
+Relevant product AI behaviours include:
 
-- prompt-driven features
+- prompt-driven features and model selection
 - model-generated text, images, audio, or video
 - structured extraction or transformation
 - ranking, routing, or tool-choice logic
@@ -35,18 +44,16 @@ Maintain this file when the project includes any of the following:
 - agent workflows with multiple steps
 - human-in-the-loop review gates
 
-If the project has no meaningful AI behaviour beyond incidental helper usage, say so explicitly and keep this file short.
+- Record when AI use is only incidental and keep this file short.
 
 ## 2. Evaluation Philosophy
 
-The goal is not "perfect output."
+Evaluate the completed feature specification's requirements:
 
-The goal is:
-
-- stable useful output
-- acceptable failure modes
-- visible regression detection
-- clear judgment criteria for future agents
+- correctness and usefulness
+- specified handling of failures
+- regression detection
+- explicit acceptance criteria
 
 Prefer evaluation that is:
 
@@ -55,30 +62,24 @@ Prefer evaluation that is:
 - cheap enough to rerun
 - tied to real product behaviour
 
-Avoid vague statements like "results looked good."
+- Use acceptance criteria that can distinguish pass from failure.
 
 ## 3. System Areas To Evaluate
 
-List the AI-facing behaviours that matter.
+- List the product AI behaviours that affect user outcomes.
 
 - Area:
 - Why it matters:
 - Failure mode to watch:
 - How quality is judged:
 
-Example:
-- Area: lesson generation from article input
-- Why it matters: this is the main user value loop
-- Failure mode to watch: lessons become generic, repetitive, or factually loose
-- How quality is judged: prompt output review against rubric, sample regression set, and user completion metrics
-
 ## 4. Evaluation Layers
 
-Use only the layers that fit the project.
+- Use the evaluation layers applicable to the feature.
 
 ### 4.1 Golden Examples
 
-Use representative examples with known-good expectations.
+- Use representative examples with known-good expectations.
 
 Track:
 
@@ -96,7 +97,7 @@ Good for:
 
 ### 4.2 Rubric Review
 
-Use a rubric when output quality cannot be fully captured by exact matching.
+- Use a rubric when exact matches cannot capture output quality.
 
 Rubric dimensions may include:
 
@@ -116,7 +117,8 @@ For each rubric dimension, define:
 
 ### 4.3 Regression Set
 
-Maintain a small stable set of real examples that should be rerun after meaningful prompt, model, retrieval, or workflow changes.
+- Maintain a small, stable set of real regression examples.
+- Rerun the regression set after meaningful prompt, model, retrieval or workflow changes.
 
 Track:
 
@@ -151,7 +153,7 @@ State:
 
 ## 5. Core Evaluation Template
 
-Use one section per meaningful AI behaviour.
+- Use one section per meaningful AI behaviour.
 
 ### Evaluation: Name
 
@@ -171,7 +173,7 @@ Use one section per meaningful AI behaviour.
 
 ## 6. Canonical Cases
 
-Keep a compact list of the cases future agents should use first.
+- List the cases to use first.
 
 - Case:
 - Purpose:
@@ -181,7 +183,7 @@ Keep a compact list of the cases future agents should use first.
 
 ## 7. Operational Quality Signals
 
-If the project has live usage, capture the real-world signals that help confirm whether AI behaviour is improving or degrading.
+- Track operational quality signals once the feature has live usage.
 
 Possible signals:
 
@@ -214,7 +216,7 @@ Update this file when any of these change:
 - evaluation rubric
 - human review policy
 
-If behaviour changed but this file did not, explain why.
+- Explain why an AI behaviour change needs no evaluation update when leaving this file unchanged.
 
 ## 9. Reporting Expectations
 
@@ -226,20 +228,9 @@ When an agent changes AI behaviour, the report should say:
 - whether expected quality changed
 - whether new failure modes were discovered
 
-## 10. Lightweight Starter Example
+## How to update
 
-### Evaluation: article-to-lesson generation
-
-- Status: active
-- Related roadmap milestone: 1.2 learner content generation
-- Feature or workflow: convert a current-events article into a leveled lesson
-- User-facing impact: core product quality
-- Primary failure modes: weak summaries, repetitive exercises, factual drift, tone mismatch
-- Inputs: article URL, CEFR target, lesson length target
-- Expected output characteristics: factually grounded summary, useful vocabulary section, coherent exercises, level-appropriate language
-- Acceptance rule: passes rubric review on factuality, level fit, and usefulness; no malformed output
-- Validation method: rerun regression set plus manual review of three representative outputs
-- Automation level: semi-automated
-- Related prompts or assets: see `PROMPT_ASSETS.md`
-- Related model or provider assumptions: current primary LLM must support structured output reliably
-- Notes: rerun after changes to source selection, prompt framing, or output schema
+- Add each new behaviour using the §5 evaluation template.
+- Add stable regression cases under §6 in its case format.
+- Add live signals under §7 in its signal format.
+- Apply §8 when an existing feature changes.

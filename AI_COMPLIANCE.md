@@ -2,14 +2,19 @@
 status: dormant
 author: stephen+claude
 activates: when user-facing AI features, synthetic content generation, or automated decisions exist
-level: L3 (labelling), L4 (full)
-updated: 2026-10-30
+level: L2 (pre-launch labelling), L3 (live), L4 (full)
+updated: 2026-11-19
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
 ---
 
 # AI_COMPLIANCE  -  AI Regulatory Obligations
+
+## How to update
+
+- Record the product classification and applicable obligations in the existing sections.
+- Link each market obligation to its source and applicability decision.
 
 ## Purpose (sketch)
 
@@ -42,4 +47,6 @@ Pick the highest-risk bucket that applies:
 
 ## When to flesh out
 
-Triggered by L3 entry (labelling of AI output shown to users); populated in full at L4, or earlier if EU users and AI features combine. Classification determines obligation depth.
+- Verify user-facing AI labelling before entering L3.
+- Apply the full guidance at L4 or earlier when the product serves EU users with AI features.
+- Use the system classification to determine applicable obligations.

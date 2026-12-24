@@ -3,13 +3,18 @@ status: dormant
 author: stephen+claude
 domain: fintech
 level: applies at L1+
-updated: 2026-10-30
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:59Z
 generated_from: conversation
 ---
 
 # DOMAIN_FINTECH  -  Fintech / Money Movement Addendum
+
+## How to update
+
+- Add only confirmed domain requirements under the applicable heading.
+- Keep shared rules in their base document and project choices in ONBOARDING.md.
 
 ## Level overrides
 
@@ -29,12 +34,13 @@ All compliance-sensitive docs activate early:
 - KYC/AML partner selected (Onfido, Sumsub, etc.)
 - Explicit "not yet a money business until [trigger]" if prototype
 
+- Audit log immutable from day one
+
 ### L2 additions
 
 - PSD2 / Open Banking obligations (EU/UK)
 - SCA (Strong Customer Authentication) flow designed
 - Transaction monitoring primitive
-- Audit log immutable from day one
 - Reconciliation pipeline
 - Fraud rules engine
 - Chargeback / dispute handling

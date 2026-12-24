@@ -2,14 +2,19 @@
 status: dormant
 author: stephen+claude
 activates: when user content, AI output to users, or external abuse surface exists
-level: L3 (labelling), L4 (full)
-updated: 2026-10-30
+level: L2 (pre-launch labelling), L3 (live), L4 (full)
+updated: 2026-11-19
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
 ---
 
 # SAFETY  -  Abuse Prevention and Content Safety
+
+## How to update
+
+- Record each abuse surface and its controls in the matching field.
+- Link safety incidents to INCIDENT_RESPONSE.md instead of duplicating reports.
 
 ## Purpose (sketch)
 
@@ -27,4 +32,6 @@ Defines how the product prevents misuse, protects users from harm, and handles a
 
 ## When to flesh out
 
-Triggered by L3 entry (basics, including labelling of AI output shown to users); populated in full at L4. For games domain, may activate earlier (L2) for age rating obligations.
+- Verify applicable safety controls, including user-facing AI labels, before entering L3.
+- Apply game age-rating requirements from L2 when applicable.
+- Complete the remaining safety record at L4.

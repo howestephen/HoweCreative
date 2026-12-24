@@ -2,14 +2,19 @@
 status: dormant
 author: stephen+claude
 activates: when project handles PII, authenticated users, sensitive data, or public API surface
-level: L2 (basics), L4 (full)
-updated: 2026-10-30
+level: L1 (affected security surface), L2 (basics), L4 (full)
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
 ---
 
 # SECURITY  -  Internal Security Posture
+
+## How to update
+
+- Record the actual security controls under their matching headings.
+- Index dated audits and threat models with links to their existing folders.
 
 This is the internal security doc. The OSS responsible-disclosure `SECURITY.md` at repo root is a different file.
 
@@ -28,4 +33,4 @@ Defines the project's security posture: identity, secrets, data protection, runt
 
 ## When to flesh out
 
-At L2 activation, populate the basics: auth and data-access rules tested, secrets out of code, rate limits on sign-in and payment routes. At L4 activation, run the Level Transition Playbook and populate each section above with the project's real controls. Keep each section ≤ 1 page.
+From the first affected feature, test auth and data-access rules, keep secrets out of code, and rate limit sign-in and payment routes where present. Populate the basics at L2. At L4 activation, run the Level Transition Playbook and populate each section above with the project's real controls. Keep each section ≤ 1 page.

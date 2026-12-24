@@ -2,7 +2,7 @@
 status: active
 author: stephen+claude
 level: ALL
-updated: 2026-11-14
+updated: 2026-12-24
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
@@ -12,122 +12,152 @@ generated_from: conversation
 
 ## 0. Instruction Priority
 
-1. User's explicit instructions (`CLAUDE.md` (rules; `AGENTS.md` is a pointer), direct requests): highest
-2. Level-specific constraints (`LEVELS.md`)
-3. Domain-specific addenda (`domains/`)
-4. Default rules below
+1. Current owner instructions within their stated scope.
+2. Documented owner-approved project overrides in CONVENTIONS.md Project rules and overrides.
+3. House rules, then project rules in CONVENTIONS.md, CLAUDE.md and `.claude/rules/`.
+4. Level-specific constraints (`LEVELS.md`), then domain addenda (`domains/`).
+5. Default rules below.
 
-Lower layers never override higher layers.
+- Apply the highest applicable instruction.
 
 ## 1. Status Header Convention
 
-Every doc, `README.md` included (the structure gate requires it; only an in-flight `_MIGRATION_MAP.md` is exempt), starts with the house frontmatter:
+- Give every document house frontmatter, including README.md.
+- Exempt only an in-flight `_MIGRATION_MAP.md`.
 
 ```yaml
 ---
 status: active | draft | dormant | superseded | archived
 author: stephen | claude | codex | stephen+claude
 level: L0 | L1 | L2 | L3 | L4 | L5 | ALL   # omit if not level-gated
-domain: consumer | blockchain | ...                   # omit if not domain-specific
+domain: consumer | blockchain | ...      # omit if not domain-specific
 updated: YYYY-MM-DD
 ---
 ```
 
-Status meanings (house vocabulary; `dormant` is this template's level-gating extension). Agents check status before ingesting content. `active`: in use; the only status agents may take instruction from. `draft`: work in progress, not yet authoritative. `dormant`: present but not yet activated at the current level. `superseded`: a newer doc won; add `superseded_by:`. `archived`: complete or retired; never live context unless explicitly asked.
+| Status | Meaning |
+|---|---|
+| `active` | Authoritative guidance in use |
+| `draft` | Work in progress awaiting authority |
+| `dormant` | Awaiting activation by level or feature |
+| `superseded` | Replaced by a successor recorded under §2.3 |
+| `archived` | Completed or retired historical record |
+
+- Check status before using a document as instruction.
 
 ## 2. Doc Lifecycle
 
 ### 2.1 Create
 
-Before creating a new doc, check:
-
-1. **Domain-specific?** Extend the relevant `domains/DOMAIN_*.md`
-2. **Level-specific?** Extend the relevant level doc
-3. **Cross-cutting AND persistent AND would a second project need it?** Only then create a new top-level doc
+- Extend the relevant `domains/DOMAIN_*.md` for domain-specific guidance.
+- Extend the relevant level document for level-specific guidance.
+- Add a top-level document only in an authorised location for a persistent cross-project need.
 
 ### 2.2 Update
 
-Update a doc when its level activates or deactivates, a roadmap task changes its subject, a consistency check reveals drift, or a user confirms a new decision; bump `updated` each time.
+- Update affected active guidance after a trigger, a subject change, drift or a confirmed decision.
+- Bump `updated` when changing active guidance.
 
 ### 2.3 Archive
 
-When a spec, plan, or requirement doc is complete or superseded:
-
-1. Change `status: active` to `status: archived` and add `note: [reason] - [date]`
-2. Move the file to the nearest `_archive/` folder
-3. Do not read archived docs as live context unless explicitly asked
+- Archive completed or superseded specifications, plans and requirement records.
+- Set archive metadata only on mutable working documents.
+- Index superseded decisions in DECISIONS.md and completed specifications in the changelog with their date, reason and successor where applicable.
+- Archive the record intact in the project’s established archive.
+- Use archived records as historical evidence.
 
 ### 2.4 Delete
 
-Never delete archived material without listing it and getting Stephen's go-ahead; creative and media assets are archived, never deleted. Do not delete live docs.
+- List any proposed archive deletions before asking Stephen to approve them.
+- Independently review substantial removals for preserved meaning, requirements, decisions and open work; only the owner may authorise loss. [Procedure](https://github.com/howestephen/_projects-admin/blob/main/templates/RETROFIT.md#preserve-open-work)
+- Keep live documents.
 
 ## 3. Post-Task Governance Loop
 
-Runs after **every** substantive task.
+- Follow this loop after every substantive task.
+- Reconcile ONBOARDING.md, ROADMAP.md and the documents the change affects:
 
-1. Reconcile `ONBOARDING.md`, `ROADMAP.md`, and any changed doc for consistency; flag contradictions as "governance findings" in the task report
-2. Update `updated` on touched docs
-3. If the task fired a level trigger, invoke the Level Transition Playbook (§5)
-4. If a spec changed stage (§9.3), update it and the roadmap row
-5. If any doc is now `status: dormant` or `status: archived`, confirm the transition is recorded
+| Change | Document |
+|---|---|
+| Remaining work, blockers, next action or owner actions | ROADMAP.md |
+| Confirmed decision | DECISIONS.md, with its date and any full record's link |
+| Stable project context, entry points or setup | ONBOARDING.md |
+| Components, boundaries, data flows or dependencies | ARCHITECTURE.md |
+| Interface or interaction requirements | DESIGN.md and ACCESSIBILITY.md |
+| Checks, coverage requirements or verification procedures | QUALITY.md |
+| Product AI behaviour or prompts | EVALS.md and PROMPT_ASSETS.md |
+| Security, compliance, legal, release, operations or domain | The matching document |
+| Verified state and remaining work of a hand-over | That hand-over |
+| Substantial work under a programme | Its linked plan |
 
-Target cost: **<5 minutes per task**. If it consistently exceeds 5 min, the system is too heavy and needs simplification.
+- Log completed changes in CHANGELOG.md or its mapped existing equivalent.
+- Report any unresolved contradiction as a governance finding.
+- Update `updated` on touched documents.
+- Follow §5 when a level trigger fires.
+- Update the active specification and its roadmap row when its stage changes (§9.3).
+- Record dormant or archived status transitions.
+- Report routine upkeep exceeding about five minutes through the admin inbox for simplification.
 
 ## 4. Archive Protocol
 
-See §2.3. Archive folders are `_archive/` at any level of the tree; the nearest one to the original file is the target. Examples: `/specs/milestones/2026-04-18-p1-m02-login.md` to `/specs/_archive/2026-04-18-p1-m02-login.md`; `/security/audits/2026-04-18-claude.md` to `/security/_archive/2026-04-18-claude.md`.
+- Follow §2.3 for the archive procedure.
+- For example, move `specs/milestones/2026-04-18-p1-m02-login.md` to `specs/_archive/2026-04-18-p1-m02-login.md`.
+- For example, move `security/audits/2026-04-18-claude.md` to `security/_archive/2026-04-18-claude.md`.
 
 ## 5. Level Transition Playbook
 
-Runs when a trigger fires and user has confirmed activation (trigger rules: `LEVELS.md` §5). Steps for L(n) to L(n+1):
+- Follow LEVELS.md §5 for the activation trigger and owner confirmation.
+- Make at most one level transition per task.
 
-1. **Seed new docs** from this project's active template documents
-2. **Pre-populate with project-specific context**; never leave an empty template in an active project
-3. **Audit previous-level docs**: update any items that now need the new doc's discipline
-4. **Update `ONBOARDING.md`** Current Level (keep the `- **Current Level:** L<n>` shape; the hooks read it to tell a live project); main needs Stephen's approval from L3 (CONVENTIONS.md), and from L3 each release to live also needs his approval, so make the L2 to L3 transition change itself on a feature branch before launch work
-5. **Update `ROADMAP.md`**: phase header, active level, expected tier activations
-6. **Write the transition note in the current `handoffs/` work item**: one paragraph on trigger, activations, next changes
-7. **Log transition in `LEVELS.md` §7 Level Change Log**
-8. **Stop and request review** before resuming implementation work
-
-Never run multiple level transitions in one task.
+1. Seed newly active docs from the template.
+2. Populate newly active sections with verified facts and mark outstanding decisions.
+3. Check previous-level docs and open specs against the new level's requirements.
+4. Update ONBOARDING.md without changing the `- **Current Level:** L<n>` format.
+5. Make the L2 to L3 transition on a feature branch once the launch checklist passes and before going live.
+6. Apply CLAUDE.md's L3 main and live-release approval rules.
+7. Update ROADMAP.md's phase header, active level reference and expected activations.
+8. Record trigger, activations and next changes in one short handoff note.
+9. Log the transition in LEVELS.md §7.
 
 ## 6. L1 to L2 Launch-ready Playbook
 
-Each step is an atomic sub-task:
+- Complete the applicable checklist steps within the confirmed transition, using normal atomic commits and no additional approval.
 
-1. **Folder structure audit**: list drift from intended pattern; produce move list
-2. **Dependency audit**: remove unused, flag duplicates and unmaintained
-3. **Naming audit**: flag inconsistent casing, abbreviations, pluralisation
-4. **Duplication audit**: flag copy-pasted blocks over ~20 lines
-5. **Dead-code audit**: flag unused exports, unreachable branches
-6. **Doc expansion**: rewrite L1 bullet docs as L2 prose where concepts have stabilised
-7. **Seed `QUALITY.md` and `REVIEW.md`** with real project context
-8. **Write a "What L1 established" note** in the current `handoffs/` work item
-
-Each is a separate commit or task envelope, approved as a batch.
+1. List structural drift and proposed moves.
+2. Remove unused dependencies.
+3. Flag duplicate and unmaintained dependencies.
+4. Flag inconsistent casing, abbreviations and pluralisation.
+5. Flag copy-pasted blocks over about 20 lines.
+6. Flag unused exports and unreachable branches.
+7. Add project-specific detail required at L2.
+8. Update QUALITY.md with applicable L2 evidence requirements.
+9. Activate REVIEW.md with actual project context.
+10. Link the first specification or decision recording what L1 established.
 
 ## 7. Doc Verbosity Scaling
 
-Verbosity scales with level; pre-emptive verbosity is a governance violation. **L0 docs:** optional light notes or a light spec of what was learned and decided. **L1 docs:** bullets only, no long prose, examples, philosophy or premature architecture, ~1 page max per doc. **L2 docs:** prose allowed where stable, examples added, template sections filled with real context. **L3+ docs:** full narrative where useful; cross-references active.
-
-If the project seems to need more than the level allows, **propose a level transition**; do not write at a higher level.
+- Keep L0 notes optional.
+- Add concise project facts when their level or feature requires them.
+- Follow §12 for shared rules and word budgets.
 
 ## 8. Extension Protocol
 
-See §2.1. New domain addenda are added as stubs first; promote to full `DOMAIN_*.md` only when a second project needs the same concern.
+- Follow §2.1 when extending guidance.
+- Start new domain addenda as stubs.
+- Promote a stub to `DOMAIN_*.md` when a second project needs it.
 
 ## 9. Progressive Spec System
 
-See `LEVELS.md` §6 for level-by-level spec requirements. This section defines lifecycle mechanics.
+- Use LEVELS.md §6 for the required specification detail.
 
 ### 9.1 Two artifacts
 
-`ROADMAP.md` is the execution map (milestone rows: status, why-1-liner, spec link, dependencies); `specs/` holds one file per milestone or decision.
+- Index milestones in ROADMAP.md.
+- Keep one specification or decision per file under `specs/`.
 
 ### 9.2 Folder structure
 
-```
+```text
 specs/
 ├── 2026-01-01-template.md   # spec skeleton
 ├── decisions/               # decision records (ADR-style)
@@ -135,46 +165,50 @@ specs/
 └── _archive/                # completed + obsolete
 ```
 
-Create `specs/milestones/` with the first milestone spec.
+- Create `specs/milestones/` with the first milestone specification.
 
 ### 9.3 Stage lifecycle (`spec_stage:`)
 
-`STUB`: title, objective, acceptance criteria, dependencies. `DRAFT`: full task envelope, reviewed. `ACTIVE`: implementation in progress. `COMPLETE`: outcome + lessons recorded; move to `_archive/`. `OBSOLETE`: superseded; move to `_archive/`.
+| `spec_stage` | State |
+|---|---|
+| `STUB` | Future work outlined |
+| `DRAFT` | Specification in progress or awaiting review |
+| `ACTIVE` | Complete reviewed specification in implementation |
+| `COMPLETE` | Verified implementation with outcomes recorded |
+| `OBSOLETE` | Superseded specification |
 
 ### 9.4 Hard rule
 
-Never execute against a spec below the level's required depth. L3 cannot implement from a STUB.
-
-### 9.5 Spec optimisation
-
-Specs are working documents, not historical records: rewrite them as implementation reveals the actual shape. Archive captures snapshots; live specs stay current.
+- Follow [specs.md](./.claude/rules/specs.md) before implementing L1+ work.
 
 ### 9.6 Record-keeping cadence
 
-**L1+:** touch the spec whenever the milestone is touched. **L2+:** weekly spec audit of DRAFT/ACTIVE specs for staleness, updating `updated`. **Level transitions:** audit all DRAFT specs: do any now need the new level's depth? **On completion:** spec must contain a retrospective section (planned vs actual, lessons, follow-ups) before archiving.
-
-## 10. Reading Order
-
-### 10.1 For agents
-
-Task-conditional, defined in `CLAUDE.md` §1; skip docs whose `level:` exceeds the project's active level.
-
-### 10.2 For humans
-
-**5 minutes:** `ONBOARDING.md`, `ROADMAP.md`, the current `handoffs/` work item. **20 minutes:** add `DESIGN.md`, `QUALITY.md`. **60 minutes:** add the active-level doc(s) + active domain(s) + open specs. **Full context:** all active docs in order of `LEVELS.md` summary.
+- Track implementation progress in the roadmap and handoff.
+- Record outcomes and verification in the changelog before archiving completed work.
+- Use §4 to archive completed or superseded records.
 
 ## 11. Public vs Private Doc Split
 
-Operating docs, specs and engineering records are tracked, not private by default; the template ignore file excludes secrets and generated junk, not these docs. Disclosure rules: `CLAUDE.md` §11 (a private repository exempts nothing). Check the actual index and ignore rules; a section titled "private" protects nothing. Security documentation describes controls without publishing secrets.
+- Check the Git index and ignore rules when handling private material.
+- Check published history when a tracked file becomes private.
+- Describe security controls without including secrets.
 
 ## 12. Anti-Bloat Rules
 
-Keep each doc within the validator's word budget (`scripts/validate.config.json`: warn 2000, fail 3000 words); trim or split before it warns. No cross-doc duplication: cite, don't copy. No running logs: time-bound info lives in the current `handoffs/` work item. Examples are illustrative, not the template; delete them when real content exists. No speculative sections: add content when needed, not when imagined. Audit at every level transition, splitting or trimming docs over the limit.
+- Follow [documents.md](./.claude/rules/documents.md) when editing a rule document.
 
-## 13. Paradigm Defaults
-
-See `ENGINEERING.md` §0A "Paradigm Defaults" for coding style, structure and conventions.
+- Keep existing word limits.
 
 ## 14. When the System Itself Needs Updating
 
-This file, `LEVELS.md`, and `TAXONOMY.md` are themselves subject to governance. Update when rules fail in practice, a new domain is needed, verbosity scaling is wrong, or spec lifecycle mechanics need refinement. Record reason and date. The level set itself is Stephen's decision (`_projects-admin/specs/2026-10-30-lifecycle-levels.md`): agents never add, split or reorder levels. If changes affect active projects, cascade: update `updated` on all affected docs.
+- Apply governance to this file, LEVELS.md and TAXONOMY.md.
+- Report proven shared-rule, domain, document-scope or specification-stage defects through the admin inbox for correction at source.
+- Record the reason and date of a system change.
+- Preserve the level set established in `_projects-admin/specs/2026-10-30-lifecycle-levels.md`.
+- Update the dates of affected active documents when applying a system change.
+
+## How to update
+
+- Add settled document procedures under the relevant lifecycle or workflow heading as single-line rules.
+- Put project facts and decisions in their owning documents.
+- Follow §2.2 for updates and §2.3 to preserve superseded guidance.

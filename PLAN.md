@@ -2,22 +2,15 @@
 status: dormant
 author: stephen+claude
 activates: only when 3+ milestones form a cross-cutting programme needing unified design
-level: L2+
-updated: 2026-04-18
+level: L1+
+updated: 2026-12-24
 ---
 
 # PLAN  -  Programme Spec
 
-Use this file **only** when 3+ roadmap milestones form a cross-cutting programme that needs unified design. Most projects never need this file.
-
-For individual milestones, use per-milestone specs under `specs/milestones/` instead. `PLAN.md` is the index + cross-cutting design for a programme, not the detailed spec for any single milestone.
-
-Examples of programme-scale work:
-- "Payments programme" spanning checkout, billing, refunds, dunning, taxes
-- "Multi-tenancy programme" spanning auth, data partitioning, billing, admin
-- "Internationalisation programme" spanning locale, currency, tax, legal copy, payments
-
-For single milestones, do not create a `PLAN.md`. The milestone spec is enough.
+- Use PLAN.md for programmes of at least three milestones requiring unified design.
+- Keep individual milestone detail in `specs/milestones/`.
+- Use programme scope for cross-cutting concerns such as payments, multi-tenancy or internationalisation.
 
 ## Programme
 
@@ -25,14 +18,12 @@ For single milestones, do not create a `PLAN.md`. The milestone spec is enough.
 - Owner:
 - Date:
 - Constituent milestone specs (links to `specs/milestones/`):
-  - `specs/milestones/P{phase}-M{NN}-{name}.md`
-  - `specs/milestones/P{phase}-M{NN}-{name}.md`
-  - `specs/milestones/P{phase}-M{NN}-{name}.md`
+  - `specs/milestones/YYYY-MM-DD-p{phase}-m{nn}-{name}.md`
 - Status:
 
 ## Codex Execution Setup
 
-Only fill in what matters for this initiative.
+- Fill only the fields that affect this programme.
 
 - Recommended Codex surface:
 - Relevant skills:
@@ -42,17 +33,14 @@ Only fill in what matters for this initiative.
 
 ## Objective
 
-What outcome should exist when this work is complete?
+- State the outcome of the programme.
 
 ## Current Problem
 
-What is wrong, missing, or too fragile today?
+- State the problem the programme must address.
 
 ## Proposed Approach
 
-Describe the intended design at a practical level.
-
-Include:
 - data flow
 - key modules
 - migration impact
@@ -61,7 +49,7 @@ Include:
 
 ## Non-Goals
 
-State what this initiative will deliberately not do.
+- Record deliberate exclusions and their rationale.
 
 - Non-goal:
 - Why excluded:
@@ -105,7 +93,7 @@ State what this initiative will deliberately not do.
 
 ## Verification Artifacts
 
-List the concrete evidence that should exist when this initiative is complete.
+- Identify the evidence needed to verify the programme outcome.
 
 - Artifact:
 - Where to inspect it:
@@ -113,21 +101,19 @@ List the concrete evidence that should exist when this initiative is complete.
 
 ## Definition Of Done
 
-Use this section to state the initiative-specific completion bar.
-
-This should be consistent with the global definition of done in `CLAUDE.md` (rules; `AGENTS.md` is a pointer), while adding any initiative-specific requirements that must also be true before the work is considered complete.
-
-The initiative is complete only when:
-- implementation is merged or ready
-- validation passes
-- docs are current
-- roadmap is current
-- remaining risks are explicit
+- Apply CLAUDE.md "Defects and completion" and the programme's acceptance checks.
+- Leave implementation merged or ready for its required merge approval.
+- Record remaining operational risks after resolving known defects.
 
 ## Post-Completion Note
 
-When this initiative is complete:
+- Update the linked roadmap item.
+- Append the verified outcome to this plan.
+- Preserve the original plan when archiving under GOVERNANCE.md §4.
 
-- update the linked roadmap item
-- remove stale assumptions from this file
-- either refresh this file for the next initiative or mark it clearly as completed
+## How to update
+
+- List the programme's scope and design under the matching headings before implementation.
+- Link each dated milestone specification under Programme.
+- Record new decisions in the relevant decision record.
+- Append dated outcomes and evidence under Post-Completion Note while preserving earlier entries.

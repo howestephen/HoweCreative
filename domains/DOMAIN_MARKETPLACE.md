@@ -3,7 +3,7 @@ status: dormant
 author: stephen+claude
 domain: marketplace
 level: applies at L1+
-updated: 2026-10-30
+updated: 2026-11-17
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T14:00Z
 generated_from: conversation
@@ -11,9 +11,14 @@ generated_from: conversation
 
 # DOMAIN_MARKETPLACE  -  Two-Sided Marketplace Addendum
 
+## How to update
+
+- Add only confirmed domain requirements under the applicable heading.
+- Keep shared rules in their base document and project choices in ONBOARDING.md.
+
 ## Level overrides
 
-- `COMPLIANCE.md` activates at **L2** (KYC both sides, payout compliance)
+- `COMPLIANCE.md` activates at **L2** (the applicable KYC and payout controls below)
 - `LEGAL.md` activates at **L2** (terms for both sides, dispute handling)
 
 ## Deltas from base

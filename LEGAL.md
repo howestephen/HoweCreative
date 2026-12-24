@@ -2,14 +2,19 @@
 status: dormant
 author: stephen+claude
 activates: when payments, self-service signup, or public commercial availability is imminent
-level: L3 (launch-gate scope), L4 (full)
-updated: 2026-10-30
+level: L2 (pre-launch checks), L3 (live), L4 (full)
+updated: 2026-11-19
 generated_by: claude/technical-documentation-specialist
 generated_at: 2026-10-30T13:57Z
 generated_from: conversation
 ---
 
 # LEGAL  -  Terms, Privacy, and Contracts
+
+## How to update
+
+- Track each applicable document by version, market and source.
+- Append decisions and version links without rewriting earlier legal records.
 
 ## Purpose (sketch)
 
@@ -28,4 +33,6 @@ Internal drafting and tracking doc for the project's legal surface. Public-facin
 
 ## When to flesh out
 
-Triggered by L3 entry (launch-gate scope: ToS, Privacy Policy, cookie consent, consumer terms); populated in full at L4. Get a lawyer involved before public launch. Do not ship ToS/PP without review.
+- Check terms, privacy, cookie consent and consumer terms before entering L3.
+- Obtain legal review of the terms and privacy policy before public launch.
+- Complete the remaining legal record at L4.
