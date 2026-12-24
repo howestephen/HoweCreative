@@ -73,13 +73,15 @@ generated_from: conversation
 - [ ] **House kit tooling behind the shared template.** Found 24 December 2026: scripts, checks, CI, package, settings and ignore files still follow the November kit. Work through what `retrofit-check.py --project .` prints. It includes:
   - `scripts/selftest_code_quality.py`, which still calls the retired `code_evidence_check.py`, so its `--evidence` command no longer works; the staged secrets check, coverage, browser, visual and mutation lanes; and `tests/e2e/support/visual.ts`, which DESIGN.md's screenshot set needs.
   - Fitting the testing programme below to the current kit where they differ, and filling in REVIEW.md, METRICS.md, RELEASE.md and COST_CONTROLS.md for L2.
-  - The raised ROADMAP.md and CONVENTIONS.md word limits in `scripts/validate.config.json`, no longer needed.
+  - `vitest.config.ts` (the 100% coverage gate from L2) and `scripts/assurance-tools.json`, both as at `918e009a`.
   - README.md and ARCHITECTURE.md still describe the old Remotion and Canvas masthead; the page plays a film.
+  - The rule documents match the template at admin commit `918e009a`.
   - Verified when `retrofit-check.py` reports no gap, or each remaining one is recorded as not applicable.
 - [ ] **Next.** Retire the deferrals one by one; when none is left, `check-code-quality.mjs` can replace the project's `check` script. First: the `any` in `api/contact.test.ts`. Spec: [zero lint and type findings](specs/2026-11-15-zero-lint-and-type-findings.md) (about 290 lint findings, 59 type errors, 3 files over 300 lines).
 - [ ] Bring the code to the kit's strict settings and swap the kit's `tsconfig.json`, `eslint.config.mjs` and `check-code-quality.mjs` in: part of the same spec.
 - [ ] **Then.** 100% test coverage, enforced in the gate; not measurable today: [coverage spec](specs/2026-11-15-test-coverage-to-100.md).
 - [ ] **After that.** Testing, security and quality programme: [programme spec](specs/2026-11-15-testing-security-quality-programme.md).
+- [ ] Missing design content the review needs: the "L2 - Launch-ready (consolidation)" section of DESIGN.md, with breakpoints, naming and the usability bar. The approved reference and the tokens are recorded there already. Comes before the first design review.
 - [ ] First design review of the main journeys (homepage, a study, the archive, `/cv`) under QUALITY.md, by an agent that did not build them. It sets the record of what has been reviewed; it changes no screen.
 
 ### Site and media
@@ -96,12 +98,13 @@ generated_from: conversation
 - [ ] Open from before: CI runtime headroom and hosted acceptance are not recorded; Codex and Cursor wiring and which agent-host events fire are unverified.
 - [ ] List the Vercel Git settings, deploy hooks and CLI routes here. Agents check them through the Vercel CLI.
 - [ ] Merge main into `fix/video-captions` and `claude/showreel-redesign` (local only) before their next commit; both last took main on 13 November 2026.
-- [ ] Carry the 24 December 2026 rule documents to `codex/creative-technologist-portfolio` by hand when work on it resumes.
+- [ ] Carry the 24 December 2026 rule documents to `codex/creative-technologist-portfolio` by hand when work on it resumes. Keep that branch's raised ROADMAP.md word limit: its media and audit history is trimmed only with Stephen's approval.
 
 ## Deferred
 
 - [ ] Later, after go-live (Stephen, 1 December 2026): a test that fails when an image under `public/` is added or changed without fresh `thumbs/` copies (`scripts/build-thumbs.mjs`). All 1,550 copies matched on 1 December; nothing enforces it.
 - [ ] Redesign: waits for Stephen's decision on a direction; handoff (`handoffs/2026-11-11-cv-two-pages-and-redesign.md`, local only).
+- [ ] The redesign branch's CV is not updated (recorded 7 November 2026; its last CV change is of 2 November, and main's CV has moved on). Return when work on `codex/creative-technologist-portfolio` resumes.
 - [ ] October 2026 audit packages WP-5, WP-6 and WP-12 belong to the redesign branch, which Stephen keeps separate (owner: Stephen). Plan: `docs/plans/2026-10-03-audit-work-plan.md` (local only). Return when that branch resumes.
 
 ## Current Next Step

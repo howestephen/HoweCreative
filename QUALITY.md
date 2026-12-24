@@ -130,7 +130,7 @@ generated_from: conversation
 #### Full-suite and merge checks from L1
 
 - Run `npm run ci:main:full` once on this machine before a main merge; do not also run `ci:pr:full` or `test:coverage`, which it covers.
-- Expect `npm run test:coverage` to hold four measures at 100% per file at every level, though the rule starts at L2.
+- Expect `npm run test:coverage` to hold four measures at 100% per file from L2, or when no level is declared; at L1 it reports coverage without failing on it.
 - Keep `ci:hosted` to what CircleCI alone should prove: the clean install, the production build with its size check, and `test:smoke`. Lint, types, unit tests, coverage, advisories, databases, visual, WebKit and full browser suites stay local.
 - Tag the few journeys that load the main pages and need no database `@smoke`; the hosted run stays under ten minutes.
 - Record browser traces with `screenshots: false` and no video; WebKit frames captured while a Mac display sleeps can end the login session.
