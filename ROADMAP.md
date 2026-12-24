@@ -1,7 +1,7 @@
 ---
 status: active
 author: stephen+claude
-updated: 2026-12-10
+updated: 2026-12-24
 generated_by: claude
 generated_at: 2026-11-11T21:30Z
 generated_from: conversation
@@ -287,6 +287,8 @@ secrets remain). Agents check the Vercel Git settings themselves.
 - [S] Say when the Dribbble profile is updated, so its link returns to
   Contact (hidden 1 December 2026).
 - [S] Enable Dependabot alerts on the repository (still off on 1 December).
+- [S] Optional: set DMARC to `quarantine` at IONOS; confirm hCaptcha is on
+  in Web3Forms.
 - [S] Complete the shared allowance record (the kit's COST_CONTROLS.md), then
   connect the project in CircleCI: GitHub App, triggers "Pushes to default
   branch" and "Pushes to open non-draft PRs", auto-cancel on.
@@ -495,6 +497,8 @@ the kit's text with the project's own rules kept under headed sections.
 7. ✓ Merged to `main` on 19 July 2026 (85dd2c7).
 
 ## Production Maintenance
+
+- [x] Package security updates, 24 December 2026: `npm audit` clean.
 
 - [ ] Later, after go-live (Stephen, 1 December 2026): a test that fails when an image under `public/` is added or changed without fresh `thumbs/` copies (`scripts/build-thumbs.mjs`). All 1,550 copies matched on 1 December; nothing enforces it.
 
