@@ -14,13 +14,12 @@ Stephen Howe’s portfolio for AI art direction, creative prototyping and multid
 - Vite 6 and Tailwind CSS 4
 - React Router 7
 - Motion for interface animation
-- Remotion Player for the masthead composition
 - Web3Forms contact delivery
 - Vercel deployment and serverless fallback
 
 ## Active experience
 
-- `Masthead` sets the headline and one summary line beside a live Remotion composition of the work (`concept/masthead`, played by `@remotion/player`). The header links to the portfolio, the CV and Contact.
+- `Masthead` sets the headline and one summary line over a full-screen muted film of the work, served from Cloudflare R2 in a wide or phone crop, with play, pause and rewind controls. The header links to the portfolio, the CV and Contact.
 - `WorkIndex` shows nine selected studies in editorial order. Each opens at `/?study=<slug>`. Three unlisted studies remain accessible by direct link.
 - `Capabilities` explains Stephen’s working approach, with two examples of working materials.
 - `Experience` groups roles with their outcomes and qualifications.

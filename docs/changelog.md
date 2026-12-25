@@ -34,7 +34,8 @@ Completed work, newest first. Entries before 24 December 2026 moved here from RO
 - [ ] Design pass, one stage at a time with Stephen's review after each.
   Not closed: the design approval, copy review and merge of 1 December 2026
   are on record, but no owner review of the accessibility stage is, so the
-  task stays open on [ROADMAP.md](../ROADMAP.md#stephen) for that review.
+  task stays on [ROADMAP.md](../ROADMAP.md#deferred), held until Stephen asks
+  for design work (owner, 25 December 2026).
   The stages as recorded:
   interaction polish is ready for review on the preview. Native archive rows
   expand and collapse smoothly, study dialogs ease in and out, and the home,
@@ -74,6 +75,10 @@ Completed work, newest first. Entries before 24 December 2026 moved here from RO
 ## December 2026
 
 - [x] Package security updates, 24 December 2026: `npm audit` clean.
+- [x] Repairs, 25 December 2026: `scripts/selftest_code_quality.py` replaced
+  with the current kit copy (the old one called a retired commit gate);
+  README.md and ARCHITECTURE.md describe the masthead film, not the retired
+  Remotion and Canvas versions.
 
 - [x] CV palette and education bullets unified (December 2026). Checks passed: typecheck, lint, 191 tests, build, two-page A4 export.
 

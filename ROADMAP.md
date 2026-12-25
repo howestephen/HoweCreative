@@ -53,11 +53,6 @@ generated_from: conversation
 - [S] Enable Dependabot alerts on the repository (still off on 1 December).
 - [S] Optional: set DMARC to `quarantine` at IONOS; confirm hCaptcha is on
   in Web3Forms.
-- [S] Design pass, one stage at a time: review the accessibility stage. The
-  design approval, copy review and merge of 1 December 2026 are on record;
-  this review is not, so the task stays open. Stages:
-  [docs/changelog.md](docs/changelog.md#design-pass-stages-recorded-24-december-2026).
-  The independent design review under Tasks does not replace it.
 - [S] Complete the shared allowance record (the kit's COST_CONTROLS.md), then
   connect the project in CircleCI: GitHub App, triggers "Pushes to default
   branch" and "Pushes to open non-draft PRs", auto-cancel on.
@@ -71,10 +66,9 @@ generated_from: conversation
 
 - [ ] **Order of work agreed 20 November 2026.** First finish and sign off the layout and asset work on `claude/case-study-chapters` and merge it to main (done 1 December 2026), together with anything else that belongs to the main design system (for example `fix/video-captions` once proofread). Then retrofit this project to the current house kit: the rule documents moved on 24 December 2026, the tooling is the task below. After that only two branches stay open, untouched until Stephen is happy with them: `codex/creative-technologist-portfolio` (the creative technologist redesign with the face animation) and `claude/showreel-redesign` (the 3D design, confirmed 21 November 2026). They are dealt with after the retrofit.
 - [ ] **House kit tooling behind the shared template.** Found 24 December 2026: scripts, checks, CI, package, settings and ignore files still follow the November kit. Work through what `retrofit-check.py --project .` prints. It includes:
-  - `scripts/selftest_code_quality.py`, which still calls the retired `code_evidence_check.py`, so its `--evidence` command no longer works; the staged secrets check, coverage, browser, visual and mutation lanes; and `tests/e2e/support/visual.ts`, which DESIGN.md's screenshot set needs.
+  - The staged secrets check, coverage, browser, visual and mutation lanes; and `tests/e2e/support/visual.ts`, which DESIGN.md's screenshot set needs.
   - Fitting the testing programme below to the current kit where they differ, and filling in REVIEW.md, METRICS.md, RELEASE.md and COST_CONTROLS.md for L2.
   - `vitest.config.ts` (the 100% coverage gate from L2) and `scripts/assurance-tools.json`, both as at `918e009a`.
-  - README.md and ARCHITECTURE.md still describe the old Remotion and Canvas masthead; the page plays a film.
   - The rule documents match the template at admin commit `918e009a`.
   - Verified when `retrofit-check.py` reports no gap, or each remaining one is recorded as not applicable.
 - [ ] **Next.** Retire the deferrals one by one; when none is left, `check-code-quality.mjs` can replace the project's `check` script. First: the `any` in `api/contact.test.ts`. Spec: [zero lint and type findings](specs/2026-11-15-zero-lint-and-type-findings.md) (about 290 lint findings, 59 type errors, 3 files over 300 lines).
@@ -102,6 +96,7 @@ generated_from: conversation
 
 ## Deferred
 
+- [ ] Design pass, one stage at a time: held until Stephen asks for design work (owner, 25 December 2026). The design approval, copy review and merge of 1 December 2026 are on record; an owner review of the accessibility stage is not. Stages: [docs/changelog.md](docs/changelog.md#design-pass-stages-recorded-24-december-2026).
 - [ ] Later, after go-live (Stephen, 1 December 2026): a test that fails when an image under `public/` is added or changed without fresh `thumbs/` copies (`scripts/build-thumbs.mjs`). All 1,550 copies matched on 1 December; nothing enforces it.
 - [ ] Redesign: waits for Stephen's decision on a direction; handoff (`handoffs/2026-11-11-cv-two-pages-and-redesign.md`, local only).
 - [ ] The redesign branch's CV is not updated (recorded 7 November 2026; its last CV change is of 2 November, and main's CV has moved on). Return when work on `codex/creative-technologist-portfolio` resumes.
